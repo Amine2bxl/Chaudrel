@@ -1,346 +1,211 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowGlyph, Button, Container, Figure, PhotoSlot, Section, SectionHead, TextLink } from '@/components/ui';
-import House3D, { CAMERAS, SERVICE_CAMERA, SERVICE_PARTS } from '@/components/sections/House3D';
-import BeforeAfter, { BEFORE_AFTER_PAIRS, BeforeAfterSlot } from '@/components/sections/BeforeAfter';
-import { BelgiumMap } from '@/components/sections/BelgiumCoverage';
+import Hero from '@/components/sections/Hero';
+import FactsBand from '@/components/sections/FactsBand';
+import ProjectCarousel from '@/components/sections/ProjectCarousel';
+import ProcessStairs from '@/components/sections/ProcessStairs';
+import BelgiumCoverage from '@/components/sections/BelgiumCoverage';
+import BeforeAfter, { BEFORE_AFTER_PAIRS } from '@/components/sections/BeforeAfter';
 import Testimonials from '@/components/sections/Testimonials';
+import House3D, { CAMERAS, SERVICE_CAMERA, SERVICE_PARTS } from '@/components/sections/House3D';
+import { Container, Panel, Section, SectionHeading, TextLink } from '@/components/ui';
+import { imageAttrs, SIZES } from '@/lib/image';
+import { Chip, FounderRows, Row } from '@/components/layout/ContactList';
+import { HouseIcon, KeyIcon, PersonIcon, QuoteDocIcon, SERVICE_ICONS } from '@/components/ui/Icons';
 import Reveal from '@/lib/reveal';
-import { imageAttrs } from '@/lib/image';
 import { EVENTS, track } from '@/lib/analytics';
 import { BRAND } from '@/data/site';
+import { PROJECTS } from '@/data/projects';
 import { SERVICES } from '@/data/services';
-import { METHOD } from '@/data/method';
-import { getProject } from '@/data/projects';
 import { cn } from '@/lib/utils';
 
-/* La photo du hero : la plus nette des vraies photos (DD-04). */
-const HERO = {
-  src: '/photos/maison-brique.webp',
-  alt: 'Grande maison en brique rouge, allée neuve en asphalte devant les garages',
-  w: 1000,
-  h: 1333,
-  project: 'abords-et-garages',
-};
+const featured = PROJECTS.filter((p) => p.featured);
 
-/* Trois chantiers pour l'accueil, sans reprendre la photo du hero. */
-const SHOWCASE = ['toitures-et-volumes', 'facades-enduites', 'portes-d-entree'].map(getProject).filter(Boolean);
-
+/**
+ * L'accueil, dans l'identité de la PR #7 (D-030) : la porte du logo qui
+ * s'ouvre, les faits sur leur plaque de verre, puis une seule matière pour
+ * tout le corps, la carte de verre. La structure vient de la refonte :
+ *   1. qui sont-ils ?            → la porte, la promesse, quatre faits
+ *   2. est-ce bien fait ?        → les chantiers (et l'avant / après s'il existe)
+ *   3. font-ils mon métier ?     → les six métiers sur la maquette
+ *   4. comment travaillent-ils ? → la façon de faire, les quatre étapes
+ *   5. qui et où ?               → les responsables, la zone
+ *   → le devis (bandeau du pied de page).
+ */
 export default function Home() {
+  const pair = BEFORE_AFTER_PAIRS[0];
   return (
     <>
       <Hero />
-      <Signature />
+      <FactsBand />
+
+      <ProjectCarousel
+        projects={featured}
+        title="Des chantiers, pas des promesses."
+        link={{ label: 'Toutes les réalisations', to: '/realisations' }}
+      />
+
+      {/* Une comparaison n'apparaît que pour une vraie paire, prise du même point de vue. */}
+      {pair && (
+        <Section>
+          <Container>
+            <SectionHeading title="Glissez la porte : avant, après." />
+            <BeforeAfter className="mt-block" before={pair.before} after={pair.after} />
+          </Container>
+        </Section>
+      )}
+
       <Trades />
-      <Showcase />
       <Testimonials />
-      <BeforeAfterBand />
-      <MethodBand />
-      <AboutBand />
+      <Approach />
+
+      <Section>
+        <Container>
+          <SectionHeading title="Quatre étapes, de la visite à la livraison.">
+            <TextLink to="/methode" className="flex-none">
+              Notre méthode
+            </TextLink>
+          </SectionHeading>
+          <ProcessStairs className="mt-block" />
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <SectionHeading title="De Schaerbeek à toute la Belgique." />
+          <BelgiumCoverage className="mt-block" />
+        </Container>
+      </Section>
+
+      <Team />
     </>
   );
 }
 
-/* ---------- 1. Hero ----------
-   Texte à gauche, vraie photo verticale à droite jusqu'au bord de l'écran ;
-   sur mobile, la photo d'abord. La photo s'ouvre depuis son bord gauche au
-   chargement, comme la porte du logo sur ses gonds. */
-function Hero() {
-  return (
-    <section className="relative pt-[var(--nav-h)]">
-      <div className="mx-auto grid w-full max-w-page lg:min-h-[calc(100svh-var(--nav-h))] lg:grid-cols-12 lg:pl-12">
-        <div className="order-2 flex flex-col justify-center px-5 pb-14 pt-10 sm:px-8 lg:order-1 lg:col-span-6 lg:px-0 lg:py-16 lg:pr-12">
-          <h1 className="t-display enter-rise max-w-[13ch]" style={{ '--d': '120ms' }}>
-            Rénover votre maison, de la toiture aux finitions.
-          </h1>
-          <p className="t-lead enter-rise mt-7 max-w-[48ch] text-ink/75" style={{ '--d': '220ms' }}>
-            Chaudrel Rénovation mène des rénovations complètes et intervient métier par métier : toiture, façade,
-            finitions intérieures, aménagement extérieur, piscine. Depuis Schaerbeek, partout en Belgique.
-          </p>
-          <div data-page-cta className="enter-rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ '--d': '300ms' }}>
-            <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero' })}>
-              Demander un devis
-            </Button>
-            <Button to="/realisations" variant="soft" size="lg">
-              Voir nos réalisations
-            </Button>
-          </div>
-          <ul className="enter-rise mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink/12 pt-6" style={{ '--d': '380ms' }}>
-            {[BRAND.promises.quote, 'Partout en Belgique', `Entreprise fondée en ${BRAND.founded}`].map((t) => (
-              <li key={t} className="t-small flex items-center gap-2.5 text-ink/70">
-                <span aria-hidden="true" className="h-px w-4 bg-gold" />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <figure className="relative order-1 lg:order-2 lg:col-span-6 lg:-mr-[max(0px,calc((100vw-1320px)/2))]">
-          <div className="enter-door relative aspect-[4/5] max-h-[68svh] w-full overflow-hidden bg-sand sm:max-h-none sm:aspect-[16/11] lg:absolute lg:inset-0 lg:aspect-auto">
-            <img
-              {...imageAttrs(HERO.src, '(min-width: 1024px) 50vw, 100vw')}
-              alt={HERO.alt}
-              width={HERO.w}
-              height={HERO.h}
-              fetchpriority="high"
-              decoding="sync"
-              className="h-full w-full object-cover"
-              style={{ objectPosition: '50% 62%' }}
-            />
-          </div>
-          <figcaption className="t-caption absolute bottom-0 right-0 z-10 hidden max-w-[24rem] bg-cream/90 px-5 py-3 text-ink/75 lg:block">
-            Réalisation : allée neuve et abords d’une maison en brique.{' '}
-            <Link to={`/realisations/${HERO.project}`} className="link-under text-ink">
-              Voir le chantier
-            </Link>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- 2. Signature ----------
-   Papier crème : la position de l'entreprise en une phrase, puis ce qui la
-   rend concrète, en trois colonnes à filets. */
-const PILLARS = [
-  {
-    title: 'Plusieurs métiers, un seul chantier',
-    text: 'Toiture, façade, intérieur, extérieurs : les métiers se suivent dans le bon ordre, sans que vous ayez à les coordonner.',
-  },
-  {
-    title: 'Un devis que l’on peut lire',
-    text: 'Poste par poste, avec ce qui est compris et ce qui ne l’est pas. Gratuit, et sans engagement.',
-  },
-  {
-    title: 'Les responsables en direct',
-    text: `Vous échangez avec les responsables de l’entreprise, ${BRAND.team.map((t) => t.name).join(', ').replace(/, ([^,]*)$/, ' et $1')}, de la visite à la livraison.`,
-  },
-];
-
-function Signature() {
-  return (
-    <Section tone="paper">
-      <Container>
-        <Reveal>
-          <h2 className="t-h2 max-w-[24ch]">
-            Une maison se rénove d’un seul tenant : de la structure à la dernière couche de peinture, chaque métier
-            prépare le suivant.
-          </h2>
-        </Reveal>
-        <div className="mt-block grid gap-10 sm:grid-cols-3 sm:gap-8">
-          {PILLARS.map((p, i) => (
-            <Reveal key={p.title} delay={i * 80} className="border-t border-ink/20 pt-6">
-              <h3 className="t-h4">{p.title}</h3>
-              <p className="t-small mt-3 max-w-[38ch] text-ink/75">{p.text}</p>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-/* ---------- 3. Nos métiers ----------
-   Index des six métiers ; survoler une ligne tourne la maquette vers la
-   partie qu'il touche. Le lien mène à l'explorateur 3D de /services. */
+/**
+ * Les six métiers sur la maquette : la carte de verre de « Chaque chantier,
+ * sur la maquette » (PR #7). Survoler ou parcourir un métier tourne la
+ * maison vers la partie qu'il touche ; la rangée mène à sa page.
+ */
 function Trades() {
   const [active, setActive] = useState(null);
   const cam = CAMERAS[active ? SERVICE_CAMERA[active] : 'maison'];
   const lit = new Set(active ? SERVICE_PARTS[active] : []);
 
   return (
-    <Section>
-      <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-[calc(var(--nav-h)+2.5rem)]">
-            <Reveal>
-              <h2 className="t-h2 max-w-[14ch]">Six métiers, une même maison.</h2>
-              <p className="t-body mt-5 max-w-[40ch] text-ink/75">
-                Chaque métier touche une partie de la maison. Survolez-les pour la voir sur la maquette, ou explorez-la
-                en détail.
-              </p>
-              <TextLink to="/services" className="mt-6">
-                Explorer la maison en 3D
-              </TextLink>
-            </Reveal>
-            <Reveal from="fade" delay={120} className="mt-10 hidden lg:block">
-              <House3D live lit={lit} camera={cam} />
-            </Reveal>
-          </div>
-        </div>
-
-        <ul className="border-t border-ink/12 lg:col-span-7" onMouseLeave={() => setActive(null)}>
-          {SERVICES.map((s, i) => (
-            <Reveal as="li" key={s.slug} delay={i * 50} className="border-b border-ink/12">
-              <Link
-                to={`/services/${s.slug}`}
-                onMouseEnter={() => setActive(s.slug)}
-                onFocus={() => setActive(s.slug)}
-                onClick={() => track(EVENTS.SERVICE_VIEW, { service: s.slug, source: 'home_index' })}
-                className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 py-7 sm:py-8"
-              >
-                <span>
-                  <span
-                    className={cn(
-                      't-h3 block transition-colors duration-300',
-                      active === s.slug ? 'text-gold-light' : 'text-ink'
-                    )}
-                  >
-                    {s.title}
-                  </span>
-                  <span className="t-small mt-2 block max-w-[46ch] text-ink/65">{s.excerpt}</span>
-                </span>
-                <span className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-inset ring-ink/15 transition-[background-color,box-shadow] duration-300 group-hover:bg-[color:var(--c-action)] group-hover:ring-transparent">
-                  <ArrowGlyph className="text-ink/70 transition-colors group-hover:text-white" />
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-      </Container>
-    </Section>
-  );
-}
-
-/* ---------- 4. Nos réalisations ----------
-   Mosaïque asymétrique : un grand chantier, deux plus petits ; légendes
-   factuelles sous chaque photo. */
-function Showcase() {
-  const [lead, ...rest] = SHOWCASE;
-  return (
-    <Section className="pt-0">
-      <Container>
-        <div className="border-t border-ink/12 pt-section">
-          <SectionHead
-            title="Des chantiers, pas des promesses."
-            intro="Toitures, façades, châssis, abords : des photos de chantiers que nous avons réalisés, décrites pour ce qu’elles montrent."
-            aside={<TextLink to="/realisations">Toutes les réalisations</TextLink>}
-          />
-          <div className="mt-block grid gap-x-8 gap-y-10 lg:grid-cols-12 lg:grid-rows-2">
-            <ProjectTile p={lead} className="lg:col-span-7 lg:row-span-2" ratio="aspect-[4/3] lg:aspect-auto lg:h-full" big />
-            {rest.map((p) => (
-              <ProjectTile key={p.slug} p={p} className="lg:col-span-5" ratio="aspect-[16/10]" />
-            ))}
-          </div>
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-function ProjectTile({ p, className, ratio, big }) {
-  return (
-    <Link
-      to={`/realisations/${p.slug}`}
-      onClick={() => track(EVENTS.PROJECT_VIEW, { project: p.slug, source: 'home' })}
-      className={cn('group flex flex-col', className)}
-    >
-      <Figure
-        src={p.cover.src}
-        alt={p.cover.alt}
-        w={p.cover.w}
-        h={p.cover.h}
-        position={p.cover.position}
-        ratio={ratio}
-        sizes={big ? '(min-width: 1024px) 56vw, 100vw' : '(min-width: 1024px) 40vw, 100vw'}
-        className="flex flex-1 flex-col [&>div]:flex-1"
-        frameClassName="[&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-soft group-hover:[&>img]:scale-[1.03]"
+    <Section className="relative isolate">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(40%_50%_at_66%_60%,rgb(var(--c-gold-rgb)/0.22),transparent),radial-gradient(26%_40%_at_24%_58%,rgb(var(--c-gold-light-rgb)/0.1),transparent)]"
       />
-      <div className="mt-4 flex items-baseline justify-between gap-4">
-        <h3 className={cn(big ? 't-h3' : 't-h4')}>{p.title}</h3>
-        <span className="t-caption flex-none text-ink/55">{p.type}</span>
-      </div>
-    </Link>
-  );
-}
-
-/* ---------- 5. Avant / après ----------
-   Seulement avec une paire prise du même point de vue ; sinon, l'emplacement
-   identifié (PENDING.showPlaceholders), sinon rien. */
-function BeforeAfterBand() {
-  const pair = BEFORE_AFTER_PAIRS[0];
-  const slot = !pair && <BeforeAfterSlot className="mt-block" />;
-  if (!pair && !slot) return null;
-  return (
-    <Section tone="deep">
       <Container>
-        <SectionHead
-          title="Avant, après."
-          intro={`Le même lieu, photographié du même endroit avant et après nos travaux.${pair ? ' Faites glisser pour comparer.' : ''}`}
-          aside={pair && <TextLink to={`/realisations/${pair.project.slug}`}>Voir le chantier</TextLink>}
-        />
-        {pair ? <BeforeAfter before={pair.before} after={pair.after} className="mt-block" /> : slot}
+        <SectionHeading title="Six métiers, une même maison.">
+          <TextLink to="/services" className="flex-none">
+            Explorer la maison en 3D
+          </TextLink>
+        </SectionHeading>
+        <Reveal className="mt-block">
+          <Panel pad="p-3 sm:p-4" className="grid gap-4 lg:grid-cols-12">
+            <House3D live lit={lit} camera={cam} className="lg:col-span-7 lg:[--h3-ratio:auto]" />
+            <ul className="grid content-start gap-2 p-1 sm:p-2 lg:col-span-5" onMouseLeave={() => setActive(null)}>
+              {SERVICES.map((s) => (
+                <li key={s.slug} onMouseEnter={() => setActive(s.slug)} onFocus={() => setActive(s.slug)}>
+                  <Row
+                    to={`/services/${s.slug}`}
+                    icon={SERVICE_ICONS[s.slug] || HouseIcon}
+                    label={s.title}
+                    hint={s.excerpt}
+                    onClick={() => track(EVENTS.SERVICE_VIEW, { service: s.slug, source: 'home_house' })}
+                    className={cn(active === s.slug && '!border-gold/60 !bg-gold/[0.12]')}
+                  />
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        </Reveal>
       </Container>
     </Section>
   );
 }
 
-/* ---------- 6. Notre méthode ---------- */
-function MethodBand() {
-  return (
-    <Section tone="paper">
-      <Container>
-        <SectionHead
-          title="Quatre étapes, de la visite à la livraison."
-          aside={<TextLink to="/methode">Notre méthode en détail</TextLink>}
-        />
-        <ol className="mt-block grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {METHOD.map((m, i) => (
-            <Reveal as="li" key={m.n} delay={i * 80} className="relative border-t border-ink/25 pt-6">
-              <span aria-hidden="true" className="absolute -top-[5px] left-0 h-[9px] w-[9px] rounded-full bg-gold" />
-              <span className="t-num block text-[1.75rem] font-light leading-none text-gold-light">{m.n}</span>
-              <h3 className="t-h4 mt-3">{m.title}</h3>
-              <p className="t-small mt-2 max-w-[32ch] text-ink/75">{m.short}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </Container>
-    </Section>
-  );
-}
+/* Ce qui distingue la façon de travailler : des pratiques, pas des promesses. */
+const PILLARS = [
+  {
+    icon: HouseIcon,
+    title: 'Plusieurs métiers, un seul chantier',
+    text: 'Toiture, façade, intérieur, extérieurs : les métiers se suivent dans le bon ordre, coordonnés par la même entreprise.',
+  },
+  {
+    icon: QuoteDocIcon,
+    title: 'Un devis que l’on peut lire',
+    text: 'Poste par poste, avec ce qui est compris et ce qui ne l’est pas. Gratuit, et sans engagement.',
+  },
+  {
+    icon: PersonIcon,
+    title: 'Les responsables en direct',
+    text: 'Vous échangez avec les responsables de l’entreprise, de la visite à la livraison.',
+  },
+];
 
-/* ---------- 7. À propos + zone ----------
-   Qui nous sommes (les trois responsables) et où nous intervenons, dans la
-   même section : la carte sert le propos, elle n'en fait pas un de plus. */
-function AboutBand() {
+function Approach() {
   return (
     <Section>
-      <Container className="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-8">
-        <div className="lg:col-span-6">
-          <Reveal>
-            <h2 className="t-h2 max-w-[19ch]">Une entreprise de Schaerbeek, sur les chantiers de toute la Belgique.</h2>
-            <p className="t-body mt-6 max-w-[52ch] text-ink/75">
-              Chaudrel Rénovation est installée rue Henri Stacquet, à Schaerbeek, depuis {BRAND.founded}. Entreprise
-              familiale, elle suit ses chantiers avec ses responsables : vous savez à qui vous parlez, de la première visite
-              à la livraison.
-            </p>
-          </Reveal>
-          <ul className="mt-10 grid grid-cols-3 gap-4">
-            {BRAND.team.map((m, i) => (
-              <Reveal as="li" key={m.name} delay={i * 80}>
-                {m.portrait ? (
-                  <Figure src={m.portrait} alt={`Portrait de ${m.name}`} ratio="aspect-[4/5]" sizes="15vw" />
-                ) : (
-                  <PhotoSlot ratio="aspect-[4/5]" compact subject={`Portrait de ${m.name}`}>
-                    <span className="font-display text-[2.2rem] leading-none text-ink/50">{m.name[0]}</span>
-                  </PhotoSlot>
-                )}
-                <p className="t-h4 mt-3">{m.name}</p>
-                {m.role && <p className="t-caption text-ink/60">{m.role}</p>}
-              </Reveal>
+      <Container>
+        <SectionHeading title="Une maison se rénove comme un tout." />
+        <Reveal className="mt-block">
+          <Panel className="grid gap-6 lg:grid-cols-3 lg:gap-8">
+            {PILLARS.map((p) => (
+              <div key={p.title} className="flex items-start gap-4">
+                <Chip icon={p.icon} accent />
+                <div>
+                  <h3 className="font-display text-[1.35rem] leading-tight text-ink">{p.title}</h3>
+                  <p className="t-small mt-2 text-ink/70">{p.text}</p>
+                </div>
+              </div>
             ))}
-          </ul>
-          <TextLink to="/a-propos" className="mt-8">
-            Qui nous sommes
-          </TextLink>
+          </Panel>
+        </Reveal>
+      </Container>
+    </Section>
+  );
+}
+
+/**
+ * Les responsables, comme les « fondateurs » de la PR #7 : un chantier livré
+ * à gauche, les lignes directes à droite. Prénoms seulement (D-027) ; leurs
+ * portraits à venir sont sur la page À propos.
+ */
+function Team() {
+  return (
+    <Section>
+      <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <Reveal from="veil" className="aspect-[4/5] overflow-hidden rounded-[28px] bg-sand lg:col-span-5">
+          <div className="h-full w-full overflow-hidden">
+            <img
+              {...imageAttrs('/photos/maison-brique.webp', SIZES.half)}
+              alt="Grande maison en brique, allée neuve en asphalte et garages"
+              width="1000"
+              height="1333"
+              loading="lazy"
+              decoding="async"
+              className="parallax h-full w-full object-cover"
+            />
+          </div>
+        </Reveal>
+        <div className="lg:col-span-7">
+          <SectionHeading title="Une entreprise familiale, joignable en direct." />
+          <Reveal delay={100} className="mt-block">
+            <Panel>
+              <FounderRows source="home_team" />
+              <Row
+                to="/a-propos"
+                icon={KeyIcon}
+                label="Qui sommes-nous"
+                hint={BRAND.team.map((m) => m.name).join(', ')}
+                className="mt-2.5"
+              />
+            </Panel>
+          </Reveal>
         </div>
-        <figure className="lg:col-span-5 lg:col-start-8">
-          <BelgiumMap className="mx-auto max-w-[30rem]" />
-          <figcaption className="t-small mt-5 text-center text-ink/65">
-            Siège à Schaerbeek · chantiers à Bruxelles, en Flandre et en Wallonie.
-          </figcaption>
-        </figure>
       </Container>
     </Section>
   );

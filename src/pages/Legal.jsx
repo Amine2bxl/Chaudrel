@@ -1,19 +1,23 @@
 import PageHeader from '@/components/sections/PageHeader';
-import { Container, Section } from '@/components/ui';
+import { Container, Panel, Section } from '@/components/ui';
+import { CheckIcon } from '@/components/ui/Icons';
 import { BRAND, EMAIL_DISPLAY } from '@/data/site';
 
 /**
- * Mentions légales et politique de confidentialité (deux pages).
+ * Mentions légales et politique de confidentialité (deux pages), un bloc
+ * par carte de verre.
  * Données officielles reprises de la V1 (BCE, assurance) : à revalider avec
  * Chaudrel (docs/CONTENT_INVENTORY.md §1).
  */
 
 function Block({ title, children }) {
   return (
-    <section className="grid gap-4 border-t border-ink/12 py-9 lg:grid-cols-12 lg:gap-8">
-      <h2 className="t-h4 lg:col-span-4">{title}</h2>
-      <div className="t-body space-y-3 text-ink/80 lg:col-span-8 [&_strong]:font-medium [&_strong]:text-ink">{children}</div>
-    </section>
+    <Panel as="section" pad="p-6 sm:p-8" className="grid gap-4 lg:grid-cols-12 lg:gap-8">
+      <h2 className="font-display text-[1.35rem] leading-tight text-ink lg:col-span-4">{title}</h2>
+      <div className="t-body space-y-3 text-ink/80 lg:col-span-8 [&_strong]:font-medium [&_strong]:text-ink">
+        {children}
+      </div>
+    </Panel>
   );
 }
 
@@ -21,8 +25,8 @@ function List({ items }) {
   return (
     <ul className="space-y-1.5">
       {items.map((it, i) => (
-        <li key={i} className="flex gap-3">
-          <span aria-hidden="true" className="mt-[0.8em] h-px w-3 flex-none bg-gold" />
+        <li key={i} className="flex items-start gap-3">
+          <CheckIcon size={16} aria-hidden="true" className="mt-[5px] flex-none text-gold-light" />
           <span>{it}</span>
         </li>
       ))}
@@ -31,7 +35,7 @@ function List({ items }) {
 }
 
 const Mail = () => (
-  <a href={`mailto:${BRAND.email}`} className="link-under text-ink">
+  <a href={`mailto:${BRAND.email}`} className="link-line text-ink">
     {EMAIL_DISPLAY}
   </a>
 );
@@ -41,12 +45,9 @@ const address = `${BRAND.address.street}, ${BRAND.address.postalCode} ${BRAND.ad
 export function LegalNotice() {
   return (
     <>
-      <PageHeader
-        title="Mentions légales."
-        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Mentions légales' }]}
-      />
-      <Section className="pt-0">
-        <Container>
+      <PageHeader title="Mentions légales." crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Mentions légales' }]} />
+      <Section className="pt-block">
+        <Container className="space-y-4">
           <Block title="Éditeur du site">
             <List
               items={[
@@ -76,8 +77,8 @@ export function LegalNotice() {
           </Block>
           <Block title="Hébergement">
             <p>
-              Le site est hébergé par <strong>Vercel Inc.</strong>, 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis
-              (vercel.com).
+              Le site est hébergé par <strong>Vercel Inc.</strong>, 440 N Barranca Ave #4133, Covina, CA 91723,
+              États-Unis (vercel.com).
             </p>
           </Block>
           <Block title="Activité et assurance">
@@ -131,8 +132,8 @@ export function Privacy() {
         intro="Ce que nous faisons des informations que vous nous confiez, combien de temps nous les gardons, et comment exercer vos droits."
         crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Confidentialité' }]}
       />
-      <Section className="pt-0">
-        <Container>
+      <Section className="pt-block">
+        <Container className="space-y-4">
           <Block title="Responsable du traitement">
             <p>
               {BRAND.legalName} {BRAND.legalForm}, {address}. Contact : <Mail />.
@@ -167,9 +168,9 @@ export function Privacy() {
           </Block>
           <Block title="Vérification de votre adresse e-mail">
             <p>
-              Avant l’envoi d’une demande de devis, un code à six chiffres est envoyé à l’adresse indiquée. Ce code n’est
-              pas conservé : seule une empreinte chiffrée, valable dix minutes, circule entre votre navigateur et notre
-              serveur pour vérifier ce que vous saisissez.
+              Avant l’envoi d’une demande de devis, un code à six chiffres est envoyé à l’adresse indiquée. Ce code
+              n’est pas conservé : seule une empreinte chiffrée, valable dix minutes, circule entre votre navigateur et
+              notre serveur pour vérifier ce que vous saisissez.
             </p>
           </Block>
           <Block title="Destinataires et sous-traitants">
@@ -181,9 +182,9 @@ export function Privacy() {
               ]}
             />
             <p>
-              Ces prestataires peuvent traiter des données hors de l’Union européenne, dans le cadre des garanties prévues
-              par le RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis). Vos données ne
-              sont ni vendues ni utilisées à des fins publicitaires.
+              Ces prestataires peuvent traiter des données hors de l’Union européenne, dans le cadre des garanties
+              prévues par le RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis). Vos
+              données ne sont ni vendues ni utilisées à des fins publicitaires.
             </p>
           </Block>
           <Block title="Durée de conservation">
@@ -197,8 +198,8 @@ export function Privacy() {
           <Block title="Cookies et stockage dans le navigateur">
             <p>
               Le site ne dépose aucun cookie publicitaire ni de mesure d’audience. Pendant que vous remplissez le
-              formulaire de devis, votre navigateur garde un brouillon du projet (sans vos coordonnées ni vos fichiers) le
-              temps de la session : il disparaît à la fermeture de l’onglet ou à l’envoi de la demande.
+              formulaire de devis, votre navigateur garde un brouillon du projet (sans vos coordonnées ni vos fichiers)
+              le temps de la session : il disparaît à la fermeture de l’onglet ou à l’envoi de la demande.
             </p>
           </Block>
           <Block title="Vos droits">

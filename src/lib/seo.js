@@ -27,7 +27,7 @@ export const localBusinessLd = () => ({
   name: BRAND.legalName,
   alternateName: BRAND.name,
   description:
-    'Entreprise de rénovation installée à Schaerbeek, active dans toute la Belgique : rénovation complète, finitions intérieures, aménagement extérieur, toiture, façade et piscine.',
+    'Entreprise de rénovation basée à Schaerbeek, active dans toute la Belgique : rénovation complète, finitions intérieures, aménagement extérieur, toiture, façade et piscine.',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/chaudrel-logo.jpg`,
   image: DEFAULT_OG,
@@ -55,7 +55,6 @@ export const localBusinessLd = () => ({
       itemOffered: { '@type': 'Service', name: s.title, url: `${SITE_URL}/services/${s.slug}` },
     })),
   },
-  employee: BRAND.team.map((m) => ({ '@type': 'Person', name: m.name, ...(m.role ? { jobTitle: m.role } : {}) })),
 });
 
 const breadcrumbLd = (items) => ({
@@ -132,7 +131,7 @@ const STATIC = {
   },
   '/a-propos': {
     title: 'À propos : entreprise de rénovation à Schaerbeek | Chaudrel',
-    description: `Entreprise familiale de rénovation installée à Schaerbeek depuis ${BRAND.founded} : ses responsables, sa façon de travailler et sa zone d’intervention, toute la Belgique.`,
+    description: `Entreprise familiale de rénovation fondée en ${BRAND.founded}, siège à Schaerbeek : ses responsables, sa façon de travailler et sa zone d’intervention, toute la Belgique.`,
     ld: () => [localBusinessLd(), crumbs({ name: 'À propos', path: '/a-propos' })],
   },
   '/contact': {
@@ -328,7 +327,7 @@ export function llmsTxt() {
   return [
     `# ${BRAND.legalName}`,
     '',
-    `> Entreprise de rénovation installée à Schaerbeek (Bruxelles) depuis ${BRAND.founded}, active dans toute la Belgique.`,
+    `> Entreprise de rénovation fondée en ${BRAND.founded}, siège à Schaerbeek (Bruxelles), active dans toute la Belgique.`,
     '> Rénovation complète de maisons et d’appartements, et six métiers : rénovation complète, finitions intérieures, aménagement extérieur, toiture, façade, piscine.',
     `> ${BRAND.promises.quote}.`,
     '',

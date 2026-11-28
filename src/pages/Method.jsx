@@ -1,14 +1,15 @@
 import PageHeader from '@/components/sections/PageHeader';
-import FaqList from '@/components/sections/FaqList';
-import { Button, Container, Section, TextLink } from '@/components/ui';
+import FaqAccordion from '@/components/sections/FaqAccordion';
+import { Button, Container, Panel, Section, SectionHeading, TextLink } from '@/components/ui';
+import { KeyIcon, CheckIcon } from '@/components/ui/Icons';
 import Reveal from '@/lib/reveal';
 import { EVENTS, track } from '@/lib/analytics';
 import { METHOD } from '@/data/method';
 import { FAQ_GROUPS } from '@/data/faqs';
 
 /**
- * /methode - les quatre étapes, chacune en un bloc : ce qui se passe, ce
- * qu'on aborde ensemble, ce que vous avez en main à la fin de l'étape.
+ * /methode - les quatre étapes, une carte de verre chacune : ce qui se passe,
+ * ce qu'on aborde ensemble, ce que vous avez en main à la fin de l'étape.
  * Aucun délai promis.
  */
 export default function Method() {
@@ -16,43 +17,56 @@ export default function Method() {
   return (
     <>
       <PageHeader
-        title="Notre méthode."
-        intro="Quatre étapes, de la première conversation à la remise des clés : pour savoir à chaque moment où en est votre projet, et ce qui vient ensuite."
+        title="Quatre étapes, de la visite à la livraison."
+        intro="Pour savoir à chaque moment où en est votre projet, et ce qui vient ensuite."
         crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Notre méthode' }]}
       />
 
       <Section className="pt-block">
         <Container>
-          <ol>
+          <ol className="space-y-5">
             {METHOD.map((m) => (
-              <li key={m.n} className="grid gap-8 border-b border-ink/12 py-12 first:pt-0 lg:grid-cols-12 lg:gap-8 lg:py-16">
-                <Reveal className="lg:col-span-1">
-                  <span className="t-num block text-[3rem] font-extralight leading-none text-gold-light">{m.n}</span>
-                </Reveal>
-                <Reveal delay={60} className="lg:col-span-5">
-                  <h2 className="t-h2">{m.title}</h2>
-                  <p className="t-body mt-5 max-w-[52ch] text-ink/75">{m.text}</p>
-                </Reveal>
-                <Reveal delay={120} className="lg:col-span-5 lg:col-start-8">
-                  <h3 className="t-label text-ink/55">Ce que nous abordons ensemble</h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {m.details.map((d) => (
-                      <li key={d} className="t-body flex gap-3 text-ink/85">
-                        <span aria-hidden="true" className="mt-[0.8em] h-px w-3 flex-none bg-gold" />
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="t-small mt-6 border-l border-gold pl-4 text-ink/80">
-                    <span className="text-ink/55">À la fin de l’étape : </span>
-                    {m.youGet}
-                  </p>
-                </Reveal>
-              </li>
+              <Reveal as="li" key={m.n}>
+                <Panel pad="p-7 sm:p-10" className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+                  <div className="lg:col-span-6">
+                    <span className="font-display text-[3rem] leading-none text-ink/25 tabular-nums">
+                      {String(m.n).padStart(2, '0')}
+                    </span>
+                    <h2 className="mt-4 font-display text-[1.9rem] leading-tight text-ink sm:text-[2.25rem]">
+                      {m.title}
+                    </h2>
+                    <p className="t-body measure mt-5 text-ink/75">{m.text}</p>
+                  </div>
+                  <div className="lg:col-span-6">
+                    <p className="t-label text-gold-deep">Ce que nous abordons ensemble</p>
+                    <ul className="mt-4 space-y-3">
+                      {m.details.map((d) => (
+                        <li key={d} className="t-body flex items-start gap-3 text-ink/80">
+                          <CheckIcon size={18} className="mt-[3px] flex-none text-gold-light" aria-hidden="true" />
+                          {d}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="t-small mt-7 flex items-start gap-3 rounded-lg border border-gold/40 bg-gold/[0.08] px-4 py-3 text-ink/85">
+                      <KeyIcon size={18} className="mt-[2px] flex-none text-gold-light" aria-hidden="true" />
+                      <span>
+                        <span className="text-ink/60">À la fin de l’étape : </span>
+                        {m.youGet}
+                      </span>
+                    </p>
+                  </div>
+                </Panel>
+              </Reveal>
             ))}
           </ol>
-          <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-            <Button to="/devis" size="lg" arrow data-page-cta onClick={() => track(EVENTS.QUOTE_CTA, { source: 'method' })}>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Button
+              to="/devis"
+              size="lg"
+              arrow
+              data-page-cta
+              onClick={() => track(EVENTS.QUOTE_CTA, { source: 'method' })}
+            >
               Commencer par la demande de devis
             </Button>
             <Button to="/conseils/ordre-des-travaux-renovation-complete" variant="soft" size="lg">
@@ -62,15 +76,14 @@ export default function Method() {
         </Container>
       </Section>
 
-      <Section tone="paper">
-        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <h2 className="t-h2 max-w-[12ch] lg:col-span-4">Pendant le chantier.</h2>
-          <div className="lg:col-span-8">
-            <FaqList items={chantier} />
-            <TextLink to="/faq" className="mt-8">
-              Toutes les questions fréquentes
+      <Section className="pt-0 md:pt-0 lg:pt-0">
+        <Container>
+          <SectionHeading title="Pendant le chantier.">
+            <TextLink to="/faq" className="flex-none">
+              Toutes les questions
             </TextLink>
-          </div>
+          </SectionHeading>
+          <FaqAccordion items={chantier} className="mt-block" />
         </Container>
       </Section>
     </>

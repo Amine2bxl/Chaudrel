@@ -71,7 +71,7 @@ export default async function handler(req, res) {
   if (att.error) return res.status(422).json({ code: 'files', error: att.error });
 
   const name = `${lead.firstName} ${lead.lastName}`;
-  const pref = CONTACT_PREFS.find((c) => c.value === lead.contactPref)?.label.toLowerCase();
+  const pref = CONTACT_PREFS.find((c) => c.value === lead.contactPref)?.label.replace(/^./, (c) => c.toLowerCase());
   const where = [lead.postalCode, lead.commune].filter(Boolean).join(' ');
   const recap = [
     `Type de travaux : ${lead.projectType}`,

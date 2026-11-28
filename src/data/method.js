@@ -38,6 +38,6 @@ export const METHOD = [
     short: 'Nous parcourons le chantier avec vous avant de le considérer comme terminé.',
     text: 'À la fin des travaux, nous faisons le tour du chantier avec vous, pièce par pièce, et notons ensemble ce qui doit encore être repris.',
     details: ['La visite de fin de chantier, ensemble', 'Les points à reprendre, notés noir sur blanc', 'La remise des clés'],
-    youGet: 'Votre maison, prête à être habitée.',
+    youGet: 'Un chantier terminé, parcouru ensemble, et les points à reprendre notés.',
   },
 ];

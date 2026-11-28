@@ -58,7 +58,7 @@ export const SERVICES = [
       },
       {
         title: 'Les responsables au bout du fil',
-        text: 'Vous échangez directement avec les responsables de l’entreprise, de la visite à la réception du chantier.',
+        text: 'Vous échangez directement avec les responsables de l’entreprise, de la visite à la livraison du chantier.',
       },
     ],
     faqs: [
@@ -177,7 +177,7 @@ export const SERVICES = [
       },
       {
         q: 'Une annexe ou un carport demande-t-il un permis ?',
-        a: 'Souvent, selon la taille, l’emplacement et la commune. Renseignez-vous auprès du service urbanisme ; nous en parlons à la visite.',
+        a: 'Cela dépend de la taille, de l’emplacement et de la commune. Renseignez-vous auprès du service urbanisme ; nous en parlons à la visite.',
       },
     ],
     projectTags: ['exterieur'],

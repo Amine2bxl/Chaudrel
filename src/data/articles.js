@@ -195,7 +195,7 @@ export const ARTICLES = [
         ],
       },
       {
-        h: '8. Les abords et la réception',
+        h: '8. Les abords et la livraison',
         body: [
           'Les extérieurs (allée, terrasse) se finissent souvent à la fin, quand les engins et les livraisons ne passent plus. Le chantier se termine par une visite ensemble, pièce par pièce, pour relever ce qui doit encore être repris.',
         ],

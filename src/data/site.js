@@ -58,7 +58,7 @@ export const BRAND = {
   },
   zone: 'Toute la Belgique',
   zoneSentence:
-    'Notre siège est à Schaerbeek. Nous intervenons à Bruxelles, en Wallonie et en Flandre : dans les dix provinces.',
+    'Notre siège est à Schaerbeek. Nous intervenons à Bruxelles et dans les dix provinces, en Wallonie comme en Flandre.',
   socials: {
     instagram: 'https://www.instagram.com/chaudrel_renovation/',
     facebook: 'https://www.facebook.com/profile.php?id=61574019493337',

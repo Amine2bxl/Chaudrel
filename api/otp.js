@@ -63,7 +63,7 @@ export default async function handler(req, res) {
           '',
           `Votre code de vérification : ${code}`,
           '',
-          'Saisissez-le dans le formulaire de demande de devis pour confirmer votre adresse. Il est valable 10 minutes.',
+          'Saisissez-le dans le formulaire de demande de devis pour confirmer votre adresse. Il est valable dix minutes.',
           '',
           'Si vous n’avez rien demandé, ignorez cet e-mail : aucune demande ne sera envoyée sans ce code.',
           '',

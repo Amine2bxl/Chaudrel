@@ -46,11 +46,11 @@ export const FAQ_GROUPS = [
       },
       {
         q: 'Peut-on habiter le logement pendant les travaux ?',
-        a: 'Souvent, selon l’ampleur du chantier et les pièces concernées. Nous en parlons à la visite, et le devis précise ce qui est possible.',
+        a: 'Cela dépend de l’ampleur du chantier et des pièces concernées. Nous en parlons à la visite, et le devis précise ce qui est possible.',
       },
       {
-        q: 'Qui suit le chantier ?',
-        a: `Les responsables de l’entreprise, ${team}. Vous savez à qui vous adresser, de la visite à la livraison.`,
+        q: 'Qui sont mes interlocuteurs ?',
+        a: `Les responsables de l’entreprise : ${team}. Vous savez à qui vous adresser, de la visite à la livraison.`,
       },
       {
         q: 'Qui choisit les matériaux ?',

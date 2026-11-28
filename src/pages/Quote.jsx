@@ -1,19 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '@/components/sections/PageHeader';
-import { Button, Container, Section } from '@/components/ui';
-import { ContactRows, contactItems } from '@/components/layout/ContactList';
-import { EVENTS, track } from '@/lib/analytics';
-import { BRAND, EMAIL_DISPLAY, whatsappUrl } from '@/data/site';
+import { Button, Container, Panel, Section } from '@/components/ui';
+import { Chip, ContactRows, contactItems } from '@/components/layout/ContactList';
 import {
-  BUDGETS,
-  CONTACT_PREFS,
-  LIMITS,
-  PROJECT_TYPES,
-  PROPERTY_TYPES,
-  TIMELINES,
-  validateQuote,
-} from '@/data/quote';
+  CheckIcon,
+  FacadeIcon,
+  HouseIcon,
+  KeyIcon,
+  LandscapeIcon,
+  PersonIcon,
+  PlusIcon,
+  PoolIcon,
+  QuoteDocIcon,
+  RollerIcon,
+  RoofIcon,
+} from '@/components/ui/Icons';
+import { EVENTS, track } from '@/lib/analytics';
+import { BRAND, EMAIL_DISPLAY, PENDING, whatsappUrl } from '@/data/site';
+import { BUDGETS, CONTACT_PREFS, LIMITS, PROJECT_TYPES, PROPERTY_TYPES, TIMELINES, validateQuote } from '@/data/quote';
 import { cn } from '@/lib/utils';
 
 /**
@@ -28,8 +33,25 @@ import { cn } from '@/lib/utils';
  * en sessionStorage, effacé à la fermeture de l'onglet ou à l'envoi.
  */
 
+/* Le symbole de chaque type de travaux, comme les tuiles de la PR #7. */
+const PROJECT_ICONS = {
+  'Rénovation complète': HouseIcon,
+  'Finitions intérieures': RollerIcon,
+  'Aménagement extérieur': LandscapeIcon,
+  Toiture: RoofIcon,
+  Façade: FacadeIcon,
+  Piscine: PoolIcon,
+  'Autre projet': PlusIcon,
+};
+
 const STEPS = ['Projet', 'Lieu et calendrier', 'Coordonnées', 'Vérification', 'Récapitulatif'];
-const TITLES = ['Votre projet', 'Où et quand', 'Comment vous joindre', 'Vérifiez votre adresse e-mail', 'Relisez votre demande'];
+const TITLES = [
+  'Votre projet',
+  'Où et quand',
+  'Comment vous joindre',
+  'Vérifiez votre adresse e-mail',
+  'Relisez votre demande',
+];
 const DRAFT_KEY = 'chaudrel:devis';
 const DRAFT_FIELDS = ['projectType', 'propertyType', 'description', 'postalCode', 'commune', 'timeline', 'budget'];
 const RESEND_AFTER = 30;
@@ -317,278 +339,290 @@ export default function Quote() {
       />
 
       <Section className="pt-block">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-8">
-          <div ref={formRef} className="scroll-mt-28 lg:col-span-7">
-            <Stepper step={step} reached={reached} onGo={(n) => goTo(n, { edit: reached >= 5 })} />
+        <Container className="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div ref={formRef} className="scroll-mt-28 lg:col-span-8">
+            <Panel pad="p-6 sm:p-10">
+              <Stepper step={step} reached={reached} onGo={(n) => goTo(n, { edit: reached >= 5 })} />
 
-            <form
-              noValidate
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (step === 4) verify();
-                else if (step === 5) submit();
-                else next();
-              }}
-              className="relative mt-10"
-            >
-              {/* Champ piège pour les robots : invisible, jamais rempli par un humain. */}
-              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                <label htmlFor="f-company">Ne pas remplir</label>
-                <input
-                  id="f-company"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={data.company}
-                  onChange={(e) => set('company')(e.target.value)}
-                />
-              </div>
-
-              <h2 ref={headRef} tabIndex={-1} className="t-h2 outline-none">
-                {TITLES[step - 1]}
-              </h2>
-
-              {step === 1 && (
-                <div className="mt-8 space-y-10">
-                  <Tiles
-                    id="projectType"
-                    legend="Type de travaux"
-                    options={PROJECT_TYPES.map((t) => t.value)}
-                    value={data.projectType}
-                    onChange={set('projectType')}
-                    error={errors.projectType}
+              <form
+                noValidate
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (step === 4) verify();
+                  else if (step === 5) submit();
+                  else next();
+                }}
+                className="relative mt-10"
+              >
+                {/* Champ piège pour les robots : invisible, jamais rempli par un humain. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor="f-company">Ne pas remplir</label>
+                  <input
+                    id="f-company"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={data.company}
+                    onChange={(e) => set('company')(e.target.value)}
                   />
-                  <Pills
-                    id="propertyType"
-                    legend="Type de bien"
-                    options={PROPERTY_TYPES}
-                    value={data.propertyType}
-                    onChange={set('propertyType')}
-                    error={errors.propertyType}
-                  />
-                  <Field
-                    id="description"
-                    label="Décrivez votre projet"
-                    hint="Les pièces ou parties concernées, leur état, ce que vous souhaitez. Quelques phrases suffisent."
-                    error={errors.description}
-                  >
-                    {(props) => (
-                      <textarea
-                        {...props}
-                        rows={6}
-                        maxLength={LIMITS.description}
-                        value={data.description}
-                        onChange={(e) => set('description')(e.target.value)}
-                        placeholder="Ex. : maison des années 30, toiture en tuiles à refaire et combles à isoler ; infiltrations au-dessus de la salle de bain."
-                      />
-                    )}
-                  </Field>
-                  <FileUpload files={files} onChange={setFiles} />
                 </div>
-              )}
 
-              {step === 2 && (
-                <div className="mt-8 space-y-10">
-                  <div className="grid gap-6 sm:grid-cols-[minmax(0,11rem)_1fr]">
-                    <Field id="postalCode" label="Code postal du chantier" error={errors.postalCode}>
+                <h2
+                  ref={headRef}
+                  tabIndex={-1}
+                  className="font-display text-[1.9rem] leading-tight text-ink outline-none sm:text-[2.3rem]"
+                >
+                  {TITLES[step - 1]}
+                </h2>
+
+                {step === 1 && (
+                  <div className="mt-8 space-y-10">
+                    <Tiles
+                      id="projectType"
+                      legend="Type de travaux"
+                      options={PROJECT_TYPES.map((t) => t.value)}
+                      value={data.projectType}
+                      onChange={set('projectType')}
+                      error={errors.projectType}
+                      icons={PROJECT_ICONS}
+                    />
+                    <Pills
+                      id="propertyType"
+                      legend="Type de bien"
+                      options={PROPERTY_TYPES}
+                      value={data.propertyType}
+                      onChange={set('propertyType')}
+                      error={errors.propertyType}
+                    />
+                    <Field
+                      id="description"
+                      label="Décrivez votre projet"
+                      hint="Les pièces ou parties concernées, leur état, ce que vous souhaitez. Quelques phrases suffisent."
+                      error={errors.description}
+                    >
+                      {(props) => (
+                        <textarea
+                          {...props}
+                          rows={6}
+                          maxLength={LIMITS.description}
+                          value={data.description}
+                          onChange={(e) => set('description')(e.target.value)}
+                          placeholder="Ex. : maison des années 30, toiture en tuiles à refaire et combles à isoler ; infiltrations au-dessus de la salle de bain."
+                        />
+                      )}
+                    </Field>
+                    <FileUpload files={files} onChange={setFiles} />
+                  </div>
+                )}
+
+                {step === 2 && (
+                  <div className="mt-8 space-y-10">
+                    <div className="grid gap-6 sm:grid-cols-[minmax(0,11rem)_1fr]">
+                      <Field id="postalCode" label="Code postal du chantier" error={errors.postalCode}>
+                        {(props) => (
+                          <input
+                            {...props}
+                            inputMode="numeric"
+                            autoComplete="postal-code"
+                            maxLength={4}
+                            value={data.postalCode}
+                            onChange={(e) => set('postalCode')(e.target.value.replace(/\D/g, ''))}
+                          />
+                        )}
+                      </Field>
+                      <Field id="commune" label="Commune" optional error={errors.commune}>
+                        {(props) => (
+                          <input
+                            {...props}
+                            autoComplete="address-level2"
+                            maxLength={LIMITS.commune}
+                            value={data.commune}
+                            onChange={(e) => set('commune')(e.target.value)}
+                          />
+                        )}
+                      </Field>
+                    </div>
+                    <Pills
+                      id="timeline"
+                      legend="Quand souhaitez-vous commencer ?"
+                      optional
+                      options={TIMELINES}
+                      value={data.timeline}
+                      onChange={set('timeline')}
+                      error={errors.timeline}
+                    />
+                    <Pills
+                      id="budget"
+                      legend="Budget envisagé"
+                      optional
+                      hint="Une fourchette large suffit ; elle aide à proposer des solutions réalistes."
+                      options={BUDGETS}
+                      value={data.budget}
+                      onChange={set('budget')}
+                      error={errors.budget}
+                    />
+                  </div>
+                )}
+
+                {step === 3 && (
+                  <div className="mt-8 space-y-8">
+                    <div className="grid gap-6 sm:grid-cols-2">
+                      <Field id="firstName" label="Prénom" error={errors.firstName}>
+                        {(props) => (
+                          <input
+                            {...props}
+                            autoComplete="given-name"
+                            maxLength={LIMITS.name}
+                            value={data.firstName}
+                            onChange={(e) => set('firstName')(e.target.value)}
+                          />
+                        )}
+                      </Field>
+                      <Field id="lastName" label="Nom" error={errors.lastName}>
+                        {(props) => (
+                          <input
+                            {...props}
+                            autoComplete="family-name"
+                            maxLength={LIMITS.name}
+                            value={data.lastName}
+                            onChange={(e) => set('lastName')(e.target.value)}
+                          />
+                        )}
+                      </Field>
+                    </div>
+                    <Field
+                      id="email"
+                      label="E-mail"
+                      hint="Nous y envoyons un code de vérification, puis l’accusé de réception de votre demande."
+                      error={errors.email}
+                    >
+                      {(props) => (
+                        <input
+                          {...props}
+                          type="email"
+                          autoComplete="email"
+                          inputMode="email"
+                          value={data.email}
+                          onChange={(e) => set('email')(e.target.value)}
+                        />
+                      )}
+                    </Field>
+                    <Pills
+                      id="contactPref"
+                      legend="Comment préférez-vous être recontacté ?"
+                      options={CONTACT_PREFS.map((c) => c.label)}
+                      value={CONTACT_PREFS.find((c) => c.value === data.contactPref)?.label}
+                      onChange={(l) => set('contactPref')(CONTACT_PREFS.find((c) => c.label === l).value)}
+                      error={errors.contactPref}
+                    />
+                    <Field
+                      id="phone"
+                      label="Téléphone"
+                      optional={data.contactPref === 'email'}
+                      hint={data.contactPref === 'email' ? 'Utile pour convenir d’une visite.' : undefined}
+                      error={errors.phone}
+                    >
+                      {(props) => (
+                        <input
+                          {...props}
+                          type="tel"
+                          autoComplete="tel"
+                          inputMode="tel"
+                          maxLength={LIMITS.phone}
+                          value={data.phone}
+                          onChange={(e) => set('phone')(e.target.value)}
+                        />
+                      )}
+                    </Field>
+                    <div>
+                      <label className="flex cursor-pointer items-start gap-3">
+                        <input
+                          id="f-consent"
+                          type="checkbox"
+                          checked={data.consent}
+                          onChange={(e) => set('consent')(e.target.checked)}
+                          aria-invalid={Boolean(errors.consent)}
+                          aria-describedby={errors.consent ? 'f-consent-error' : undefined}
+                          className="mt-1 h-[18px] w-[18px] flex-none"
+                        />
+                        <span className="t-small text-ink/80">
+                          J’accepte que Chaudrel Rénovation utilise ces informations pour répondre à ma demande.{' '}
+                          <Link to="/confidentialite" target="_blank" className="link-line text-ink">
+                            Confidentialité
+                          </Link>
+                        </span>
+                      </label>
+                      {errors.consent && <FieldError id="f-consent-error">{errors.consent}</FieldError>}
+                    </div>
+                  </div>
+                )}
+
+                {step === 4 && (
+                  <div className="mt-6 space-y-6">
+                    <p className="t-body max-w-[54ch] text-ink/80">
+                      Un code à six chiffres vient d’être envoyé à{' '}
+                      <strong className="font-medium text-ink">{otp.sentTo}</strong>. Saisissez-le ci-dessous. Il est
+                      valable dix minutes ; pensez à regarder dans les courriers indésirables.
+                    </p>
+                    <Field id="code" label="Code de vérification" error={errors.code}>
                       {(props) => (
                         <input
                           {...props}
                           inputMode="numeric"
-                          autoComplete="postal-code"
-                          maxLength={4}
-                          value={data.postalCode}
-                          onChange={(e) => set('postalCode')(e.target.value.replace(/\D/g, ''))}
+                          autoComplete="one-time-code"
+                          maxLength={6}
+                          value={code}
+                          onChange={(e) => {
+                            setCode(e.target.value.replace(/\D/g, '').slice(0, 6));
+                            setErrors({});
+                          }}
+                          className={cn(
+                            props.className,
+                            't-num max-w-[12rem] text-center text-[1.5rem] tracking-[0.4em]'
+                          )}
                         />
                       )}
                     </Field>
-                    <Field id="commune" label="Commune" optional error={errors.commune}>
-                      {(props) => (
-                        <input
-                          {...props}
-                          autoComplete="address-level2"
-                          maxLength={LIMITS.commune}
-                          value={data.commune}
-                          onChange={(e) => set('commune')(e.target.value)}
-                        />
-                      )}
-                    </Field>
+                    <ResendRow
+                      sentAt={otp.sentAt}
+                      busy={busy === 'send'}
+                      onResend={sendCode}
+                      onChangeEmail={() => goTo(3, { edit: editing })}
+                    />
                   </div>
-                  <Pills
-                    id="timeline"
-                    legend="Quand souhaitez-vous commencer ?"
-                    optional
-                    options={TIMELINES}
-                    value={data.timeline}
-                    onChange={set('timeline')}
-                    error={errors.timeline}
-                  />
-                  <Pills
-                    id="budget"
-                    legend="Budget envisagé"
-                    optional
-                    hint="Une fourchette large suffit ; elle aide à proposer des solutions réalistes."
-                    options={BUDGETS}
-                    value={data.budget}
-                    onChange={set('budget')}
-                    error={errors.budget}
-                  />
-                </div>
-              )}
-
-              {step === 3 && (
-                <div className="mt-8 space-y-8">
-                  <div className="grid gap-6 sm:grid-cols-2">
-                    <Field id="firstName" label="Prénom" error={errors.firstName}>
-                      {(props) => (
-                        <input
-                          {...props}
-                          autoComplete="given-name"
-                          maxLength={LIMITS.name}
-                          value={data.firstName}
-                          onChange={(e) => set('firstName')(e.target.value)}
-                        />
-                      )}
-                    </Field>
-                    <Field id="lastName" label="Nom" error={errors.lastName}>
-                      {(props) => (
-                        <input
-                          {...props}
-                          autoComplete="family-name"
-                          maxLength={LIMITS.name}
-                          value={data.lastName}
-                          onChange={(e) => set('lastName')(e.target.value)}
-                        />
-                      )}
-                    </Field>
-                  </div>
-                  <Field
-                    id="email"
-                    label="E-mail"
-                    hint="Nous y envoyons un code de vérification, puis l’accusé de réception de votre demande."
-                    error={errors.email}
-                  >
-                    {(props) => (
-                      <input
-                        {...props}
-                        type="email"
-                        autoComplete="email"
-                        inputMode="email"
-                        value={data.email}
-                        onChange={(e) => set('email')(e.target.value)}
-                      />
-                    )}
-                  </Field>
-                  <Pills
-                    id="contactPref"
-                    legend="Comment préférez-vous être recontacté ?"
-                    options={CONTACT_PREFS.map((c) => c.label)}
-                    value={CONTACT_PREFS.find((c) => c.value === data.contactPref)?.label}
-                    onChange={(l) => set('contactPref')(CONTACT_PREFS.find((c) => c.label === l).value)}
-                    error={errors.contactPref}
-                  />
-                  <Field
-                    id="phone"
-                    label="Téléphone"
-                    optional={data.contactPref === 'email'}
-                    hint={data.contactPref === 'email' ? 'Utile pour convenir d’une visite.' : undefined}
-                    error={errors.phone}
-                  >
-                    {(props) => (
-                      <input
-                        {...props}
-                        type="tel"
-                        autoComplete="tel"
-                        inputMode="tel"
-                        maxLength={LIMITS.phone}
-                        value={data.phone}
-                        onChange={(e) => set('phone')(e.target.value)}
-                      />
-                    )}
-                  </Field>
-                  <div>
-                    <label className="flex cursor-pointer items-start gap-3">
-                      <input
-                        id="f-consent"
-                        type="checkbox"
-                        checked={data.consent}
-                        onChange={(e) => set('consent')(e.target.checked)}
-                        aria-invalid={Boolean(errors.consent)}
-                        aria-describedby={errors.consent ? 'f-consent-error' : undefined}
-                        className="mt-1 h-[18px] w-[18px] flex-none"
-                      />
-                      <span className="t-small text-ink/80">
-                        J’accepte que Chaudrel Rénovation utilise ces informations pour répondre à ma demande.{' '}
-                        <Link to="/confidentialite" target="_blank" className="link-under text-ink">
-                          Confidentialité
-                        </Link>
-                      </span>
-                    </label>
-                    {errors.consent && <FieldError id="f-consent-error">{errors.consent}</FieldError>}
-                  </div>
-                </div>
-              )}
-
-              {step === 4 && (
-                <div className="mt-6 space-y-6">
-                  <p className="t-body max-w-[54ch] text-ink/80">
-                    Un code à six chiffres vient d’être envoyé à{' '}
-                    <strong className="font-medium text-ink">{otp.sentTo}</strong>. Saisissez-le ci-dessous. Il est
-                    valable dix minutes ; pensez à regarder dans les courriers indésirables.
-                  </p>
-                  <Field id="code" label="Code de vérification" error={errors.code}>
-                    {(props) => (
-                      <input
-                        {...props}
-                        inputMode="numeric"
-                        autoComplete="one-time-code"
-                        maxLength={6}
-                        value={code}
-                        onChange={(e) => {
-                          setCode(e.target.value.replace(/\D/g, '').slice(0, 6));
-                          setErrors({});
-                        }}
-                        className={cn(props.className, 't-num max-w-[12rem] text-center text-[1.5rem] tracking-[0.4em]')}
-                      />
-                    )}
-                  </Field>
-                  <ResendRow
-                    sentAt={otp.sentAt}
-                    busy={busy === 'send'}
-                    onResend={sendCode}
-                    onChangeEmail={() => goTo(3, { edit: editing })}
-                  />
-                </div>
-              )}
-
-              {step === 5 && <Review data={data} email={email} files={files} onEdit={(n) => goTo(n, { edit: true })} />}
-
-              {notice && <Notice notice={notice} data={data} />}
-
-              <div className="mt-10 flex flex-col-reverse gap-3 border-t border-ink/12 pt-8 sm:flex-row sm:items-center sm:justify-between">
-                {step > 1 && step < 5 && !editing ? (
-                  <Button variant="soft" onClick={() => goTo(step === 4 ? 3 : step - 1)} disabled={Boolean(busy)}>
-                    Retour
-                  </Button>
-                ) : editing && step < 5 && verified ? (
-                  <Button variant="soft" onClick={() => goTo(5)} disabled={Boolean(busy)}>
-                    Revenir au récapitulatif
-                  </Button>
-                ) : (
-                  <span />
                 )}
-                <Button type="submit" size="lg" arrow disabled={Boolean(busy)}>
-                  {label}
-                </Button>
-              </div>
-              {step === 5 && (
-                <p className="t-caption mt-4 text-ink/60 sm:text-right">
-                  En envoyant, vous confirmez ces informations. Elles servent uniquement à vous répondre.
+
+                {step === 5 && (
+                  <Review data={data} email={email} files={files} onEdit={(n) => goTo(n, { edit: true })} />
+                )}
+
+                {notice && <Notice notice={notice} data={data} />}
+
+                <div className="mt-10 flex flex-col-reverse gap-3 border-t border-ink/[0.09] pt-8 sm:flex-row sm:items-center sm:justify-between">
+                  {step > 1 && step < 5 && !editing ? (
+                    <Button variant="soft" onClick={() => goTo(step === 4 ? 3 : step - 1)} disabled={Boolean(busy)}>
+                      Retour
+                    </Button>
+                  ) : editing && step < 5 && verified ? (
+                    <Button variant="soft" onClick={() => goTo(5)} disabled={Boolean(busy)}>
+                      Revenir au récapitulatif
+                    </Button>
+                  ) : (
+                    <span />
+                  )}
+                  <Button type="submit" size="lg" arrow disabled={Boolean(busy)}>
+                    {label}
+                  </Button>
+                </div>
+                {step === 5 && (
+                  <p className="t-caption mt-4 text-ink/60 sm:text-right">
+                    En envoyant, vous confirmez ces informations. Elles servent uniquement à vous répondre.
+                  </p>
+                )}
+                <p aria-live="polite" className="sr-only">
+                  {busy ? 'Traitement en cours' : ''}
                 </p>
-              )}
-              <p aria-live="polite" className="sr-only">
-                {busy ? 'Traitement en cours' : ''}
-              </p>
-            </form>
+              </form>
+            </Panel>
           </div>
 
           <Aside data={data} files={files} verified={verified} />
@@ -600,30 +634,50 @@ export default function Quote() {
 
 /* ---------- Étapes ---------- */
 
+/** Les cinq étapes en un coup d'œil (dessin de la PR #7) : faites (cochées,
+    cliquables pour y revenir), en cours (bronze), à venir. L'étape du code
+    ne se rouvre pas d'un clic : elle suit l'envoi d'un nouveau code. */
 function Stepper({ step, reached, onGo }) {
   return (
-    <ol className="grid grid-cols-5 gap-2" aria-label={`Étape ${step} sur ${STEPS.length} : ${STEPS[step - 1]}`}>
+    <ol className="flex items-start" aria-label={`Étape ${step} sur ${STEPS.length} : ${STEPS[step - 1]}`}>
       {STEPS.map((name, i) => {
         const n = i + 1;
         const on = n === step;
-        const can = n !== step && n !== 4 && n <= reached;
-        const Tag = can ? 'button' : 'span';
+        const done = n !== step && n <= reached;
+        const can = done && n !== 4;
+        const Dot = can ? 'button' : 'span';
         return (
-          <li key={name} aria-current={on ? 'step' : undefined}>
-            <Tag
-              {...(can ? { type: 'button', onClick: () => onGo(n), 'aria-label': `Aller à l’étape ${name}` } : {})}
-              className="group block w-full text-left"
-            >
-              <span className={cn('block h-[3px] rounded-full transition-colors duration-500', n <= step ? 'bg-gold' : 'bg-ink/15')} />
+          <li
+            key={name}
+            aria-current={on ? 'step' : undefined}
+            className="relative flex flex-1 flex-col items-center text-center"
+          >
+            {i > 0 && (
               <span
+                aria-hidden="true"
                 className={cn(
-                  't-caption mt-2.5 hidden sm:block',
-                  on ? 'text-ink' : can ? 'text-ink/70 group-hover:text-ink' : 'text-ink/60'
+                  'absolute left-[calc(-50%+24px)] right-[calc(50%+24px)] top-[17px] h-px transition-colors duration-500',
+                  n <= Math.max(step, reached) ? 'bg-gold' : 'bg-ink/15'
                 )}
-              >
-                {name}
-              </span>
-            </Tag>
+              />
+            )}
+            <Dot
+              {...(can ? { type: 'button', onClick: () => onGo(n), 'aria-label': `Aller à l’étape ${name}` } : {})}
+              className={cn(
+                'grid h-9 w-9 place-items-center rounded-full text-[13px] font-medium tabular-nums transition-colors duration-300',
+                done && 'bg-gold text-white',
+                can && 'hover:bg-gold-hover',
+                on && 'border-2 border-gold bg-gold/10 text-ink',
+                !done && !on && 'border border-ink/15 text-ink/50'
+              )}
+            >
+              {done ? <CheckIcon size={16} aria-hidden="true" /> : n}
+            </Dot>
+            <span
+              className={cn('t-small mt-2.5 px-1 leading-tight', on ? 'block text-ink' : 'hidden text-ink/60 sm:block')}
+            >
+              {name}
+            </span>
           </li>
         );
       })}
@@ -667,15 +721,15 @@ function Review({ data, email, files, onEdit }) {
     },
   ];
   return (
-    <div className="mt-8 space-y-8">
+    <div className="mt-8 space-y-3">
       {groups.map((g) => (
-        <section key={g.title} className="border-t border-ink/15 pt-5">
+        <section key={g.title} className="rounded-lg border border-ink/[0.09] bg-shell px-5 py-5 sm:px-6">
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="t-h4">{g.title}</h3>
+            <h3 className="font-display text-[1.35rem] leading-tight text-ink">{g.title}</h3>
             <button
               type="button"
               onClick={() => onEdit(g.step)}
-              className="t-small link-under text-gold-light"
+              className="t-label link-line pb-1 text-ink"
               aria-label={`Modifier : ${g.title}`}
             >
               Modifier
@@ -684,7 +738,7 @@ function Review({ data, email, files, onEdit }) {
           <dl className="mt-4 grid gap-3">
             {g.rows.map(([k, v]) => (
               <div key={k} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                <dt className="t-small text-ink/55">{k}</dt>
+                <dt className="t-small text-ink/60">{k}</dt>
                 <dd className="t-small whitespace-pre-line break-words text-ink/90">{v}</dd>
               </div>
             ))}
@@ -711,11 +765,11 @@ function ResendRow({ sentAt, busy, onResend, onChangeEmail }) {
         type="button"
         onClick={onResend}
         disabled={wait > 0 || busy}
-        className="link-under text-ink disabled:cursor-not-allowed disabled:text-ink/60 disabled:no-underline"
+        className="link-line text-ink disabled:cursor-not-allowed disabled:text-ink/60 disabled:[background-size:0_1px]"
       >
         {wait > 0 ? `Renvoyer le code (dans ${wait} s)` : 'Renvoyer le code'}
       </button>
-      <button type="button" onClick={onChangeEmail} className="link-under text-ink">
+      <button type="button" onClick={onChangeEmail} className="link-line text-ink">
         Modifier l’adresse e-mail
       </button>
     </div>
@@ -743,7 +797,7 @@ function Notice({ notice, data }) {
   }, [data]);
 
   return (
-    <div role="alert" className="mt-8 rounded-[var(--r-sm)] border border-error/40 bg-error/[0.07] px-5 py-4">
+    <div role="alert" className="mt-8 rounded-lg border border-error/40 bg-error/[0.07] px-5 py-4">
       <p className="t-small text-ink">{notice.text}</p>
       {notice.fallback && (
         <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
@@ -784,45 +838,53 @@ function Aside({ data, files, verified }) {
     ['Bien', data.propertyType],
     ['Lieu', [data.postalCode, data.commune].filter(Boolean).join(' ')],
     ['Échéance', data.timeline],
+    ['Budget', data.budget],
     ['Fichiers', files.length ? `${files.length} joint${files.length > 1 ? 's' : ''}` : ''],
   ];
+  const promises = [
+    [QuoteDocIcon, `${BRAND.promises.quote}.`],
+    PENDING.responseTime && [KeyIcon, `${BRAND.promises.responseTime}.`],
+    [PersonIcon, 'Une demande de projet, pas un devis automatique : nous revenons vers vous pour en parler.'],
+    [HouseIcon, 'Si le projet le demande, une visite sur place avant le devis.'],
+    [KeyIcon, 'Vos données servent uniquement à vous répondre.'],
+  ].filter(Boolean);
   return (
-    <aside className="space-y-10 lg:sticky lg:top-[calc(var(--nav-h)+2rem)] lg:col-span-4 lg:col-start-9">
-      <div className="hidden lg:block">
-        <h2 className="t-label text-ink/55">Votre demande</h2>
-        <dl className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
+    <aside className="space-y-6 lg:sticky lg:top-28 lg:col-span-4">
+      {/* À côté : la demande qui se construit (grand écran), et pourquoi c'est sans risque. */}
+      <Panel pad="p-6 sm:p-7" className="hidden lg:block">
+        <p className="t-label text-gold-light">Votre demande</p>
+        <dl className="mt-4 divide-y divide-ink/10">
           {rows.map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="t-small text-ink/55">{k}</dt>
+            <div key={k} className="flex items-baseline justify-between gap-4 py-2.5">
+              <dt className="t-small text-ink/60">{k}</dt>
               <dd className={cn('t-small text-right', v ? 'text-ink' : 'text-ink/55')}>{v || '-'}</dd>
             </div>
           ))}
         </dl>
-        {verified && <p className="t-caption mt-3 text-green">Adresse e-mail vérifiée.</p>}
-      </div>
-      <div>
-        <h2 className="t-label text-ink/55">Ce qui vous attend</h2>
-        <ul className="mt-4 space-y-2.5">
-          {[
-            `${BRAND.promises.quote}.`,
-            'Une demande de projet, pas un devis automatique : nous revenons vers vous pour en parler.',
-            'Si le projet le demande, une visite sur place avant le devis.',
-          ].map((t) => (
-            <li key={t} className="t-small flex gap-3 text-ink/80">
-              <span aria-hidden="true" className="mt-[0.75em] h-px w-3 flex-none bg-gold" />
+        {verified && (
+          <p className="t-small mt-4 flex items-center gap-2 text-green">
+            <CheckIcon size={16} aria-hidden="true" /> Adresse e-mail vérifiée.
+          </p>
+        )}
+      </Panel>
+
+      <Panel pad="p-6 sm:p-7">
+        <ul className="space-y-3.5">
+          {promises.map(([Icon, t]) => (
+            <li key={t} className="t-small flex items-start gap-3 text-ink/75">
+              <Icon size={18} aria-hidden="true" className="mt-px flex-none text-gold-light" />
               {t}
             </li>
           ))}
         </ul>
-      </div>
-      <div>
-        <h2 className="t-label text-ink/55">Vous préférez en parler ?</h2>
+        <p className="t-label mt-8 text-ink/60">Vous préférez en parler ?</p>
         <ContactRows
           source="quote_aside"
+          compact
           items={contactItems('quote_aside').filter((i) => i.id !== 'quote' && i.id !== 'mail')}
           className="mt-3"
         />
-      </div>
+      </Panel>
     </aside>
   );
 }
@@ -839,26 +901,34 @@ function Done({ data, email }) {
         crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Demande envoyée' }]}
       />
       <Section className="pt-block">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <ol className="space-y-8 lg:col-span-7">
+        <Container className="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <Panel as="ol" pad="p-6 sm:p-10" className="space-y-3 lg:col-span-8">
             {[
               ['Nous lisons votre demande', 'Photos et plans compris, pour arriver préparés.'],
-              ['Nous vous recontactons', `${pref}, comme vous l’avez choisi, pour parler du projet et, s’il le demande, convenir d’une visite.`],
-              ['Vous recevez un devis détaillé', 'Poste par poste, gratuit et sans engagement. La décision reste la vôtre.'],
+              [
+                'Nous vous recontactons',
+                `${pref}, comme vous l’avez choisi, pour parler du projet et, s’il le demande, convenir d’une visite.`,
+              ],
+              [
+                'Vous recevez un devis détaillé',
+                'Poste par poste, gratuit et sans engagement. La décision reste la vôtre.',
+              ],
             ].map(([t, d], i) => (
-              <li key={t} className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-ink/15 pt-6">
-                <span className="t-num text-[1.75rem] font-light leading-none text-gold-light">{i + 1}</span>
+              <li key={t} className="flex items-start gap-4 rounded-lg border border-ink/[0.09] bg-shell px-5 py-5">
+                <span className="grid h-9 w-9 flex-none place-items-center rounded-full border-2 border-gold bg-gold/10 text-[13px] font-medium tabular-nums text-ink">
+                  {i + 1}
+                </span>
                 <span>
-                  <span className="t-h4 block">{t}</span>
+                  <span className="block font-display text-[1.3rem] leading-tight text-ink">{t}</span>
                   <span className="t-small mt-1.5 block text-ink/75">{d}</span>
                 </span>
               </li>
             ))}
-          </ol>
-          <div className="space-y-5 lg:col-span-4 lg:col-start-9">
+          </Panel>
+          <Panel pad="p-6 sm:p-7" className="space-y-5 lg:col-span-4">
             <p className="t-small text-ink/70">
               Pas d’e-mail reçu ? Regardez dans les courriers indésirables, ou écrivez-nous à{' '}
-              <a href={`mailto:${BRAND.email}`} className="link-under text-ink">
+              <a href={`mailto:${BRAND.email}`} className="link-line text-ink">
                 {EMAIL_DISPLAY}
               </a>
               .
@@ -866,7 +936,7 @@ function Done({ data, email }) {
             <Button to="/realisations" variant="soft" size="lg">
               Voir nos réalisations
             </Button>
-          </div>
+          </Panel>
         </Container>
       </Section>
     </>
@@ -888,9 +958,9 @@ function Field({ id, label, hint, error, optional, children }) {
   const describedBy = [hint && `f-${id}-hint`, error && `f-${id}-error`].filter(Boolean).join(' ') || undefined;
   return (
     <div>
-      <label htmlFor={`f-${id}`} className="t-small block font-medium text-ink">
+      <label htmlFor={`f-${id}`} className="t-label block text-ink/70">
         {label}
-        {optional && <span className="ml-2 font-normal text-ink/60">facultatif</span>}
+        {optional && <span className="ml-2 normal-case tracking-normal text-ink/55">facultatif</span>}
       </label>
       {hint && (
         <p id={`f-${id}-hint`} className="t-caption mt-1 text-ink/60">
@@ -913,23 +983,24 @@ function Field({ id, label, hint, error, optional, children }) {
 
 const choice = (on) =>
   on
-    ? 'bg-gold/[0.16] text-ink shadow-[inset_0_0_0_1.5px_rgb(var(--c-gold-rgb))]'
-    : 'text-ink/80 shadow-[inset_0_0_0_1px_rgb(var(--c-ink-rgb)/0.18)] hover:text-ink hover:shadow-[inset_0_0_0_1px_rgb(var(--c-ink-rgb)/0.4)]';
+    ? 'border-gold/70 bg-gold/[0.1] text-ink'
+    : 'border-ink/[0.12] bg-shell text-ink/80 hover:border-ink/25 hover:text-ink';
 
 /** Choix en tuiles (type de travaux). */
-function Tiles({ id, legend, options, value, onChange, error }) {
+function Tiles({ id, legend, options, value, onChange, error, icons }) {
   return (
     <fieldset aria-describedby={error ? `f-${id}-error` : undefined}>
-      <legend className="t-small font-medium text-ink">{legend}</legend>
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <legend className="t-label text-ink/70">{legend}</legend>
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {options.map((o, i) => (
           <label
             key={o}
             className={cn(
-              'flex min-h-[3.5rem] cursor-pointer items-center rounded-[var(--r-sm)] px-4 py-3 text-[15px] transition-[background-color,box-shadow,color] duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold',
+              'flex cursor-pointer flex-col items-start gap-3 rounded-[16px] border p-4 text-[15px] leading-snug transition-[border-color,background-color,color] duration-300 ease-soft has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/50',
               choice(value === o)
             )}
           >
+            {icons?.[o] && <Chip icon={icons[o]} accent compact />}
             <input
               id={i === 0 ? `f-${id}` : undefined}
               type="radio"
@@ -950,10 +1021,12 @@ function Tiles({ id, legend, options, value, onChange, error }) {
 /** Choix en pilules (bien, échéance, budget, recontact). Facultatif : un second clic désélectionne. */
 function Pills({ id, legend, options, value, onChange, error, hint, optional }) {
   return (
-    <fieldset aria-describedby={[hint && `f-${id}-hint`, error && `f-${id}-error`].filter(Boolean).join(' ') || undefined}>
-      <legend className="t-small font-medium text-ink">
+    <fieldset
+      aria-describedby={[hint && `f-${id}-hint`, error && `f-${id}-error`].filter(Boolean).join(' ') || undefined}
+    >
+      <legend className="t-label text-ink/70">
         {legend}
-        {optional && <span className="ml-2 font-normal text-ink/60">facultatif</span>}
+        {optional && <span className="ml-2 normal-case tracking-normal text-ink/55">facultatif</span>}
       </legend>
       {hint && (
         <p id={`f-${id}-hint`} className="t-caption mt-1 text-ink/60">
@@ -967,7 +1040,7 @@ function Pills({ id, legend, options, value, onChange, error, hint, optional }) 
             <label
               key={o}
               className={cn(
-                'cursor-pointer rounded-full px-4 py-2.5 text-[14.5px] transition-[background-color,box-shadow,color] duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold',
+                'cursor-pointer rounded-full border px-4 py-2.5 text-[14.5px] transition-[border-color,background-color,color] duration-300 ease-soft has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/50',
                 choice(on)
               )}
             >
@@ -1078,8 +1151,8 @@ function FileUpload({ files, onChange }) {
 
   return (
     <div>
-      <p className="t-small font-medium text-ink">
-        Photos, plans ou vidéo <span className="ml-2 font-normal text-ink/60">facultatif</span>
+      <p className="t-label text-ink/70">
+        Photos, plans ou vidéo <span className="ml-2 normal-case tracking-normal text-ink/55">facultatif</span>
       </p>
       <p id="f-files-hint" className="t-caption mt-1 text-ink/60">
         Jusqu’à {LIMIT.files} photos ou PDF et une courte vidéo, {fmt(LIMIT.total)} au total. Les photos sont allégées
@@ -1089,9 +1162,17 @@ function FileUpload({ files, onChange }) {
         type="button"
         onClick={() => input.current?.click()}
         aria-describedby="f-files-hint"
-        className="mt-3 flex w-full items-center justify-center gap-3 rounded-[var(--r-sm)] border border-dashed border-ink/25 px-5 py-6 text-ink/75 transition-colors hover:border-gold hover:text-ink"
+        className="mt-3 flex w-full items-center justify-center gap-3 rounded-[16px] border border-dashed border-ink/25 bg-shell px-5 py-6 text-ink/75 transition-colors hover:border-gold hover:text-ink"
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
+        >
           <path d="M12 16V4M7 9l5-5 5 5M5 20h14" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <span className="t-small">{reading ? 'Préparation des fichiers…' : 'Ajouter des fichiers'}</span>
@@ -1130,7 +1211,15 @@ function FileUpload({ files, onChange }) {
                 aria-label={`Retirer ${f.name}`}
                 className="grid h-10 w-10 place-items-center rounded-full text-ink/60 transition-colors hover:bg-error/10 hover:text-error"
               >
-                <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  aria-hidden="true"
+                >
                   <path d="M1 1l12 12M13 1 1 13" strokeLinecap="round" />
                 </svg>
               </button>

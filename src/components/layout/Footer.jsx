@@ -1,151 +1,114 @@
 import { Link, useLocation } from 'react-router-dom';
-import { BRAND, EMAIL_DISPLAY, LEGAL_NAV, NAV, NAV_MORE, whatsappUrl } from '@/data/site';
+import { BRAND, EMAIL_DISPLAY, LEGAL_NAV, NAV, NAV_MORE } from '@/data/site';
 import { SERVICES } from '@/data/services';
+import CTASection from '@/components/sections/CTASection';
+import { useContactDialog } from '@/lib/contactDialog';
 import { EVENTS, track } from '@/lib/analytics';
 import SocialLinks from '@/components/layout/SocialLinks';
-import { Button, Container } from '@/components/ui';
-import Reveal from '@/lib/reveal';
-
-/* Pages qui portent déjà leur propre action de contact : pas de clôture. */
-const NO_CLOSING = new Set(['/devis', '/contact', '/liens']);
+import { MailIcon, PhoneIcon, PinIcon } from '@/components/ui/BrandIcons';
 
 /**
- * Pied de page : la clôture de chaque page (le devis, l'appel, WhatsApp),
- * puis le plan du site, les coordonnées et les mentions.
+ * Pied de page compact, en trois bandes :
+ *   1. le logo et la phrase de la marque | les coordonnées en clair
+ *      (nom, adresse, téléphones : identiques à la fiche Google) ;
+ *   2. le plan du site sur une ligne | les réseaux ;
+ *   3. les mentions.
  *
  * pb mobile = hauteur de la barre d'action fixe, sinon elle recouvre la
  * dernière ligne.
  */
+/* Pages qui portent déjà leur propre action de contact : pas de bandeau final. */
+const NO_CLOSING = new Set(['/devis', '/contact', '/liens']);
+
 export default function Footer() {
   const { pathname } = useLocation();
-  const year = new Date().getFullYear();
   const closing = !NO_CLOSING.has(pathname.replace(/\/+$/, '') || '/');
-  const link = 'link-line text-ink/70 transition-colors duration-200 hover:text-ink';
+  const year = new Date().getFullYear();
+  const { openDialog } = useContactDialog();
+  const { address } = BRAND;
+  const link = 'link-line text-cream/75 transition-colors duration-200 hover:text-cream';
 
   return (
-    <footer className="bg-bark">
-      {closing && (
-        <Container className="pt-section">
-          <div data-page-cta className="grid gap-10 border-b border-ink/10 pb-section lg:grid-cols-12 lg:items-end lg:gap-8">
-            <Reveal className="lg:col-span-7">
-              <h2 className="t-h1 max-w-[14ch]">Parlons de votre projet.</h2>
-              <p className="t-lead mt-6 max-w-[46ch] text-ink/75">
-                Décrivez-nous ce que vous voulez transformer. Nous revenons vers vous pour en parler et, si le projet
-                le demande, venir voir sur place. {BRAND.promises.quote}.
-              </p>
-            </Reveal>
-            <Reveal delay={80} className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-              <Button
-                to="/devis"
-                size="lg"
-                arrow
-                onClick={() => track(EVENTS.QUOTE_CTA, { source: `closing_${pathname}` })}
-              >
-                Demander un devis
-              </Button>
-              <Button
-                href={whatsappUrl()}
-                variant="soft"
-                size="lg"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'closing' })}
-              >
-                WhatsApp
-              </Button>
-            </Reveal>
-          </div>
-        </Container>
-      )}
-
-      <Container className="pb-[calc(88px+env(safe-area-inset-bottom))] pt-14 lg:pb-10">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="sm:col-span-2 lg:col-span-4">
-            <Link to="/" aria-label="Chaudrel Rénovation, accueil" className="inline-block">
-              <img src="/logo-cream.svg" alt="" width="1056" height="660" className="h-auto w-[128px]" />
+    <>
+    {closing && <CTASection source={`closing_${pathname}`} />}
+    <footer className="on-dark border-t border-cream/10 bg-bark text-cream">
+      <div className="mx-auto w-full max-w-page px-5 pb-[calc(80px+1rem)] pt-12 sm:px-8 lg:px-12 lg:pb-8 lg:pt-14">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+          <div className="flex items-center gap-6">
+            <Link to="/" aria-label="Chaudrel Rénovation - accueil" className="flex-none">
+              <img src="/logo-cream.svg" alt="" width="1056" height="660" className="h-auto w-[132px]" />
             </Link>
-            <p className="t-small mt-6 max-w-[34ch] text-ink/65">
-              Entreprise de rénovation installée à Schaerbeek depuis {BRAND.founded}. Rénovation complète, finitions,
-              toiture, façade, extérieurs et piscine, partout en Belgique.
+            <p className="t-small max-w-[26ch] text-cream/70">
+              Rénovation complète, finitions, toiture, façade, extérieurs et piscine. Depuis Schaerbeek, dans toute la Belgique.
             </p>
-            <SocialLinks source="footer" className="mt-6" />
           </div>
 
-          <nav aria-label="Nos métiers" className="lg:col-span-2 lg:col-start-6">
-            <h2 className="t-label text-ink/55">Métiers</h2>
-            <ul className="t-small mt-4 grid gap-2.5">
-              {SERVICES.map((s) => (
-                <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`} className={link}>
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Plan du site" className="lg:col-span-2">
-            <h2 className="t-label text-ink/55">Chaudrel</h2>
-            <ul className="t-small mt-4 grid gap-2.5">
-              {[...NAV.slice(1), ...NAV_MORE].map((item) => (
-                <li key={item.to}>
-                  <Link to={item.to} className={link}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="lg:col-span-3">
-            <h2 className="t-label text-ink/55">Contact</h2>
-            <address className="t-small mt-4 grid gap-2.5 not-italic">
-              {BRAND.phones.map((p) => (
-                <a
-                  key={p.tel}
-                  href={`tel:${p.tel}`}
-                  onClick={() => track(EVENTS.PHONE_CLICK, { source: 'footer', line: p.name })}
-                  className={`${link} t-num w-fit`}
-                >
-                  {p.name} · {p.number}
-                </a>
-              ))}
+          <address className="t-small grid gap-x-10 gap-y-2 not-italic sm:grid-cols-2">
+            {BRAND.phones.map((p) => (
               <a
-                href={`mailto:${BRAND.email}`}
-                onClick={() => track(EVENTS.EMAIL_CLICK, { source: 'footer' })}
-                className={`${link} w-fit`}
+                key={p.tel}
+                href={`tel:${p.tel}`}
+                onClick={() => track(EVENTS.PHONE_CLICK, { source: 'footer' })}
+                className={`${link} inline-flex w-fit items-center gap-2.5 tabular-nums`}
               >
-                {EMAIL_DISPLAY}
+                <PhoneIcon width={15} height={15} aria-hidden="true" className="flex-none text-gold-light" />
+                <span className="text-cream/55">{p.name}</span>
+                {p.number}
               </a>
-              <span className="text-ink/70">
-                {BRAND.address.street}
-                <br />
-                {BRAND.address.postalCode} {BRAND.address.city}
-              </span>
-            </address>
-          </div>
+            ))}
+            <a href={`mailto:${BRAND.email}`} className={`${link} inline-flex w-fit items-center gap-2.5`}>
+              <MailIcon width={15} height={15} aria-hidden="true" className="flex-none text-gold-light" />
+              {EMAIL_DISPLAY}
+            </a>
+            <span className="inline-flex items-center gap-2.5 text-cream/75">
+              <PinIcon width={15} height={15} aria-hidden="true" className="flex-none text-gold-light" />
+              {address.street}, {address.postalCode} {address.city}
+            </span>
+          </address>
         </div>
 
-        <div className="t-caption mt-14 flex flex-col gap-4 border-t border-ink/10 pt-6 text-ink/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-6 border-t border-cream/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <nav aria-label="Plan du site" className="t-small flex flex-wrap gap-x-6 gap-y-2">
+            {[...NAV, ...NAV_MORE].map((item) => (
+              <Link key={item.to} to={item.to} className={link}>
+                {item.label}
+              </Link>
+            ))}
+            <Link to="/devis" className="link-line text-gold-light">
+              Devis gratuit
+            </Link>
+          </nav>
+          <SocialLinks tone="light" source="footer" size="sm" />
+        </div>
+
+        <nav aria-label="Nos métiers" className="t-small mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          {SERVICES.map((s) => (
+            <Link key={s.slug} to={`/services/${s.slug}`} className={link}>
+              {s.title}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="t-small mt-6 flex flex-col gap-3 text-cream/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {BRAND.legalName} {BRAND.legalForm} · TVA {BRAND.vatDisplay}
           </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <button type="button" onClick={() => openDialog('footer')} className={link}>
+              Nous joindre
+            </button>
+            <Link to="/liens" className={link}>
+              Tous nos liens
+            </Link>
             {LEGAL_NAV.map((item) => (
-              <li key={item.to}>
-                <Link to={item.to} className={link}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link to="/liens" className={link}>
-                Tous nos liens
+              <Link key={item.to} to={item.to} className={link}>
+                {item.label}
               </Link>
-            </li>
-          </ul>
+            ))}
+          </div>
         </div>
-      </Container>
+      </div>
     </footer>
+    </>
   );
 }

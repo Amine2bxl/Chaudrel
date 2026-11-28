@@ -155,9 +155,10 @@ async function axe(page, route) {
   });
   await check('fenêtre de contact : ouverture et fermeture', async () => {
     await page.getByRole('button', { name: /Nous joindre/ }).first().click();
-    await page.locator('dialog.sheet[open]').waitFor();
+    const dialog = page.locator('[role="dialog"][aria-labelledby="contact-dialog-title"]');
+    await dialog.waitFor();
     await page.keyboard.press('Escape');
-    await page.locator('dialog.sheet[open]').waitFor({ state: 'detached' });
+    await dialog.waitFor({ state: 'detached' });
   });
   await check('menu mobile : ouverture et navigation', async () => {
     await page.setViewportSize({ width: 375, height: 812 });
