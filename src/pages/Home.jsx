@@ -4,6 +4,7 @@ import { ArrowGlyph, Button, Container, Figure, PhotoSlot, Section, SectionHead,
 import House3D, { CAMERAS, SERVICE_CAMERA, SERVICE_PARTS } from '@/components/sections/House3D';
 import BeforeAfter, { BEFORE_AFTER_PAIRS, BeforeAfterSlot } from '@/components/sections/BeforeAfter';
 import { BelgiumMap } from '@/components/sections/BelgiumCoverage';
+import Testimonials from '@/components/sections/Testimonials';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { EVENTS, track } from '@/lib/analytics';
@@ -32,6 +33,7 @@ export default function Home() {
       <Signature />
       <Trades />
       <Showcase />
+      <Testimonials />
       <BeforeAfterBand />
       <MethodBand />
       <AboutBand />

@@ -75,7 +75,7 @@ export const SERVICES = [
     seo: {
       title: 'Rénovation complète de maison en Belgique | Chaudrel',
       description:
-        'Rénovation complète de maisons et d’appartements : gros œuvre, toiture, façade, finitions et abords coordonnés par une même entreprise. Devis gratuit, partout en Belgique.',
+        'Rénovation complète de maisons et d’appartements : gros œuvre, toiture, façade, finitions et abords coordonnés. Devis gratuit, partout en Belgique.',
     },
   },
   {
@@ -125,7 +125,7 @@ export const SERVICES = [
     ],
     projectTags: [],
     seo: {
-      title: 'Finitions intérieures : sols, cloisons, plafonnage, peinture | Chaudrel',
+      title: 'Finitions intérieures : sols, cloisons, peinture | Chaudrel',
       description:
         'Parachèvement intérieur : chape, carrelage, parquet, cloisons Metal Stud® et Gyproc®, plafonnage, enduisage, peinture. Partout en Belgique, devis gratuit.',
     },
@@ -182,7 +182,7 @@ export const SERVICES = [
     ],
     projectTags: ['exterieur'],
     seo: {
-      title: 'Aménagement extérieur : terrassement, allées, terrasses | Chaudrel',
+      title: 'Aménagement extérieur : allées, terrasses | Chaudrel',
       description:
         'Terrassement, nivellement, pavage, dallage, allées et entrées de garage, terrasses béton ou bois, annexes, vérandas, carports. Partout en Belgique.',
     },
@@ -245,7 +245,7 @@ export const SERVICES = [
     ],
     projectTags: ['toiture'],
     seo: {
-      title: 'Toiture : charpente, couverture, toit plat, zinguerie | Chaudrel',
+      title: 'Toiture : charpente, couverture, zinguerie | Chaudrel',
       description:
         'Charpente, tuiles et ardoises, toiture plate EPDM® ou Derbigum®, Velux®, isolation, gouttières et corniches. Rénovation et construction, partout en Belgique.',
     },
@@ -298,7 +298,7 @@ export const SERVICES = [
     ],
     projectTags: ['facade', 'menuiseries'],
     seo: {
-      title: 'Façade : ravalement, isolation, crépi, rejointoiement | Chaudrel',
+      title: 'Façade : ravalement, isolation, crépi | Chaudrel',
       description:
         'Création et rénovation de façade : ravalement, isolation, briques de parement, crépi, cimentage, étanchéité et rejointoiement. Partout en Belgique, devis gratuit.',
     },
@@ -342,7 +342,7 @@ export const SERVICES = [
     ],
     projectTags: [],
     seo: {
-      title: 'Piscine : terrassement, gros œuvre, étanchéité, contours | Chaudrel',
+      title: 'Construction de piscine : gros œuvre et finitions | Chaudrel',
       description:
         'Construction de piscine : terrassement, gros œuvre, maçonnerie, pose ou construction du bassin, étanchéité, contours et finitions. Partout en Belgique.',
     },

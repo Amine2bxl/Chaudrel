@@ -44,3 +44,6 @@ coverage/
 
 # Fiches et photos des clients (coffret) : jamais dans le dépôt public.
 marque/coffret/chantiers/
+
+# Recette locale (e-mails simulés)
+.local/

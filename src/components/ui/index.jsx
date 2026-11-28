@@ -253,22 +253,3 @@ export function Breadcrumbs({ items, className }) {
     </nav>
   );
 }
-
-/* shortcut: anciennes primitives gardées le temps de recomposer les pages
-   (lots 2 à 7) ; à supprimer quand plus aucune page ne les importe. */
-export function Panel({ pad = 'p-5 sm:p-8', className, children, as: Tag = 'div', radius, ...rest }) {
-  return (
-    <Tag className={cn('rounded-lg bg-shell ring-1 ring-inset ring-ink/10', pad, className)} {...rest}>
-      {children}
-    </Tag>
-  );
-}
-export function SectionHeading({ title, className, children }) {
-  return <SectionHead title={title} aside={children} className={className} />;
-}
-export function Media({ src, alt, ratio, className, priority, sizes, width, height }) {
-  return <Figure src={src} alt={alt} ratio={ratio} className={className} priority={priority} sizes={sizes} w={width} h={height} />;
-}
-export function Label({ children, className }) {
-  return <span className={cn('t-label text-ink/65', className)}>{children}</span>;
-}

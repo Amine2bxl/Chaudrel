@@ -112,22 +112,3 @@ export function AddressRow({ className }) {
     </p>
   );
 }
-
-/* shortcut: anciennes briques gardées le temps de recomposer les pages ;
-   à supprimer avec elles. */
-export function Chip({ icon: Icon }) {
-  return (
-    <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-ink/[0.07] text-gold-light">
-      {Icon && <Icon width={18} height={18} size={18} aria-hidden="true" />}
-    </span>
-  );
-}
-export function Row({ to, href, icon, label, hint, onClick, className }) {
-  return <ContactRow to={to} href={href} icon={icon} label={label} hint={hint} onClick={onClick} className={className} />;
-}
-export function GroupLabel({ children }) {
-  return <p className="t-label mb-3 text-ink/60">{children}</p>;
-}
-export function FounderRows({ source, className }) {
-  return <ContactRows source={source} items={contactItems(source).filter((i) => i.id.startsWith('tel-'))} className={className} />;
-}
