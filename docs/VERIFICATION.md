@@ -1,5 +1,7 @@
 # À valider avec Chaudrel avant mise en production
 
+> Inventaire à jour des informations à confirmer : `docs/CONTENT_INVENTORY.md` (refonte de novembre 2026). Ce fichier garde l'historique de la V2.
+
 Règle appliquée dans tout le projet : **aucun contenu factuel inventé**. Tout ce qui
 n'a pas pu être vérifié depuis le repository a été retiré du site ou marqué ici.
 

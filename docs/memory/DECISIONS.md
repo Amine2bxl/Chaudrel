@@ -139,3 +139,24 @@
 - Date : 2026-11-22 · Statut : acceptée (retours client)
 - Décision : `history.scrollRestoration = 'manual'` (chaque chargement repart du haut, on défile soi-même) ; un geste pendant l'intro la termine sans faire défiler. La plaque des faits mord sur la photo du hero (lg, -mt-28, vrai flou) et n'apparaît qu'après l'intro. Accueil : section « Chaque chantier, sur la maquette. » (`ProjectsHouse` : maquette live + liste des chantiers + photo + liens chantier / métier). Pages métier et chantier : en-tête titre seul, puis photo | maquette côte à côte, format 16/10 (mobile) – 16/11 (lg), mesurées pour tenir dans le premier écran (1440×900, 1366×768, iPhone 13) ; puis carte valeur + postes cochés (métier) ou récit + travaux cochés + lien vers le métier (chantier) ; galerie en cases égales.
 - Détail technique : `.h3-box` lit `--h3-ratio` et `--h3-fit` (format et échelle de la case).
+
+## D-026 — Refonte intégrale selon le brief du 2026-11-28
+- Date : 2026-11-28 · Statut : acceptée (brief client)
+- Contexte : nouveau cahier des charges complet (stratégie, DA, 6 métiers, maison 3D, réalisations, devis vérifié, SEO, QA). Il écarte les cartes omniprésentes et le glassmorphisme, et valide un hero en vraie photo.
+- Décision : DA architecturale et éditoriale sur la palette du logo ; champs nuit et papier alternés ; plus de carte de verre comme structure (remplace D-013) ; hero = vraie photo de chantier, intro de la porte retirée (remplace D-019 pour le hero, D-023, D-024, D-025) ; Motion retiré au profit de CSS et `<dialog>` natif ; maison 3D réutilisée comme outil de découverte. Détail : `docs/DESIGN_DECISIONS.md`.
+- Alternatives écartées : polir le système de verre existant (contraire au brief) ; passer en fond clair (choix client D-009).
+- Conséquences : toutes les pages sont recomposées ; la PR de la branche inclut la PR #7.
+
+## D-027 — Trois responsables, rôles en attente
+- Date : 2026-11-28 · Statut : acceptée (brief)
+- Décision : Matteo, Lorenzo et Alberto sont présentés par leur prénom ; aucun rôle ni récit publié tant que Chaudrel ne l'a pas confirmé. « Deux fondateurs » retiré partout (site, JSON-LD, PRODUCT.md).
+
+## D-028 — Informations en attente centralisées
+- Date : 2026-11-28 · Statut : acceptée
+- Décision : `PENDING` dans `src/data/site.js` regroupe les drapeaux (horaires, délai de réponse, emplacements photo). Les emplacements de photos manquantes sont des dessins identifiés « Photo à venir », masqués quand `showPlaceholders` passe à `false`.
+
+## D-029 — Devis vérifié par code e-mail, sans base de données
+- Date : 2026-11-28 · Statut : acceptée (brief)
+- Décision : `/api/otp` envoie un code à 6 chiffres et renvoie un jeton signé HMAC (e-mail + empreinte du code + expiration 10 min) ; la vérification renvoie une preuve signée (1 h) exigée par `/api/lead`. Limites de débit en mémoire par IP et par adresse. Brouillon en `sessionStorage`, sans coordonnées ni fichiers.
+- Alternatives écartées : base Redis/KV (service payant ou compte à créer), lien magique par e-mail (redirection, sort du parcours).
+- Conséquences : `OTP_SECRET` à créer dans Vercel ; tentatives limitées par IP et par instance (best effort), documenté.

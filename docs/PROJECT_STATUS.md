@@ -1,0 +1,64 @@
+# PROJECT_STATUS — Refonte intégrale Chaudrel
+
+> État général et prochaine action. Mis à jour à chaque fin de lot.
+> Mémoire courte : `docs/memory/STATE.md`. Plan : `docs/IMPLEMENTATION_PLAN.md`.
+
+## Branche et point de départ
+
+- Branche de travail : `claude/clever-shannon-vvwwuo`, partie du dernier commit de la PR #7
+  (`claude/beautiful-tesla-x6r9du`, aa4f685 : maison 3D, porte du logo, devis guidé), elle-même basée sur `main` (2cfea4a).
+- `main` n'est jamais modifiée ; aucune fusion, aucun déploiement sans accord explicite.
+- La PR de cette branche contient donc aussi les commits de la PR #7.
+
+## Audit initial (LOT 0, 2026-11-28)
+
+### Technique (vérifié)
+- React 18.3, Vite 5.4, Tailwind 3.4, React Router 6.30, Motion 12 (menus, fenêtre de contact). Vercel (`vercel.json` : redirections, CSP, en-têtes).
+- Pré-rendu maison (`scripts/prerender.js`, esbuild + `renderToString`) : 21 pages HTML, sitemap 20 URL. Métadonnées et JSON-LD : `src/lib/seo.js`, source unique.
+- `npm run build` : OK (JS 297 ko / 97 ko gzip en un seul paquet + React 45 ko gzip ; CSS 64 ko / 13 ko gzip).
+- Captures 1440 px de 9 routes : aucune erreur console, aucun débordement horizontal.
+- Aucun test automatisé, aucun framework de test.
+- API : `api/lead.js` (Resend, honeypot, limite de débit en mémoire, pièces jointes base64 ≤ 3 Mo). Pas de vérification d'e-mail.
+- Analytics : `src/lib/analytics.js`, 12 événements, aucun outil branché (no-op, pas de cookie).
+- PWA : `public/sw.js` (HTML réseau d'abord, assets cache d'abord).
+
+### Ce qui fonctionne et se garde
+- Architecture données (`src/data/*`), pré-rendu, SEO par route, redirections des anciennes fiches, CSP stricte.
+- Maquette 3D en CSS (`House3D`, PR #7) : légère, sans bibliothèque. Base de la maison interactive.
+- Carte de Belgique (contours Eurostat), parcours de devis par étapes, repli téléphone/WhatsApp si l'envoi échoue.
+- Kit de marque `marque/` et `studio/` (hors site, non touché).
+
+### À corriger (constaté)
+1. **Photos mal attribuées** : `svc-piscine.webp` (façade enduite avec panneau immobilier) illustre « Piscine » ; `svc-cuisine.webp` (porte d'entrée) illustre « Finitions intérieures » ; `svc-jardin.webp` (extension en chantier) illustre « Aménagement extérieur ».
+2. **Hero = photo de banque d'images** (`hero.webp`, maison contemporaine non belge). Le brief exige une vraie réalisation.
+3. **Avant/après** : aucune des trois paires `ba-*` ne montre le même lieu sous le même angle. La section ne peut pas être publiée en l'état.
+4. **Brouillon du devis** : `localStorage` garde nom, téléphone, e-mail et fichiers (base64) sans limite de durée.
+5. **Calcul du total des pièces jointes faux** (`reduce` qui renvoie la taille du dernier fichier).
+6. Pas de vérification réelle de l'adresse e-mail ; pas de récapitulatif avant envoi.
+7. Positionnement « deux fondateurs, Alberto et Matteo » partout ; le brief annonce trois responsables (Matteo, Lorenzo, Alberto) aux rôles non confirmés.
+8. Glassmorphisme et cartes de verre sur toutes les sections (D-013) : contraire au brief (« éviter cartes omniprésentes, glassmorphism artificiel »).
+9. Navigation sans « Notre méthode » ; pas de pages Contact, Conseils, Confidentialité séparée ; anciennes URL `/fr/*` du site historique non redirigées.
+10. Métadonnées de `/` et `/services` qui annoncent cuisine, salle de bain, électricité, plomberie : métiers que le site ne présente plus.
+
+### Dépend d'informations ou de services externes
+- Coordonnées officielles, rôles des responsables, avis, assurances, garanties, délais : voir `docs/CONTENT_INVENTORY.md`.
+- Envoi réel des e-mails (Resend) et vérification OTP : variables Vercel à créer (voir `docs/QA_REPORT.md`, section Configuration).
+- Photos de chantiers intérieurs, piscine, jardin, portraits : voir `docs/ASSET_INVENTORY.md`.
+
+## Avancement des lots
+
+| Lot | Sujet | État |
+|---|---|---|
+| 0 | Audit, plan, inventaires | en cours |
+| 1 | Design system, layout, navigation, données | non commencé |
+| 2 | Accueil | non commencé |
+| 3 | /services + maison 3D interactive | non commencé |
+| 4 | Six pages métiers | non commencé |
+| 5 | Réalisations | non commencé |
+| 6 | Pages institutionnelles, conseils | non commencé |
+| 7 | Devis : OTP, récapitulatif, notifications | non commencé |
+| 8 | Copywriting, SEO, redirections | non commencé |
+| 9 | Analytics, QA, revue indépendante | non commencé |
+
+## Prochaine action
+Terminer le LOT 0 (docs), commit, puis LOT 1.

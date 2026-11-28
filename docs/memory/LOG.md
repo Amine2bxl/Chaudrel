@@ -65,3 +65,9 @@
 ## 2026-11-22 — Intro unique, page métier, devis
 - Intro : drapeau posé dès le début de l'intro (StrictMode double-monte l'effet : on ne lit que `data-intro` dans l'effet, et le nettoyage ne compte comme « vue » qu'après 300 ms).
 - `PhoneIcon` (BrandIcons) n'accepte pas `size` : passer `width`/`height`.
+
+## 2026-11-28 — Brief de refonte intégrale, LOT 0
+- Branche de session alignée sur la PR #7 (fast-forward), build de référence OK (21 pages).
+- Site historique www.chaudrelrenovation.be toujours en ligne : sitemap = 7 URL `/fr/*` + accueil ; galerie publique de 40 photos (`/media/images/gallery/10/big/25-68.webp`), toutes en extérieur, filigrane en haut à droite.
+- Constats : photos des métiers mal attribuées (svc-piscine = façade, svc-cuisine = porte), `facade-garages.webp` agrandie depuis ~420 px, aucune paire avant/après valide, brouillon du devis avec données perso en localStorage, total des pièces jointes faux (`reduce`).
+- Commande utile : `node <scratchpad>/shoot.cjs <dir> <largeur> <routes…>` (captures pleine page + erreurs console + débordement).
