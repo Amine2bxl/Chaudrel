@@ -115,7 +115,7 @@ export const PROJECTS = [
       "Trois portes, trois façades. Une porte bleu nuit à vitrages latéraux sur un seuil en pierre ; une porte taupe à fentes vitrées et poignée droite ; une porte anthracite à quatre jours carrés, posée dans la brique.",
     works: ["Portes d'entrée", 'Vitrages et impostes', 'Raccords de maçonnerie'],
     materials: [],
-    cover: img('/photos/pf-3.webp', "Porte d'entrée bleu nuit à vitrages, façade de brique et seuil en pierre", 900, 1125),
+    cover: { ...img('/photos/pf-3.webp', "Porte d'entrée bleu nuit à vitrages, façade de brique et seuil en pierre", 900, 1125), position: '40% 30%' },
     images: [
       img('/photos/pf-3.webp', "Porte d'entrée bleu nuit à vitrages, façade de brique et seuil en pierre", 900, 1125),
       img('/photos/svc-cuisine.webp', "Porte d'entrée taupe, fentes vitrées et poignée droite", 1200, 900),
@@ -169,12 +169,10 @@ export const PROJECTS = [
       "Sur la première maison, une couverture neuve en tuiles sombres et un volume enduit au rez-de-chaussée. Sur la seconde, un bâtiment en brique grise sous une toiture sombre, photographié à la fin du gros œuvre.",
     works: ['Couverture', 'Rives et zinguerie', 'Volume enduit'],
     materials: [],
-    cover: img(
-      '/photos/pf-4.webp',
-      'Maison en brique rouge, toiture neuve en tuiles sombres et volume enduit au rez-de-chaussée',
-      1400,
-      933
-    ),
+    cover: {
+      ...img('/photos/pf-4.webp', 'Maison en brique rouge, toiture neuve en tuiles sombres et volume enduit au rez-de-chaussée', 1400, 933),
+      position: '50% 68%',
+    },
     images: [
       img(
         '/photos/pf-4.webp',

@@ -3,12 +3,8 @@ import { cn } from '@/lib/utils';
 
 const VARIANTS = {
   up: 'rv rv-up',
-  down: 'rv rv-down',
-  left: 'rv rv-left',
-  right: 'rv rv-right',
   fade: 'rv rv-fade',
   line: 'rv-line',
-  lineY: 'rv-line-y',
   veil: 'rv-veil',
 };
 

@@ -1,30 +1,28 @@
 /* ============================================================
    CHAUDREL - JETONS DE THÈME
-   Source unique de vérité. Rien n'est codé en dur ailleurs :
-   tailwind.config.js lit ces variables, les composants lisent
-   Tailwind. Changer une valeur ici la change partout.
+   Source unique de vérité. tailwind.config.js lit ces variables, les
+   composants lisent Tailwind. Changer une valeur ici la change partout.
    ============================================================ */
 
 :root {
   /* ---------- Couleur ----------
-     Sombre dominant, adouci (novembre 2026, demande client : le crème vif
-     contre le brun presque noir fatiguait les yeux).
+     Les matières du logo : nuit chaude dominante (choix client, D-009),
+     papier crème en champs alternés, bronze de la porte pour l'action et ce
+     qui s'allume.
 
-     Les noms Tailwind gardent leur rôle d'origine, mais la page entière est
-     désormais sombre : à la racine, `bg-cream` est le fond de page (brun
-     chaud) et `text-ink` le texte (crème atténué). Dans un bloc `.on-dark`
-     (sections profondes) ou `.on-light` (encarts crème), les rôles
-     reprennent leur sens premier : `text-cream` clair, `text-ink` foncé.
+     Les noms Tailwind gardent leur rôle d'origine : à la racine, `bg-cream`
+     est le fond de page (nuit) et `text-ink` le texte (crème atténué). Dans un
+     champ `.on-light` (papier) ou `.on-dark` (nuit profonde), les rôles
+     reprennent leur sens premier : `bg-cream` crème, `text-ink` foncé.
 
      Racine (page) :
-     - cream #231E1A  fond de page - texte dessus 12,7:1 (au lieu de 16:1)
-     - shell #2C2621  surfaces surélevées (cartes, champs)
+     - cream #231E1A  fond de page - texte dessus 12,7:1
+     - shell #2C2621  surfaces surélevées (champs, menus)
      - sand  #1D1916  aplats en creux, image en attente
      - ink   #EAE0D3  texte - jamais de blanc pur ; 70 % = 6,9:1
-     - bark  #1A1613  sections profondes, nav, pied de page
-     - gold  #AE8A56  bronze de la porte : fonds de bouton (libellé bark
-                      5,6:1), filets, repères - 5,2:1 sur la page
-     - gold-deep / gold-light #CDAE7E  bronze lisible sur le sombre (7,8:1) */
+     - bark  #1A1613  champs profonds, pied de page
+     - gold  #AE8A56  bronze de la porte : filets, repères, parties allumées
+     - gold-light #CDAE7E  bronze lisible sur la nuit (7,8:1) */
   --c-cream-rgb: 35 30 26;
   --c-shell-rgb: 44 38 33;
   --c-sand-rgb: 29 25 22;
@@ -48,40 +46,31 @@
   --c-gold: rgb(var(--c-gold-rgb));
   --c-gold-light: rgb(var(--c-gold-light-rgb));
   --c-error: rgb(var(--c-error-rgb));
-  --c-error-light: rgb(var(--c-error-light-rgb));
 
-  /* Le bronze de la porte du logo, en matière : trois arrêts, comme le
-     brossé du métal. Réservé à la porte et à ses rappels. */
-  --bronze-grain: linear-gradient(135deg, #9c7946 0%, #b8945f 55%, #a27f4c 100%);
-
-  /* ---------- Verre ----------
-     Le verre est la matière des fenêtres de la marque : il ne se pose que là
-     où il laisse voir quelque chose derrière lui (photo, champ sombre, page
-     qui défile sous la navigation). Bord crème d'un pixel, reflet en haut,
-     ombre teintée. Sans `backdrop-filter`, le fond devient presque opaque. */
-  --glass-blur: 16px;
-  --glass-dark-bg: linear-gradient(140deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04) 60%);
-  --glass-dark-edge: rgb(255 255 255 / 0.15);
-  --glass-light-bg: linear-gradient(140deg, rgb(var(--c-shell-rgb) / 0.86), rgb(var(--c-cream-rgb) / 0.66));
-  --glass-light-edge: rgb(var(--c-ink-rgb) / 0.1);
-  --glass-light-hi: rgb(255 255 255 / 0.06);
+  /* Action principale : bronze sombre plein, texte blanc (4,8:1), à plat. */
+  --c-action: #8c6b3e;
+  --c-action-hover: #7d5f36;
 
   /* ---------- Rayons ----------
-     Commandes en pilule, surfaces en 24 px, fenêtres en 32 px. */
-  --r-xs: 0.625rem;
-  --r-sm: 0.875rem;
-  --r-md: 1.125rem;
-  --r-lg: 1.5rem;
-  --r-xl: 2rem;
+     Photos à angles presque vifs : le langage d'un plan, pas d'une appli.
+     Commandes en pilule (D-018), champs adoucis. */
+  --r-photo: 4px;
+  --r-xs: 0.375rem;
+  --r-sm: 0.625rem;
+  --r-md: 0.75rem;
+  --r-lg: 1rem;
+  --r-xl: 1.5rem;
   --r-logo: 0.8125rem;
 
   /* ---------- Rythme vertical ----------
-     section  d'une section à l'autre
+     section  d'un champ à l'autre (plus d'air au-dessus d'un titre)
      block    d'un titre à son contenu
      group    d'un groupe apparenté au suivant */
-  --space-section: clamp(3rem, 5vw, 5rem);
-  --space-block: clamp(2rem, 3.5vw, 3.5rem);
-  --space-group: clamp(1.75rem, 2.5vw, 2.5rem);
+  --space-section: clamp(4.5rem, 9vw, 8.5rem);
+  --space-block: clamp(2.25rem, 4vw, 4rem);
+  --space-group: clamp(1.5rem, 2.4vw, 2.25rem);
+
+  --nav-h: 4.5rem;
 
   /* ---------- Élévation ----------
      Toujours un décalage vertical et un flou, teintés dans le noir chaud. */
@@ -89,36 +78,37 @@
   --shadow-lift: 0 2px 4px rgb(var(--c-shadow-rgb) / 0.25), 0 30px 60px -28px rgb(var(--c-shadow-rgb) / 0.7);
 
   /* ---------- Mouvement ----------
-     Une seule courbe de sortie, partagée par le CSS et Motion
-     (src/lib/motion.js). Jamais d'ease-in sur une entrée. */
+     Une seule courbe de sortie. Jamais d'ease-in sur une entrée. */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 180ms;
-  --dur: 280ms;
+  --ease-camera: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur: 240ms;
   --dur-slow: 520ms;
 
   /* ---------- Typographie ----------
-     Deux voix, prises au logo. Prata - contraste fort, empattements en coin,
-     la famille du monogramme CR - porte les titres. Albert Sans - capitales
-     larges et calmes, proches du mot CHAUDREL - porte tout le reste ; espacée
-     en capitales, elle rappelle RÉNOVATION. */
+     Prata (le dessin du monogramme CR) pour les titres ; Albert Sans pour le
+     reste ; Marcellus pour le seul mot CHAUDREL. */
   --font-ui: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif;
   --font-display: 'Prata', Georgia, 'Times New Roman', serif;
   --font-wordmark: 'Marcellus', Georgia, serif;
 }
 
-/* Sections profondes et encarts crème : les rôles reprennent leur sens
-   premier - `text-cream` clair sur `bg-bark`, `text-ink` foncé sur
-   `bg-cream`. Le crème reste atténué (#EAE0D3), jamais un blanc éclatant. */
+@media (max-width: 1023px) {
+  :root {
+    --nav-h: 4rem;
+  }
+}
+
+/* Champs papier (`.on-light`) et nuit profonde (`.on-dark`) : les rôles
+   reprennent leur sens premier. Le crème reste atténué (#EAE0D3). */
 .on-dark,
 .on-light {
   --c-cream-rgb: 234 224 211;
-  --c-shell-rgb: 244 235 223;
+  --c-shell-rgb: 242 234 223;
   --c-sand-rgb: 221 209 194;
   --c-ink-rgb: 36 34 30;
-  --c-gold-deep-rgb: 110 83 44; /* bronze lisible sur l'encart crème : 5,5:1 */
+  --c-gold-deep-rgb: 110 83 44; /* bronze lisible sur le papier : 5,5:1 */
+  --c-gold-light-rgb: 110 83 44;
   --c-green-rgb: 61 107 78;
   --c-error-rgb: 154 59 35;
-  --glass-light-bg: linear-gradient(140deg, rgb(255 255 255 / 0.7), rgb(var(--c-cream-rgb) / 0.62));
-  --glass-light-edge: rgb(var(--c-ink-rgb) / 0.08);
-  --glass-light-hi: rgb(255 255 255 / 0.8);
 }

@@ -289,7 +289,7 @@ export default function Hero() {
         >
           <h2 className="t-h2">Bienvenue chez vous.</h2>
           <p className="t-lead mt-4 text-cream/85">
-            Façades, toitures, châssis et rénovations complètes. {BRAND.founders[0].name} et {BRAND.founders[1].name}{' '}
+            Façades, toitures, châssis et rénovations complètes. {BRAND.team[0].name} et {BRAND.team[2].name}{' '}
             suivent chaque chantier en personne, du devis à la remise des clés.
           </p>
           <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">

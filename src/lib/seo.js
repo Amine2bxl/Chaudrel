@@ -57,7 +57,7 @@ export const localBusinessLd = () => ({
       itemOffered: { '@type': 'Service', name: s.title, url: `${SITE_URL}/services/${s.slug}` },
     })),
   },
-  founder: BRAND.founders.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.role })),
+  employee: BRAND.team.map((m) => ({ '@type': 'Person', name: m.name, ...(m.role ? { jobTitle: m.role } : {}) })),
 });
 
 const breadcrumbLd = (items) => ({
@@ -241,9 +241,9 @@ export function metaFor(pathname = '/') {
     if (s) {
       return build({
         path,
-        title: `${s.title} - ${BRAND.name} Rénovation en Belgique`,
-        description: `${s.excerpt} ${s.intro.slice(0, 110)}…`,
-        image: abs(s.image),
+        title: s.seo.title,
+        description: s.seo.description,
+        image: s.image ? abs(s.image.src) : undefined,
         ld: [
           breadcrumbLd([
             { name: 'Accueil', path: '/' },

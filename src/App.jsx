@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { MotionConfig } from 'motion/react';
 import Navbar from '@/components/layout/Navbar';
 import MobileBar from '@/components/layout/MobileBar';
 import Footer from '@/components/layout/Footer';
@@ -50,7 +49,6 @@ export default function App() {
   const location = useTransitionedLocation();
 
   return (
-    <MotionConfig reducedMotion="user">
       <ContactDialogProvider>
         <div className="min-h-screen bg-cream">
           <Seo />
@@ -85,6 +83,5 @@ export default function App() {
           <ContactDialog />
         </div>
       </ContactDialogProvider>
-    </MotionConfig>
   );
 }

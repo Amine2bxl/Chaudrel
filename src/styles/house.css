@@ -1,0 +1,268 @@
+/* ============================================================
+   MAISON 3D (House3D : /realisations, /services)
+   Maquette en CSS 3D. Réalisations : la caméra et l'allumage suivent la
+   view-timeline du bloc (carte graphique, rien à l'arrêt). Services : la
+   caméra glisse d'un métier à l'autre. Sans prise en charge ou avec moins
+   de mouvement : vue finale fixe.
+   ============================================================ */
+/* La case : format 4/3, la maquette mise à l'échelle de sa largeur. `clip`
+   et non `hidden` : une case `hidden` deviendrait le conteneur de défilement
+   de la view-timeline, qui ne bougerait plus. */
+.h3-box {
+  position: relative;
+  aspect-ratio: var(--h3-ratio, 4 / 3);
+  overflow: clip;
+  container-type: inline-size;
+  border-radius: var(--r-photo);
+  view-timeline: --h3 block;
+  background:
+    radial-gradient(55% 45% at 50% 68%, rgb(var(--c-gold-rgb) / 0.12), transparent 72%),
+    rgb(var(--c-bark-rgb) / 0.6);
+  box-shadow: inset 0 0 0 1px rgb(var(--c-ink-rgb) / 0.08);
+}
+.h3-view {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26em;
+  height: 20em;
+  margin: -10em 0 0 -13em;
+  font-size: calc(100cqw / var(--h3-fit, 34));
+  perspective: 80em;
+}
+.h3-scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translate3d(var(--cam)) rotateX(var(--rx)) rotateY(var(--ry)) translateY(3em);
+}
+.h3-view.is-live .h3-scene {
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.h3-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  backface-visibility: hidden;
+  /* Ombrage fixe par orientation (--s), plus clair en haut, socle sombre. */
+  background:
+    linear-gradient(to top, rgb(0 0 0 / 0.2) 0 0.32em, transparent 0.32em),
+    linear-gradient(rgb(var(--c-ink-rgb) / calc(var(--s) + 0.04)), rgb(var(--c-ink-rgb) / var(--s))),
+    rgb(var(--c-cream-rgb));
+  box-shadow: inset 0 0 0 1px rgb(var(--c-ink-rgb) / 0.22);
+  transition: opacity 0.5s var(--ease-soft);
+}
+/* Tuiles : des rangs parallèles à la gouttière. */
+.h3-roof {
+  background:
+    repeating-linear-gradient(to right, transparent 0 0.5em, rgb(0 0 0 / 0.22) 0.5em 0.56em),
+    linear-gradient(rgb(var(--c-ink-rgb) / var(--s)), rgb(var(--c-ink-rgb) / var(--s))),
+    rgb(var(--c-cream-rgb));
+}
+.h3-flat {
+  background:
+    linear-gradient(rgb(var(--c-ink-rgb) / var(--s)), rgb(var(--c-ink-rgb) / var(--s))),
+    rgb(var(--c-cream-rgb));
+}
+.h3-ground {
+  border-radius: 1.2em;
+  background:
+    radial-gradient(70% 70% at 50% 45%, rgb(var(--c-ink-rgb) / 0.06), transparent),
+    rgb(var(--c-cream-rgb));
+  box-shadow: inset 0 0 0 1px rgb(var(--c-ink-rgb) / 0.1);
+}
+.h3-inner {
+  opacity: 0;
+}
+.h3-inner.is-lit,
+.is-xray .h3-inner {
+  opacity: 1;
+}
+/* Intérieur désigné : les murs et le toit de la maison deviennent du verre. */
+.is-xray .h3-xr {
+  opacity: 0.18;
+}
+/* Allumage : un voile bronze sous les fenêtres, puis le bord qui s'éclaire. */
+.h3-face::before,
+.h3-part::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(rgb(var(--c-gold-light-rgb) / 0.5), rgb(var(--c-gold-rgb) / 0.42));
+  box-shadow: inset 0 0 0 1px rgb(var(--c-gold-light-rgb) / 0.9);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-soft);
+}
+.h3-face.is-lit::before,
+.h3-part.is-lit::after {
+  opacity: 1;
+}
+/* Fenêtres, porte, allée, piscine : à plat sur leur face. */
+.h3-part {
+  position: absolute;
+}
+.h3-win,
+.h3-bay {
+  background:
+    linear-gradient(rgb(var(--c-ink-rgb) / 0.3), rgb(var(--c-ink-rgb) / 0.3)) 50% 0 / 0.08em 100% no-repeat,
+    linear-gradient(rgb(var(--c-ink-rgb) / 0.3), rgb(var(--c-ink-rgb) / 0.3)) 0 50% / 100% 0.08em no-repeat,
+    linear-gradient(135deg, rgb(var(--c-ink-rgb) / 0.16) 0 28%, transparent 28% 52%, rgb(var(--c-ink-rgb) / 0.07) 52% 60%, transparent 60%),
+    rgb(var(--c-bark-rgb));
+  box-shadow: inset 0 0 0 0.12em rgb(var(--c-ink-rgb) / 0.3);
+}
+.h3-bay {
+  background:
+    repeating-linear-gradient(to right, transparent 0 1.18em, rgb(var(--c-ink-rgb) / 0.3) 1.18em 1.26em),
+    linear-gradient(135deg, rgb(var(--c-ink-rgb) / 0.16) 0 28%, transparent 28% 52%, rgb(var(--c-ink-rgb) / 0.07) 52% 60%, transparent 60%),
+    rgb(var(--c-bark-rgb));
+}
+/* Fenêtre allumée : la lumière de la maison derrière le vitrage. */
+.h3-win::after,
+.h3-bay::after {
+  background: linear-gradient(rgb(247 228 188 / 0.85), rgb(214 169 100 / 0.75));
+  mix-blend-mode: screen;
+}
+.h3-door {
+  background:
+    radial-gradient(circle at 82% 52%, rgb(var(--c-bark-rgb)) 0 0.09em, transparent 0.1em),
+    linear-gradient(135deg, #b8945f, #9c7946);
+  box-shadow: inset 0 0 0 0.1em rgb(0 0 0 / 0.25);
+}
+.h3-slats {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(var(--c-ink-rgb) / 0.1) 0 0.62em,
+    rgb(var(--c-ink-rgb) / 0.3) 0.62em 0.7em
+  );
+  box-shadow: inset 0 0 0 0.1em rgb(var(--c-ink-rgb) / 0.25);
+}
+.h3-shadow {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.5), transparent);
+}
+.h3-pave {
+  background: repeating-linear-gradient(45deg, rgb(var(--c-ink-rgb) / 0.08) 0 0.4em, rgb(var(--c-ink-rgb) / 0.05) 0.4em 0.8em);
+  box-shadow: inset 0 0 0 1px rgb(var(--c-ink-rgb) / 0.16);
+}
+.h3-pool {
+  border-radius: 0.3em;
+  background: linear-gradient(160deg, rgb(var(--c-ink-rgb) / 0.22), rgb(var(--c-ink-rgb) / 0.08));
+  box-shadow: inset 0 0 0 0.2em rgb(var(--c-ink-rgb) / 0.2);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .h3-view.is-scroll .h3-scene {
+      animation: h3-orbit linear both;
+      animation-timeline: --h3;
+      animation-range: entry 0% cover 55%;
+    }
+    /* Arrivée sur la bonne vue, puis les parties concernées s'allument. */
+    .h3-view.is-scroll .is-lit::before,
+    .h3-view.is-scroll .is-lit::after {
+      animation: h3-lit linear both;
+      animation-timeline: --h3;
+      animation-range: cover 38% cover 58%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h3-view.is-live .h3-scene {
+    transition: none;
+  }
+}
+@keyframes h3-orbit {
+  from {
+    transform: translate3d(var(--cam)) rotateX(var(--rx0)) rotateY(var(--ry0)) translateY(3em);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+}
+@keyframes h3-lit {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Jardin et terrasse ---------- */
+.h3-lawn {
+  border-radius: 0.4em;
+  background:
+    repeating-linear-gradient(90deg, rgb(127 150 110 / 0.16) 0 0.5em, rgb(127 150 110 / 0.09) 0.5em 1em),
+    rgb(var(--c-ink-rgb) / 0.03);
+  box-shadow: inset 0 0 0 1px rgb(127 150 110 / 0.22);
+}
+.h3-deck {
+  background:
+    repeating-linear-gradient(to bottom, rgb(var(--c-gold-rgb) / 0.2) 0 0.42em, rgb(0 0 0 / 0.25) 0.42em 0.48em),
+    rgb(var(--c-ink-rgb) / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(var(--c-gold-rgb) / 0.3);
+}
+
+/* ---------- Maquette interactive (Services) ----------
+   Un clic sur une partie choisit le métier ; au survol, la partie se
+   pré-allume. Le sol garde son calme. */
+.h3-view.is-interactive {
+  cursor: default;
+}
+.h3-view.is-interactive [data-pick='toit'],
+.h3-view.is-interactive [data-pick='facade'],
+.h3-view.is-interactive [data-pick='porte'],
+.h3-view.is-interactive [data-pick='chassis'],
+.h3-view.is-interactive [data-pick='garage'],
+.h3-view.is-interactive [data-pick='volume'],
+.h3-view.is-interactive [data-pick='abords'],
+.h3-view.is-interactive [data-pick='piscine'] {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .h3-view.is-interactive .h3-face:not(.h3-ground):not(.is-lit):hover::before,
+  .h3-view.is-interactive .h3-part:not(.h3-shadow):not(.is-lit):hover::after {
+    opacity: 0.38;
+  }
+}
+
+/* Ancre d'un repère : un point sans taille dont la page lit la position. */
+.h3-anchor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* Repères cliquables, posés en 2D par-dessus la maquette (HouseExplorer). */
+.h3-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate3d(var(--px, -999px), var(--py, -999px), 0) translate(-50%, -50%);
+  transition: opacity var(--dur) var(--ease-soft);
+}
+.h3-pin-dot {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: rgb(var(--c-bark-rgb) / 0.78);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--c-gold-light-rgb) / 0.75),
+    0 6px 16px -6px rgb(0 0 0 / 0.6);
+  transition:
+    background-color var(--dur) var(--ease-soft),
+    transform var(--dur) var(--ease-soft);
+}
+.h3-pin-dot::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--c-gold-light);
+}
+.h3-pin[aria-pressed='true'] .h3-pin-dot {
+  background: var(--c-action);
+  transform: scale(1.08);
+}
+.h3-pin[aria-pressed='true'] .h3-pin-dot::after {
+  background: #fff;
+}

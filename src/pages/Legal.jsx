@@ -67,7 +67,7 @@ export default function Legal() {
                   <strong>Téléphone :</strong> {BRAND.phones[1].number}
                 </>,
                 <>
-                  <strong>Directeur de la publication :</strong> {BRAND.founders[1].name}, en qualité de fondateur
+                  <strong>Directeur de la publication :</strong> {BRAND.team[2].name}, en qualité de fondateur
                 </>,
               ]}
             />
