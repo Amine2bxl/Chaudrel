@@ -23,7 +23,7 @@ export default function PageHeader({ title, intro, crumbs, actions, aside, class
               </p>
             )}
             {actions && (
-              <div className="enter-rise mt-8 flex flex-wrap gap-3" style={{ '--d': '200ms' }}>
+              <div className="enter-rise mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ '--d': '200ms' }}>
                 {actions}
               </div>
             )}

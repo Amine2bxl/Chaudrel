@@ -122,7 +122,7 @@ const FACES = [
    cadrage (x, y) et distance (z), en em. Cadrés pour que la maquette tienne
    dans sa case 4/3 sans en sortir. */
 export const CAMERAS = {
-  maison: [-24, -34, 0.4, -0.6, 3.2],
+  maison: [-26, 32, 0.2, -1.2, 9.5],
   facade: [-16, -30, 0.2, -0.3, 6.2],
   porte: [-6, 8, -0.9, 0.7, 13.7],
   chassis: [-10, 58, 1.3, 0, 8.8],
@@ -131,7 +131,7 @@ export const CAMERAS = {
   volume: [-18, 165, 1.2, -0.4, 11.2],
   piscine: [-30, 118, -0.4, -1.8, 11.2],
   abords: [-38, -28, 0.2, -1.5, 7.7],
-  interieur: [-40, -24, 0.4, -1.2, 6.4],
+  interieur: [-36, 30, 0, -1.8, 10.5],
 };
 
 /** Caméra d'un métier (Services, pages métier). */
@@ -147,11 +147,11 @@ export const SERVICE_CAMERA = {
 /* Points d'ancrage des repères cliquables (coordonnées 3D, em). La maquette
    les place ; la page projette leur position à l'écran (HouseExplorer). */
 export const ANCHORS = {
-  'renovation-complete': [-2, -4.2, -5.5],
-  'finitions-interieures': [0.4, -1.5, 0.6],
+  'renovation-complete': [-1, -10.7, 0],
+  'finitions-interieures': [1.6, -1.6, 1.2],
   'amenagement-exterieur': [6.5, 0, 6.2],
-  toiture: [-1, -9.4, 0],
-  facade: [-3.6, -3.4, 3.6],
+  toiture: [-3.6, -7.3, 1.6],
+  facade: [-4.6, -2.4, 3.6],
   piscine: [-8.75, 0, -4.5],
 };
 

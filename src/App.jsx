@@ -33,6 +33,12 @@ function useTransitionedLocation() {
 
   useEffect(() => {
     if (location.key === shown.key) return;
+    // Ancre dans la même page (#chantiers) : pas de transition ni de retour
+    // en haut, le navigateur fait défiler jusqu'à l'ancre.
+    if (location.pathname === shown.pathname && location.search === shown.search) {
+      setShown(location);
+      return;
+    }
     const swap = () => {
       flushSync(() => setShown(location));
       window.scrollTo(0, 0);

@@ -1,194 +1,309 @@
-import { useEffect, useRef } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
-import PageHero from '@/components/sections/PageHero';
-import ProjectCarousel from '@/components/sections/ProjectCarousel';
-import CTASection from '@/components/sections/CTASection';
-import { Button, Container, Panel, Section } from '@/components/ui';
-import { Chip } from '@/components/layout/ContactList';
-import House3D from '@/components/sections/House3D';
-import { CheckIcon, HouseIcon, SERVICE_ICONS } from '@/components/ui/Icons';
-import { EVENTS, track } from '@/lib/analytics';
-import Reveal from '@/lib/reveal';
-import { SERVICES, getService } from '@/data/services';
-import { BRAND } from '@/data/site';
-import { imageAttrs } from '@/lib/image';
-import { projectsForTags } from '@/data/projects';
-import { cn } from '@/lib/utils';
+import { Link, Navigate, useParams } from "react-router-dom";
+import PageHeader from "@/components/sections/PageHeader";
+import House3D, {
+  CAMERAS,
+  SERVICE_CAMERA,
+  SERVICE_PARTS,
+} from "@/components/sections/House3D";
+import FaqList from "@/components/sections/FaqList";
+import {
+  ArrowGlyph,
+  Button,
+  Container,
+  Figure,
+  PhotoSlot,
+  Section,
+  SectionHead,
+  TextLink,
+} from "@/components/ui";
+import Reveal from "@/lib/reveal";
+import { EVENTS, track } from "@/lib/analytics";
+import { SERVICES, getService } from "@/data/services";
+import { projectsForTags } from "@/data/projects";
+import { cn } from "@/lib/utils";
 
 /**
- * Anciens métiers de la V1 vers les métiers réels.
- *
- * La V1 découpait l'offre par pièce et par corps de métier (cuisine, salle de
- * bain, électricité…) ; le site historique la découpe par métier de chantier.
- * Ces URL ont pu être indexées ou partagées : elles pointent vers le métier qui
- * couvre réellement ces travaux, plutôt que de renvoyer tout le monde sur
- * l'index.
+ * Anciens métiers de la V1 (découpage par pièce ou par corps de métier) vers
+ * le métier qui couvre réellement ces travaux. Redirigés aussi en 301 par
+ * vercel.json.
  */
-const LEGACY_SLUGS = {
-  cuisine: 'finitions-interieures',
-  'salle-de-bain': 'finitions-interieures',
-  peinture: 'finitions-interieures',
-  'sols-et-revetements': 'finitions-interieures',
-  menuiserie: 'finitions-interieures',
-  'amenagement-interieur': 'finitions-interieures',
-  electricite: 'renovation-complete',
-  plomberie: 'renovation-complete',
-  jardin: 'amenagement-exterieur',
-  nettoyage: 'renovation-complete',
-};
-
-/* Métier → parties de la maquette qu'il touche, et point de vue un peu penché,
-   vu d'en haut : [rx, ry, x, y, z] (cadrage mesuré pour remplir la case). */
-const SERVICE_PARTS = {
-  'renovation-complete': ['toit', 'facade', 'chassis', 'porte', 'volume', 'garage', 'abords'],
-  'finitions-interieures': ['interieur'],
-  'amenagement-exterieur': ['abords', 'garage'],
-  toiture: ['toit'],
-  facade: ['facade'],
-  piscine: ['piscine'],
-};
-const SERVICE_VIEWS = {
-  'renovation-complete': [-32, -34, -0.1, -1.3, 6.3],
-  'finitions-interieures': [-50, -24, 0.2, -1.9, 7.3],
-  'amenagement-exterieur': [-40, -42, -0.4, -1.8, 5.2],
-  toiture: [-46, 32, 0, -2.2, 7.1],
-  facade: [-26, -18, 0.7, -0.7, 10.9],
-  piscine: [-38, 122, -0.2, -2.3, 7.2],
+export const LEGACY_SERVICE_SLUGS = {
+  cuisine: "finitions-interieures",
+  "salle-de-bain": "finitions-interieures",
+  peinture: "finitions-interieures",
+  "sols-et-revetements": "finitions-interieures",
+  menuiserie: "finitions-interieures",
+  "amenagement-interieur": "finitions-interieures",
+  electricite: "renovation-complete",
+  plomberie: "renovation-complete",
+  jardin: "amenagement-exterieur",
+  nettoyage: "renovation-complete",
 };
 
 export default function Service() {
   const { slug } = useParams();
-  const service = getService(slug);
-  const tabs = useRef(null);
-
-  // Sur mobile, la barre des métiers défile : on y amène le métier en cours.
-  useEffect(() => {
-    const ul = tabs.current;
-    const on = ul?.querySelector('[aria-current="page"]')?.parentElement;
-    if (on) ul.scrollLeft = on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2;
-  }, [slug]);
-
-  if (!service) {
-    const moved = LEGACY_SLUGS[slug];
-    return <Navigate to={moved ? `/services/${moved}` : '/services'} replace />;
+  const s = getService(slug);
+  if (!s) {
+    const to = LEGACY_SERVICE_SLUGS[slug];
+    return <Navigate to={to ? `/services/${to}` : "/services"} replace />;
   }
-
-  const related = projectsForTags(service.projectTags || [], 3);
+  const projects = projectsForTags(s.projectTags, 3);
+  const others = SERVICES.filter((x) => x.slug !== s.slug);
 
   return (
     <>
-      <PageHero title={service.title} />
+      <PageHeader
+        title={s.title}
+        intro={s.intro}
+        crumbs={[
+          { label: "Accueil", to: "/" },
+          { label: "Services", to: "/services" },
+          { label: s.title },
+        ]}
+        actions={
+          <>
+            <Button
+              to={`/devis?metier=${s.slug}`}
+              size="lg"
+              arrow
+              data-page-cta
+              onClick={() =>
+                track(EVENTS.QUOTE_CTA, {
+                  source: "service_header",
+                  service: s.slug,
+                })
+              }
+            >
+              Demander un devis
+            </Button>
+            <Button
+              {...(projects.length
+                ? { href: "#chantiers" }
+                : { to: "/realisations" })}
+              variant="soft"
+              size="lg"
+            >
+              Voir les réalisations
+            </Button>
+          </>
+        }
+      />
 
-      {/* Les six métiers, toujours visibles : on passe de l'un à l'autre en un geste. */}
-      <nav aria-label="Nos métiers" className="border-b border-ink/10">
-        <Container>
-          <ul ref={tabs} className="-mx-5 flex gap-2 overflow-x-auto px-5 py-3 sm:py-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
-            {SERVICES.map((s) => {
-              const on = s.slug === service.slug;
-              const Icon = SERVICE_ICONS[s.slug] || HouseIcon;
-              return (
-                <li key={s.slug} className="flex-none">
+      {/* Le métier en image : la vraie photo et, à côté, la partie de la
+          maison qu'il touche sur la maquette. Sans photo, la maquette prend la
+          grande place et l'emplacement « Photo à venir » la petite. */}
+      <Section className="pt-block">
+        <Container className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          {s.image ? (
+            <Figure
+              src={s.image.src}
+              alt={s.image.alt}
+              w={s.image.w}
+              h={s.image.h}
+              position={s.image.position}
+              priority
+              ratio="aspect-[4/3]"
+              sizes="(min-width: 1024px) 56vw, 100vw"
+              caption={s.image.alt}
+              className="lg:col-span-7"
+            />
+          ) : (
+            <figure className="lg:col-span-7">
+              <Model slug={s.slug} />
+              <figcaption className="t-caption mt-3 text-ink/60">
+                Sur la maquette : la partie de la maison que touche ce métier.
+              </figcaption>
+            </figure>
+          )}
+          <div className="lg:col-span-5">
+            {s.image ? (
+              <figure>
+                <Model slug={s.slug} />
+                <figcaption className="t-caption mt-3 text-ink/60">
+                  Sur la maquette : la partie de la maison que touche ce métier.{" "}
                   <Link
-                    to={`/services/${s.slug}`}
-                    aria-current={on ? 'page' : undefined}
-                    className={cn(
-                      't-small flex items-center gap-2 rounded-full border px-4 py-2 transition-colors duration-fast',
-                      on ? 'border-gold/60 bg-gold/[0.12] text-ink' : 'border-ink/10 text-ink/70 hover:border-ink/25 hover:text-ink'
-                    )}
+                    to={`/services#${s.slug}`}
+                    className="link-under text-ink/80"
                   >
-                    <Icon size={16} className={on ? 'text-gold-light' : 'text-ink/50'} />
-                    {s.title}
+                    Explorer la maison
                   </Link>
-                </li>
-              );
-            })}
-          </ul>
+                </figcaption>
+              </figure>
+            ) : (
+              <PhotoSlot ratio="aspect-[4/3]" subject={s.missingPhoto} />
+            )}
+          </div>
         </Container>
-      </nav>
+      </Section>
 
-      {/* Dès l'arrivée, côte à côte et entiers à l'écran : la vraie photo du
-          métier et la maquette qui montre où il intervient. */}
-      <section className="pt-3 sm:pt-6 lg:pt-8">
+      <Section tone="paper">
         <Container>
-          <Reveal>
-            <Panel pad="p-3 sm:p-4" className="grid gap-3 sm:gap-4 lg:grid-cols-2">
-              <div className="aspect-[16/10] overflow-hidden rounded-[20px] bg-sand lg:aspect-[16/11]">
-                <img
-                  {...imageAttrs(service.image, '(min-width: 1024px) 46vw, 100vw')}
-                  alt=""
-                  width="1200"
-                  height="900"
-                  fetchpriority="high"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <House3D
-                lit={new Set(SERVICE_PARTS[service.slug] ?? [])}
-                camera={SERVICE_VIEWS[service.slug] ?? SERVICE_VIEWS['renovation-complete']}
-                className="[--h3-fit:40] [--h3-ratio:16/10] lg:[--h3-fit:37] lg:[--h3-ratio:16/11]"
-              />
-            </Panel>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* Ce qu'on y gagne et le devis à gauche ; ce que le métier couvre, poste par poste, à droite. */}
-      <Section className="pt-6 md:pt-6 lg:pt-8">
-        <Container className="grid gap-5 lg:grid-cols-12 lg:items-start">
-          <Reveal className="lg:sticky lg:top-28 lg:col-span-5">
-            <Panel pad="p-7 sm:p-10">
-              <Chip icon={SERVICE_ICONS[service.slug] || HouseIcon} accent />
-              <p className="mt-6 font-display text-[1.9rem] leading-[1.15] text-ink sm:text-[2.25rem]">{service.excerpt}</p>
-              <p className="t-body mt-5 text-ink/75">{service.intro}</p>
-              <Button
-                to="/devis"
-                size="lg"
-                arrow
-                className="mt-8"
-                onClick={() => track(EVENTS.QUOTE_CTA, { source: `service_${service.slug}` })}
+          <SectionHead title="Ce que nous prenons en charge." />
+          <div
+            className={cn(
+              "mt-block grid gap-x-8 gap-y-10 sm:grid-cols-2",
+              s.groups.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
+            )}
+          >
+            {s.groups.map((g, i) => (
+              <Reveal
+                key={g.title}
+                delay={i * 70}
+                className="border-t border-ink/25 pt-5"
               >
-                Demander un devis gratuit
-              </Button>
-              <p className="t-small mt-4 text-ink/60">
-                {BRAND.promises.quote} · {BRAND.promises.responseTime}
-              </p>
-            </Panel>
-          </Reveal>
-          <div className="grid content-start gap-5 lg:col-span-7">
-            {service.groups?.map((g, i) => (
-              <Reveal key={g.title} delay={i * 80}>
-                <Panel pad="p-6 sm:p-8">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h2 className="font-display text-[1.5rem] leading-tight text-ink">{g.title}</h2>
-                    <span className="t-label flex-none tabular-nums text-gold-light">
-                      {g.items.length} {g.items.length > 1 ? 'postes' : 'poste'}
-                    </span>
-                  </div>
-                  <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-                    {g.items.map((item) => (
-                      <li key={item} className="t-body flex items-start gap-3 text-ink/80">
-                        <CheckIcon size={18} className="mt-[3px] flex-none text-gold-light" aria-hidden="true" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </Panel>
+                <h3 className="t-h4">{g.title}</h3>
+                <ul className="mt-4 space-y-2">
+                  {g.items.map((it) => (
+                    <li key={it} className="t-small flex gap-3 text-ink/80">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.75em] h-px w-3 flex-none bg-gold"
+                      />
+                      {it}
+                    </li>
+                  ))}
+                </ul>
               </Reveal>
             ))}
           </div>
         </Container>
       </Section>
 
-      {related.length > 0 && (
-        <ProjectCarousel
-          projects={related}
-          sectionLabel="Sur le chantier"
-          title="Des chantiers de ce type."
-        />
+      <Section>
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <Reveal>
+              <h2 className="t-h2 max-w-[12ch]">Comment nous l’abordons.</h2>
+              <p className="t-body mt-5 max-w-[36ch] text-ink/70">
+                Ce qui se passe sur le chantier, dans l’ordre, et pourquoi.
+              </p>
+            </Reveal>
+          </div>
+          <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+            {s.approach.map((a, i) => (
+              <Reveal
+                as="li"
+                key={a.title}
+                delay={(i % 2) * 80}
+                className="border-t border-ink/15 pt-6"
+              >
+                <h3 className="t-h4">{a.title}</h3>
+                <p className="t-body mt-3 text-ink/75">{a.text}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </Container>
+      </Section>
+
+      {projects.length > 0 && (
+        <Section id="chantiers" className="pt-0">
+          <Container>
+            <div className="border-t border-ink/12 pt-section">
+              <SectionHead
+                title="Sur nos chantiers."
+                intro="Des réalisations où ce métier est intervenu, décrites pour ce que montrent les photos."
+                aside={
+                  <TextLink to="/realisations">
+                    Toutes les réalisations
+                  </TextLink>
+                }
+              />
+              <ul className="mt-block grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                {projects.map((p) => {
+                  // Pas deux fois la même photo sur la page : si la couverture
+                  // du chantier illustre déjà le métier, on montre une autre vue.
+                  const pic =
+                    p.cover.src === s.image?.src
+                      ? (p.images.find((im) => im.src !== s.image.src) ??
+                        p.cover)
+                      : p.cover;
+                  return (
+                    <li key={p.slug}>
+                      <Link
+                        to={`/realisations/${p.slug}`}
+                        onClick={() =>
+                          track(EVENTS.PROJECT_VIEW, {
+                            project: p.slug,
+                            source: `service_${s.slug}`,
+                          })
+                        }
+                        className="group block"
+                      >
+                        <Figure
+                          src={pic.src}
+                          alt={pic.alt}
+                          w={pic.w}
+                          h={pic.h}
+                          position={pic.position}
+                          ratio="aspect-[4/3]"
+                          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+                          frameClassName="[&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-soft group-hover:[&>img]:scale-[1.03]"
+                        />
+                        <h3 className="t-h4 mt-4">{p.title}</h3>
+                        <p className="t-caption mt-1 text-ink/60">{p.type}</p>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </Container>
+        </Section>
       )}
 
-      <CTASection source={`service_${service.slug}`} />
+      {s.faqs?.length > 0 && (
+        <Section tone="deep">
+          <Container className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <h2 className="t-h2 max-w-[12ch] lg:col-span-4">Vos questions.</h2>
+            <div className="lg:col-span-8">
+              <FaqList items={s.faqs} />
+              <TextLink to="/faq" className="mt-8">
+                Toutes les questions fréquentes
+              </TextLink>
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      <Section className="pb-0">
+        <Container>
+          <h2 className="t-label text-ink/60">Les autres métiers</h2>
+          <ul className="mt-5 grid border-t border-ink/12 sm:grid-cols-2 lg:grid-cols-5">
+            {others.map((o) => (
+              <li
+                key={o.slug}
+                className="border-b border-ink/12 lg:border-b-0 lg:border-r lg:px-5 lg:first:pl-0 lg:last:border-r-0"
+              >
+                <Link
+                  to={`/services/${o.slug}`}
+                  onClick={() =>
+                    track(EVENTS.SERVICE_VIEW, {
+                      service: o.slug,
+                      source: `service_${s.slug}`,
+                    })
+                  }
+                  className="group flex items-center justify-between gap-4 py-5"
+                >
+                  <span className="t-h4 transition-colors group-hover:text-gold-light">
+                    {o.title}
+                  </span>
+                  <ArrowGlyph className="text-ink/40 transition-transform group-hover:translate-x-1 group-hover:text-gold-light" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
     </>
+  );
+}
+
+function Model({ slug }) {
+  return (
+    <House3D
+      live
+      lit={new Set(SERVICE_PARTS[slug])}
+      camera={CAMERAS[SERVICE_CAMERA[slug]]}
+    />
   );
 }

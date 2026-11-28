@@ -30,11 +30,11 @@ export const SERVICES = [
     intro:
       'Quand une rénovation touche à la fois la structure, l’enveloppe et l’intérieur, tout se joue dans l’ordre des travaux et la coordination des métiers. Chaudrel prend le chantier dans son ensemble : gros œuvre, toiture, façade, finitions et abords.',
     image: {
-      src: '/photos/pf-1.webp',
-      alt: 'Façade de brique sur deux niveaux, châssis anthracite neufs',
-      w: 1400,
-      h: 933,
-      position: '50% 45%',
+      src: '/photos/svc-toiture.webp',
+      alt: 'Maison neuve en brique grise sous toiture sombre, en fin de gros œuvre',
+      w: 1200,
+      h: 900,
+      position: '50% 40%',
     },
     part: 'maison',
     groups: [
@@ -198,7 +198,7 @@ export const SERVICES = [
       alt: 'Maison en brique rouge sous une toiture neuve en tuiles sombres',
       w: 1400,
       h: 933,
-      position: '50% 40%',
+      position: '50% 62%',
     },
     part: 'toit',
     groups: [
@@ -257,11 +257,11 @@ export const SERVICES = [
     intro:
       'La façade protège la maison autant qu’elle la montre. Nous la créons sur une construction, la ravalons quand elle a vieilli, l’isolons et reprenons ses joints.',
     image: {
-      src: '/photos/svc-piscine.webp',
-      alt: 'Façade enduite gris clair, châssis anthracite et porte de garage, en fin de chantier',
-      w: 1200,
-      h: 900,
-      position: '62% 50%',
+      src: '/photos/pf-1.webp',
+      alt: 'Façade de brique sur deux niveaux, châssis anthracite neufs',
+      w: 1400,
+      h: 933,
+      position: '50% 45%',
     },
     part: 'facade',
     groups: [

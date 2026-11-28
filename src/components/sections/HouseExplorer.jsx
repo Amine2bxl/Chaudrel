@@ -36,7 +36,10 @@ export default function HouseExplorer({ selected, onSelect, pins = true, classNa
       const next = {};
       el.querySelectorAll('[data-anchor]').forEach((a) => {
         const r = a.getBoundingClientRect();
-        next[a.dataset.anchor] = [Math.round(r.left - b.left), Math.round(r.top - b.top)];
+        const x = Math.round(r.left - b.left);
+        const y = Math.round(r.top - b.top);
+        // Un repère qui sortirait de la case n'est pas affiché.
+        if (x > 12 && y > 12 && x < b.width - 12 && y < b.height - 12) next[a.dataset.anchor] = [x, y];
       });
       setPos(next);
     };
@@ -64,6 +67,9 @@ export default function HouseExplorer({ selected, onSelect, pins = true, classNa
         SERVICES.map((s) => {
           const p = pos[s.slug];
           const on = selected === s.slug;
+          // Vue d'ensemble : tous les repères. Un métier choisi : le sien seul
+          // (les autres se chevaucheraient sous d'autres angles).
+          if (selected && !on) return null;
           return (
             <button
               key={s.slug}

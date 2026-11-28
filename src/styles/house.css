@@ -266,3 +266,11 @@
 .h3-pin[aria-pressed='true'] .h3-pin-dot::after {
   background: #fff;
 }
+
+/* Sur le papier crème, la maquette devient une maquette blanche
+   d'architecte : mêmes volumes, fond sable clair. */
+.on-light .h3-box {
+  background:
+    radial-gradient(55% 45% at 50% 68%, rgb(var(--c-gold-rgb) / 0.14), transparent 72%),
+    rgb(var(--c-sand-rgb) / 0.7);
+}
