@@ -160,7 +160,7 @@ export default function Hero() {
               <path d={LETTERS_PATH} fillRule="evenodd" className="fill-cream" />
             </svg>
           </div>
-          {/* La lumière de la maison, dans l'embrasure : on la voit quand la porte s'entrouvre. */}
+          {/* La lumière de la maison, dans l'embrasure : on la voit quand la porte s'entrouvre. */}
           <div className="door-light-in absolute inset-0">
             <svg ref={bind('light')} viewBox={MONO_VIEWBOX} className="absolute inset-0 h-full w-full">
               <defs>

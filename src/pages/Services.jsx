@@ -39,7 +39,7 @@ export default function Services() {
     <>
       <PageHeader
         title="Six métiers, une seule maison."
-        intro="Choisissez une partie de la maison sur la maquette, ou un métier dans la liste : vous voyez ce qu’il couvre et comment nous le menons."
+        intro="Choisissez une partie de la maison sur la maquette, ou un métier dans la liste : vous voyez ce qu’il couvre et comment nous le menons."
         crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Services' }]}
       />
 
@@ -115,7 +115,7 @@ export default function Services() {
         <Container>
           <SectionHead
             title="Les six métiers en détail."
-            intro="Chaque métier a sa page : ce que nous prenons en charge, comment nous le menons, les chantiers qui le montrent."
+            intro="Chaque métier a sa page : ce que nous prenons en charge, comment nous le menons, les chantiers qui le montrent."
           />
           <ul className="mt-block grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((t, i) => (
@@ -156,7 +156,7 @@ function Overview() {
         charge, ou les coordonner tous dans une rénovation complète.
       </p>
       <p className="t-body mt-4 text-ink/75">
-        Plusieurs parties de la maison sont concernées ? C’est une rénovation complète : un seul chantier, des métiers
+        Plusieurs parties de la maison sont concernées ? C’est une rénovation complète : un seul chantier, des métiers
         qui se suivent dans le bon ordre.
       </p>
       <TextLink to="/services/renovation-complete" className="mt-6">

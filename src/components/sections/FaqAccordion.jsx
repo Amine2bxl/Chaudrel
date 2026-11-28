@@ -35,7 +35,7 @@ export default function FaqAccordion({ items = [], tone = 'dark', className }) {
           <summary
             className={cn(
               'flex cursor-pointer list-none items-start justify-between gap-5 px-6 py-5 sm:px-7 sm:py-4',
-              light ? 'text-cream' : 'text-ink'
+              light ? 'text-cream' : 'text-ink'
             )}
           >
             {f.icon && (
@@ -43,7 +43,7 @@ export default function FaqAccordion({ items = [], tone = 'dark', className }) {
                 aria-hidden="true"
                 className={cn(
                   'mt-0.5 grid h-10 w-10 flex-none place-items-center rounded-full',
-                  light ? 'bg-cream/10 text-gold-light' : 'bg-gold/15 text-gold-deep'
+                  light ? 'bg-cream/10 text-gold-light' : 'bg-gold/15 text-gold-deep'
                 )}
               >
                 <f.icon size={20} />

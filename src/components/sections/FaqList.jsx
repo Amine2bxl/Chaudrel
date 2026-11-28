@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 
 /**
@@ -18,6 +19,11 @@ export default function FaqList({ items, className }) {
           </summary>
           <div className="faq-a pb-6 pr-10">
             <p className="t-body max-w-[64ch] text-ink/75">{f.a}</p>
+            {f.link && (
+              <Link to={f.link.to} className="t-small link-under mt-3 inline-block text-ink">
+                {f.link.label}
+              </Link>
+            )}
           </div>
         </details>
       ))}

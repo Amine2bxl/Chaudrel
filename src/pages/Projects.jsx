@@ -38,7 +38,7 @@ export default function Projects() {
     <>
       <PageHeader
         title="Nos réalisations."
-        intro="Des chantiers menés par Chaudrel : toitures, façades, châssis, abords. Chaque fiche décrit ce que montrent les photos, sans rien y ajouter."
+        intro="Des chantiers menés par Chaudrel : toitures, façades, châssis, abords. Chaque fiche décrit ce que montrent les photos, sans rien y ajouter."
         crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Réalisations' }]}
       />
 

@@ -50,7 +50,7 @@ export default function ProjectsHouse({ projects = PROJECTS }) {
                         onFocus={() => setSlug(x.slug)}
                         className={cn(
                           'flex w-full items-baseline justify-between gap-4 rounded-[14px] border px-4 py-3 text-left transition-[border-color,background-color] duration-fast ease-soft',
-                          on ? 'border-gold/60 bg-gold/[0.12]' : 'border-ink/[0.09] bg-shell hover:border-ink/20'
+                          on ? 'border-gold/60 bg-gold/[0.12]' : 'border-ink/[0.09] bg-shell hover:border-ink/20'
                         )}
                       >
                         <span className={cn('text-[15px] font-medium', on ? 'text-ink' : 'text-ink/80')}>{x.title}</span>

@@ -36,7 +36,7 @@ export default function BeforeAfter({ before, after, ratio = 'aspect-[3/2]', cla
         <span className="t-label absolute left-3 top-3 rounded-full bg-bark/75 px-2.5 py-1 text-white">Avant</span>
         <span className="t-label absolute right-3 top-3 rounded-full bg-bark/75 px-2.5 py-1 text-white">Après</span>
         <label htmlFor={id} className="sr-only">
-          Comparer avant et après : part de la photo « après » affichée
+          Comparer avant et après : part de la photo « après » affichée
         </label>
         <input
           id={id}
@@ -65,8 +65,8 @@ export const BEFORE_AFTER_PAIRS = PROJECTS.filter((p) => p.beforeAfter).map((p) 
 export function BeforeAfterSlot({ className }) {
   return (
     <div className={cn('grid gap-4 sm:grid-cols-2', className)}>
-      <PhotoSlot ratio="aspect-[3/2]" subject="Avant : la pièce ou la façade telle qu’elle était, cadrée depuis un repère fixe" />
-      <PhotoSlot ratio="aspect-[3/2]" subject="Après : le même lieu, même angle, même focale, une fois le chantier livré" />
+      <PhotoSlot ratio="aspect-[3/2]" subject="Avant : la pièce ou la façade telle qu’elle était, cadrée depuis un repère fixe" />
+      <PhotoSlot ratio="aspect-[3/2]" subject="Après : le même lieu, même angle, même focale, une fois le chantier livré" />
     </div>
   );
 }

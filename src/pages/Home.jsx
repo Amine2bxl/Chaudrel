@@ -52,7 +52,7 @@ function Hero() {
             Rénover votre maison, de la toiture aux finitions.
           </h1>
           <p className="t-lead enter-rise mt-7 max-w-[48ch] text-ink/75" style={{ '--d': '220ms' }}>
-            Chaudrel Rénovation mène des rénovations complètes et intervient métier par métier : toiture, façade,
+            Chaudrel Rénovation mène des rénovations complètes et intervient métier par métier : toiture, façade,
             finitions intérieures, aménagement extérieur, piscine. Depuis Schaerbeek, partout en Belgique.
           </p>
           <div data-page-cta className="enter-rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ '--d': '300ms' }}>
@@ -99,12 +99,12 @@ function Hero() {
 }
 
 /* ---------- 2. Signature ----------
-   Papier crème : la position de l'entreprise en une phrase, puis ce qui la
+   Papier crème : la position de l'entreprise en une phrase, puis ce qui la
    rend concrète, en trois colonnes à filets. */
 const PILLARS = [
   {
     title: 'Plusieurs métiers, un seul chantier',
-    text: 'Toiture, façade, intérieur, extérieurs : les métiers se suivent dans le bon ordre, sans que vous ayez à les coordonner.',
+    text: 'Toiture, façade, intérieur, extérieurs : les métiers se suivent dans le bon ordre, sans que vous ayez à les coordonner.',
   },
   {
     title: 'Un devis que l’on peut lire',
@@ -122,7 +122,7 @@ function Signature() {
       <Container>
         <Reveal>
           <h2 className="t-h2 max-w-[24ch]">
-            Une maison se rénove d’un seul tenant : de la structure à la dernière couche de peinture, chaque métier
+            Une maison se rénove d’un seul tenant : de la structure à la dernière couche de peinture, chaque métier
             prépare le suivant.
           </h2>
         </Reveal>
@@ -212,7 +212,7 @@ function Showcase() {
         <div className="border-t border-ink/12 pt-section">
           <SectionHead
             title="Des chantiers, pas des promesses."
-            intro="Toitures, façades, châssis, abords : des photos de chantiers que nous avons réalisés, décrites pour ce qu’elles montrent."
+            intro="Toitures, façades, châssis, abords : des photos de chantiers que nous avons réalisés, décrites pour ce qu’elles montrent."
             aside={<TextLink to="/realisations">Toutes les réalisations</TextLink>}
           />
           <div className="mt-block grid gap-x-8 gap-y-10 lg:grid-cols-12 lg:grid-rows-2">
@@ -265,7 +265,7 @@ function BeforeAfterBand() {
       <Container>
         <SectionHead
           title="Avant, après."
-          intro={`Le même lieu, photographié du même endroit avant et après nos travaux.${pair ? ' Faites glisser pour comparer.' : ''}`}
+          intro={`Le même lieu, photographié du même endroit avant et après nos travaux.${pair ? ' Faites glisser pour comparer.' : ''}`}
           aside={pair && <TextLink to={`/realisations/${pair.project.slug}`}>Voir le chantier</TextLink>}
         />
         {pair ? <BeforeAfter before={pair.before} after={pair.after} className="mt-block" /> : slot}
@@ -300,7 +300,7 @@ function MethodBand() {
 
 /* ---------- 7. À propos + zone ----------
    Qui nous sommes (les trois responsables) et où nous intervenons, dans la
-   même section : la carte sert le propos, elle n'en fait pas un de plus. */
+   même section : la carte sert le propos, elle n'en fait pas un de plus. */
 function AboutBand() {
   return (
     <Section>
@@ -310,7 +310,7 @@ function AboutBand() {
             <h2 className="t-h2 max-w-[19ch]">Une entreprise de Schaerbeek, sur les chantiers de toute la Belgique.</h2>
             <p className="t-body mt-6 max-w-[52ch] text-ink/75">
               Chaudrel Rénovation est installée rue Henri Stacquet, à Schaerbeek, depuis {BRAND.founded}. Entreprise
-              familiale, elle suit ses chantiers avec ses responsables : vous savez à qui vous parlez, de la première visite
+              familiale, elle suit ses chantiers avec ses responsables : vous savez à qui vous parlez, de la première visite
               à la livraison.
             </p>
           </Reveal>

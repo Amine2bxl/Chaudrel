@@ -17,7 +17,11 @@ import About from '@/pages/About';
 import Faq from '@/pages/Faq';
 import Quote from '@/pages/Quote';
 import Links from '@/pages/Links';
-import Legal from '@/pages/Legal';
+import { LegalNotice, Privacy } from '@/pages/Legal';
+import Contact from '@/pages/Contact';
+import Advice from '@/pages/Advice';
+import Article from '@/pages/Article';
+import { REDIRECTS } from '@/data/redirects';
 import NotFound from '@/pages/NotFound';
 
 /**
@@ -70,17 +74,17 @@ export default function App() {
               <Route path="/a-propos" element={<About />} />
               <Route path="/faq" element={<Faq />} />
               <Route path="/devis" element={<Quote />} />
-              {/* Page de liens, destination des bios réseaux. `/link` est
-                  l'adresse courte qu'on écrit dans un profil ; elle redirige vers
-                  l'URL française du site, qui reste la seule canonique. */}
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/conseils" element={<Advice />} />
+              <Route path="/conseils/:slug" element={<Article />} />
+              <Route path="/mentions-legales" element={<LegalNotice />} />
+              <Route path="/confidentialite" element={<Privacy />} />
+              {/* Page de liens, destination des bios réseaux (noindex). */}
               <Route path="/liens" element={<Links />} />
-              <Route path="/link" element={<Navigate to="/liens" replace />} />
-              <Route path="/links" element={<Navigate to="/liens" replace />} />
-              <Route path="/legal/politique-mentions" element={<Legal />} />
-              {/* La page contact a été retirée : ses coordonnées vivent dans la
-                  fenêtre de contact. On redirige plutôt que de renvoyer une 404
-                  aux liens et favoris existants. */}
-              <Route path="/contact" element={<Navigate to="/" replace />} />
+              {REDIRECTS.map(([from, to]) => (
+                <Route key={from} path={from} element={<Navigate to={to} replace />} />
+              ))}
+              <Route path="/fr/*" element={<Navigate to="/" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>

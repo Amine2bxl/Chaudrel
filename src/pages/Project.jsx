@@ -105,7 +105,7 @@ export default function Project() {
             <figure className="mt-10">
               <House3D works={p.works} />
               <figcaption className="t-caption mt-3 text-ink/60">
-                Sur la maquette : les parties de la maison touchées par ce chantier.
+                Sur la maquette : les parties de la maison touchées par ce chantier.
               </figcaption>
             </figure>
           </div>
@@ -127,7 +127,7 @@ export default function Project() {
               </dl>
             ) : (
               <p className="t-body mt-6 max-w-[62ch] rounded-[var(--r-photo)] border border-dashed border-ink/30 px-5 py-4 text-ink/70">
-                Fiche à compléter avec Chaudrel : besoin initial, contraintes, solutions retenues, matériaux, lieu et
+                Fiche à compléter avec Chaudrel : besoin initial, contraintes, solutions retenues, matériaux, lieu et
                 année du chantier. Rien n’est publié tant que ce n’est pas confirmé.
               </p>
             )}
@@ -177,7 +177,7 @@ export default function Project() {
               data-page-cta
               onClick={() => track(EVENTS.QUOTE_CTA, { source: 'project', project: p.slug })}
             >
-              Un projet similaire ? Demander un devis
+              Un projet similaire ? Demander un devis
             </Button>
           </div>
           <nav aria-label="Autres chantiers" className="mt-10 grid gap-4 sm:grid-cols-2">

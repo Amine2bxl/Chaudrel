@@ -88,7 +88,7 @@ export default function Service() {
             <figure className="lg:col-span-7">
               <Model slug={s.slug} />
               <figcaption className="t-caption mt-3 text-ink/60">
-                Sur la maquette : la partie de la maison que touche ce métier.
+                Sur la maquette : la partie de la maison que touche ce métier.
               </figcaption>
             </figure>
           )}

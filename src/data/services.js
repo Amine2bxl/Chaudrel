@@ -28,7 +28,7 @@ export const SERVICES = [
     title: 'Rénovation complète',
     excerpt: 'Toute la maison, de la toiture aux finitions, menée comme un seul chantier.',
     intro:
-      'Quand une rénovation touche à la fois la structure, l’enveloppe et l’intérieur, tout se joue dans l’ordre des travaux et la coordination des métiers. Chaudrel prend le chantier dans son ensemble : gros œuvre, toiture, façade, finitions et abords.',
+      'Quand une rénovation touche à la fois la structure, l’enveloppe et l’intérieur, tout se joue dans l’ordre des travaux et la coordination des métiers. Chaudrel prend le chantier dans son ensemble : gros œuvre, toiture, façade, finitions et abords.',
     image: {
       src: '/photos/svc-toiture.webp',
       alt: 'Maison neuve en brique grise sous toiture sombre, en fin de gros œuvre',
@@ -46,7 +46,7 @@ export const SERVICES = [
     approach: [
       {
         title: 'Un état des lieux de toute la maison',
-        text: 'La visite ne s’arrête pas à la pièce qui motive l’appel : toiture, façade, murs, sols. Ce qu’on découvre au départ coûte moins cher que ce qu’on découvre en cours de chantier.',
+        text: 'La visite ne s’arrête pas à la pièce qui motive l’appel : toiture, façade, murs, sols. Ce qu’on découvre au départ coûte moins cher que ce qu’on découvre en cours de chantier.',
       },
       {
         title: 'Un devis lisible, poste par poste',
@@ -63,29 +63,29 @@ export const SERVICES = [
     ],
     faqs: [
       {
-        q: 'Peut-on habiter le logement pendant les travaux ?',
+        q: 'Peut-on habiter le logement pendant les travaux ?',
         a: 'Cela dépend de l’ampleur du chantier et des pièces concernées. Nous en parlons à la visite, et le devis précise ce qui est possible.',
       },
       {
-        q: 'Faut-il un permis ou un architecte ?',
-        a: 'Pour certains travaux (structure, volume, aspect de la façade), un permis d’urbanisme, et donc un architecte, peut être obligatoire. Le service urbanisme de votre commune vous le confirme ; nous en parlons dès la visite.',
+        q: 'Faut-il un permis ou un architecte ?',
+        a: 'Pour certains travaux (structure, volume, aspect de la façade), un permis d’urbanisme, et donc un architecte, peut être obligatoire. Le service urbanisme de votre commune vous le confirme ; nous en parlons dès la visite.',
       },
     ],
     projectTags: ['gros-oeuvre'],
     seo: {
       title: 'Rénovation complète de maison en Belgique | Chaudrel',
       description:
-        'Rénovation complète de maisons et d’appartements : gros œuvre, toiture, façade, finitions et abords coordonnés par une même entreprise. Devis gratuit, partout en Belgique.',
+        'Rénovation complète de maisons et d’appartements : gros œuvre, toiture, façade, finitions et abords coordonnés par une même entreprise. Devis gratuit, partout en Belgique.',
     },
   },
   {
     slug: 'finitions-interieures',
     title: 'Finitions intérieures',
-    excerpt: 'Sols, cloisons, plafonds et peinture : ce que l’on voit et touche chaque jour.',
+    excerpt: 'Sols, cloisons, plafonds et peinture : ce que l’on voit et touche chaque jour.',
     intro:
-      'Le parachèvement donne son allure à une pièce : sols, cloisons, plafonds, peinture. Nous le prenons en charge seul, sur un chantier déjà avancé, ou au sein d’une rénovation complète.',
+      'Le parachèvement donne son allure à une pièce : sols, cloisons, plafonds, peinture. Nous le prenons en charge seul, sur un chantier déjà avancé, ou au sein d’une rénovation complète.',
     image: null,
-    missingPhoto: 'Pièce terminée : sols, murs, plafonds et menuiseries, vue depuis l’entrée',
+    missingPhoto: 'Pièce terminée : sols, murs, plafonds et menuiseries, vue depuis l’entrée',
     part: 'interieur',
     groups: [
       { title: 'Sols', items: ['Pose de chape', 'Carrelage', 'Parquet', 'Joints', 'Plinthes et finitions'] },
@@ -102,11 +102,11 @@ export const SERVICES = [
       },
       {
         title: 'Cloisons et isolation',
-        text: 'Ossature bois ou métallique, isolant, plaques de plâtre, puis plafonnage : on redessine une pièce sans toucher à la structure.',
+        text: 'Ossature bois ou métallique, isolant, plaques de plâtre, puis plafonnage : on redessine une pièce sans toucher à la structure.',
       },
       {
         title: 'Les sols',
-        text: 'Carrelage ou parquet, joints et plinthes : la pose suit les calepinages et les niveaux arrêtés avec vous avant de commencer.',
+        text: 'Carrelage ou parquet, joints et plinthes : la pose suit les calepinages et les niveaux arrêtés avec vous avant de commencer.',
       },
       {
         title: 'La peinture en dernier',
@@ -115,19 +115,19 @@ export const SERVICES = [
     ],
     faqs: [
       {
-        q: 'Intervenez-vous seulement sur les finitions ?',
+        q: 'Intervenez-vous seulement sur les finitions ?',
         a: 'Oui. Nous reprenons un chantier au stade du parachèvement comme nous menons une rénovation complète.',
       },
       {
-        q: 'Qui choisit les matériaux ?',
+        q: 'Qui choisit les matériaux ?',
         a: 'Vous, avec nos conseils. Le devis précise pour chaque poste ce qui relève de la fourniture et ce qui relève de la pose.',
       },
     ],
     projectTags: [],
     seo: {
-      title: 'Finitions intérieures : sols, cloisons, plafonnage, peinture | Chaudrel',
+      title: 'Finitions intérieures : sols, cloisons, plafonnage, peinture | Chaudrel',
       description:
-        'Parachèvement intérieur : chape, carrelage, parquet, cloisons Metal Stud® et Gyproc®, plafonnage, enduisage, peinture. Partout en Belgique, devis gratuit.',
+        'Parachèvement intérieur : chape, carrelage, parquet, cloisons Metal Stud® et Gyproc®, plafonnage, enduisage, peinture. Partout en Belgique, devis gratuit.',
     },
   },
   {
@@ -135,7 +135,7 @@ export const SERVICES = [
     title: 'Aménagement extérieur',
     excerpt: 'Du terrassement à la terrasse finie, allées et annexes comprises.',
     intro:
-      'Nous préparons le terrain, posons les revêtements et montons les structures : allées, entrées de garage, terrasses, annexes. Un extérieur tient dans le temps grâce à ce qu’on ne voit plus une fois la pose finie.',
+      'Nous préparons le terrain, posons les revêtements et montons les structures : allées, entrées de garage, terrasses, annexes. Un extérieur tient dans le temps grâce à ce qu’on ne voit plus une fois la pose finie.',
     image: {
       src: '/photos/maison-brique.webp',
       alt: 'Grande maison en brique rouge, allée neuve en asphalte devant les garages',
@@ -155,34 +155,34 @@ export const SERVICES = [
     approach: [
       {
         title: 'Lire le terrain',
-        text: 'Pentes, nature du sol, écoulement des eaux : on regarde où l’eau ira avant de dessiner une allée ou une terrasse.',
+        text: 'Pentes, nature du sol, écoulement des eaux : on regarde où l’eau ira avant de dessiner une allée ou une terrasse.',
       },
       {
         title: 'Terrasser et préparer',
-        text: 'Terrassement, nivellement et fondation adaptés à l’usage : une allée où l’on roule ne se prépare pas comme un chemin de jardin.',
+        text: 'Terrassement, nivellement et fondation adaptés à l’usage : une allée où l’on roule ne se prépare pas comme un chemin de jardin.',
       },
       {
         title: 'Poser et border',
-        text: 'Pavés, dalles, céramiques ou béton, tenus par des bordures posées droites : la pose finale est la partie visible d’un travail plus profond.',
+        text: 'Pavés, dalles, céramiques ou béton, tenus par des bordures posées droites : la pose finale est la partie visible d’un travail plus profond.',
       },
       {
         title: 'Construire au jardin',
-        text: 'Annexes, vérandas, pergolas, carports et abris prolongent la maison ; ils se pensent avec elle, pas à côté.',
+        text: 'Annexes, vérandas, pergolas, carports et abris prolongent la maison ; ils se pensent avec elle, pas à côté.',
       },
     ],
     faqs: [
       {
-        q: 'Reprenez-vous une allée existante ?',
+        q: 'Reprenez-vous une allée existante ?',
         a: 'Oui. Selon son état, nous la démolissons et reprenons le support avant de poser le nouveau revêtement.',
       },
       {
-        q: 'Une annexe ou un carport demande-t-il un permis ?',
-        a: 'Souvent, selon la taille, l’emplacement et la commune. Renseignez-vous auprès du service urbanisme ; nous en parlons à la visite.',
+        q: 'Une annexe ou un carport demande-t-il un permis ?',
+        a: 'Souvent, selon la taille, l’emplacement et la commune. Renseignez-vous auprès du service urbanisme ; nous en parlons à la visite.',
       },
     ],
     projectTags: ['exterieur'],
     seo: {
-      title: 'Aménagement extérieur : terrassement, allées, terrasses | Chaudrel',
+      title: 'Aménagement extérieur : terrassement, allées, terrasses | Chaudrel',
       description:
         'Terrassement, nivellement, pavage, dallage, allées et entrées de garage, terrasses béton ou bois, annexes, vérandas, carports. Partout en Belgique.',
     },
@@ -218,11 +218,11 @@ export const SERVICES = [
     approach: [
       {
         title: 'Voir avant de chiffrer',
-        text: 'Une toiture se juge sur place : état de la charpente, des tuiles ou de la membrane, des raccords et de la zinguerie.',
+        text: 'Une toiture se juge sur place : état de la charpente, des tuiles ou de la membrane, des raccords et de la zinguerie.',
       },
       {
         title: 'La charpente',
-        text: 'Traditionnelle ou préfabriquée, en réparation ou en neuf : elle porte tout le reste.',
+        text: 'Traditionnelle ou préfabriquée, en réparation ou en neuf : elle porte tout le reste.',
       },
       {
         title: 'Couvrir et isoler',
@@ -230,22 +230,22 @@ export const SERVICES = [
       },
       {
         title: 'Mener l’eau',
-        text: 'Gouttières, corniches, chéneaux et descentes : une toiture étanche doit aussi évacuer l’eau loin des murs.',
+        text: 'Gouttières, corniches, chéneaux et descentes : une toiture étanche doit aussi évacuer l’eau loin des murs.',
       },
     ],
     faqs: [
       {
-        q: 'Faites-vous les réparations ponctuelles ?',
+        q: 'Faites-vous les réparations ponctuelles ?',
         a: 'Oui, comme les réfections complètes. Nous passons voir la toiture avant de chiffrer quoi que ce soit.',
       },
       {
-        q: 'Peut-on isoler en refaisant la couverture ?',
-        a: 'C’est le bon moment : la toiture est ouverte. Nous en parlons à la visite et le devis présente l’isolation comme un poste distinct.',
+        q: 'Peut-on isoler en refaisant la couverture ?',
+        a: 'C’est le bon moment : la toiture est ouverte. Nous en parlons à la visite et le devis présente l’isolation comme un poste distinct.',
       },
     ],
     projectTags: ['toiture'],
     seo: {
-      title: 'Toiture : charpente, couverture, toit plat, zinguerie | Chaudrel',
+      title: 'Toiture : charpente, couverture, toit plat, zinguerie | Chaudrel',
       description:
         'Charpente, tuiles et ardoises, toiture plate EPDM® ou Derbigum®, Velux®, isolation, gouttières et corniches. Rénovation et construction, partout en Belgique.',
     },
@@ -271,36 +271,36 @@ export const SERVICES = [
     approach: [
       {
         title: 'Diagnostiquer le mur',
-        text: 'Joints creusés, enduit fissuré, humidité, briques abîmées : le traitement dépend de ce que le mur raconte.',
+        text: 'Joints creusés, enduit fissuré, humidité, briques abîmées : le traitement dépend de ce que le mur raconte.',
       },
       {
         title: 'Ravaler ou rejointoyer',
-        text: 'Nettoyer, réparer, refaire les joints : souvent assez pour qu’une façade en brique retrouve sa tenue.',
+        text: 'Nettoyer, réparer, refaire les joints : souvent assez pour qu’une façade en brique retrouve sa tenue.',
       },
       {
         title: 'Isoler par l’extérieur',
-        text: 'L’isolation change l’épaisseur des murs et le parement. Nous présentons les options avant de décider : crépi, briquettes ou brique.',
+        text: 'L’isolation change l’épaisseur des murs et le parement. Nous présentons les options avant de décider : crépi, briquettes ou brique.',
       },
       {
         title: 'Finir',
-        text: 'Crépi, cimentage, étanchéité et raccords autour des baies : le dernier geste qui fait qu’une façade tient et se regarde.',
+        text: 'Crépi, cimentage, étanchéité et raccords autour des baies : le dernier geste qui fait qu’une façade tient et se regarde.',
       },
     ],
     faqs: [
       {
-        q: 'L’isolation de façade change-t-elle l’aspect de la maison ?',
-        a: 'Oui : elle épaissit les murs et remplace le parement visible. Nous en parlons avant, avec les options possibles.',
+        q: 'L’isolation de façade change-t-elle l’aspect de la maison ?',
+        a: 'Oui : elle épaissit les murs et remplace le parement visible. Nous en parlons avant, avec les options possibles.',
       },
       {
-        q: 'Faut-il une autorisation pour modifier une façade ?',
-        a: 'Un changement d’aspect visible depuis la rue peut nécessiter un permis d’urbanisme. Votre commune vous le confirme ; nous en parlons à la visite.',
+        q: 'Faut-il une autorisation pour modifier une façade ?',
+        a: 'Un changement d’aspect visible depuis la rue peut nécessiter un permis d’urbanisme. Votre commune vous le confirme ; nous en parlons à la visite.',
       },
     ],
     projectTags: ['facade', 'menuiseries'],
     seo: {
-      title: 'Façade : ravalement, isolation, crépi, rejointoiement | Chaudrel',
+      title: 'Façade : ravalement, isolation, crépi, rejointoiement | Chaudrel',
       description:
-        'Création et rénovation de façade : ravalement, isolation, briques de parement, crépi, cimentage, étanchéité et rejointoiement. Partout en Belgique, devis gratuit.',
+        'Création et rénovation de façade : ravalement, isolation, briques de parement, crépi, cimentage, étanchéité et rejointoiement. Partout en Belgique, devis gratuit.',
     },
   },
   {
@@ -319,7 +319,7 @@ export const SERVICES = [
     approach: [
       {
         title: 'Implanter',
-        text: 'Emplacement, accès des engins, niveaux du terrain : une piscine se place avant de se creuser.',
+        text: 'Emplacement, accès des engins, niveaux du terrain : une piscine se place avant de se creuser.',
       },
       {
         title: 'Creuser et maçonner',
@@ -327,24 +327,24 @@ export const SERVICES = [
       },
       {
         title: 'Rendre étanche',
-        text: 'L’étanchéité se soigne une fois : c’est elle qui fait durer le bassin.',
+        text: 'L’étanchéité se soigne une fois : c’est elle qui fait durer le bassin.',
       },
       {
         title: 'Finir les contours',
-        text: 'Margelles, plage et raccords avec le jardin : la piscine rejoint l’aménagement extérieur.',
+        text: 'Margelles, plage et raccords avec le jardin : la piscine rejoint l’aménagement extérieur.',
       },
     ],
     faqs: [
       {
-        q: 'Construisez-vous toute la piscine ?',
+        q: 'Construisez-vous toute la piscine ?',
         a: 'Nous réalisons le terrassement, le gros œuvre, la maçonnerie, l’étanchéité, les contours et les finitions. La partie technique (filtration, traitement de l’eau) se précise à la visite.',
       },
     ],
     projectTags: [],
     seo: {
-      title: 'Piscine : terrassement, gros œuvre, étanchéité, contours | Chaudrel',
+      title: 'Piscine : terrassement, gros œuvre, étanchéité, contours | Chaudrel',
       description:
-        'Construction de piscine : terrassement, gros œuvre, maçonnerie, pose ou construction du bassin, étanchéité, contours et finitions. Partout en Belgique.',
+        'Construction de piscine : terrassement, gros œuvre, maçonnerie, pose ou construction du bassin, étanchéité, contours et finitions. Partout en Belgique.',
     },
   },
 ];

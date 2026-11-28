@@ -34,6 +34,7 @@ export default function Seo() {
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', m.title);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', m.description);
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', m.image);
+    setMeta('meta[property="og:type"]', 'property', 'og:type', m.type);
 
     let link = document.head.querySelector('link[rel="canonical"]');
     if (!link) {

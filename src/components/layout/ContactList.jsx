@@ -58,7 +58,7 @@ export function ContactRow({ to, href, icon: Icon, label, hint, primary, externa
       <span
         className={cn(
           'grid h-10 w-10 flex-none place-items-center rounded-full',
-          primary ? 'bg-[color:var(--c-action)] text-white' : 'bg-ink/[0.07] text-gold-light'
+          primary ? 'bg-[color:var(--c-action)] text-white' : 'bg-ink/[0.07] text-gold-light'
         )}
       >
         <Icon width={18} height={18} aria-hidden="true" />

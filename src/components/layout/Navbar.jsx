@@ -76,7 +76,7 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   cn(
                     'nav-link rounded-md px-3 py-3 text-[14.5px] transition-colors duration-200 xl:px-3.5',
-                    isActive ? 'text-ink' : 'text-ink/70 hover:text-ink'
+                    isActive ? 'text-ink' : 'text-ink/70 hover:text-ink'
                   )
                 }
               >
@@ -89,7 +89,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => openDialog('navbar')}
-              aria-label="Nous joindre : téléphone, WhatsApp, e-mail"
+              aria-label="Nous joindre : téléphone, WhatsApp, e-mail"
               title="Nous joindre"
               className="hidden h-10 w-10 place-items-center rounded-full text-ink/75 transition-[background-color,color,transform] duration-200 hover:bg-ink/10 hover:text-ink active:scale-[0.94] sm:grid"
             >
@@ -133,7 +133,7 @@ export default function Navbar() {
                   className={({ isActive }) =>
                     cn(
                       'flex items-center justify-between py-4 font-display text-[1.9rem] leading-tight tracking-[-0.015em]',
-                      isActive ? 'text-ink' : 'text-ink/70'
+                      isActive ? 'text-ink' : 'text-ink/70'
                     )
                   }
                 >

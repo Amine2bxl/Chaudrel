@@ -85,7 +85,7 @@ const RAW = [
     summary:
       'Menuiseries anthracite et brunes posées dans des façades existantes, en brique comme en pierre, volets roulants compris.',
     description:
-      'Les façades gardent leur parement ; les baies changent. Châssis et portes anthracite dans la brique rouge, menuiseries brunes et caissons de volets sur une brique peinte en blanc, châssis blancs dans une maison en pierre.',
+      'Les façades gardent leur parement ; les baies changent. Châssis et portes anthracite dans la brique rouge, menuiseries brunes et caissons de volets sur une brique peinte en blanc, châssis blancs dans une maison en pierre.',
     works: ['Châssis', 'Portes', 'Volets roulants', 'Raccords de façade'],
     materials: [],
     cover: img('/photos/pf-2.webp', 'Maison en brique rouge, châssis et porte anthracite, volets roulants', 900, 1125),
@@ -118,9 +118,9 @@ const RAW = [
     location: null,
     year: null,
     featured: true,
-    summary: "Portes d'entrée posées dans la maçonnerie existante : vitrages, impostes et poignées droites.",
+    summary: "Portes d'entrée posées dans la maçonnerie existante : vitrages, impostes et poignées droites.",
     description:
-      'Trois portes, trois façades. Une porte bleu nuit à vitrages latéraux sur un seuil en pierre ; une porte taupe à fentes vitrées et poignée droite ; une porte anthracite à quatre jours carrés, posée dans la brique.',
+      'Trois portes, trois façades. Une porte bleu nuit à vitrages latéraux sur un seuil en pierre ; une porte taupe à fentes vitrées et poignée droite ; une porte anthracite à quatre jours carrés, posée dans la brique.',
     works: ["Portes d'entrée", 'Vitrages et impostes', 'Raccords de maçonnerie'],
     materials: [],
     // Couverture : la porte taupe (cadre net). La porte bleue garde un objet
@@ -156,7 +156,7 @@ const RAW = [
     featured: true,
     summary: 'Volumes enduits gris clair contre la brique, menuiseries anthracite et portes de garage sectionnelles.',
     description:
-      "Deux façades. Sur la première, un volume enduit gris clair abrite deux portes de garage sectionnelles, entre une façade de brique sombre et une colonne vitrée. Sur la seconde, toute la façade est enduite : châssis anthracite, porte d'entrée vitrée et porte de garage la complètent, photographiés pendant les derniers travaux.",
+      "Deux façades. Sur la première, un volume enduit gris clair abrite deux portes de garage sectionnelles, entre une façade de brique sombre et une colonne vitrée. Sur la seconde, toute la façade est enduite : châssis anthracite, porte d'entrée vitrée et porte de garage la complètent, photographiés pendant les derniers travaux.",
     works: ['Enduit de façade', 'Portes de garage sectionnelles', "Châssis et porte d'entrée"],
     materials: [],
     cover: img(

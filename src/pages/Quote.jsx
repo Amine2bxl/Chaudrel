@@ -47,14 +47,14 @@ const PROJECT_ICONS = {
 };
 
 /* Le type de bien conditionne l'organisation du chantier bien plus que le
-   budget : il remplace l'étape budget, qui allongeait le parcours sans
+   budget : il remplace l'étape budget, qui allongeait le parcours sans
    qualifier la demande. */
 const PROPERTY_TYPES = ['Maison', 'Appartement', 'Commerce', 'Autre'];
 
 /* Les questions de qualification (docs/RESEAUX-SOCIAUX.md) : la surface donne
    un ordre de grandeur, l'occupation conditionne le planning, l'échéance et le
    budget permettent de préparer une visite et une réponse utiles. Chaque
-   question offre une issue « je ne sais pas » : personne n'est bloqué. */
+   question offre une issue « je ne sais pas » : personne n'est bloqué. */
 const SURFACE_OPTIONS = ['Moins de 50 m²', '50 à 100 m²', '100 à 150 m²', 'Plus de 150 m²', 'Je ne sais pas encore'];
 const OCCUPIED_OPTIONS = ['Oui, entièrement', 'Partiellement', 'Non, le logement sera vide'];
 const TIMELINE_OPTIONS = ['Dès que possible', 'Dans le mois', 'Dans 1 à 3 mois', 'Plus tard dans l’année', 'Pas encore de date'];
@@ -83,7 +83,7 @@ const PHONE_RE = /^[+0-9][0-9\s./-]{7,}$/;
 const POSTAL_RE = /^\d{4}$/;
 
 /* Limites des pièces jointes - à garder dans l'enveloppe de l'endpoint Vercel
-   (4,5 Mo max sur le corps) : 5 photos/plans, une vidéo courte, 3 Mo au total. */
+   (4,5 Mo max sur le corps) : 5 photos/plans, une vidéo courte, 3 Mo au total. */
 const ATTACH = {
   maxFiles: 5, // images + documents
   maxVideo: 1,
@@ -117,9 +117,9 @@ const EMPTY = {
 };
 
 /* ---------- Brouillon de devis ----------
-   Le client peut recharger la page (F5) ou revenir plus tard : ce qu'il a
+   Le client peut recharger la page (F5) ou revenir plus tard : ce qu'il a
    rempli ne doit pas disparaître. Le brouillon se garde dans le navigateur et
-   se restaure à l'arrivée. Les photos peuvent peser lourd : si le stockage est
+   se restaure à l'arrivée. Les photos peuvent peser lourd : si le stockage est
    saturé, on ne garde que le texte. */
 const DRAFT_KEY = 'chaudrel:devis:draft';
 
@@ -204,12 +204,12 @@ export default function Quote() {
       if (!data.surface) e.surface = 'Précisez l’ordre de grandeur de la surface.';
     }
     if (s === 2) {
-      if (data.description.trim().length < 10) e.description = 'Décrivez le projet en quelques mots : pièces concernées et état actuel.';
-      if (!data.occupied) e.occupied = 'Le logement sera-t-il occupé pendant les travaux ?';
+      if (data.description.trim().length < 10) e.description = 'Décrivez le projet en quelques mots : pièces concernées et état actuel.';
+      if (!data.occupied) e.occupied = 'Le logement sera-t-il occupé pendant les travaux ?';
     }
     if (s === 3) {
       if (!data.province) e.province = 'Indiquez la province du chantier.';
-      if (!POSTAL_RE.test(data.postalCode.trim())) e.postalCode = 'Code postal à 4 chiffres. Exemple : 1030.';
+      if (!POSTAL_RE.test(data.postalCode.trim())) e.postalCode = 'Code postal à 4 chiffres. Exemple : 1030.';
     }
     if (s === 4) {
       if (!data.budget) e.budget = 'Sélectionnez une fourchette pour avancer.';
@@ -219,8 +219,8 @@ export default function Quote() {
     if (s === 5) {
       if (data.firstName.trim().length < 2) e.firstName = 'Indiquez votre prénom.';
       if (data.lastName.trim().length < 2) e.lastName = 'Indiquez votre nom.';
-      if (!PHONE_RE.test(data.phone.trim())) e.phone = 'Numéro incomplet. Exemple : 0477 27 31 18.';
-      if (!EMAIL_RE.test(data.email.trim())) e.email = 'Adresse e-mail incomplète. Exemple : prenom@exemple.be';
+      if (!PHONE_RE.test(data.phone.trim())) e.phone = 'Numéro incomplet. Exemple : 0477 27 31 18.';
+      if (!EMAIL_RE.test(data.email.trim())) e.email = 'Adresse e-mail incomplète. Exemple : prenom@exemple.be';
       if (!data.consent) e.consent = 'Votre accord est nécessaire pour vous recontacter.';
     }
     setErrors(e);
@@ -286,20 +286,20 @@ export default function Quote() {
      passer à BRAND.email en production. */
   const mailtoHref = useMemo(() => {
     const lines = [
-      `Type de travaux : ${data.projectType}`,
-      `Type de bien : ${data.propertyType}`,
-      data.surface && `Surface : ${data.surface}`,
-      data.occupied && `Logement occupé pendant les travaux : ${data.occupied}`,
-      `Lieu : ${data.postalCode}${data.province ? `, ${data.province}` : ''}${data.commune ? ` (${data.commune})` : ''}`,
-      data.timeline && `Échéance : ${data.timeline}`,
-      data.budget && `Budget : ${data.budget}`,
-      data.ownerStatus && `Situation : ${data.ownerStatus}`,
+      `Type de travaux : ${data.projectType}`,
+      `Type de bien : ${data.propertyType}`,
+      data.surface && `Surface : ${data.surface}`,
+      data.occupied && `Logement occupé pendant les travaux : ${data.occupied}`,
+      `Lieu : ${data.postalCode}${data.province ? `, ${data.province}` : ''}${data.commune ? ` (${data.commune})` : ''}`,
+      data.timeline && `Échéance : ${data.timeline}`,
+      data.budget && `Budget : ${data.budget}`,
+      data.ownerStatus && `Situation : ${data.ownerStatus}`,
       '',
-      'Le projet :',
+      'Le projet :',
       data.description,
-      data.files.length ? `\nPièces jointes à joindre : ${data.files.length} fichier(s).` : '',
+      data.files.length ? `\nPièces jointes à joindre : ${data.files.length} fichier(s).` : '',
       '',
-      `Coordonnées : ${data.firstName} ${data.lastName} - ${data.phone} - ${data.email}`,
+      `Coordonnées : ${data.firstName} ${data.lastName} - ${data.phone} - ${data.email}`,
     ]
       .filter((l) => l)
       .join('\n');
@@ -401,7 +401,7 @@ export default function Quote() {
                     options={SURFACE_OPTIONS}
                     value={data.surface}
                     onChange={set('surface')}
-                    hint="Un ordre de grandeur suffit : il donne le cadre au devis."
+                    hint="Un ordre de grandeur suffit : il donne le cadre au devis."
                     error={errors.surface}
                   />
                 </Fieldset>
@@ -423,12 +423,12 @@ export default function Quote() {
                   />
 
                   <ChoiceGroup
-                    label="Le logement sera-t-il occupé pendant les travaux ?"
+                    label="Le logement sera-t-il occupé pendant les travaux ?"
                     name="occupied"
                     options={OCCUPIED_OPTIONS}
                     value={data.occupied}
                     onChange={set('occupied')}
-                    hint="Cela conditionne le planning : certains postes (peinture, poussière) sont plus simples logement vide."
+                    hint="Cela conditionne le planning : certains postes (peinture, poussière) sont plus simples logement vide."
                     error={errors.occupied}
                   />
 
@@ -439,7 +439,7 @@ export default function Quote() {
               )}
 
               {step === 3 && (
-                <Fieldset legend="Où se situe le projet ?" error={errors.province}>
+                <Fieldset legend="Où se situe le projet ?" error={errors.province}>
                   <label htmlFor="province" className="t-label text-ink/70">
                     Province
                   </label>
@@ -483,7 +483,7 @@ export default function Quote() {
               )}
 
               {step === 4 && (
-                <Fieldset legend="Quand, et avec quel budget ?">
+                <Fieldset legend="Quand, et avec quel budget ?">
                   <ChoiceGroup
                     label="Échéance souhaitée"
                     name="timeline"
@@ -498,11 +498,11 @@ export default function Quote() {
                     options={BUDGET_OPTIONS}
                     value={data.budget}
                     onChange={set('budget')}
-                    hint="Une fourchette large suffit. Si vous hésitez, dites-le : la visite nous aidera à cadrer."
+                    hint="Une fourchette large suffit. Si vous hésitez, dites-le : la visite nous aidera à cadrer."
                     error={errors.budget}
                   />
                   <ChoiceGroup
-                    label="Vous êtes ?"
+                    label="Vous êtes ?"
                     name="ownerStatus"
                     options={OWNER_STATUS_OPTIONS}
                     value={data.ownerStatus}
@@ -514,7 +514,7 @@ export default function Quote() {
               )}
 
               {step === 5 && (
-                <Fieldset legend="Comment vous joindre ?">
+                <Fieldset legend="Comment vous joindre ?">
                   <div className="space-y-8">
                     <div className="grid gap-8 sm:grid-cols-2">
                       <Field
@@ -600,7 +600,7 @@ export default function Quote() {
                   {serverError && (
                     <p className="t-small mt-1 text-ink/65">
                       {unconfigured
-                        ? "Momentanément indisponible : le serveur d'e-mails n'est pas encore branché. Votre demande est remplie ci-dessous, envoyez-la d'un clic."
+                        ? "Momentanément indisponible : le serveur d'e-mails n'est pas encore branché. Votre demande est remplie ci-dessous, envoyez-la d'un clic."
                         : serverError}
                     </p>
                   )}
@@ -614,7 +614,7 @@ export default function Quote() {
                       Envoyer par e-mail
                     </Button>
                     <Button
-                      href={whatsappUrl(`Bonjour Chaudrel, voici ma demande : ${data.projectType} à ${data.postalCode}.`)}
+                      href={whatsappUrl(`Bonjour Chaudrel, voici ma demande : ${data.projectType} à ${data.postalCode}.`)}
                       variant="outline"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -760,7 +760,7 @@ function FileUpload({ files, onChange }) {
       const isPdf = file.type === 'application/pdf';
 
       if (!isVideo && !isImage && !isPdf) {
-        setError('Formats acceptés : JPG, PNG, WebP, PDF et une vidéo (MP4/WebM/MOV).');
+        setError('Formats acceptés : JPG, PNG, WebP, PDF et une vidéo (MP4/WebM/MOV).');
         return;
       }
       if (isVideo) {
@@ -794,10 +794,10 @@ function FileUpload({ files, onChange }) {
 
       const sized = {
         name: isImage && file.type !== 'image/jpeg' ? `${file.name.replace(/\.[^.]+$/, '')}.jpg` : file.name,
-        type: isImage ? 'image/jpeg' : file.type,
+        type: isImage ? 'image/jpeg' : file.type,
         data,
         size: Math.round((data.length * 3) / 4), // volume approximatif en octets
-        kind: file.type.startsWith('video/') ? 'video' : 'image',
+        kind: file.type.startsWith('video/') ? 'video' : 'image',
       };
 
       // Total : on garde sous le plafond pour que l'envoi tienne dans l'endpoint.
@@ -951,7 +951,7 @@ function Choice({ name, label, checked, onChange, icon }) {
       <label
         className={cn(
           'flex cursor-pointer flex-col items-start gap-3 rounded-[16px] border p-4 transition-[border-color,background-color] duration-300 ease-soft has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/50',
-          checked ? 'border-gold/70 bg-gold/[0.1]' : 'border-ink/[0.1] bg-shell hover:border-ink/25'
+          checked ? 'border-gold/70 bg-gold/[0.1]' : 'border-ink/[0.1] bg-shell hover:border-ink/25'
         )}
       >
         <input type="radio" name={name} checked={checked} onChange={onChange} className="sr-only" />
@@ -974,7 +974,7 @@ function Choice({ name, label, checked, onChange, icon }) {
         aria-hidden="true"
         className={cn(
           'grid h-[18px] w-[18px] flex-shrink-0 place-items-center rounded-full border transition-colors duration-300',
-          checked ? 'border-gold bg-gold' : 'border-ink/25 bg-shell'
+          checked ? 'border-gold bg-gold' : 'border-ink/25 bg-shell'
         )}
       >
         {checked && <span className="block h-1.5 w-1.5 rounded-full bg-cream" />}

@@ -8,7 +8,7 @@ import { ArrowIcon } from '@/components/ui/Icons';
 
 /* Mosaïque par groupe de cinq, sur deux étages : une grande photo et deux
    petites empilées, puis l'inverse (une moyenne, une grande). Les cases
-   suivent la grille, la photo remplit sa case : aucun vide entre les blocs. */
+   suivent la grille, la photo remplit sa case : aucun vide entre les blocs. */
 const BIG = { col: 'lg:col-span-7 lg:row-span-2', sizes: '(min-width: 1024px) 56vw, 100vw' };
 const SMALL = { col: 'lg:col-span-5', sizes: '(min-width: 1024px) 40vw, 100vw' };
 const TALL = { col: 'lg:col-span-5 lg:row-span-2', sizes: '(min-width: 1024px) 40vw, 100vw' };

@@ -36,7 +36,7 @@ export default function Gallery({ images, className }) {
             <button
               type="button"
               onClick={() => setI(n)}
-              aria-label={`Agrandir la photo : ${im.alt}`}
+              aria-label={`Agrandir la photo : ${im.alt}`}
               className="group block w-full text-left"
             >
               <Figure

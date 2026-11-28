@@ -203,7 +203,7 @@ export function PhotoSlot({ subject, ratio = 'aspect-[4/3]', compact = false, cl
   if (!PENDING.showPlaceholders) return null;
   return (
     <figure className={className}>
-      <div className={cn('slot grid place-items-center', ratio)} role="img" aria-label={`Photo à venir : ${subject}`}>
+      <div className={cn('slot grid place-items-center', ratio)} role="img" aria-label={`Photo à venir : ${subject}`}>
         <div className={cn('flex max-w-[22rem] flex-col items-center text-center', compact ? 'gap-2 px-2' : 'gap-4 px-6')}>
           {children ?? <SlotDrawing />}
           <span className="t-label text-ink/60">Photo à venir</span>

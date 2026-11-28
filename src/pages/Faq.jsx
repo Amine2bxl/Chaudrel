@@ -1,36 +1,27 @@
-import PageHero from '@/components/sections/PageHero';
-import FaqAccordion from '@/components/sections/FaqAccordion';
-import CTASection from '@/components/sections/CTASection';
-import { Container, Section, SectionHeading } from '@/components/ui';
-import { FAQS } from '@/data/faqs';
-import { SERVICES } from '@/data/services';
-import { SERVICE_ICONS } from '@/components/ui/Icons';
+import PageHeader from '@/components/sections/PageHeader';
+import FaqList from '@/components/sections/FaqList';
+import { Container, Section } from '@/components/ui';
+import { FAQ_GROUPS } from '@/data/faqs';
 
-const serviceFaqs = SERVICES.flatMap((s) =>
-  s.faqs?.[0] ? [{ ...s.faqs[0], icon: SERVICE_ICONS[s.slug] }] : []
-);
-
+/** /faq - les vraies questions des propriétaires, par thème. */
 export default function Faq() {
   return (
     <>
-      <PageHero title="Les questions qu’on nous pose." />
-
-      <Section tone="cream" className="pt-block">
-        <Container>
-          <div className="mx-auto max-w-3xl">
-            <FaqAccordion items={FAQS} />
-
-            {serviceFaqs.length > 0 && (
-              <div className="mt-block">
-                <SectionHeading title="Par métier." />
-                <FaqAccordion className="mt-10" items={serviceFaqs} />
-              </div>
-            )}
-          </div>
+      <PageHeader
+        title="Questions fréquentes."
+        intro="Le devis, le déroulement du chantier, ce que fait Chaudrel et où : les réponses aux questions qu’on nous pose le plus souvent."
+        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Questions fréquentes' }]}
+      />
+      <Section className="pt-block">
+        <Container className="space-y-16">
+          {FAQ_GROUPS.map((g) => (
+            <div key={g.id} id={g.id} className="grid gap-8 lg:grid-cols-12 lg:gap-8">
+              <h2 className="t-h2 lg:col-span-4">{g.title}</h2>
+              <FaqList items={g.items} className="lg:col-span-8" />
+            </div>
+          ))}
         </Container>
       </Section>
-
-      <CTASection source="faq" />
     </>
   );
 }

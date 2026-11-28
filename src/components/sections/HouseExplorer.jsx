@@ -84,8 +84,8 @@ export default function HouseExplorer({ selected, onSelect, pins = true, classNa
               <span
                 className={cn(
                   'pointer-events-none absolute left-[calc(100%-0.25rem)] whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-medium shadow-soft transition-opacity duration-200',
-                  on ? 'bg-[color:var(--c-action)] text-white' : 'bg-bark/85 text-ink/90',
-                  on ? 'opacity-100' : 'opacity-0 sm:opacity-100 sm:group-hover:bg-bark'
+                  on ? 'bg-[color:var(--c-action)] text-white' : 'bg-bark/85 text-ink/90',
+                  on ? 'opacity-100' : 'opacity-0 sm:opacity-100 sm:group-hover:bg-bark'
                 )}
               >
                 {SHORT[s.slug]}
