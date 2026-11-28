@@ -19,7 +19,9 @@ import {
   clean,
   clientIp,
   codeDigest,
+  fromOwnForm,
   limited,
+  mailboxKey,
   newCode,
   newSalt,
   readBody,
@@ -30,6 +32,7 @@ import {
 import { UNCONFIGURED, mailConfig, sendEmail } from './_lib/mail.js';
 
 const TEN_MIN = 10 * 60 * 1000;
+const DAY = 24 * 60 * 60 * 1000;
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -37,6 +40,7 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Méthode non autorisée.' });
   }
+  if (!fromOwnForm(req)) return res.status(403).json({ error: 'Requête refusée.' });
   const cfg = mailConfig();
   if (!cfg.ready) return res.status(503).json(UNCONFIGURED);
 
@@ -48,12 +52,25 @@ export default async function handler(req, res) {
   }
 
   if (body.action === 'send') {
-    if (limited(`send-ip:${ip}`, 6, TEN_MIN) || limited(`send-to:${email}`, 3, TEN_MIN)) {
+    // shortcut: compteurs par instance ; le plafond global protège le quota d'envoi
+    // (Resend) tant qu'aucun magasin partagé ou règle de pare-feu Vercel n'est en place.
+    if (
+      limited(`send-ip:${ip}`, 6, TEN_MIN) ||
+      limited(`send-ip-day:${ip}`, 20, DAY) ||
+      limited(`send-to:${mailboxKey(email)}`, 3, TEN_MIN) ||
+      limited('send-all', 80, DAY)
+    ) {
       return res.status(429).json({ code: 'too_many', error: 'Trop de codes demandés. Réessayez dans quelques minutes.' });
     }
     const code = newCode();
     const salt = newSalt();
-    const token = seal(cfg.secret, { e: email, d: codeDigest(cfg.secret, email, code, salt), s: salt, x: Date.now() + OTP_TTL_MS });
+    const token = seal(cfg.secret, {
+      t: 'otp',
+      e: email,
+      d: codeDigest(cfg.secret, email, code, salt),
+      s: salt,
+      x: Date.now() + OTP_TTL_MS,
+    });
     try {
       await sendEmail(cfg, {
         to: email,
@@ -82,7 +99,7 @@ export default async function handler(req, res) {
       return res.status(429).json({ code: 'too_many', error: 'Trop d’essais. Demandez un nouveau code dans quelques minutes.' });
     }
     const t = unseal(cfg.secret, body.token);
-    if (!t || t.e !== email) {
+    if (!t || t.t !== 'otp' || t.e !== email) {
       return res.status(400).json({ code: 'token_invalid', error: 'Ce code ne correspond pas à cette adresse. Demandez un nouveau code.' });
     }
     if (Date.now() > t.x) {
@@ -92,7 +109,7 @@ export default async function handler(req, res) {
     if (code.length !== 6 || !sameDigest(codeDigest(cfg.secret, email, code, t.s), t.d)) {
       return res.status(400).json({ code: 'code_wrong', error: 'Code incorrect. Vérifiez les six chiffres reçus par e-mail.' });
     }
-    return res.status(200).json({ proof: seal(cfg.secret, { e: email, v: 'email', x: Date.now() + PROOF_TTL_MS }) });
+    return res.status(200).json({ proof: seal(cfg.secret, { t: 'proof', e: email, v: 'email', x: Date.now() + PROOF_TTL_MS }) });
   }
 
   return res.status(400).json({ error: 'Action inconnue.' });

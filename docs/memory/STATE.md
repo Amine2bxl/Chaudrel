@@ -20,9 +20,9 @@ Refonte structurelle, fonctionnelle et technique du site Chaudrel (brief du 2026
 
 ## Prochaines étapes
 1. Validation visuelle du client ; photo de chantier 1920 px pour le hero.
-2. Revue de sécurité indépendante (API devis) puis corrections.
+2. Revue de sécurité faite et corrigée (QA_REPORT) ; à revérifier sur un déploiement Vercel configuré.
 3. Chaudrel : informations de `docs/CONTENT_INVENTORY.md` §1 et photos de `docs/ASSET_INVENTORY.md`.
-4. Vercel : `RESEND_API_KEY`, `LEAD_FROM_EMAIL`, `LEAD_TO_EMAIL`, `OTP_SECRET` ; relier le domaine ; créer info@.
+4. Vercel : `RESEND_API_KEY`, `LEAD_FROM_EMAIL`, `LEAD_TO_EMAIL` (obligatoire, plus de repli dans le code), `OTP_SECRET` (≥ 32 caractères) ; relier le domaine ; créer info@.
 5. Fusion et mise en production : seulement avec l'accord explicite du client.
 
 ## Questions ouvertes

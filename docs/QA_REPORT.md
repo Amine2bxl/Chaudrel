@@ -31,9 +31,9 @@
 |---|---|---|
 | `RESEND_API_KEY` | envoi des e-mails (code, notification, confirmation) | à créer |
 | `LEAD_FROM_EMAIL` | expéditeur vérifié chez Resend (domaine chaudrelrenovation.be) | à créer |
-| `LEAD_TO_EMAIL` | destinataire des demandes | à créer ; sans elle, repli provisoire sur l'adresse de test |
+| `LEAD_TO_EMAIL` | destinataire des demandes | à créer, obligatoire (adresse provisoire du brief pendant les tests) |
 | `LEAD_BCC_EMAIL` | copie cachée (facultatif) | — |
-| `OTP_SECRET` | clé de signature des codes de vérification (32 octets aléatoires) | à créer |
+| `OTP_SECRET` | clé de signature des codes de vérification, 32 caractères aléatoires ou plus (`openssl rand -base64 32`) | à créer |
 
 Les résultats des lots suivants sont ajoutés ci-dessous.
 
@@ -79,3 +79,19 @@ consentement : non recommandé à ce stade.
 | Intro de la porte | logo, ouverture, devise, passage vers la photo : OK à 1440 et 390 | captures à 0,4 s / 1,4 s / 4 s |
 
 Non vérifié : Safari, Firefox, vrais téléphones ; envoi réel des e-mails (Resend non configuré) ; rendu sur Vercel.
+
+## Revue de sécurité indépendante (2026-11-28, commit 1572325)
+
+Aucune faille critique ni élevée ; aucun chemin d'envoi sans adresse vérifiée. Corrigé :
+
+| # | Constat | Correctif |
+|---|---|---|
+| M1 | Une page tierce pouvait déclencher l'envoi de codes (`fetch` en `no-cors`, corps `text/plain`), variantes `+tag` / points Gmail hors limite | `fromOwnForm` : JSON obligatoire, `sec-fetch-site` = `same-origin` ; clé de limite `mailboxKey` ; plafonds 20 codes / IP / jour et 80 / instance / jour ; le formulaire affiche téléphone et WhatsApp sur un refus 429 ou une erreur 5xx |
+| F2 | Une vérification permettait des envois illimités pendant 1 h | preuve valable 20 min ; 2 demandes par heure et par adresse |
+| F3 | Compteur qui grossit sans fin au-delà de la limite | liste bornée à `max + 1` |
+| F4 | Adresse Gmail personnelle en repli, en clair dans un dépôt public | repli supprimé ; `LEAD_TO_EMAIL` obligatoire ; adresse retirée du code et des docs (elle reste dans l'historique git) |
+| F5 | Faux PDF / MP4 acceptés sur leur en-tête | `%%EOF` exigé ; boîte `ftyp` contrôlée ; octets réencodés après vérification |
+| Info | Hôte Google Fonts inutile dans la CSP ; pas de HSTS explicite ; jetons de code et preuves non typés ; `OTP_SECRET` ≥ 16 ; serveur local ouvert sur toutes les interfaces | CSP resserrée ; `Strict-Transport-Security` ; champ `t` (`otp` / `proof`) vérifié, jeton à plus de deux parties refusé ; `OTP_SECRET` ≥ 32 ; serveur local sur 127.0.0.1, chemins confinés à `dist/`, `%` mal formé géré |
+
+Tests : 24 tests API et données (dont origine, variantes d'adresse, jeton de code refusé comme preuve, limite par adresse, faux fichiers). Non vérifié sur Vercel : écrasement de `x-forwarded-for`, présence de `sec-fetch-site` derrière le proxy, plan Resend.
+

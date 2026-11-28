@@ -18,7 +18,9 @@ export function seal(secret, payload) {
 
 export function unseal(secret, token) {
   if (typeof token !== 'string' || token.length > 2048) return null;
-  const [body, sig] = token.split('.');
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [body, sig] = parts;
   if (!body || !sig) return null;
   const expected = sign(secret, body);
   const given = Buffer.from(sig, 'base64url');
@@ -35,7 +37,7 @@ export function unseal(secret, token) {
    le code : seulement son empreinte HMAC liée à l'adresse et à un sel. */
 
 export const OTP_TTL_MS = 10 * 60 * 1000;
-export const PROOF_TTL_MS = 60 * 60 * 1000;
+export const PROOF_TTL_MS = 20 * 60 * 1000;
 
 export function newCode() {
   return String(randomInt(0, 1_000_000)).padStart(6, '0');
@@ -65,7 +67,8 @@ const buckets = new Map();
 
 export function limited(key, max, windowMs, now = Date.now()) {
   const list = (buckets.get(key) || []).filter((t) => now - t < windowMs);
-  list.push(now);
+  // Au-delà de la limite, on n'empile plus : la liste reste bornée à max + 1.
+  if (list.length <= max) list.push(now);
   buckets.set(key, list);
   if (buckets.size > 5000) {
     // Ménage : on ne garde pas d'empreintes au-delà de la fenêtre.
@@ -76,6 +79,30 @@ export function limited(key, max, windowMs, now = Date.now()) {
 
 export function resetLimits() {
   buckets.clear();
+}
+
+/**
+ * Clé de limitation d'une adresse : sans « +étiquette », et sans les points
+ * pour Gmail, afin que v+1@, v+2@ ou v.i@gmail.com comptent comme une seule
+ * boîte. Sert seulement aux compteurs, jamais à l'envoi.
+ */
+export function mailboxKey(email) {
+  const [local = '', domain = ''] = String(email).toLowerCase().split('@');
+  const base = local.split('+')[0];
+  const gmail = domain === 'gmail.com' || domain === 'googlemail.com';
+  return `${gmail ? base.replace(/\./g, '') : base}@${gmail ? 'gmail.com' : domain}`;
+}
+
+/**
+ * Requête venue du formulaire du site : corps JSON (ce qui impose un contrôle
+ * préalable CORS à toute page tierce) et, quand le navigateur l'indique,
+ * même origine. Un `fetch` en `no-cors` depuis un autre site est refusé.
+ */
+export function fromOwnForm(req) {
+  const type = String(req.headers?.['content-type'] || '').toLowerCase();
+  if (!type.startsWith('application/json')) return false;
+  const site = req.headers?.['sec-fetch-site'];
+  return !site || site === 'same-origin';
 }
 
 export function clientIp(req) {
@@ -114,8 +141,24 @@ const SIGNATURES = [
   { type: 'image/jpeg', ext: 'jpg', test: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },
   { type: 'image/png', ext: 'png', test: (b) => b.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) },
   { type: 'image/webp', ext: 'webp', test: (b) => b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP' },
-  { type: 'application/pdf', ext: 'pdf', test: (b) => b.toString('latin1', 0, 5) === '%PDF-' },
-  { type: 'video/mp4', ext: 'mp4', video: true, test: (b) => b.toString('latin1', 4, 8) === 'ftyp' },
+  {
+    type: 'application/pdf',
+    ext: 'pdf',
+    // En-tête et marque de fin : un fichier qui commence par %PDF- sans en être un est refusé.
+    test: (b) => b.toString('latin1', 0, 5) === '%PDF-' && b.toString('latin1', Math.max(0, b.length - 1024)).includes('%%EOF'),
+  },
+  {
+    type: 'video/mp4',
+    ext: 'mp4',
+    video: true,
+    // Boîte « ftyp » : taille plausible et marque en quatre caractères imprimables.
+    test: (b) =>
+      b.length >= 16 &&
+      b.toString('latin1', 4, 8) === 'ftyp' &&
+      b.readUInt32BE(0) >= 16 &&
+      b.readUInt32BE(0) <= Math.min(b.length, 256) &&
+      /^[\x20-\x7e]{4}$/.test(b.toString('latin1', 8, 12)),
+  },
   { type: 'video/webm', ext: 'webm', video: true, test: (b) => b.slice(0, 4).equals(Buffer.from([0x1a, 0x45, 0xdf, 0xa3])) },
 ];
 
@@ -166,7 +209,8 @@ export function checkAttachments(raw) {
         .replace(/[̀-ͯ]/g, '')
         .replace(/[^\w-]+/g, '-')
         .replace(/^-+|-+$/g, '') || `piece-jointe-${files.length + 1}`;
-    files.push({ filename: `${base}.${kind.ext}`, content: data });
+    // Les octets envoyés sont exactement ceux qui ont été vérifiés.
+    files.push({ filename: `${base}.${kind.ext}`, content: buf.toString('base64') });
   }
   return { files };
 }

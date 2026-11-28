@@ -68,7 +68,7 @@ vérifiez les DNS, et repassez à `site@chaudrelrenovation.be`.
 |---|---|---|
 | `RESEND_API_KEY` | `re_...` | la clé Resend de l'étape 4 |
 | `LEAD_FROM_EMAIL` | `site@chaudrelrenovation.be` (ou `onboarding@resend.dev` faute de domaine) | expéditeur |
-| `LEAD_TO_EMAIL` | `amineazouzi2009@gmail.com` | **destinataire de test** (mettre la vraie boîte en production) |
+| `LEAD_TO_EMAIL` | l'adresse provisoire du brief, puis `info@chaudrelrenovation.be` | **obligatoire** : destinataire des demandes (aucune valeur par défaut dans le code) |
 | `LEAD_BCC_EMAIL` | *(facultatif)* | copie cachée, ex. le second gérant |
 
 > ⚠️ Ces valeurs restent **côté serveur** : elles ne sont jamais envoyées au

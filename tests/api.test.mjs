@@ -8,15 +8,20 @@ import assert from 'node:assert/strict';
 
 import otp from '../api/otp.js';
 import lead from '../api/lead.js';
-import { resetLimits, seal, checkAttachments } from '../api/_lib/security.js';
-import { PROVISIONAL_LEAD_TO } from '../api/_lib/mail.js';
+import { resetLimits, seal, checkAttachments, limited, mailboxKey } from '../api/_lib/security.js';
+import { mailConfig } from '../api/_lib/mail.js';
 import { validateQuote } from '../src/data/quote.js';
 
-const ENV = { RESEND_API_KEY: 're_test', LEAD_FROM_EMAIL: 'site@chaudrelrenovation.be', OTP_SECRET: 'x'.repeat(32) };
+const ENV = {
+  RESEND_API_KEY: 're_test',
+  LEAD_FROM_EMAIL: 'site@chaudrelrenovation.be',
+  LEAD_TO_EMAIL: 'devis@chaudrelrenovation.be',
+  OTP_SECRET: 'x'.repeat(32),
+};
 let sent = [];
 
 function setEnv(on = true) {
-  for (const k of [...Object.keys(ENV), 'LEAD_TO_EMAIL']) delete process.env[k];
+  for (const k of Object.keys(ENV)) delete process.env[k];
   if (on) Object.assign(process.env, ENV);
 }
 
@@ -31,7 +36,9 @@ beforeEach(() => {
   };
 });
 
-const call = async (handler, body, { method = 'POST', ip = '203.0.113.7' } = {}) => {
+const FORM = { 'content-type': 'application/json', 'sec-fetch-site': 'same-origin' };
+
+const call = async (handler, body, { method = 'POST', ip = '203.0.113.7', headers = FORM } = {}) => {
   const res = {
     statusCode: 0,
     headers: {},
@@ -48,7 +55,7 @@ const call = async (handler, body, { method = 'POST', ip = '203.0.113.7' } = {})
       return this;
     },
   };
-  await handler({ method, body, headers: { 'x-forwarded-for': ip } }, res);
+  await handler({ method, body, headers: { 'x-forwarded-for': ip, ...headers } }, res);
   return res;
 };
 
@@ -117,7 +124,7 @@ test('otp: bon code → preuve ; mauvais code, jeton modifié ou autre adresse �
 });
 
 test('otp: un code expiré est refusé', async () => {
-  const token = seal(ENV.OTP_SECRET, { e: EMAIL, d: 'x', s: 'y', x: Date.now() - 1 });
+  const token = seal(ENV.OTP_SECRET, { t: 'otp', e: EMAIL, d: 'x', s: 'y', x: Date.now() - 1 });
   const r = await call(otp, { action: 'verify', email: EMAIL, code: '123456', token });
   assert.equal(r.statusCode, 410);
 });
@@ -145,14 +152,14 @@ test('lead: une preuve pour une autre adresse ne vaut pas', async () => {
   assert.equal(r.statusCode, 401);
 });
 
-test('lead: demande valide → notification (repli provisoire) + accusé de réception', async () => {
+test('lead: demande valide → notification + accusé de réception', async () => {
   const proof = await verifiedProof();
   sent = [];
   const r = await call(lead, { ...LEAD, proof, files: [{ name: 'toit.png', type: 'image/png', data: PNG }] });
   assert.equal(r.statusCode, 200);
   assert.equal(sent.length, 2);
   const [notif, ack] = sent;
-  assert.deepEqual(notif.to, [PROVISIONAL_LEAD_TO]);
+  assert.deepEqual(notif.to, [ENV.LEAD_TO_EMAIL]);
   assert.equal(notif.reply_to, EMAIL);
   assert.equal(notif.attachments.length, 1);
   assert.equal(notif.attachments[0].filename, 'toit.png');
@@ -162,12 +169,40 @@ test('lead: demande valide → notification (repli provisoire) + accusé de réc
   assert.ok(!('attachments' in ack), 'le prospect ne reçoit pas ses fichiers en retour');
 });
 
-test('lead: LEAD_TO_EMAIL remplace le destinataire provisoire', async () => {
-  process.env.LEAD_TO_EMAIL = 'info@chaudrelrenovation.be';
+test('configuration: sans LEAD_TO_EMAIL ou avec une clé courte, rien ne part', () => {
+  assert.equal(mailConfig({ ...ENV, LEAD_TO_EMAIL: '' }).ready, false);
+  assert.equal(mailConfig({ ...ENV, OTP_SECRET: 'x'.repeat(16) }).ready, false);
+  assert.equal(mailConfig(ENV).ready, true);
+});
+
+test('origine: un envoi depuis un autre site ou hors JSON est refusé', async () => {
+  const plain = { 'content-type': 'text/plain' };
+  const cross = { 'content-type': 'application/json', 'sec-fetch-site': 'cross-site' };
+  assert.equal((await call(otp, { action: 'send', email: EMAIL }, { headers: plain })).statusCode, 403);
+  assert.equal((await call(otp, { action: 'send', email: EMAIL }, { headers: cross })).statusCode, 403);
+  assert.equal((await call(lead, LEAD, { headers: cross })).statusCode, 403);
+  assert.equal(sent.length, 0);
+});
+
+test('limites: variantes d’une même boîte comptées ensemble ; compteur borné', async () => {
+  assert.equal(mailboxKey('V.I+1@Gmail.com'), 'vi@gmail.com');
+  assert.equal(mailboxKey('v.i+2@googlemail.com'), 'vi@gmail.com');
+  assert.equal(mailboxKey('a.b+x@exemple.be'), 'a.b@exemple.be');
+  for (let i = 0; i < 3; i++)
+    assert.equal((await call(otp, { action: 'send', email: `v.i+${i}@gmail.com` }, { ip: `198.51.100.${i}` })).statusCode, 200);
+  assert.equal((await call(otp, { action: 'send', email: 'vi@gmail.com' }, { ip: '198.51.100.9' })).statusCode, 429);
+  for (let i = 0; i < 1000; i++) limited('k', 2, 60_000);
+  assert.equal(limited('k', 2, 60_000), true);
+});
+
+test('lead: un jeton de code ne vaut pas preuve ; deux demandes par heure et par adresse', async () => {
+  const r = await call(otp, { action: 'send', email: EMAIL });
+  assert.equal((await call(lead, { ...LEAD, proof: r.body.token })).statusCode, 401);
   const proof = await verifiedProof();
   sent = [];
-  await call(lead, { ...LEAD, proof });
-  assert.deepEqual(sent[0].to, ['info@chaudrelrenovation.be']);
+  assert.equal((await call(lead, { ...LEAD, proof }, { ip: '192.0.2.1' })).statusCode, 200);
+  assert.equal((await call(lead, { ...LEAD, proof }, { ip: '192.0.2.2' })).statusCode, 200);
+  assert.equal((await call(lead, { ...LEAD, proof }, { ip: '192.0.2.3' })).statusCode, 429);
 });
 
 test('lead: champs hors liste blanche → 422 avec le détail', async () => {
@@ -202,7 +237,7 @@ test('lead: si Resend refuse la notification, la demande échoue (502)', async (
 test('pièces jointes: nom nettoyé, extension tirée du contenu, plafond total', () => {
   const ok = checkAttachments([{ name: '../../etc/pass wd.exe', type: 'image/png', data: PNG }]);
   assert.equal(ok.files[0].filename, 'etc-pass-wd.png'); // ni chemin, ni extension d'origine
-  const big = Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(900 * 1024)]).toString('base64');
+  const big = Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(900 * 1024), Buffer.from('\n%%EOF\n')]).toString('base64');
   const r = checkAttachments([1, 2, 3, 4].map(() => ({ name: 'plan.pdf', data: big })));
   assert.match(r.error, /3 Mo/);
 });
@@ -212,4 +247,14 @@ test('validation partagée: téléphone exigé seulement pour un rappel par tél
   assert.ok(validateQuote({ ...LEAD, contactPref: 'whatsapp' }).phone);
   assert.deepEqual(validateQuote({ ...LEAD, contactPref: 'phone', phone: '0477 12 34 56' }), {});
   assert.ok(validateQuote({ ...LEAD, description: 'trop court' }).description);
+});
+
+test('pièces jointes: faux PDF et faux MP4 refusés, octets réencodés', () => {
+  const b64 = (s) => Buffer.from(s, 'latin1').toString('base64');
+  assert.ok(checkAttachments([{ name: 'a.pdf', data: b64('%PDF-<html><script>x</script></html>') }]).error);
+  assert.ok(checkAttachments([{ name: 'a.mp4', data: b64('AAAAftyp<html><script>x</script></html>') }]).error);
+  const mp4 = Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from('ftypisom'), Buffer.alloc(40)]);
+  assert.equal(checkAttachments([{ name: 'v.mp4', data: mp4.toString('base64') }]).files[0].filename, 'v.mp4');
+  const ok = checkAttachments([{ name: 'p.pdf', data: b64('%PDF-1.4\n1 0 obj\n%%EOF\n') }]);
+  assert.equal(ok.files[0].content, b64('%PDF-1.4\n1 0 obj\n%%EOF\n'));
 });

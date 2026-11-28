@@ -12,7 +12,7 @@
  */
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const root = resolve('dist');
 const port = Number(process.env.PORT || 4174);
@@ -36,6 +36,7 @@ const TYPES = {
 if (process.env.MOCK_EMAIL === '1') {
   process.env.RESEND_API_KEY ||= 're_local_mock';
   process.env.LEAD_FROM_EMAIL ||= 'site@chaudrelrenovation.be';
+  process.env.LEAD_TO_EMAIL ||= 'devis@chaudrelrenovation.be';
   process.env.OTP_SECRET ||= 'local-recette-secret-0123456789abcdef';
   const log = resolve(process.env.MAIL_LOG || '.local/mails.json');
   mkdirSync(resolve(log, '..'), { recursive: true });
@@ -73,7 +74,7 @@ function adapt(res) {
 
 function file(path) {
   const p = normalize(join(root, path));
-  if (!p.startsWith(root)) return null;
+  if (p !== root && !p.startsWith(root + sep)) return null;
   for (const c of [p, join(p, 'index.html'), `${p}.html`]) if (existsSync(c) && statSync(c).isFile()) return c;
   return null;
 }
@@ -93,11 +94,17 @@ createServer(async (req, res) => {
     req.body = raw;
     return api(req, adapt(res));
   }
-  const f = file(decodeURIComponent(url.pathname));
+  let path;
+  try {
+    path = decodeURIComponent(url.pathname);
+  } catch {
+    path = '/__invalide__';
+  }
+  const f = file(path);
   if (f) {
     res.writeHead(200, { 'Content-Type': TYPES[extname(f)] || 'application/octet-stream' });
     return res.end(readFileSync(f));
   }
   res.writeHead(404, { 'Content-Type': TYPES['.html'] });
   res.end(readFileSync(join(root, '404.html')));
-}).listen(port, () => console.log(`[serve-local] http://localhost:${port}${process.env.MOCK_EMAIL === '1' ? ' (e-mails simulés)' : ''}`));
+}).listen(port, '127.0.0.1', () => console.log(`[serve-local] http://localhost:${port}${process.env.MOCK_EMAIL === '1' ? ' (e-mails simulés)' : ''}`));

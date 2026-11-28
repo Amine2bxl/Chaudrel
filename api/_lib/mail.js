@@ -4,26 +4,23 @@
  * Variables d'environnement Vercel :
  *   RESEND_API_KEY   clé API Resend
  *   LEAD_FROM_EMAIL  expéditeur vérifié chez Resend (ex. site@chaudrelrenovation.be)
- *   LEAD_TO_EMAIL    destinataire(s) des demandes, séparés par des virgules
+ *   LEAD_TO_EMAIL    destinataire(s) des demandes, séparés par des virgules (obligatoire)
  *   LEAD_BCC_EMAIL   copie cachée facultative
- *   OTP_SECRET       clé de signature des codes (32 octets aléatoires ou plus)
+ *   OTP_SECRET       clé de signature des codes (32 caractères aléatoires ou plus)
  */
-
-/**
- * ⚠️ PROVISOIRE : destinataire des demandes tant que LEAD_TO_EMAIL n'est pas
- * défini dans Vercel (adresse de test fournie dans le brief). Jamais affichée
- * sur le site. À remplacer par la boîte officielle de Chaudrel en définissant
- * LEAD_TO_EMAIL ; ce repli peut alors être supprimé.
- */
-export const PROVISIONAL_LEAD_TO = 'amineazouzi2009@gmail.com';
 
 export function mailConfig(env = process.env) {
-  const ready = Boolean(env.RESEND_API_KEY && env.LEAD_FROM_EMAIL && env.OTP_SECRET && env.OTP_SECRET.length >= 16);
+  // Le destinataire n'a pas de valeur par défaut : le dépôt est public, aucune
+  // adresse personnelle n'y figure. L'adresse provisoire du brief se met dans
+  // LEAD_TO_EMAIL (Vercel), et se remplace là par la boîte officielle.
+  const ready = Boolean(
+    env.RESEND_API_KEY && env.LEAD_FROM_EMAIL && env.LEAD_TO_EMAIL && env.OTP_SECRET && env.OTP_SECRET.length >= 32
+  );
   return {
     ready,
     apiKey: env.RESEND_API_KEY,
     from: env.LEAD_FROM_EMAIL,
-    to: env.LEAD_TO_EMAIL || PROVISIONAL_LEAD_TO,
+    to: env.LEAD_TO_EMAIL,
     bcc: env.LEAD_BCC_EMAIL || '',
     secret: env.OTP_SECRET,
   };

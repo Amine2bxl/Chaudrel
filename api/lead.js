@@ -13,12 +13,23 @@
  * le formulaire propose téléphone, WhatsApp et e-mail : aucune demande n'est
  * perdue en silence. Aucune donnée personnelle n'est écrite dans les journaux.
  */
-import { EMAIL_RE, checkAttachments, clean, clientIp, limited, readBody, unseal } from './_lib/security.js';
+import {
+  EMAIL_RE,
+  checkAttachments,
+  clean,
+  clientIp,
+  fromOwnForm,
+  limited,
+  mailboxKey,
+  readBody,
+  unseal,
+} from './_lib/security.js';
 import { UNCONFIGURED, mailConfig, sendEmail } from './_lib/mail.js';
 import { CONTACT_PREFS, LIMITS, validateQuote } from '../src/data/quote.js';
 import { BRAND } from '../src/data/site.js';
 
 const TEN_MIN = 10 * 60 * 1000;
+const HOUR = 60 * 60 * 1000;
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -26,6 +37,7 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Méthode non autorisée.' });
   }
+  if (!fromOwnForm(req)) return res.status(403).json({ error: 'Requête refusée.' });
   if (limited(`lead-ip:${clientIp(req)}`, 5, TEN_MIN)) {
     return res.status(429).json({ code: 'too_many', error: 'Trop de demandes envoyées. Réessayez dans quelques minutes.' });
   }
@@ -63,8 +75,13 @@ export default async function handler(req, res) {
   }
 
   const proof = unseal(cfg.secret, body.proof);
-  if (!proof || proof.v !== 'email' || proof.e !== lead.email || Date.now() > proof.x) {
+  if (!proof || proof.t !== 'proof' || proof.v !== 'email' || proof.e !== lead.email || Date.now() > proof.x) {
     return res.status(401).json({ code: 'unverified', error: 'Votre adresse e-mail doit être vérifiée à nouveau avant l’envoi.' });
+  }
+
+  // Une adresse vérifiée n'ouvre pas un envoi illimité vers la boîte de Chaudrel.
+  if (limited(`lead-to:${mailboxKey(lead.email)}`, 2, HOUR)) {
+    return res.status(429).json({ code: 'too_many', error: 'Votre demande a déjà été envoyée. Pour la compléter, appelez-nous ou écrivez-nous.' });
   }
 
   const att = checkAttachments(body.files);

@@ -35,7 +35,7 @@ Toute donnée modifiable vit dans `src/data/*`. Les informations en attente sont
 | « Entreprise familiale », responsables présents sur les chantiers | affiché (accueil, à propos) | site historique de Chaudrel (« société familiale », « notre patron est présent sur le chantier ») | oui | confirmer la formulation |
 | « Le devis distingue fourniture et pose » | FAQ, page Finitions | pratique décrite dans la V2, origine non tracée | oui | confirmer |
 | Partie technique d'une piscine (filtration) | « se précise à la visite » | aucune | neutre | dire si Chaudrel la réalise ou passe par un partenaire |
-| Adresse de notification des devis | provisoire : adresse de test d'Amine (`LEAD_TO_EMAIL` absent) | brief | jamais affichée | variable Vercel `LEAD_TO_EMAIL` |
+| Adresse de notification des devis | provisoire : adresse de test du brief, à saisir dans `LEAD_TO_EMAIL` (aucune valeur dans le code) | brief | jamais affichée | variable Vercel `LEAD_TO_EMAIL` (obligatoire) |
 
 ## 2. Contenus du site
 

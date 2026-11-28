@@ -196,7 +196,8 @@ export default function Quote() {
   const fail = (r, phase) => {
     const unavailable = r.body?.code === 'email_unconfigured' || r.body?.code === 'unreachable';
     setNotice({
-      fallback: unavailable || phase === 'submit',
+      // Code refusé par la limite ou envoi en échec : la demande ne doit pas se perdre.
+      fallback: unavailable || phase === 'submit' || r.status === 429 || r.status >= 500,
       text: unavailable
         ? 'L’envoi en ligne n’est pas disponible pour le moment. Votre demande est prête : envoyez-la par e-mail, sur WhatsApp, ou appelez-nous.'
         : r.body?.error || 'Une erreur est survenue. Réessayez dans un instant.',

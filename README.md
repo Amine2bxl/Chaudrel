@@ -122,8 +122,9 @@ Variables d'environnement Vercel à configurer :
 | Variable | Rôle |
 |---|---|
 | `RESEND_API_KEY` | clé API Resend |
-| `LEAD_TO_EMAIL` | adresse qui reçoit les demandes |
+| `LEAD_TO_EMAIL` | adresse qui reçoit les demandes (obligatoire, aucune valeur par défaut) |
 | `LEAD_FROM_EMAIL` | expéditeur vérifié chez Resend |
+| `OTP_SECRET` | clé de signature des codes, 32 caractères aléatoires ou plus (`openssl rand -base64 32`) |
 
 Sans ces variables, l'endpoint répond 503 et le formulaire affiche le téléphone et
 WhatsApp en repli — aucun lead n'est perdu silencieusement.

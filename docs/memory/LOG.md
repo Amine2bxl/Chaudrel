@@ -80,3 +80,8 @@
 - Piège : la barre `SiblingBar` paraît recouvrir le contenu sur une capture pleine page ; c'est un artefact (position collante), vérifié en viewport réel.
 - `fr-typo` et Prettier se contredisent sur les lignes longues (espaces insécables) : `fr-typo --check` fait foi (`npm test`), Prettier n'est pas dans la CI.
 - Contenus : « réception » → « livraison », « Souvent » → « Cela dépend », « installée depuis » → « fondée en … siège à », zone « Bruxelles et les dix provinces », `employee` retiré du JSON-LD (rôles non confirmés), « dix minutes » partout.
+
+## 2026-11-28 — Revue de sécurité de l'API du devis
+- Aucune faille critique. Corrigé : origine (`fromOwnForm`), clé de boîte (`mailboxKey`), plafonds journaliers, preuve 20 min, 2 demandes / h / adresse, compteur borné, jetons typés (`t`), PDF / MP4 contrôlés et réencodés, CSP + HSTS, serveur local sur 127.0.0.1.
+- Le dépôt est **public** : plus aucune adresse personnelle dans le code ni les docs ; `LEAD_TO_EMAIL` obligatoire. L'ancienne adresse reste dans l'historique git (réécriture non faite : destructive).
+- Leçon : un `fetch` en `no-cors` avec corps `text/plain` passe sans contrôle préalable ; exiger `application/json` suffit à imposer CORS.
