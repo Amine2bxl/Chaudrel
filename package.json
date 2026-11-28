@@ -23,6 +23,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "axe-core": "^4.10.2",
     "esbuild": "^0.28.1",
     "postcss": "^8.5.3",
     "qrcode": "^1.5.4",

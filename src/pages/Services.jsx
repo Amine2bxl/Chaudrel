@@ -22,8 +22,13 @@ export default function Services() {
   const [selected, setSelected] = useState(null);
 
   useEffect(() => {
-    const slug = window.location.hash.slice(1);
-    if (getService(slug)) setSelected(slug);
+    const fromHash = () => {
+      const slug = window.location.hash.slice(1);
+      if (getService(slug)) setSelected(slug);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
   }, []);
 
   const select = (slug, via) => {

@@ -618,7 +618,7 @@ function Stepper({ step, reached, onGo }) {
               <span
                 className={cn(
                   't-caption mt-2.5 hidden sm:block',
-                  on ? 'text-ink' : can ? 'text-ink/70 group-hover:text-ink' : 'text-ink/45'
+                  on ? 'text-ink' : can ? 'text-ink/70 group-hover:text-ink' : 'text-ink/60'
                 )}
               >
                 {name}
@@ -711,7 +711,7 @@ function ResendRow({ sentAt, busy, onResend, onChangeEmail }) {
         type="button"
         onClick={onResend}
         disabled={wait > 0 || busy}
-        className="link-under text-ink disabled:cursor-not-allowed disabled:text-ink/45 disabled:no-underline"
+        className="link-under text-ink disabled:cursor-not-allowed disabled:text-ink/60 disabled:no-underline"
       >
         {wait > 0 ? `Renvoyer le code (dans ${wait} s)` : 'Renvoyer le code'}
       </button>
@@ -794,7 +794,7 @@ function Aside({ data, files, verified }) {
           {rows.map(([k, v]) => (
             <div key={k} className="flex items-baseline justify-between gap-4 py-3">
               <dt className="t-small text-ink/55">{k}</dt>
-              <dd className={cn('t-small text-right', v ? 'text-ink' : 'text-ink/30')}>{v || '-'}</dd>
+              <dd className={cn('t-small text-right', v ? 'text-ink' : 'text-ink/55')}>{v || '-'}</dd>
             </div>
           ))}
         </dl>
@@ -890,7 +890,7 @@ function Field({ id, label, hint, error, optional, children }) {
     <div>
       <label htmlFor={`f-${id}`} className="t-small block font-medium text-ink">
         {label}
-        {optional && <span className="ml-2 font-normal text-ink/50">facultatif</span>}
+        {optional && <span className="ml-2 font-normal text-ink/60">facultatif</span>}
       </label>
       {hint && (
         <p id={`f-${id}-hint`} className="t-caption mt-1 text-ink/60">
@@ -953,7 +953,7 @@ function Pills({ id, legend, options, value, onChange, error, hint, optional }) 
     <fieldset aria-describedby={[hint && `f-${id}-hint`, error && `f-${id}-error`].filter(Boolean).join(' ') || undefined}>
       <legend className="t-small font-medium text-ink">
         {legend}
-        {optional && <span className="ml-2 font-normal text-ink/50">facultatif</span>}
+        {optional && <span className="ml-2 font-normal text-ink/60">facultatif</span>}
       </legend>
       {hint && (
         <p id={`f-${id}-hint`} className="t-caption mt-1 text-ink/60">
@@ -1079,7 +1079,7 @@ function FileUpload({ files, onChange }) {
   return (
     <div>
       <p className="t-small font-medium text-ink">
-        Photos, plans ou vidéo <span className="ml-2 font-normal text-ink/50">facultatif</span>
+        Photos, plans ou vidéo <span className="ml-2 font-normal text-ink/60">facultatif</span>
       </p>
       <p id="f-files-hint" className="t-caption mt-1 text-ink/60">
         Jusqu’à {LIMIT.files} photos ou PDF et une courte vidéo, {fmt(LIMIT.total)} au total. Les photos sont allégées
