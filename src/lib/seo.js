@@ -317,3 +317,48 @@ export function allRoutes() {
     ...ARTICLES.map((a) => `/conseils/${a.slug}`),
   ];
 }
+
+/**
+ * llms.txt : résumé lisible par les assistants de recherche, généré au build
+ * depuis les mêmes données que le site (aucune dérive possible).
+ */
+export function llmsTxt() {
+  const u = (p) => `${SITE_URL}${p}`;
+  const team = BRAND.team.map((m) => m.name).join(', ');
+  return [
+    `# ${BRAND.legalName}`,
+    '',
+    `> Entreprise de rénovation installée à Schaerbeek (Bruxelles) depuis ${BRAND.founded}, active dans toute la Belgique.`,
+    '> Rénovation complète de maisons et d’appartements, et six métiers : rénovation complète, finitions intérieures, aménagement extérieur, toiture, façade, piscine.',
+    `> ${BRAND.promises.quote}.`,
+    '',
+    '## Métiers',
+    ...SERVICES.map((s) => `- [${s.title}](${u(`/services/${s.slug}`)}) : ${s.excerpt} Prestations : ${s.groups.flatMap((g) => g.items).join(', ')}.`),
+    '',
+    '## Méthode',
+    '1. Contact et visite',
+    '2. Devis détaillé, poste par poste',
+    '3. Organisation et réalisation',
+    '4. Livraison, visite de fin de chantier ensemble',
+    '',
+    '## Réalisations',
+    ...PROJECTS.map((p) => `- [${p.title}](${u(`/realisations/${p.slug}`)}) : ${p.summary}`),
+    '',
+    '## Conseils',
+    ...ARTICLES.map((a) => `- [${a.title}](${u(`/conseils/${a.slug}`)}) : ${a.excerpt}`),
+    '',
+    '## Contact',
+    `- Demande de devis en ligne : ${u('/devis')}`,
+    ...BRAND.phones.map((p) => `- Téléphone (${p.name}) : ${p.number}`),
+    `- E-mail : ${BRAND.email.toLowerCase()}`,
+    `- Adresse : ${BRAND.address.street}, ${BRAND.address.postalCode} ${BRAND.address.city}, Belgique`,
+    `- Page contact : ${u('/contact')}`,
+    '',
+    '## Entreprise',
+    `- ${BRAND.legalName} ${BRAND.legalForm}, numéro d’entreprise ${BRAND.vatDisplay}`,
+    `- Responsables : ${team}`,
+    `- Zone d’intervention : ${BRAND.zone}`,
+    `- À propos : ${u('/a-propos')} · Questions fréquentes : ${u('/faq')}`,
+    '',
+  ].join('\n');
+}

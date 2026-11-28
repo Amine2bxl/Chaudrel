@@ -34,14 +34,14 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import App from ${JSON.stringify(resolve(root, 'src/App.jsx'))};
-import { allRoutes, metaFor } from ${JSON.stringify(resolve(root, 'src/lib/seo.js'))};
+import { allRoutes, llmsTxt, metaFor } from ${JSON.stringify(resolve(root, 'src/lib/seo.js'))};
 
 const out = [...allRoutes(), '/__404'].map((path) => ({
   path,
   meta: metaFor(path),
   html: renderToString(React.createElement(StaticRouter, { location: path }, React.createElement(App))),
 }));
-process.stdout.write('___SSR_OUT_START___' + JSON.stringify(out) + '___SSR_OUT_END___');
+process.stdout.write('___SSR_OUT_START___' + JSON.stringify({ pages: out, llms: llmsTxt() }) + '___SSR_OUT_END___');
 `;
 
   const result = esbuild.buildSync({
@@ -151,7 +151,9 @@ function main() {
   if (!existsSync(indexPath)) fail('dist/index.html introuvable. Lance `vite build` avant.');
 
   const template = readFileSync(indexPath, 'utf8');
-  const pages = renderAll();
+  const { pages, llms } = renderAll();
+  writeFileSync(resolve(distDir, 'llms.txt'), llms);
+  writeFileSync(resolve(root, 'public/llms.txt'), llms);
 
   for (const page of pages) {
     const html = applyMeta(template, page.meta, page.html);

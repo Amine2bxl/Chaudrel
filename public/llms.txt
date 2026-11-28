@@ -1,49 +1,48 @@
 # Chaudrel Rénovation
 
-> Entreprise de rénovation à Bruxelles et en périphérie, fondée en 2009.
-> Rénovation complète, cuisine, salle de bain, aménagement intérieur.
+> Entreprise de rénovation installée à Schaerbeek (Bruxelles) depuis 2009, active dans toute la Belgique.
+> Rénovation complète de maisons et d’appartements, et six métiers : rénovation complète, finitions intérieures, aménagement extérieur, toiture, façade, piscine.
 > Devis gratuit et sans engagement.
 
-## Services
-- Rénovation complète (clé en main, coordination de tous les corps de métier)
-- Cuisine (conception, plan de travail, rangements sur mesure, travaux techniques)
-- Salle de bain (étanchéité, carrelage, douche à l'italienne, sanitaires)
-- Peinture intérieure
-- Électricité
-- Plomberie
-- Sols & revêtements (carrelage, pierre naturelle, parquet)
-- Menuiserie sur mesure
-- Aménagement intérieur (cloisons, ouvertures, éclairage)
-
-## Zone d'intervention
-Bruxelles et périphérie : Schaerbeek, Uccle, Ixelles, Woluwe-Saint-Pierre,
-Woluwe-Saint-Lambert, Etterbeek, Waterloo, Tervuren, La Hulpe, Rixensart.
+## Métiers
+- [Rénovation complète](https://chaudrelrenovation.be/services/renovation-complete) : Toute la maison, de la toiture aux finitions, menée comme un seul chantier. Prestations : Démolition et préparation, Maçonnerie et gros œuvre, Extensions et volumes, Toiture et isolation, Façade et parements, Étanchéité, Cloisons et plafonnage, Sols et revêtements, Peinture et finitions, Allées et terrasses, Entrées de garage.
+- [Finitions intérieures](https://chaudrelrenovation.be/services/finitions-interieures) : Sols, cloisons, plafonds et peinture : ce que l’on voit et touche chaque jour. Prestations : Pose de chape, Carrelage, Parquet, Joints, Plinthes et finitions, Ossature bois ou Metal Stud®, Isolation, Pose de cloisons, Pose de Gyproc®, Plafonnage, Enduisage, Préparation des surfaces, Mise en peinture.
+- [Aménagement extérieur](https://chaudrelrenovation.be/services/amenagement-exterieur) : Du terrassement à la terrasse finie, allées et annexes comprises. Prestations : Terrassement, Nivellement, Préparation de terrain, Pavage, Dallage, Pose de bordures, Céramiques extérieures, Allées et entrées de garage, Terrasses en béton ou en bois, Annexes, Vérandas, Pergolas, Carports, Abris de jardin.
+- [Toiture](https://chaudrelrenovation.be/services/toiture) : Charpente, couverture, étanchéité et zinguerie, en rénovation comme en neuf. Prestations : Charpente traditionnelle, Charpente préfabriquée, Cheminée, Toiture inclinée en tuiles ou ardoises, Toiture plate en EPDM® ou Derbigum®, Velux® et fenêtres de toit, Étanchéité, Isolation, Gouttières, Corniches, Chéneaux, Descentes d’eau de pluie.
+- [Façade](https://chaudrelrenovation.be/services/facade) : Création, ravalement, isolation, crépi et rejointoiement. Prestations : Création de façade, Ravalement, Isolation de façade, Briques de parement, Crépi, Cimentage, Étanchéité, Joints et rejointoiement.
+- [Piscine](https://chaudrelrenovation.be/services/piscine) : Le gros œuvre d’une piscine, du terrassement aux contours finis. Prestations : Terrassement, Maçonnerie, Pose ou construction du bassin, Étanchéité, Contours, Raccords et finitions.
 
 ## Méthode
-1. Votre projet — premier contact
-2. Visite sur place
-3. Devis détaillé
-4. Réalisation des travaux
-5. Livraison
+1. Contact et visite
+2. Devis détaillé, poste par poste
+3. Organisation et réalisation
+4. Livraison, visite de fin de chantier ensemble
+
+## Réalisations
+- [Abords et garages](https://chaudrelrenovation.be/realisations/abords-et-garages) : Allée asphaltée devant une grande maison en brique, et une rangée de garages à portes sectionnelles.
+- [Châssis et volets](https://chaudrelrenovation.be/realisations/chassis-et-volets) : Menuiseries anthracite et brunes posées dans des façades existantes, en brique comme en pierre, volets roulants compris.
+- [Portes d'entrée](https://chaudrelrenovation.be/realisations/portes-d-entree) : Portes d'entrée posées dans la maçonnerie existante : vitrages, impostes et poignées droites.
+- [Façades enduites](https://chaudrelrenovation.be/realisations/facades-enduites) : Volumes enduits gris clair contre la brique, menuiseries anthracite et portes de garage sectionnelles.
+- [Toitures et volumes](https://chaudrelrenovation.be/realisations/toitures-et-volumes) : Couvertures sombres neuves, sur une maison de brique et sur un volume construit de neuf.
+- [Extensions et baies vitrées](https://chaudrelrenovation.be/realisations/extensions-baies-vitrees) : Nouveaux volumes ouverts par de grandes baies en aluminium, photographiés en cours de chantier.
+
+## Conseils
+- [Préparer sa demande de devis de rénovation](https://chaudrelrenovation.be/conseils/preparer-sa-demande-de-devis) : Photos, mesures, priorités, contraintes : ce qu’il faut rassembler pour obtenir une réponse précise dès le premier échange.
+- [Comment lire un devis de rénovation](https://chaudrelrenovation.be/conseils/lire-un-devis-de-renovation) : Postes, quantités, fourniture et pose, options, exclusions : les points à vérifier avant de signer, et les questions à poser.
+- [Rénovation complète : dans quel ordre se font les travaux ?](https://chaudrelrenovation.be/conseils/ordre-des-travaux-renovation-complete) : De la structure à la peinture, la logique d’un chantier de rénovation et pourquoi chaque étape protège la suivante.
+- [Rénover sa toiture : inclinée ou plate, ce qui change](https://chaudrelrenovation.be/conseils/renover-sa-toiture) : Les signes qui doivent alerter, les matériaux courants des toitures inclinées et plates, et pourquoi isoler au moment de la réfection.
+- [Façade : nettoyer, rejointoyer, enduire ou isoler ?](https://chaudrelrenovation.be/conseils/facade-nettoyer-rejointoyer-isoler) : Quatre interventions, quatre situations : comment savoir ce dont votre façade a besoin, et ce qu’il faut vérifier avant de modifier son aspect.
 
 ## Contact
-- Téléphone : +32 477 27 31 18 (Alberto), +32 493 97 25 17 (Matteo)
-- E-mail : Info@chaudrelrenovation.be
-- Adresse : Rue Henri Stacquet 49-51, 1030 Schaerbeek, Belgique
-- Demande de devis : https://chaudrelrenovation.be/devis
-- WhatsApp : https://wa.me/32477273118
+- Demande de devis en ligne : https://chaudrelrenovation.be/devis
+- Téléphone (Matteo) : +32 493 97 25 17
+- Téléphone (Alberto) : +32 477 27 31 18
+- E-mail : info@chaudrelrenovation.be
+- Adresse : Rue Henri Stacquet 49‑51, 1030 Schaerbeek, Belgique
+- Page contact : https://chaudrelrenovation.be/contact
 
 ## Entreprise
-- Chaudrel Rénovation SRL
-- TVA : BE 0812.283.245
-- Fondée en 2009 par Alberto (maître d'œuvre) et Matteo (design & relation client)
-
-## Pages
-- Accueil : https://chaudrelrenovation.be/
-- Réalisations : https://chaudrelrenovation.be/realisations
-- Services : https://chaudrelrenovation.be/services
-- Notre méthode : https://chaudrelrenovation.be/methode
-- À propos : https://chaudrelrenovation.be/a-propos
-- FAQ : https://chaudrelrenovation.be/faq
-- Demander un devis : https://chaudrelrenovation.be/devis
-- Mentions légales : https://chaudrelrenovation.be/legal/politique-mentions
+- Chaudrel Rénovation SRL, numéro d’entreprise BE 0812.283.245
+- Responsables : Matteo, Lorenzo, Alberto
+- Zone d’intervention : Toute la Belgique
+- À propos : https://chaudrelrenovation.be/a-propos · Questions fréquentes : https://chaudrelrenovation.be/faq
