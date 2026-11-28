@@ -22,6 +22,10 @@
  *   images      galerie [{ src, alt, w, h }] - alt factuels, jamais inventés
  *   beforeAfter { before, after } - uniquement pour deux photos prises du même
  *               point de vue (aucune des paires `ba-*` actuelles ne l'est)
+ *   services    métiers concernés (slugs de services.js) : filtre et liens
+ *   propertyType, need, constraints, solutions, stages
+ *               fiche détaillée (brief) : null / [] tant que Chaudrel ne les
+ *               a pas fournis ; rien ne s'affiche à vide
  *
  * ⚠️ Novembre 2026 : les fiches précédentes (« Cuisine Ixelles », « Villa
  *    Tervuren », « Terrasse Woluwe »…) reprenaient des titres de la V1 et leur
@@ -48,9 +52,10 @@ export const CATEGORIES = [
 
 const img = (src, alt, w, h) => ({ src, alt, w, h });
 
-export const PROJECTS = [
+const RAW = [
   {
     slug: 'abords-et-garages',
+    services: ['amenagement-exterieur', 'facade'],
     title: 'Abords et garages',
     type: 'Aménagement extérieur',
     categories: ['exterieur'],
@@ -59,7 +64,7 @@ export const PROJECTS = [
     featured: true,
     summary: 'Allée asphaltée devant une grande maison en brique, et une rangée de garages à portes sectionnelles.',
     description:
-      "Devant une grande maison en brique, une allée neuve en asphalte mène aux garages, bordée de pavés. Ailleurs, une rangée de garages en brique reçoit des portes sectionnelles blanches.",
+      'Devant une grande maison en brique, une allée neuve en asphalte mène aux garages, bordée de pavés. Ailleurs, une rangée de garages en brique reçoit des portes sectionnelles blanches.',
     works: ['Allée et entrée de garage', 'Bordures', 'Portes de garage sectionnelles'],
     materials: [],
     cover: img('/photos/maison-brique.webp', 'Grande maison en brique, allée neuve en asphalte et garages', 1000, 1333),
@@ -70,6 +75,7 @@ export const PROJECTS = [
   },
   {
     slug: 'chassis-et-volets',
+    services: ['facade'],
     title: 'Châssis et volets',
     type: 'Châssis et portes',
     categories: ['menuiseries', 'facade'],
@@ -79,7 +85,7 @@ export const PROJECTS = [
     summary:
       'Menuiseries anthracite et brunes posées dans des façades existantes, en brique comme en pierre, volets roulants compris.',
     description:
-      "Les façades gardent leur parement ; les baies changent. Châssis et portes anthracite dans la brique rouge, menuiseries brunes et caissons de volets sur une brique peinte en blanc, châssis blancs dans une maison en pierre.",
+      'Les façades gardent leur parement ; les baies changent. Châssis et portes anthracite dans la brique rouge, menuiseries brunes et caissons de volets sur une brique peinte en blanc, châssis blancs dans une maison en pierre.',
     works: ['Châssis', 'Portes', 'Volets roulants', 'Raccords de façade'],
     materials: [],
     cover: img('/photos/pf-2.webp', 'Maison en brique rouge, châssis et porte anthracite, volets roulants', 900, 1125),
@@ -99,11 +105,13 @@ export const PROJECTS = [
         800
       ),
       img('/photos/ba-terrasse-avant.webp', 'Maison en pierre, châssis blancs', 1200, 800),
+      img('/photos/svc-nettoyage.webp', 'Maison de pierre et de brique, châssis blancs neufs', 1200, 900),
       img('/photos/ba-allee-avant.webp', 'Volet roulant anthracite, vue rapprochée', 1200, 800),
     ],
   },
   {
     slug: 'portes-d-entree',
+    services: ['facade'],
     title: "Portes d'entrée",
     type: 'Châssis et portes',
     categories: ['menuiseries'],
@@ -112,18 +120,34 @@ export const PROJECTS = [
     featured: true,
     summary: "Portes d'entrée posées dans la maçonnerie existante : vitrages, impostes et poignées droites.",
     description:
-      "Trois portes, trois façades. Une porte bleu nuit à vitrages latéraux sur un seuil en pierre ; une porte taupe à fentes vitrées et poignée droite ; une porte anthracite à quatre jours carrés, posée dans la brique.",
+      'Trois portes, trois façades. Une porte bleu nuit à vitrages latéraux sur un seuil en pierre ; une porte taupe à fentes vitrées et poignée droite ; une porte anthracite à quatre jours carrés, posée dans la brique.',
     works: ["Portes d'entrée", 'Vitrages et impostes', 'Raccords de maçonnerie'],
     materials: [],
-    cover: { ...img('/photos/pf-3.webp', "Porte d'entrée bleu nuit à vitrages, façade de brique et seuil en pierre", 900, 1125), position: '40% 30%' },
+    // Couverture : la porte taupe (cadre net). La porte bleue garde un objet
+    // jaune en bas à droite : en galerie, cadrée sur le haut.
+    cover: img('/photos/svc-cuisine.webp', "Porte d'entrée taupe, fentes vitrées et poignée droite", 1200, 900),
     images: [
-      img('/photos/pf-3.webp', "Porte d'entrée bleu nuit à vitrages, façade de brique et seuil en pierre", 900, 1125),
       img('/photos/svc-cuisine.webp', "Porte d'entrée taupe, fentes vitrées et poignée droite", 1200, 900),
-      img('/photos/ba-cuisine-apres.webp', "Porte d'entrée anthracite à quatre jours carrés, dans la brique", 1200, 800),
+      {
+        ...img(
+          '/photos/pf-3.webp',
+          "Porte d'entrée bleu nuit à vitrages, façade de brique et seuil en pierre",
+          900,
+          1125
+        ),
+        position: '30% 18%',
+      },
+      img(
+        '/photos/ba-cuisine-apres.webp',
+        "Porte d'entrée anthracite à quatre jours carrés, dans la brique",
+        1200,
+        800
+      ),
     ],
   },
   {
     slug: 'facades-enduites',
+    services: ['facade'],
     title: 'Façades enduites',
     type: 'Façade',
     categories: ['facade', 'exterieur'],
@@ -158,6 +182,7 @@ export const PROJECTS = [
   },
   {
     slug: 'toitures-et-volumes',
+    services: ['toiture', 'renovation-complete'],
     title: 'Toitures et volumes',
     type: 'Toiture',
     categories: ['toiture', 'gros-oeuvre'],
@@ -166,11 +191,16 @@ export const PROJECTS = [
     featured: true,
     summary: 'Couvertures sombres neuves, sur une maison de brique et sur un volume construit de neuf.',
     description:
-      "Sur la première maison, une couverture neuve en tuiles sombres et un volume enduit au rez-de-chaussée. Sur la seconde, un bâtiment en brique grise sous une toiture sombre, photographié à la fin du gros œuvre.",
+      'Sur la première maison, une couverture neuve en tuiles sombres et un volume enduit au rez-de-chaussée. Sur la seconde, un bâtiment en brique grise sous une toiture sombre, photographié à la fin du gros œuvre.',
     works: ['Couverture', 'Rives et zinguerie', 'Volume enduit'],
     materials: [],
     cover: {
-      ...img('/photos/pf-4.webp', 'Maison en brique rouge, toiture neuve en tuiles sombres et volume enduit au rez-de-chaussée', 1400, 933),
+      ...img(
+        '/photos/pf-4.webp',
+        'Maison en brique rouge, toiture neuve en tuiles sombres et volume enduit au rez-de-chaussée',
+        1400,
+        933
+      ),
       position: '50% 68%',
     },
     images: [
@@ -185,6 +215,7 @@ export const PROJECTS = [
   },
   {
     slug: 'extensions-baies-vitrees',
+    services: ['renovation-complete'],
     title: 'Extensions et baies vitrées',
     type: 'Gros œuvre',
     categories: ['gros-oeuvre'],
@@ -214,6 +245,18 @@ export const PROJECTS = [
   },
 ];
 
+/* Champs de la fiche détaillée, vides tant qu'ils ne sont pas confirmés. */
+const DETAIL_DEFAULTS = {
+  propertyType: null,
+  need: null,
+  constraints: null,
+  solutions: null,
+  stages: [],
+  beforeAfter: null,
+};
+
+export const PROJECTS = RAW.map((p) => ({ ...DETAIL_DEFAULTS, ...p }));
+
 /**
  * Anciennes adresses → dossier qui contient leur photo d'origine. Redirigées
  * en 301 par vercel.json et côté client par la page projet.
@@ -231,14 +274,16 @@ export const LEGACY_SLUGS = {
 
 export const getProject = (slug) => PROJECTS.find((p) => p.slug === slug);
 
-export const projectsByCategory = (id) =>
-  id === 'all' ? PROJECTS : PROJECTS.filter((p) => p.categories.includes(id));
+export const projectsByCategory = (id) => (id === 'all' ? PROJECTS : PROJECTS.filter((p) => p.categories.includes(id)));
 
-export const activeCategories = () =>
-  CATEGORIES.filter((c) => PROJECTS.some((p) => p.categories.includes(c.id)));
+export const activeCategories = () => CATEGORIES.filter((c) => PROJECTS.some((p) => p.categories.includes(c.id)));
 
 export const projectsForTags = (tags = [], limit = 3) =>
   PROJECTS.filter((p) => p.categories.some((c) => tags.includes(c))).slice(0, limit);
+
+/** Chantiers où un métier est intervenu. */
+export const projectsForService = (slug, limit = 99) =>
+  PROJECTS.filter((p) => p.services.includes(slug)).slice(0, limit);
 
 /** Nom lisible d'une catégorie. */
 export const categoryLabel = (id) => CATEGORIES.find((c) => c.id === id)?.label ?? id;

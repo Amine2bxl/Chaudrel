@@ -1,138 +1,116 @@
-import { useMemo, useState } from 'react';
-import PageHero from '@/components/sections/PageHero';
-import House3D from '@/components/sections/House3D';
-import { EVENTS, track } from '@/lib/analytics';
-import CTASection from '@/components/sections/CTASection';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Container, Panel, Section, TextLink } from '@/components/ui';
+import PageHeader from '@/components/sections/PageHeader';
+import { Container, Figure, Section } from '@/components/ui';
 import Reveal from '@/lib/reveal';
-import { imageAttrs } from '@/lib/image';
-import { activeCategories, projectsByCategory } from '@/data/projects';
+import { EVENTS, track } from '@/lib/analytics';
+import { PROJECTS } from '@/data/projects';
+import { SERVICES, getService } from '@/data/services';
 import { cn } from '@/lib/utils';
 
+/* Mise en page de la grille : largeurs alternées par rangée (sur 12 colonnes),
+   pour que la galerie se lise comme une planche, pas comme un tableau. */
+const SPANS = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7', 'lg:col-span-6', 'lg:col-span-6'];
+
 /**
- * /realisations - le portfolio, un chantier à la fois, en grand.
- *
- * Le même carrousel que l'accueil, nourri par le filtre : la une est la même
- * expérience immersive, et les filtres recentrent la sélection.
+ * /realisations - la galerie des chantiers, filtrable par métier. Chaque
+ * fiche décrit ce que montrent ses photos. Le filtre se partage par l'URL
+ * (`?metier=toiture`).
  */
 export default function Projects() {
   const [filter, setFilter] = useState('all');
-  const categories = useMemo(() => activeCategories(), []);
-  const items = useMemo(() => projectsByCategory(filter), [filter]);
+  const trades = useMemo(() => SERVICES.filter((s) => PROJECTS.some((p) => p.services.includes(s.slug))), []);
+  const items = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.services.includes(filter));
+
+  useEffect(() => {
+    const m = new URLSearchParams(window.location.search).get('metier');
+    if (m && trades.some((t) => t.slug === m)) setFilter(m);
+  }, [trades]);
+
+  const choose = (slug) => {
+    setFilter(slug);
+    track(EVENTS.PROJECT_FILTER, { service: slug });
+    const url = slug === 'all' ? window.location.pathname : `?metier=${slug}`;
+    window.history.replaceState(window.history.state, '', url);
+  };
 
   return (
     <>
-      <PageHero title="Des chantiers réels, pas des images d’archives." />
+      <PageHeader
+        title="Nos réalisations."
+        intro="Des chantiers menés par Chaudrel : toitures, façades, châssis, abords. Chaque fiche décrit ce que montrent les photos, sans rien y ajouter."
+        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Réalisations' }]}
+      />
 
-      <Section tone="cream" className="pb-0 pt-10 md:pb-0 lg:pb-0 lg:pt-14">
+      <Section className="pt-10">
         <Container>
           <div
-            className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 border-b border-ink/[0.09] pb-6"
             role="group"
-            aria-label="Filtrer les réalisations"
+            aria-label="Filtrer par métier"
+            className="scroll-x -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0"
           >
-            {[{ id: 'all', label: 'Tout' }, ...categories].map((c) => {
-              const on = filter === c.id;
+            {[{ slug: 'all', title: 'Tous les chantiers' }, ...trades].map((t) => {
+              const on = filter === t.slug;
               return (
                 <button
-                  key={c.id}
+                  key={t.slug}
                   type="button"
                   aria-pressed={on}
-                  onClick={() => setFilter(c.id)}
+                  onClick={() => choose(t.slug)}
                   className={cn(
-                    'relative tap t-label pb-1 transition-colors duration-fast',
-                    on ? 'text-ink' : 'text-ink/65 hover:text-ink'
+                    'flex-none whitespace-nowrap rounded-full px-4 py-2.5 text-[14.5px] transition-[background-color,color,box-shadow] duration-200',
+                    on
+                      ? 'bg-[color:var(--c-action)] text-white'
+                      : 'text-ink/80 ring-1 ring-inset ring-ink/15 hover:text-ink hover:ring-ink/35'
                   )}
                 >
-                  {c.label}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      'absolute inset-x-0 -bottom-0.5 mx-auto h-1 w-1 rounded-full bg-gold transition-opacity duration-fast',
-                      on ? 'opacity-100' : 'opacity-0'
-                    )}
-                  />
+                  {t.title}
                 </button>
               );
             })}
           </div>
+          <p aria-live="polite" className="t-caption mt-4 text-ink/55">
+            {items.length} chantier{items.length > 1 ? 's' : ''}
+            {filter !== 'all' && ` · ${getService(filter)?.title}`}
+          </p>
+
+          <ul className="mt-10 grid gap-x-8 gap-y-14 lg:grid-cols-12">
+            {items.map((p, i) => (
+              <Reveal as="li" key={p.slug} delay={(i % 2) * 80} className={SPANS[i % SPANS.length]}>
+                <Link
+                  to={`/realisations/${p.slug}`}
+                  onClick={() => track(EVENTS.PROJECT_VIEW, { project: p.slug, source: 'gallery' })}
+                  className="group block"
+                >
+                  <Figure
+                    src={p.cover.src}
+                    alt={p.cover.alt}
+                    w={p.cover.w}
+                    h={p.cover.h}
+                    position={p.cover.position}
+                    ratio="aspect-[4/3] lg:aspect-auto lg:h-[clamp(20rem,32vw,30rem)]"
+                    sizes="(min-width: 1024px) 56vw, 100vw"
+                    priority={i < 2}
+                    frameClassName="[&>img]:transition-transform [&>img]:duration-700 [&>img]:ease-soft group-hover:[&>img]:scale-[1.03]"
+                  />
+                  <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <h2 className="t-h3 transition-colors group-hover:text-gold-light">{p.title}</h2>
+                    <span className="t-caption text-ink/55">
+                      {p.images.length} photo{p.images.length > 1 ? 's' : ''}
+                      {p.location && ` · ${p.location}`}
+                      {p.year && ` · ${p.year}`}
+                    </span>
+                  </div>
+                  <p className="t-small mt-2 max-w-[60ch] text-ink/70">{p.summary}</p>
+                  <p className="t-caption mt-3 text-gold-light">
+                    {p.services.map((slug) => getService(slug)?.title).join(' · ')}
+                  </p>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
         </Container>
       </Section>
-
-      {items.length > 0 ? (
-        <section className="py-section">
-          <Container className="space-y-8 lg:space-y-12">
-            {items.map((p) => {
-              const to = `/realisations/${p.slug}`;
-              const view = () => track(EVENTS.PROJECT_VIEW, { project: p.slug, source: 'list' });
-              return (
-                <Reveal as="article" key={p.slug}>
-                  <Panel pad="p-3 sm:p-4" className="grid gap-x-4 lg:grid-cols-2">
-                    {/* Deux cases égales : la vraie photo, la maquette qui montre où l'on a travaillé. */}
-                    <Link
-                      to={to}
-                      onClick={view}
-                      tabIndex={-1}
-                      aria-hidden="true"
-                      className="group block aspect-[4/3] overflow-hidden rounded-[20px] bg-sand"
-                    >
-                      <img
-                        {...imageAttrs(p.cover.src, '(min-width: 1024px) 46vw, 100vw')}
-                        alt=""
-                        width={p.cover.w}
-                        height={p.cover.h}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.03]"
-                      />
-                    </Link>
-                    <House3D works={p.works} className="mt-3 sm:mt-4 lg:mt-0" />
-
-                    {/* Sous chaque case, sa légende : le chantier à gauche, les travaux à droite. */}
-                    <div className="px-2 pb-2 pt-7 sm:px-4 sm:pb-4">
-                      <p className="t-label text-gold-light">{[p.type, p.location].filter(Boolean).join(' · ')}</p>
-                      <h2 className="mt-3 font-display text-[1.9rem] leading-tight text-ink sm:text-[2.25rem]">
-                        <Link to={to} onClick={view} className="link-line">
-                          {p.title}
-                        </Link>
-                      </h2>
-                      <p className="t-body measure mt-4 text-ink/75">{p.summary}</p>
-                    </div>
-                    <div className="flex flex-col justify-between gap-7 px-2 pb-3 sm:px-4 sm:pb-5 lg:pt-7">
-                      <ul aria-label="Travaux réalisés" className="flex flex-wrap gap-1.5">
-                        {p.works.map((w) => (
-                          <li key={w} className="t-small rounded-full border border-ink/[0.09] bg-shell px-3 py-1 text-ink/80">
-                            {w}
-                          </li>
-                        ))}
-                      </ul>
-                      <TextLink to={to} onClick={view} className="self-start">
-                        Voir le chantier
-                      </TextLink>
-                    </div>
-                  </Panel>
-                </Reveal>
-              );
-            })}
-          </Container>
-        </section>
-      ) : (
-        <Section tone="cream" className="pt-block">
-          <Container>
-            <p className="t-lead text-ink/70">Aucun chantier publié dans cette catégorie pour le moment.</p>
-            <button
-              type="button"
-              onClick={() => setFilter('all')}
-              className="link-line tap t-label mt-5 inline-flex items-center gap-1.5 pb-1 text-ink"
-            >
-              Voir tous les chantiers
-            </button>
-          </Container>
-        </Section>
-      )}
-
-      <CTASection source="projects" />
     </>
   );
 }

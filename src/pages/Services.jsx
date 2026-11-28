@@ -1,24 +1,13 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import PageHeader from "@/components/sections/PageHeader";
-import HouseExplorer from "@/components/sections/HouseExplorer";
-import House3D, {
-  CAMERAS,
-  SERVICE_CAMERA,
-  SERVICE_PARTS,
-} from "@/components/sections/House3D";
-import {
-  Button,
-  Container,
-  Figure,
-  Section,
-  SectionHead,
-  TextLink,
-} from "@/components/ui";
-import Reveal from "@/lib/reveal";
-import { EVENTS, track } from "@/lib/analytics";
-import { SERVICES, getService } from "@/data/services";
-import { cn } from "@/lib/utils";
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import PageHeader from '@/components/sections/PageHeader';
+import HouseExplorer from '@/components/sections/HouseExplorer';
+import House3D, { CAMERAS, SERVICE_CAMERA, SERVICE_PARTS } from '@/components/sections/House3D';
+import { Button, Container, Figure, Section, SectionHead, TextLink } from '@/components/ui';
+import Reveal from '@/lib/reveal';
+import { EVENTS, track } from '@/lib/analytics';
+import { SERVICES, getService } from '@/data/services';
+import { cn } from '@/lib/utils';
 
 /**
  * /services - la maison comme outil de découverte (DD-05).
@@ -41,7 +30,7 @@ export default function Services() {
     setSelected(slug);
     if (slug) track(EVENTS.SERVICE_HOUSE_SELECT, { service: slug, via });
     const url = slug ? `#${slug}` : window.location.pathname;
-    window.history.replaceState(window.history.state, "", url);
+    window.history.replaceState(window.history.state, '', url);
   };
 
   const s = selected && getService(selected);
@@ -51,25 +40,19 @@ export default function Services() {
       <PageHeader
         title="Six métiers, une seule maison."
         intro="Choisissez une partie de la maison sur la maquette, ou un métier dans la liste : vous voyez ce qu’il couvre et comment nous le menons."
-        crumbs={[{ label: "Accueil", to: "/" }, { label: "Services" }]}
+        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Services' }]}
       />
 
       <Section className="pt-block">
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)]">
-              <HouseExplorer
-                selected={selected}
-                onSelect={select}
-                boxClassName="[--h3-fit:30]"
-              />
+              <HouseExplorer selected={selected} onSelect={select} boxClassName="[--h3-fit:30]" />
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <p className="t-caption text-ink/60">
-                  Cliquez sur la toiture, la façade, le jardin ou un repère.
-                </p>
+                <p className="t-caption text-ink/60">Cliquez sur la toiture, la façade, le jardin ou un repère.</p>
                 <button
                   type="button"
-                  onClick={() => select(null, "reset")}
+                  onClick={() => select(null, 'reset')}
                   disabled={!selected}
                   className="t-small inline-flex items-center gap-2 rounded-full px-4 py-2 text-ink/80 ring-1 ring-inset ring-ink/20 transition-[color,box-shadow,opacity] hover:text-ink hover:ring-ink/45 disabled:opacity-40"
                 >
@@ -82,11 +65,7 @@ export default function Services() {
                     strokeWidth="1.4"
                     aria-hidden="true"
                   >
-                    <path
-                      d="M2 7a5 5 0 1 0 1.5-3.6M2 1.5V4h2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
+                    <path d="M2 7a5 5 0 1 0 1.5-3.6M2 1.5V4h2.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                   Vue d’ensemble
                 </button>
@@ -110,12 +89,12 @@ export default function Services() {
                       type="button"
                       aria-pressed={on}
                       aria-controls="trade-panel"
-                      onClick={() => select(on ? null : t.slug, "list")}
+                      onClick={() => select(on ? null : t.slug, 'list')}
                       className={cn(
-                        "w-full whitespace-nowrap rounded-full px-4 py-2.5 text-left text-[14.5px] transition-[background-color,color,box-shadow] duration-200",
+                        'w-full whitespace-nowrap rounded-full px-4 py-2.5 text-left text-[14.5px] transition-[background-color,color,box-shadow] duration-200',
                         on
-                          ? "bg-[color:var(--c-action)] text-white"
-                          : "text-ink/80 ring-1 ring-inset ring-ink/15 hover:text-ink hover:ring-ink/35",
+                          ? 'bg-[color:var(--c-action)] text-white'
+                          : 'text-ink/80 ring-1 ring-inset ring-ink/15 hover:text-ink hover:ring-ink/35'
                       )}
                     >
                       {t.title}
@@ -125,11 +104,7 @@ export default function Services() {
               })}
             </ul>
 
-            <div
-              id="trade-panel"
-              aria-live="polite"
-              className="mt-8 border-t border-ink/12 pt-8"
-            >
+            <div id="trade-panel" aria-live="polite" className="mt-8 border-t border-ink/12 pt-8">
               {s ? <TradePanel key={s.slug} s={s} /> : <Overview />}
             </div>
           </div>
@@ -150,22 +125,16 @@ export default function Services() {
                   onClick={() =>
                     track(EVENTS.SERVICE_VIEW, {
                       service: t.slug,
-                      source: "services_grid",
+                      source: 'services_grid',
                     })
                   }
                   className="group block"
                 >
                   <TradeVisual t={t} />
-                  <h3 className="t-h3 mt-5 transition-colors group-hover:text-gold-light">
-                    {t.title}
-                  </h3>
-                  <p className="t-small mt-2 max-w-[40ch] text-ink/70">
-                    {t.excerpt}
-                  </p>
+                  <h3 className="t-h3 mt-5 transition-colors group-hover:text-gold-light">{t.title}</h3>
+                  <p className="t-small mt-2 max-w-[40ch] text-ink/70">{t.excerpt}</p>
                   <span className="t-small mt-4 inline-flex items-center gap-2 font-medium text-ink">
-                    <span className="link-line pb-0.5">
-                      Découvrir le métier
-                    </span>
+                    <span className="link-line pb-0.5">Découvrir le métier</span>
                   </span>
                 </Link>
               </Reveal>
@@ -183,14 +152,12 @@ function Overview() {
     <div className="enter-rise">
       <h2 className="t-h3">Toute la maison</h2>
       <p className="t-body mt-4 text-ink/75">
-        De la toiture au jardin, chaque partie de la maison correspond à un
-        métier. Nous pouvons en prendre un seul en charge, ou les coordonner
-        tous dans une rénovation complète.
+        De la toiture au jardin, chaque partie de la maison correspond à un métier. Nous pouvons en prendre un seul en
+        charge, ou les coordonner tous dans une rénovation complète.
       </p>
       <p className="t-body mt-4 text-ink/75">
-        Plusieurs parties de la maison sont concernées ? C’est une rénovation
-        complète : un seul chantier, des métiers qui se suivent dans le bon
-        ordre.
+        Plusieurs parties de la maison sont concernées ? C’est une rénovation complète : un seul chantier, des métiers
+        qui se suivent dans le bon ordre.
       </p>
       <TextLink to="/services/renovation-complete" className="mt-6">
         La rénovation complète
@@ -212,10 +179,7 @@ function TradePanel({ s }) {
             <ul className="mt-2 space-y-1">
               {g.items.map((it) => (
                 <li key={it} className="t-small flex gap-2.5 text-ink/80">
-                  <span
-                    aria-hidden="true"
-                    className="mt-[0.7em] h-px w-2.5 flex-none bg-gold"
-                  />
+                  <span aria-hidden="true" className="mt-[0.7em] h-px w-2.5 flex-none bg-gold" />
                   {it}
                 </li>
               ))}
@@ -242,7 +206,7 @@ function TradePanel({ s }) {
           arrow
           onClick={() =>
             track(EVENTS.QUOTE_CTA, {
-              source: "services_panel",
+              source: 'services_panel',
               service: s.slug,
             })
           }
@@ -260,8 +224,8 @@ function TradePanel({ s }) {
 /** Visuel d'un métier : sa vraie photo, sinon la maquette cadrée sur sa partie. */
 export function TradeVisual({
   t,
-  ratio = "aspect-[4/3]",
-  sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw",
+  ratio = 'aspect-[4/3]',
+  sizes = '(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw',
 }) {
   if (t.image)
     return (
@@ -281,7 +245,7 @@ export function TradeVisual({
       live
       lit={new Set(SERVICE_PARTS[t.slug])}
       camera={CAMERAS[SERVICE_CAMERA[t.slug]]}
-      style={{ "--h3-ratio": ratio === "aspect-[4/3]" ? "4 / 3" : "16 / 9" }}
+      style={{ '--h3-ratio': ratio === 'aspect-[4/3]' ? '4 / 3' : '16 / 9' }}
     />
   );
 }

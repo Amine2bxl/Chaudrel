@@ -1,26 +1,13 @@
-import { Link, Navigate, useParams } from "react-router-dom";
-import PageHeader from "@/components/sections/PageHeader";
-import House3D, {
-  CAMERAS,
-  SERVICE_CAMERA,
-  SERVICE_PARTS,
-} from "@/components/sections/House3D";
-import FaqList from "@/components/sections/FaqList";
-import {
-  ArrowGlyph,
-  Button,
-  Container,
-  Figure,
-  PhotoSlot,
-  Section,
-  SectionHead,
-  TextLink,
-} from "@/components/ui";
-import Reveal from "@/lib/reveal";
-import { EVENTS, track } from "@/lib/analytics";
-import { SERVICES, getService } from "@/data/services";
-import { projectsForTags } from "@/data/projects";
-import { cn } from "@/lib/utils";
+import { Link, Navigate, useParams } from 'react-router-dom';
+import PageHeader from '@/components/sections/PageHeader';
+import House3D, { CAMERAS, SERVICE_CAMERA, SERVICE_PARTS } from '@/components/sections/House3D';
+import FaqList from '@/components/sections/FaqList';
+import { ArrowGlyph, Button, Container, Figure, PhotoSlot, Section, SectionHead, TextLink } from '@/components/ui';
+import Reveal from '@/lib/reveal';
+import { EVENTS, track } from '@/lib/analytics';
+import { SERVICES, getService } from '@/data/services';
+import { projectsForService } from '@/data/projects';
+import { cn } from '@/lib/utils';
 
 /**
  * Anciens métiers de la V1 (découpage par pièce ou par corps de métier) vers
@@ -28,16 +15,16 @@ import { cn } from "@/lib/utils";
  * vercel.json.
  */
 export const LEGACY_SERVICE_SLUGS = {
-  cuisine: "finitions-interieures",
-  "salle-de-bain": "finitions-interieures",
-  peinture: "finitions-interieures",
-  "sols-et-revetements": "finitions-interieures",
-  menuiserie: "finitions-interieures",
-  "amenagement-interieur": "finitions-interieures",
-  electricite: "renovation-complete",
-  plomberie: "renovation-complete",
-  jardin: "amenagement-exterieur",
-  nettoyage: "renovation-complete",
+  cuisine: 'finitions-interieures',
+  'salle-de-bain': 'finitions-interieures',
+  peinture: 'finitions-interieures',
+  'sols-et-revetements': 'finitions-interieures',
+  menuiserie: 'finitions-interieures',
+  'amenagement-interieur': 'finitions-interieures',
+  electricite: 'renovation-complete',
+  plomberie: 'renovation-complete',
+  jardin: 'amenagement-exterieur',
+  nettoyage: 'renovation-complete',
 };
 
 export default function Service() {
@@ -45,9 +32,9 @@ export default function Service() {
   const s = getService(slug);
   if (!s) {
     const to = LEGACY_SERVICE_SLUGS[slug];
-    return <Navigate to={to ? `/services/${to}` : "/services"} replace />;
+    return <Navigate to={to ? `/services/${to}` : '/services'} replace />;
   }
-  const projects = projectsForTags(s.projectTags, 3);
+  const projects = projectsForService(s.slug, 3);
   const others = SERVICES.filter((x) => x.slug !== s.slug);
 
   return (
@@ -55,11 +42,7 @@ export default function Service() {
       <PageHeader
         title={s.title}
         intro={s.intro}
-        crumbs={[
-          { label: "Accueil", to: "/" },
-          { label: "Services", to: "/services" },
-          { label: s.title },
-        ]}
+        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Services', to: '/services' }, { label: s.title }]}
         actions={
           <>
             <Button
@@ -69,20 +52,14 @@ export default function Service() {
               data-page-cta
               onClick={() =>
                 track(EVENTS.QUOTE_CTA, {
-                  source: "service_header",
+                  source: 'service_header',
                   service: s.slug,
                 })
               }
             >
               Demander un devis
             </Button>
-            <Button
-              {...(projects.length
-                ? { href: "#chantiers" }
-                : { to: "/realisations" })}
-              variant="soft"
-              size="lg"
-            >
+            <Button {...(projects.length ? { href: '#chantiers' } : { to: '/realisations' })} variant="soft" size="lg">
               Voir les réalisations
             </Button>
           </>
@@ -120,11 +97,8 @@ export default function Service() {
               <figure>
                 <Model slug={s.slug} />
                 <figcaption className="t-caption mt-3 text-ink/60">
-                  Sur la maquette : la partie de la maison que touche ce métier.{" "}
-                  <Link
-                    to={`/services#${s.slug}`}
-                    className="link-under text-ink/80"
-                  >
+                  Sur la maquette : la partie de la maison que touche ce métier.{' '}
+                  <Link to={`/services#${s.slug}`} className="link-under text-ink/80">
                     Explorer la maison
                   </Link>
                 </figcaption>
@@ -141,24 +115,17 @@ export default function Service() {
           <SectionHead title="Ce que nous prenons en charge." />
           <div
             className={cn(
-              "mt-block grid gap-x-8 gap-y-10 sm:grid-cols-2",
-              s.groups.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
+              'mt-block grid gap-x-8 gap-y-10 sm:grid-cols-2',
+              s.groups.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
             )}
           >
             {s.groups.map((g, i) => (
-              <Reveal
-                key={g.title}
-                delay={i * 70}
-                className="border-t border-ink/25 pt-5"
-              >
+              <Reveal key={g.title} delay={i * 70} className="border-t border-ink/25 pt-5">
                 <h3 className="t-h4">{g.title}</h3>
                 <ul className="mt-4 space-y-2">
                   {g.items.map((it) => (
                     <li key={it} className="t-small flex gap-3 text-ink/80">
-                      <span
-                        aria-hidden="true"
-                        className="mt-[0.75em] h-px w-3 flex-none bg-gold"
-                      />
+                      <span aria-hidden="true" className="mt-[0.75em] h-px w-3 flex-none bg-gold" />
                       {it}
                     </li>
                   ))}
@@ -181,12 +148,7 @@ export default function Service() {
           </div>
           <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:col-span-8">
             {s.approach.map((a, i) => (
-              <Reveal
-                as="li"
-                key={a.title}
-                delay={(i % 2) * 80}
-                className="border-t border-ink/15 pt-6"
-              >
+              <Reveal as="li" key={a.title} delay={(i % 2) * 80} className="border-t border-ink/15 pt-6">
                 <h3 className="t-h4">{a.title}</h3>
                 <p className="t-body mt-3 text-ink/75">{a.text}</p>
               </Reveal>
@@ -202,21 +164,14 @@ export default function Service() {
               <SectionHead
                 title="Sur nos chantiers."
                 intro="Des réalisations où ce métier est intervenu, décrites pour ce que montrent les photos."
-                aside={
-                  <TextLink to="/realisations">
-                    Toutes les réalisations
-                  </TextLink>
-                }
+                aside={<TextLink to="/realisations">Toutes les réalisations</TextLink>}
               />
               <ul className="mt-block grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                 {projects.map((p) => {
                   // Pas deux fois la même photo sur la page : si la couverture
                   // du chantier illustre déjà le métier, on montre une autre vue.
                   const pic =
-                    p.cover.src === s.image?.src
-                      ? (p.images.find((im) => im.src !== s.image.src) ??
-                        p.cover)
-                      : p.cover;
+                    p.cover.src === s.image?.src ? (p.images.find((im) => im.src !== s.image.src) ?? p.cover) : p.cover;
                   return (
                     <li key={p.slug}>
                       <Link
@@ -284,9 +239,7 @@ export default function Service() {
                   }
                   className="group flex items-center justify-between gap-4 py-5"
                 >
-                  <span className="t-h4 transition-colors group-hover:text-gold-light">
-                    {o.title}
-                  </span>
+                  <span className="t-h4 transition-colors group-hover:text-gold-light">{o.title}</span>
                   <ArrowGlyph className="text-ink/40 transition-transform group-hover:translate-x-1 group-hover:text-gold-light" />
                 </Link>
               </li>
@@ -299,11 +252,5 @@ export default function Service() {
 }
 
 function Model({ slug }) {
-  return (
-    <House3D
-      live
-      lit={new Set(SERVICE_PARTS[slug])}
-      camera={CAMERAS[SERVICE_CAMERA[slug]]}
-    />
-  );
+  return <House3D live lit={new Set(SERVICE_PARTS[slug])} camera={CAMERAS[SERVICE_CAMERA[slug]]} />;
 }
