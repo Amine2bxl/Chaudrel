@@ -47,18 +47,38 @@
 
 ## Avancement des lots
 
-| Lot | Sujet | État |
-|---|---|---|
-| 0 | Audit, plan, inventaires | en cours |
-| 1 | Design system, layout, navigation, données | non commencé |
-| 2 | Accueil | non commencé |
-| 3 | /services + maison 3D interactive | non commencé |
-| 4 | Six pages métiers | non commencé |
-| 5 | Réalisations | non commencé |
-| 6 | Pages institutionnelles, conseils | non commencé |
-| 7 | Devis : OTP, récapitulatif, notifications | non commencé |
-| 8 | Copywriting, SEO, redirections | non commencé |
-| 9 | Analytics, QA, revue indépendante | non commencé |
+| Lot | Sujet | État | Commit |
+|---|---|---|---|
+| 0 | Audit, plan, inventaires | terminé | 279db68 |
+| 1 | Design system, layout, navigation, données | terminé | ea0c7ba |
+| 2 | Accueil | terminé | ea0c7ba |
+| 3 | /services + maison 3D interactive | terminé | 1ae56da |
+| 4 | Six pages métiers | terminé | 1ae56da |
+| 5 | Réalisations, fiches, avant/après | terminé (avant/après : structure prête, aucune paire valide) | 5020734 |
+| 6 | Méthode, À propos, Contact, FAQ, Conseils, légal, 404 | terminé | 570b8e5 |
+| 7 | Devis : OTP, récapitulatif, notifications, sécurité | terminé, testé avec Resend simulé | f55dd04 |
+| 8 | SEO, redirections, llms.txt | terminé | 570b8e5, 0b49973 |
+| 9 | QA, analytics, revue indépendante | recette verte ; revues indépendantes en cours | e7ce17e |
+
+PR brouillon : https://github.com/Amine2bxl/Chaudrel/pull/8 (contient la PR #7). Ni fusion ni déploiement.
+
+## Statut par élément
+
+- **Terminé** : toutes les pages du plan, maquette 3D interactive, parcours de devis, SEO, redirections, tests.
+- **Fonctionnel mais non vérifié** : envoi réel des e-mails (Resend non configuré), Safari / Firefox / vrais téléphones, redirections sur Vercel.
+- **En attente d'informations** : voir `docs/CONTENT_INVENTORY.md` §1 (rôles, coordonnées officielles, horaires, délai de réponse, détails des chantiers, avis) et `docs/ASSET_INVENTORY.md` (photos intérieures, piscine, jardin, avant/après, portraits).
+- **Bloqué par une dépendance** : variables Vercel (`RESEND_API_KEY`, `LEAD_FROM_EMAIL`, `LEAD_TO_EMAIL`, `OTP_SECRET`), domaine relié, boîte info@.
+- **Non commencé** : versions néerlandaise et anglaise (architecture prête, DD-12) ; outil d'analytics (événements prêts).
+
+## Commandes
+
+```
+npm install
+npm run build                 # build + pré-rendu + sitemap + llms.txt
+npm test                      # API, données, typographie française
+npm run serve:local           # dist/ + /api avec e-mails simulés (http://localhost:4174)
+npm run e2e                   # parcours de devis + recette complète (Playwright requis)
+```
 
 ## Prochaine action
-Terminer le LOT 0 (docs), commit, puis LOT 1.
+Intégrer les retours des revues indépendantes, puis validation par le client avant toute fusion.
