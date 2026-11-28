@@ -7,6 +7,8 @@ related_targets: ["src/components/layout/Navbar.jsx","src/components/layout/Foot
 
 # Home (/) — surface brief
 
+> Superseded by D-030 (2026-11-28): the visual direction below (monograph, no glass) was rejected by the client. The home page follows DESIGN.md (PR #7 identity: door intro, glass cards). Kept for history.
+
 Scope: home page and the shared chrome (nav, footer closing, contact sheet) every route inherits. Mode: Persuade.
 Audience: homeowners in Belgium planning a whole-home renovation or one trade (roof, facade, finishes, outdoor, pool). Action: request a quote (/devis), call, WhatsApp.
 Proof: real job photos (exteriors only: brick houses, frames, rendered facades, roofs, driveway), company founded 2009 in Schaerbeek, three named team members (roles unconfirmed). Nothing invented; missing photos shown as identified "Photo à venir" drawings.

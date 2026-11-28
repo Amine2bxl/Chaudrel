@@ -3,7 +3,13 @@
 Décisions de design prises pour exécuter le brief de refonte. Les décisions de projet numérotées
 (`D-0xx`) vivent dans `docs/memory/DECISIONS.md` ; celles-ci sont référencées `DD-xx`.
 
-## Direction
+> **D-030 (2026-11-28) : la PR #7 est la référence visuelle, la PR #8 apporte le produit.** La direction
+> ci-dessous (monographie sans verre) a été écartée par le client. Le système en vigueur est celui de
+> `DESIGN.md` (identité PR #7 : nuit chaude, bronze, Prata, verre, intro de la porte). DD-02, DD-03, DD-04,
+> DD-06 et DD-08 sont remplacées par DD-13 à DD-17 ; DD-01, DD-05, DD-07, DD-09, DD-10, DD-12 restent valables,
+> DD-11 est précisée par DD-17.
+
+## Direction (historique, remplacée par D-030)
 
 **Thèse.** Le site se lit comme la monographie d'un bureau qui construit : de vraies photos de chantiers
 posées sur une grille stricte, légendées sobrement, des filets fins comme des traits de plan, et une maquette
@@ -30,3 +36,8 @@ reste, Marcellus pour le mot CHAUDREL.
 | DD-10 | Pas de sur-titre au-dessus des titres ; numéros seulement quand la séquence informe (étapes de la méthode, du devis) | Hiérarchie portée par le titre | — |
 | DD-11 | Fenêtre de contact gardée pour l'accès rapide mobile (deux numéros + WhatsApp), en `<dialog>` natif ; page /contact créée | Le choix entre deux interlocuteurs justifie une feuille ; la page sert le référencement et l'accès direct | — |
 | DD-12 | Architecture prête pour le néerlandais et l'anglais : textes dans `src/data`, `inLanguage` et `hreflang` produits par `src/lib/seo.js` ; futures routes préfixées `/nl/`, `/en/` | Brief : lancement en français, architecture compatible | — |
+| DD-13 | Verre partout comme dans la PR #7 : chaque section = titre Prata seul + carte de verre (`Panel`), rangées `Row` / `Chip` / `GroupLabel` à l'intérieur ; verre flouté seulement au-dessus d'un contenu (navigation, carte du hero, fenêtre de contact) | D-030 : identité PR #7 | DD-02 |
+| DD-14 | Un seul fond de page (nuit chaude), champs profonds pour l'en-tête de page et le pied ; plus d'alternance papier | PR #7 | DD-03 |
+| DD-15 | Hero = intro de la porte du logo (PR #7), photo réelle derrière la porte (`HERO_PHOTO`) | D-030 + brief (pas de stock) | DD-04 |
+| DD-16 | Rayons PR #7 : contrôles en pilule, photos 20–24 px, cartes 28 px, champs 18 px | PR #7 | DD-06 |
+| DD-17 | Mouvement PR #7 : Motion (navigation, menu, fenêtre de contact), porte en WAAPI sur `ViewTimeline`, entrées CSS, `reducedMotion="user"` ; fenêtre de contact = `role="dialog"` Motion (plus `<dialog>`), agrandissement photo reste un `<dialog>` natif | PR #7 | DD-08, DD-11 (forme) |

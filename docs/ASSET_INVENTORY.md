@@ -31,7 +31,7 @@ lieu : aucun avant/après publiable.
 | `ba-cuisine-apres.webp` | 1200×800 | Porte anthracite à quatre jours, dans la brique | Correcte | Fiche « Portes d'entrée » |
 | `ba-terrasse-avant.webp` | 1200×800 | Maison en pierre, châssis blancs | Correcte | Fiche « Châssis et volets » |
 | `ba-terrasse-apres.webp` | 1200×800 | Extension enduite, grandes baies alu, en chantier | Correcte | Fiche « Extensions » |
-| `hero.webp` | 1920×1080 | **Banque d'images** (maison contemporaine au crépuscule) | — | **Retirée du site** (brief : jamais de stock présenté comme chantier) |
+| `hero.webp` | 1920×1080 | **Banque d'images** (maison contemporaine au crépuscule) | — | **Non affichée** : la porte de la PR #7 s'ouvre désormais sur `pf-4` (vrai chantier, 1400 px, un peu molle en plein écran). Fichier gardé pour un retour éventuel (`HERO_PHOTO`, D-030) |
 
 Recadrage : tous les cadres utilisent `object-fit: cover` et un `object-position` par photo (point focal) ; aucune déformation.
 
@@ -56,3 +56,5 @@ Les emplacements manquants s'affichent en dessin d'architecte identifié « Phot
 40 photos (`/media/images/gallery/10/big/25.webp` à `68.webp`, 448 à 1440 px, filigrane en haut à droite à recadrer) :
 châssis, portes, façades, garages, constructions neuves (52, 53, 62, 66, 68). Mêmes sujets que le dépôt ;
 n'apportent ni intérieur, ni piscine, ni jardin.
+
+> Priorité photo (D-030) : une photo de chantier Chaudrel en 1920 px ou plus, paysage, pour l'arrière de la porte du hero.

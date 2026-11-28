@@ -25,7 +25,8 @@ Visitors arrive from Google (local search, Google Business Profile), Instagram/T
 
 ## Brand Commitments
 - The client's logo (CR monogram, bronze door) drives the identity: night, cream paper, bronze; Prata + Albert Sans.
-- Brief of 2026-11-28: premium, architectural, minimal, timeless, human; editorial compositions; no glassmorphism, no omnipresent cards, no stock photos presented as jobs; real 3D house as a discovery tool on /services.
+- Visual reference = PR #7 (D-030, client correction of 2026-11-28): warm night, bronze, Prata + Albert Sans, glass cards and rows, the logo-door intro. The redesign (PR #8) changes structure, content and features, never the look.
+- Brief of 2026-11-28 still applies to content and product: no stock photos presented as jobs; real 3D house as a discovery tool on /services; verified quote flow.
 - Copy may be rewritten freely for impact, but nothing invented (docs/CONTENT_INVENTORY.md).
 
 ## Evidence on Hand

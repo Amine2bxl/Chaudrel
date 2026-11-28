@@ -71,3 +71,12 @@
 - Site historique www.chaudrelrenovation.be toujours en ligne : sitemap = 7 URL `/fr/*` + accueil ; galerie publique de 40 photos (`/media/images/gallery/10/big/25-68.webp`), toutes en extérieur, filigrane en haut à droite.
 - Constats : photos des métiers mal attribuées (svc-piscine = façade, svc-cuisine = porte), `facade-garages.webp` agrandie depuis ~420 px, aucune paire avant/après valide, brouillon du devis avec données perso en localStorage, total des pièces jointes faux (`reduce`).
 - Commande utile : `node <scratchpad>/shoot.cjs <dir> <largeur> <routes…>` (captures pleine page + erreurs console + débordement).
+
+## 2026-11-28 — Correction DA : retour au langage PR #7 (D-030)
+- Restauré depuis aa4f685 : `tokens.css`, `index.css` (moins le bloc maison, gardé dans `styles/house.css`), primitives, Navbar, MobileBar, ContactDialog, Footer, Hero, FactsBand, ProcessStairs, ProjectCarousel, SiblingBar, CTASection, BelgiumCoverage, FaqAccordion, Icons, `usePointerGlow`, `motion.js`. `motion@12.43.0` réinstallé.
+- Toutes les pages recomposées (cartes de verre, rangées, pastilles) ; logique et données PR #8 inchangées.
+- Test e2e site : la fenêtre de contact n'est plus un `<dialog class="sheet">` mais un `[role="dialog"]` Motion ; sélecteur mis à jour.
+- Piège : `Panel` n'est pas `forwardRef` ; un `ref` doit aller sur un enveloppant (`/devis`).
+- Piège : la barre `SiblingBar` paraît recouvrir le contenu sur une capture pleine page ; c'est un artefact (position collante), vérifié en viewport réel.
+- `fr-typo` et Prettier se contredisent sur les lignes longues (espaces insécables) : `fr-typo --check` fait foi (`npm test`), Prettier n'est pas dans la CI.
+- Contenus : « réception » → « livraison », « Souvent » → « Cela dépend », « installée depuis » → « fondée en … siège à », zone « Bruxelles et les dix provinces », `employee` retiré du JSON-LD (rôles non confirmés), « dix minutes » partout.

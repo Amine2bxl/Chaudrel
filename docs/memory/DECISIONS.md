@@ -160,3 +160,11 @@
 - Décision : `/api/otp` envoie un code à 6 chiffres et renvoie un jeton signé HMAC (e-mail + empreinte du code + expiration 10 min) ; la vérification renvoie une preuve signée (1 h) exigée par `/api/lead`. Limites de débit en mémoire par IP et par adresse. Brouillon en `sessionStorage`, sans coordonnées ni fichiers.
 - Alternatives écartées : base Redis/KV (service payant ou compte à créer), lien magique par e-mail (redirection, sort du parcours).
 - Conséquences : `OTP_SECRET` à créer dans Vercel ; tentatives limitées par IP et par instance (best effort), documenté.
+
+## D-030 — PR #7 pour le langage visuel, PR #8 pour le produit (remplace la partie DA de D-026)
+- Date : 2026-11-28 · Statut : acceptée (correction stratégique du client)
+- Contexte : la refonte (D-026) avait remplacé l'identité de la PR #7 par une DA éditoriale sans verre. Le client voulait une refonte structurelle, fonctionnelle et technique, pas un changement d'identité : « La PR #7 constitue notre référence visuelle. »
+- Décision : couche visuelle de la PR #7 restaurée telle quelle (jetons, `index.css`, primitives `Panel` / `Row` / `Chip` / `GroupLabel` / `Button`, navigation en verre, barre mobile, fenêtre de contact Motion, pied de page, intro de la porte du logo, bandeau des faits, escalier, carrousel, carte, accordéon, bandeau de fin). Chaque page de la PR #8 est recomposée avec ces pièces : en-tête profond à porte (`PageHeader`) + fil d'Ariane, cartes de verre, rangées à pastille. Tout l'apport PR #8 est gardé : architecture, routes, contenus, maison 3D (explorateur, caméras, repères), réalisations (filtre, galerie, avant/après), devis vérifié, SEO, redirections, tests. Motion revient (D-005 rétablie pour les menus et la fenêtre de contact).
+- Exception : derrière la porte, une vraie photo Chaudrel (`pf-4`) remplace l'image de banque de la PR #7 (brief : jamais de stock présenté comme chantier). Retour à l'image PR #7 : `HERO_PHOTO` dans `src/components/sections/Hero.jsx`.
+- Alternatives écartées : retour arrière global vers la PR #7 (perdrait le produit PR #8) ; ajouter quelques cartes de verre à la DA PR #8 (refusé explicitement).
+- Conséquences : `DESIGN.md` = système PR #7 + section « Additions from the redesign » ; DD-02, DD-03, DD-04, DD-06, DD-08 remplacées (docs/DESIGN_DECISIONS.md). Toute nouvelle page se construit avec ces pièces.

@@ -66,3 +66,16 @@ réalisations, avant/après, article lu.
 Pour activer : un outil sans cookie (Vercel Web Analytics ou Plausible) évite le consentement ; il suffit de
 charger son script (et d'ajouter son domaine à la CSP de `vercel.json`). GA4 exigerait un bandeau de
 consentement : non recommandé à ce stade.
+
+## Recette après la correction DA (D-030, 2026-11-28)
+
+| Contrôle | Résultat | Méthode |
+|---|---|---|
+| `npm run build` | OK, 30 pages pré-rendues, sitemap 28 URL | terminal |
+| `npm test` | 20 tests OK, typographie française OK | node --test, fr-typo |
+| Parcours de devis (e2e) | 9 étapes OK : présélection, erreurs, photo allégée, code faux / bon, modification depuis le récapitulatif, envoi avec pièce jointe, accusé, brouillon effacé, aucune erreur console | Playwright, e-mails simulés |
+| Recette du site (e2e) | 30 routes × 375 / 768 / 1440 : aucun débordement, aucune erreur console, axe WCAG 2.0/2.1/2.2 AA sans violation, 29 liens internes valides ; maquette, filtre, galerie, fenêtre de contact, menu mobile OK | Playwright + axe-core |
+| Comparaison visuelle PR #7 / résultat | accueil, métier (toiture), réalisations, devis à 1440 : même identité (verre, bronze, Prata, intro de la porte) ; toutes les pages à 1440 et 12 à 390 relues | captures Chromium |
+| Intro de la porte | logo, ouverture, devise, passage vers la photo : OK à 1440 et 390 | captures à 0,4 s / 1,4 s / 4 s |
+
+Non vérifié : Safari, Firefox, vrais téléphones ; envoi réel des e-mails (Resend non configuré) ; rendu sur Vercel.

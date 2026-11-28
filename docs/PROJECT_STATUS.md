@@ -59,6 +59,7 @@
 | 7 | Devis : OTP, récapitulatif, notifications, sécurité | terminé, testé avec Resend simulé | f55dd04 |
 | 8 | SEO, redirections, llms.txt | terminé | 570b8e5, 0b49973 |
 | 9 | QA, analytics, revue indépendante | recette verte ; revues indépendantes en cours | e7ce17e |
+| C | Correction DA (D-030) : identité PR #7 restaurée, pages PR #8 recomposées | terminé, recette verte | voir PR #8 |
 
 PR brouillon : https://github.com/Amine2bxl/Chaudrel/pull/8 (contient la PR #7). Ni fusion ni déploiement.
 
@@ -80,5 +81,12 @@ npm run serve:local           # dist/ + /api avec e-mails simulés (http://local
 npm run e2e                   # parcours de devis + recette complète (Playwright requis)
 ```
 
+## Correction DA (D-030, 2026-11-28)
+- Règle : **PR #7 pour le langage visuel, PR #8 pour le produit.** Référence : `DESIGN.md` (système PR #7 + « Additions from the redesign »).
+- Restauré : jetons, styles, primitives de verre, navigation, barre mobile, fenêtre de contact, pied de page, intro de la porte du logo et hero, faits, escalier, carrousel, carte, accordéon, bandeau de fin.
+- Recomposé dans ce langage : les 16 gabarits de pages (accueil, services, 6 métiers, réalisations, fiche, méthode, à propos, contact, FAQ, conseils, article, légal ×2, liens, 404, devis).
+- Gardé de la PR #8 : routes, contenus, maison 3D interactive, filtre et galerie, devis vérifié par code, SEO, redirections, tests.
+- Écart volontaire : photo réelle derrière la porte au lieu de l'image de banque PR #7 (`HERO_PHOTO`).
+
 ## Prochaine action
-Intégrer les retours des revues indépendantes, puis validation par le client avant toute fusion.
+Validation visuelle par le client (comparaison PR #7 / PR #8), photo de hero en haute définition à fournir, puis revue de sécurité indépendante et accord explicite avant toute fusion.
