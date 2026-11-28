@@ -47,3 +47,6 @@ marque/coffret/chantiers/
 
 # Recette locale (e-mails simulés)
 .local/
+
+# Captures de revue de design (locales)
+.impeccable/review/
