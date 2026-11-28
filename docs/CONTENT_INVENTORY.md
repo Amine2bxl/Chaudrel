@@ -31,22 +31,26 @@ Toute donnée modifiable vit dans `src/data/*`. Les informations en attente sont
 | Prestations détaillées par métier | postes du site historique (`services.js`) | chaudrelrenovation.be | oui | `src/data/services.js` |
 | Détails des chantiers (lieu, année, besoin, contraintes, matériaux) | non renseignés | — | champs masqués si vides | `src/data/projects.js` |
 | Autorisation de publier les photos | non confirmée | — | photos publiées (déjà publiques sur le site historique) | — |
+| Numéro et e-mail du site historique | le site historique affiche **0475 46 17 13** et **info@chaudrel.be**, différents des numéros et de l'e-mail utilisés ici | www.chaudrelrenovation.be (relevé 2026-11-28) | non (ceux de la V2 sont affichés) | confirmer lesquels sont officiels |
+| « Entreprise familiale », responsables présents sur les chantiers | affiché (accueil, à propos) | site historique de Chaudrel (« société familiale », « notre patron est présent sur le chantier ») | oui | confirmer la formulation |
+| « Le devis distingue fourniture et pose » | FAQ, page Finitions | pratique décrite dans la V2, origine non tracée | oui | confirmer |
+| Partie technique d'une piscine (filtration) | « se précise à la visite » | aucune | neutre | dire si Chaudrel la réalise ou passe par un partenaire |
 | Adresse de notification des devis | provisoire : adresse de test d'Amine (`LEAD_TO_EMAIL` absent) | brief | jamais affichée | variable Vercel `LEAD_TO_EMAIL` |
 
 ## 2. Contenus du site
 
 | Page | Rédaction | Faits à confirmer dedans |
 |---|---|---|
-| Accueil | à réécrire (LOT 2) | — |
-| Services + 6 métiers | à réécrire (LOT 3-4) | prestations par métier, partenaire piscine |
-| Réalisations + fiches | descriptions factuelles des photos (existantes), structure enrichie (LOT 5) | lieux, années, besoins, matériaux |
-| Méthode | à réécrire (LOT 6) | aucun délai |
-| À propos | à réécrire (LOT 6) | rôles, portraits, histoire |
-| Contact | à créer (LOT 6) | horaires |
-| FAQ | à réécrire (LOT 6) | — |
-| Conseils | à créer (LOT 6) | contenu général, sans chiffre ni règle locale affirmée |
-| Devis (libellés, aides, erreurs, confirmations, e-mails) | à réécrire (LOT 7) | délai de réponse |
-| Légal | à séparer et mettre à jour (LOT 6) | NACE, assurance |
-| Métadonnées, alt, JSON-LD, llms.txt | à réécrire (LOT 8) | — |
+| Accueil | finalisé | portraits, photos avant/après |
+| Services + 6 métiers | finalisé (intro, prestations, approche, FAQ, SEO par métier) | prestations détaillées, partenaire piscine, photos finitions et piscine |
+| Réalisations + fiches | finalisé : descriptions factuelles des photos ; champs besoin/contraintes/solutions/étapes prêts et masqués | lieux, années, besoins, matériaux, autorisations |
+| Méthode | finalisé, aucun délai | — |
+| À propos | finalisé, sans rôles ni récit inventé | rôles, portraits |
+| Contact | finalisé ; horaires masqués | horaires, coordonnées officielles |
+| FAQ | finalisé (3 thèmes, 12 questions) | fourniture/pose |
+| Conseils | 5 articles finalisés, sans chiffre ni règle locale affirmée (renvois aux sources officielles) | relecture métier par Chaudrel conseillée |
+| Devis (libellés, aides, erreurs, confirmations, e-mails) | finalisé | délai de réponse (non affiché) |
+| Légal | finalisé, séparé en mentions légales et confidentialité | NACE, assurance, date de constitution |
+| Métadonnées, alt, JSON-LD, llms.txt | finalisé ; llms.txt généré au build depuis les données | — |
 
 Ce tableau est complété à chaque lot (colonne « Rédaction » → « finalisé »).

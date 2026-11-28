@@ -36,3 +36,33 @@
 | `OTP_SECRET` | clé de signature des codes de vérification (32 octets aléatoires) | à créer |
 
 Les résultats des lots suivants sont ajoutés ci-dessous.
+
+## Résultats après refonte (2026-11-28, branche claude/clever-shannon-vvwwuo)
+
+| Contrôle | Résultat | Méthode |
+|---|---|---|
+| `npm run build` | OK : 30 pages pré-rendues + 404.html, sitemap 28 URL, llms.txt généré | terminal |
+| `npm test` (API + données + typographie) | 20/20 tests verts, `fr-typo --check` propre | `node --test` |
+| Parcours de devis de bout en bout | OK à 1280 et 390 px : présélection `?metier=`, erreurs, photo allégée, téléphone exigé pour WhatsApp, code envoyé, mauvais code refusé, récapitulatif modifiable, envoi avec pièce jointe, accusé de réception, brouillon effacé | `tests/e2e/quote.e2e.cjs` contre `scripts/serve-local.mjs` (Resend simulé) |
+| Recette des routes | 30 routes × 375 / 768 / 1440 px : statut, H1 unique, title ≤ 70, description, canonical, JSON-LD valide, alt + dimensions des images, aucun débordement horizontal, aucune erreur console ; 29 liens internes vérifiés | `tests/e2e/site.e2e.cjs` |
+| Accessibilité | axe-core WCAG 2.0/2.1/2.2 A-AA à 1440 px sur toutes les routes : 0 violation (état final, animations figées) | axe-core 4.10 |
+| Interactions | maquette 3D (liste, clic sur la piscine, lien `#facade`), filtre des réalisations, galerie (flèche, Échap), fenêtre de contact, menu mobile | `tests/e2e/site.e2e.cjs` |
+| Performance (390 px, CPU ×4, 9 Mb/s, 170 ms) | LCP 0,67 à 1,95 s ; CLS 0,000 partout ; temps bloquant ~90 à 230 ms ; JS 66 ko gzip + React 45 ko gzip | PerformanceObserver dans Chromium |
+
+### Non vérifié
+- Safari, Firefox (pas de view-timeline : la maquette des fiches chantier s'affiche directement dans sa vue finale), vrais téléphones.
+- Envoi réel des e-mails : les variables Resend ne sont pas configurées ; tout le parcours a été testé avec un Resend simulé.
+- Redirections 301 de `vercel.json` : vérifiées par test de cohérence avec le routeur, pas sur un déploiement Vercel.
+- Lecteurs d'écran réels (VoiceOver, NVDA) : seulement la structure (axe, rôles, libellés).
+
+## Analytics
+
+Aucun outil branché : `track()` ne fait rien, aucun cookie, pas de bandeau requis. Événements prêts
+(`src/lib/analytics.js`) : clic devis (avec source), début, étape, abandon, code envoyé, adresse vérifiée,
+échec de vérification, récapitulatif affiché, envoi, succès, erreur, téléphone, WhatsApp, e-mail, ouverture de
+la fenêtre de contact, réseaux sociaux, page métier, choix sur la maquette, consultation et filtre des
+réalisations, avant/après, article lu.
+
+Pour activer : un outil sans cookie (Vercel Web Analytics ou Plausible) évite le consentement ; il suffit de
+charger son script (et d'ajouter son domaine à la CSP de `vercel.json`). GA4 exigerait un bandeau de
+consentement : non recommandé à ce stade.
