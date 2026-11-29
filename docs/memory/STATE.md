@@ -1,9 +1,7 @@
 # STATE
 
 ## Objectif
-**Mission master du 2026-11-29 (6 lots séquentiels, validation à chaque lot)** : LOT 1 (audit) livré dans `docs/AUDIT_V3.md`, en attente de validation. Hero de référence = celui de `main` (piloté par le défilement), plus celui de la PR #7. Matteo seul contact public. Palette minérale, verre stratégique, 3D réaliste guidée au défilement, devis QCM 8 étapes.
-
-Refonte structurelle, fonctionnelle et technique du site Chaudrel (brief du 2026-11-28) **dans l'identité visuelle de la PR #7** (D-030). Kit de marque dans `marque/` (inchangé).
+Perfectionner le site de `main` (référence visuelle, D-032) sans le remplacer : restauration faite (étape 1), puis améliorations ciblées page par page avec captures `main` / après en 1440 et 375. Produit de la branche conservé (devis vérifié, SEO, redirections, sécurité). Matteo seul contact public.
 
 ## État actuel
 - Branche `claude/clever-shannon-vvwwuo`, PR #8 (brouillon, contient la PR #7). PR #5 = ancien site figé.
@@ -21,7 +19,7 @@ Refonte structurelle, fonctionnelle et technique du site Chaudrel (brief du 2026
 - D-030 (exception, remplacée par la mission du 2026-11-29) : le Hero de référence devient celui de `main`, `hero.webp` compris (décision D3 de AUDIT_V3).
 
 ## Prochaines étapes
-0. LOT 2 **refusé** par le client (2026-11-29) : `main` est la référence visuelle (palette, verre, échelle, compositions). Comparatif et plan de correction : `docs/COMPARATIF_MAIN_LOT2.md`, en attente de validation. Rien de généralisé, pas de LOT 3.
+0. Étape 1 faite (2026-11-29) : couche visuelle et pages de `main` restaurées, planche et styles du LOT 2 retirés, recette verte. Suite : améliorations ciblées page par page (Accueil, Services, métiers, Réalisations, chantier, Méthode, À propos, Contact, FAQ, Conseils, Devis, légal). 3D : seulement sur Services, 5 à 6 vues, après validation (aucun achat). Navigation : « Notre méthode » ; FAQ dans le pied de page.
 1. Validation visuelle du client ; photo de chantier 1920 px pour le hero.
 2. Revue de sécurité faite et corrigée (QA_REPORT) ; à revérifier sur un déploiement Vercel configuré.
 3. Chaudrel : informations de `docs/CONTENT_INVENTORY.md` §1 et photos de `docs/ASSET_INVENTORY.md`.

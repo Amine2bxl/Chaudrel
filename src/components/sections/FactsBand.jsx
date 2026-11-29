@@ -32,13 +32,13 @@ export default function FactsBand() {
           <Panel className="flex flex-col items-center gap-8 lg:flex-row lg:gap-10">
             {/* `ink` : à la racine sombre, l'encre est la couleur claire du texte. */}
             <Monogram className="h-12 w-auto flex-none" />
-            {/* Chaque fait mène à la page qui le prouve. Deux colonnes dès le téléphone. */}
-            <ul className="grid w-full grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:gap-x-6">
+            {/* Chaque fait mène à la page qui le détaille. */}
+            <ul className="grid w-full gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
               {facts.map((f) => (
                 <li key={f.title}>
                   <Link
                     to={f.to}
-                    className="group -m-2 flex flex-col items-start gap-2.5 rounded-lg p-2 transition-colors duration-200 hover:bg-ink/[0.04] sm:flex-row sm:gap-3.5"
+                    className="group -m-2 flex items-start gap-3.5 rounded-lg p-2 transition-colors duration-200 hover:bg-ink/[0.04]"
                   >
                     <Chip icon={f.icon} accent />
                     <span className="min-w-0">

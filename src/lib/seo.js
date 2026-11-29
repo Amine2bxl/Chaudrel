@@ -175,12 +175,6 @@ const STATIC = {
     priority: '0.2',
     ld: () => [],
   },
-  '/planche': {
-    title: 'Planche de référence | Chaudrel',
-    description: 'Planche de validation du système visuel (usage interne).',
-    robots: 'noindex, nofollow',
-    ld: () => [],
-  },
   '/liens': {
     title: 'Tous nos liens | Chaudrel Rénovation',
     description: 'Devis gratuit, WhatsApp, téléphone, réalisations et réseaux sociaux de Chaudrel Rénovation.',

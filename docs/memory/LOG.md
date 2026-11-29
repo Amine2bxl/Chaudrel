@@ -97,3 +97,10 @@
 - Piège : `<div className="min-h-screen bg-cream">` dans `App.jsx` et `Section tone="cream"` couvraient la couche de matière fixe (`body::before`) ; les fonds sont désormais transparents.
 - Piège : `scripts/fr-typo.mjs` insère des espaces insécables dans le code (ternaires `a ? b`), sans effet sur l'exécution mais gênant pour les remplacements exacts ; utiliser une recherche tolérante (`scratchpad/rep.py`). À corriger au LOT 6.
 - Mesures : bandeaux 210–252 px (1440×900), 179–326 px (375×812) ; article 354 / 448 px (titre long + chapeau).
+
+## 2026-11-29 — Étape 1 : retour à `main`
+- Repris tels quels de `origin/main` : jetons, Tailwind, `index.css` (+ bloc d'ajouts de la branche en fin), primitives, `ContactList` (Chip/Row), `MobileBar`, `Hero`, `FactsBand`, `PageHero`, `ServicesBoard`, `ProjectCarousel`, `ProcessStairs`, pages Accueil, Services, métier, Réalisations, chantier, Méthode, À propos, FAQ, Liens, 404.
+- Liaisons corrigées : `service.image` est un objet (`.src`), `projectsForService`, `BRAND.team` au lieu de `founders`, `zoneLong` rétabli.
+- Le pied de page ne rajoute plus le bandeau de fin : les pages de `main` le portent elles-mêmes (ajouté à Conseils et article).
+- Hook React : `useState` avant tout retour anticipé (fiche chantier).
+- e2e : tests de l'explorateur 3D retirés (3D en attente du LOT 4).

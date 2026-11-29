@@ -106,7 +106,7 @@ export default function Project() {
                     key={im.src}
                     type="button"
                     onClick={() => setZoom(i)}
-                    aria-label={`Agrandir la photo : ${im.alt}`}
+                    aria-label={`Agrandir la photo : ${im.alt}`}
                     className={cn('block w-full cursor-zoom-in text-left', i === 0 ? 'lg:col-span-12' : 'lg:col-span-6')}
                   >
                     <Media
