@@ -38,7 +38,7 @@ export default function Projects() {
                   onClick={() => setFilter(c.id)}
                   className={cn(
                     'relative tap t-label pb-1 transition-colors duration-fast',
-                    on ? 'text-ink' : 'text-ink/65 hover:text-ink'
+                    on ? 'text-ink' : 'text-ink/65 hover:text-ink'
                   )}
                 >
                   {c.label}
@@ -46,7 +46,7 @@ export default function Projects() {
                     aria-hidden="true"
                     className={cn(
                       'absolute inset-x-0 -bottom-0.5 mx-auto h-1 w-1 rounded-full bg-gold transition-opacity duration-fast',
-                      on ? 'opacity-100' : 'opacity-0'
+                      on ? 'opacity-100' : 'opacity-0'
                     )}
                   />
                 </button>

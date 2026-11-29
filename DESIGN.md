@@ -255,3 +255,13 @@ Shell background, 1px ink 12% border, 18px radius; focus: bronze border + 3px br
 - **Don't** use an icon library; draw new icons in `Icons.jsx` on the same grid and stroke.
 - **Don't** add a second accent colour, gradient text, or a colored side border on cards.
 - **Don't** caption the ambience hero photo as a Chaudrel job, or show any number, review or delay Chaudrel has not validated.
+
+## Notes de la branche (2026-11-29, D-032)
+
+`main` est la référence visuelle : ce document est celui de `main`, inchangé. La branche y ajoute seulement :
+- **Contenu** : Matteo seul contact public ; aucun téléphone ni WhatsApp tant que son numéro n'est pas confirmé (`PENDING.phone` dans `src/data/site.js`) ; plus de « Réponse sous 48 h » ; les six métiers partout.
+- **Plaque sous le Hero** : mêmes composition et matière ; faits confirmés seulement, chacun menant à sa page.
+- **Devis** : gabarit de `main` (progression fine, grandes rangées, une colonne) avec la vérification de l'e-mail par code et le récapitulatif modifiable.
+- **Fiche chantier** : agrandissement des photos, sans changer la grille.
+- **Pages ajoutées** (Contact, Conseils, article, Confidentialité) : bandeau et panneaux de `main`.
+- **Navigation** : « Notre méthode » remplace « FAQ » dans la barre ; la FAQ reste dans le pied de page.

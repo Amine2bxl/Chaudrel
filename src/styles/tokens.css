@@ -121,3 +121,14 @@
   --glass-light-edge: rgb(var(--c-ink-rgb) / 0.08);
   --glass-light-hi: rgb(255 255 255 / 0.8);
 }
+
+/* ---------- Ajouts de la branche (fonctions nouvelles) ----------
+   Rayon des photos, action bronze sombre des boutons à plat, hauteur de la
+   capsule de navigation pour décaler les en-têtes, courbe de caméra. */
+:root {
+  --r-photo: 18px;
+  --c-action: #8c6b3e;
+  --c-action-hover: #7d5f36;
+  --nav-h: 5rem;
+  --ease-camera: cubic-bezier(0.65, 0, 0.35, 1);
+}

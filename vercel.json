@@ -37,6 +37,116 @@
       "permanent": true
     },
     {
+      "source": "/fr",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/finitions-interieures",
+      "destination": "/services/finitions-interieures",
+      "permanent": true
+    },
+    {
+      "source": "/fr/terrassement",
+      "destination": "/services/amenagement-exterieur",
+      "permanent": true
+    },
+    {
+      "source": "/fr/construction-de-toiture",
+      "destination": "/services/toiture",
+      "permanent": true
+    },
+    {
+      "source": "/fr/creation-er-renovation-de-facade",
+      "destination": "/services/facade",
+      "permanent": true
+    },
+    {
+      "source": "/fr/gros-oeuvre-piscine",
+      "destination": "/services/piscine",
+      "permanent": true
+    },
+    {
+      "source": "/fr/devis-entrepreneur",
+      "destination": "/devis",
+      "permanent": true
+    },
+    {
+      "source": "/fr/travaux-de-renovation-et-de-construction",
+      "destination": "/realisations",
+      "permanent": true
+    },
+    {
+      "source": "/legal/politique-mentions",
+      "destination": "/mentions-legales",
+      "permanent": true
+    },
+    {
+      "source": "/link",
+      "destination": "/liens",
+      "permanent": true
+    },
+    {
+      "source": "/links",
+      "destination": "/liens",
+      "permanent": true
+    },
+    {
+      "source": "/fr/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services/cuisine",
+      "destination": "/services/finitions-interieures",
+      "permanent": true
+    },
+    {
+      "source": "/services/salle-de-bain",
+      "destination": "/services/finitions-interieures",
+      "permanent": true
+    },
+    {
+      "source": "/services/peinture",
+      "destination": "/services/finitions-interieures",
+      "permanent": true
+    },
+    {
+      "source": "/services/sols-et-revetements",
+      "destination": "/services/finitions-interieures",
+      "permanent": true
+    },
+    {
+      "source": "/services/menuiserie",
+      "destination": "/services/finitions-interieures",
+      "permanent": true
+    },
+    {
+      "source": "/services/amenagement-interieur",
+      "destination": "/services/finitions-interieures",
+      "permanent": true
+    },
+    {
+      "source": "/services/electricite",
+      "destination": "/services/renovation-complete",
+      "permanent": true
+    },
+    {
+      "source": "/services/plomberie",
+      "destination": "/services/renovation-complete",
+      "permanent": true
+    },
+    {
+      "source": "/services/jardin",
+      "destination": "/services/amenagement-exterieur",
+      "permanent": true
+    },
+    {
+      "source": "/services/nettoyage",
+      "destination": "/services/renovation-complete",
+      "permanent": true
+    },
+    {
       "source": "/realisations/renovation-overijse",
       "destination": "/realisations/abords-et-garages",
       "permanent": true
@@ -88,8 +198,12 @@
           "value": "camera=(), microphone=(), geolocation=()"
         },
         {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000"
+        },
+        {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
         }
       ]
     },

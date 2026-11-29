@@ -8,7 +8,8 @@ import BeforeAfter from '@/components/sections/BeforeAfter';
 import CTASection from '@/components/sections/CTASection';
 import { Container, Panel, Section, SectionHeading, TextLink } from '@/components/ui';
 import { FounderRows, Row } from '@/components/layout/ContactList';
-import { HouseIcon } from '@/components/ui/Icons';
+import { HouseIcon, PersonIcon } from '@/components/ui/Icons';
+import { BRAND } from '@/data/site';
 import Reveal from '@/lib/reveal';
 import { imageAttrs, SIZES } from '@/lib/image';
 import { PROJECTS } from '@/data/projects';
@@ -44,7 +45,7 @@ export default function Home() {
       {compared && (
         <Section>
           <Container>
-            <SectionHeading title="Glissez la porte : avant, après." />
+            <SectionHeading title="Glissez la porte : avant, après." />
             <BeforeAfter
               className="mt-block"
               before={compared.beforeAfter.before}
@@ -64,7 +65,7 @@ export default function Home() {
 
       <Section>
         <Container>
-          <SectionHeading title="Quatre étapes, zéro surprise.">
+          <SectionHeading title="Quatre étapes, de la visite aux clés.">
             <TextLink to="/methode" className="flex-none">
               Notre méthode
             </TextLink>
@@ -87,7 +88,7 @@ export default function Home() {
   );
 }
 
-/** Les deux fondateurs : un chantier livré à gauche, leurs lignes directes à droite. */
+/** L'entreprise et son interlocuteur : un chantier livré à gauche, le contact à droite (Matteo seul, D2). */
 function Founders() {
   return (
     <Section>
@@ -107,10 +108,14 @@ function Founders() {
         </Reveal>
 
         <div className="lg:col-span-7">
-          <SectionHeading title="Deux fondateurs. Un seul interlocuteur." />
+          <SectionHeading title="Une entreprise familiale. Un seul interlocuteur." />
           <Reveal delay={100} className="mt-block">
             <Panel>
-              <FounderRows source="home_founders" />
+              {BRAND.phones.length ? (
+                <FounderRows source="home_founders" />
+              ) : (
+                <Row to="/contact" icon={PersonIcon} label={BRAND.team[0].name} hint="Votre interlocuteur, du devis aux clés" />
+              )}
               <Row to="/a-propos" icon={HouseIcon} label="Qui sommes-nous" className="mt-2.5" />
             </Panel>
           </Reveal>

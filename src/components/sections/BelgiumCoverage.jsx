@@ -73,14 +73,14 @@ export default function BelgiumCoverage({ className }) {
                         onBlur={() => setActive(null)}
                         className={cn(
                           'flex w-full items-center gap-3 rounded-[14px] border px-4 py-2.5 text-left transition-[border-color,background-color] duration-fast ease-soft',
-                          on ? 'border-gold/60 bg-gold/[0.12]' : 'border-ink/[0.09] bg-shell hover:border-ink/20'
+                          on ? 'border-gold/60 bg-gold/[0.12]' : 'border-ink/[0.09] bg-shell hover:border-ink/20'
                         )}
                       >
                         <span
                           aria-hidden="true"
                           className={cn(
                             'h-1.5 w-1.5 flex-none rounded-full transition-colors duration-fast',
-                            on ? 'bg-gold-light' : 'bg-ink/25'
+                            on ? 'bg-gold-light' : 'bg-ink/25'
                           )}
                         />
                         <span className={cn('t-small', on ? 'text-ink' : 'text-ink/75')}>{ID_TO_PROVINCE[id].name}</span>

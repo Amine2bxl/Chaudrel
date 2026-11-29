@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { BRAND, EMAIL_DISPLAY, NAV } from '@/data/site';
+import { BRAND, EMAIL_DISPLAY, LEGAL_NAV, NAV, NAV_MORE } from '@/data/site';
+import { SERVICES } from '@/data/services';
 import { useContactDialog } from '@/lib/contactDialog';
 import { EVENTS, track } from '@/lib/analytics';
 import SocialLinks from '@/components/layout/SocialLinks';
@@ -22,6 +23,7 @@ export default function Footer() {
   const link = 'link-line text-cream/75 transition-colors duration-200 hover:text-cream';
 
   return (
+    <>
     <footer className="on-dark border-t border-cream/10 bg-bark text-cream">
       <div className="mx-auto w-full max-w-page px-5 pb-[calc(80px+1rem)] pt-12 sm:px-8 lg:px-12 lg:pb-8 lg:pt-14">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
@@ -30,7 +32,7 @@ export default function Footer() {
               <img src="/logo-cream.svg" alt="" width="1056" height="660" className="h-auto w-[132px]" />
             </Link>
             <p className="t-small max-w-[26ch] text-cream/70">
-              Façades, toitures, châssis et rénovations complètes. Depuis Schaerbeek, dans toute la Belgique.
+              Rénovation complète, finitions, toiture, façade, extérieurs et piscine. Depuis Schaerbeek, dans toute la Belgique.
             </p>
           </div>
 
@@ -60,14 +62,11 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col gap-6 border-t border-cream/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <nav aria-label="Plan du site" className="t-small flex flex-wrap gap-x-6 gap-y-2">
-            {NAV.map((item) => (
+            {[...NAV, ...NAV_MORE].map((item) => (
               <Link key={item.to} to={item.to} className={link}>
                 {item.label}
               </Link>
             ))}
-            <Link to="/methode" className={link}>
-              Méthode
-            </Link>
             <Link to="/devis" className="link-line text-gold-light">
               Devis gratuit
             </Link>
@@ -75,9 +74,17 @@ export default function Footer() {
           <SocialLinks tone="light" source="footer" size="sm" />
         </div>
 
+        <nav aria-label="Nos métiers" className="t-small mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          {SERVICES.map((s) => (
+            <Link key={s.slug} to={`/services/${s.slug}`} className={link}>
+              {s.title}
+            </Link>
+          ))}
+        </nav>
+
         <div className="t-small mt-6 flex flex-col gap-3 text-cream/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {BRAND.legalName} · TVA {BRAND.vat}
+            © {year} {BRAND.legalName} {BRAND.legalForm} · TVA {BRAND.vatDisplay}
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <button type="button" onClick={() => openDialog('footer')} className={link}>
@@ -86,12 +93,15 @@ export default function Footer() {
             <Link to="/liens" className={link}>
               Tous nos liens
             </Link>
-            <Link to="/legal/politique-mentions" className={link}>
-              Mentions légales
-            </Link>
+            {LEGAL_NAV.map((item) => (
+              <Link key={item.to} to={item.to} className={link}>
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
     </footer>
+    </>
   );
 }

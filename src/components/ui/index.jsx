@@ -15,7 +15,7 @@ export function Container({ className, children, as: Tag = 'div' }) {
 
 const TONES = {
   cream: 'bg-cream text-ink',
-  white: 'bg-shell text-ink', // « white » historique : coquille, jamais blanc pur
+  white: 'bg-shell text-ink', // « white » historique : coquille, jamais blanc pur
   shell: 'bg-shell text-ink',
   sand: 'bg-sand text-ink',
   // `on-dark` déclenche la compensation typographique du texte clair.
@@ -68,7 +68,7 @@ export function SectionHeading({ title, tone = 'dark', className, children }) {
 /* ---------- Boutons ----------
    Commandes en pilule, libellé en casse normale. L'action de la marque - le
    devis - porte le bronze de la porte du logo, libellé en noir chaud (5,0:1).
-   Au clic, le bouton s'enfonce légèrement (scale 0.97) : la pression se
+   Au clic, le bouton s'enfonce légèrement (scale 0.97) : la pression se
    voit sans attendre la page suivante. */
 
 const VARIANTS = {
@@ -150,7 +150,7 @@ export function Button({ to, href, variant = 'solid', size = 'md', arrow = false
 }
 
 /** Lien texte avec soulignement qui se déploie au survol. La flèche est
-    toujours là : un lien discreet doit quand même dire qu'il mène quelque
+    toujours là : un lien discreet doit quand même dire qu'il mène quelque
     part, et elle se décale au survol. */
 export function TextLink({ to, href, className, children, tone = 'dark', ...rest }) {
   const classes = cn(
@@ -296,5 +296,127 @@ export function Disclosure({ title, defaultOpen = false, className, children }) 
         </div>
       )}
     </div>
+  );
+}
+
+/* ============================================================
+   Briques ajoutées par la refonte, dans le langage de la PR #7.
+   ============================================================ */
+
+export function ArrowGlyph({ className }) {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" focusable="false" className={cn('flex-none', className)}>
+      <path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** En-tête de section : le titre (Prata) et, en regard, une phrase d'appui ou un lien. */
+export function SectionHead({ title, intro, aside, as: H = 'h2', id, className }) {
+  return (
+    <div className={cn('flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between', className)}>
+      <Reveal>
+        <H id={id} className="t-h2 max-w-[18ch] text-balance text-ink">
+          {title}
+        </H>
+      </Reveal>
+      {(intro || aside) && (
+        <Reveal delay={80} className="flex max-w-[30rem] flex-col items-start gap-4 lg:items-end lg:text-right">
+          {intro && <p className="t-small text-ink/70">{intro}</p>}
+          {aside}
+        </Reveal>
+      )}
+    </div>
+  );
+}
+
+/** Photo dans sa case arrondie, volet au défilement, légende facultative. */
+export function Figure({
+  src,
+  alt,
+  w = 1200,
+  h = 900,
+  ratio = 'aspect-[4/3]',
+  sizes = IMG_SIZES.half,
+  position,
+  priority = false,
+  reveal = true,
+  caption,
+  className,
+  frameClassName,
+}) {
+  const img = (
+    <img
+      {...imageAttrs(src, sizes)}
+      alt={alt}
+      width={w}
+      height={h}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
+      fetchpriority={priority ? 'high' : undefined}
+      style={position ? { objectPosition: position } : undefined}
+    />
+  );
+  const frame = reveal ? (
+    <Reveal from="veil" className={cn('frame', ratio, frameClassName)}>
+      {img}
+    </Reveal>
+  ) : (
+    <div className={cn('frame', ratio, frameClassName)}>{img}</div>
+  );
+  return (
+    <figure className={className}>
+      {frame}
+      {caption && <figcaption className="t-caption mt-3 px-1 text-ink/60">{caption}</figcaption>}
+    </figure>
+  );
+}
+
+/**
+ * Emplacement d'une photo à venir (D-028) : hachures dans une case, jamais
+ * confondu avec une photo ; masqué quand PENDING.showPlaceholders est faux.
+ */
+export function PhotoSlot({ subject, ratio = 'aspect-[4/3]', compact = false, className, children }) {
+  if (!PENDING.showPlaceholders) return null;
+  return (
+    <figure className={className}>
+      <div className={cn('slot grid place-items-center', ratio)} role="img" aria-label={`Photo à venir : ${subject}`}>
+        <div className={cn('flex max-w-[22rem] flex-col items-center text-center', compact ? 'gap-2 px-2' : 'gap-4 px-6')}>
+          {children ?? (
+            <svg width="88" height="66" viewBox="0 0 96 72" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+              <path d="M8 70h80M16 70V32L48 8l32 24v38" strokeLinejoin="round" />
+              <path d="M42 70V50l9-4v24" stroke="#AE8A56" />
+              <path d="M24 40h10v9H24zM62 40h10v9H62z" />
+            </svg>
+          )}
+          <span className="t-label text-ink/60">Photo à venir</span>
+          {!compact && <span className="t-caption text-ink/60">{subject}</span>}
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+/** Fil d'Ariane discret, au-dessus du titre de page. */
+export function Breadcrumbs({ items, className }) {
+  return (
+    <nav aria-label="Fil d’Ariane" className={className}>
+      <ol className="t-caption flex flex-wrap items-center gap-x-2 gap-y-1 text-cream/60">
+        {items.map((it, i) => (
+          <li key={it.to ?? it.label} className="flex items-center gap-2">
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {it.to && i < items.length - 1 ? (
+              <Link to={it.to} className="link-under hover:text-cream">
+                {it.label}
+              </Link>
+            ) : (
+              <span aria-current={i === items.length - 1 ? 'page' : undefined} className="text-cream/80">
+                {it.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }

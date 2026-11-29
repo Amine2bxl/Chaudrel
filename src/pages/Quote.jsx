@@ -1,681 +1,860 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import PageHero from '@/components/sections/PageHero';
-import { Button, Container, Section } from '@/components/ui';
-import Reveal from '@/lib/reveal';
-import { BRAND, whatsappUrl } from '@/data/site';
-import { PROVINCES } from '@/data/belgium';
-import { EVENTS, track } from '@/lib/analytics';
 import { useContactDialog } from '@/lib/contactDialog';
+import { Button, Container, Section } from '@/components/ui';
+import { EVENTS, track } from '@/lib/analytics';
+import { BRAND, EMAIL_DISPLAY, whatsappUrl } from '@/data/site';
+import { BUDGETS, CONTACT_PREFS, LIMITS, PROJECT_TYPES, PROPERTY_TYPES, TIMELINES, validateQuote } from '@/data/quote';
 import { cn } from '@/lib/utils';
 
-const PROJECT_TYPES = [
-  'Rénovation complète',
-  'Finitions intérieures',
-  'Aménagement extérieur',
-  'Toiture',
-  'Façade',
-  'Châssis et portes',
-  'Piscine',
-  'Autre',
+/**
+ * /devis - la demande de projet (pas un devis automatique).
+ *
+ * 1 Projet → 2 Lieu et calendrier → 3 Coordonnées → 4 Code reçu par e-mail,
+ * saisi ici même → 5 Récapitulatif modifiable → envoi → confirmation.
+ * L'adresse e-mail est vérifiée réellement (D-029) : /api/otp envoie un
+ * code, sa preuve signée accompagne la demande vers /api/lead.
+ *
+ * Brouillon : seulement le projet (pas les coordonnées, pas les fichiers),
+ * en sessionStorage, effacé à la fermeture de l'onglet ou à l'envoi.
+ */
+
+const STEPS = ['Projet', 'Lieu et calendrier', 'Coordonnées', 'Vérification', 'Récapitulatif'];
+const TITLES = [
+  'Votre projet',
+  'Où et quand',
+  'Comment vous joindre',
+  'Vérifiez votre adresse e-mail',
+  'Relisez votre demande',
 ];
-
-/* Le type de bien conditionne l'organisation du chantier bien plus que le
-   budget : il remplace l'étape budget, qui allongeait le parcours sans
-   qualifier la demande. */
-const PROPERTY_TYPES = ['Maison', 'Appartement', 'Commerce', 'Autre'];
-
-/* Les questions de qualification (docs/RESEAUX-SOCIAUX.md) : la surface donne
-   un ordre de grandeur, l'occupation conditionne le planning, l'échéance et le
-   budget permettent de préparer une visite et une réponse utiles. Chaque
-   question offre une issue « je ne sais pas » : personne n'est bloqué. */
-const SURFACE_OPTIONS = ['Moins de 50 m²', '50 à 100 m²', '100 à 150 m²', 'Plus de 150 m²', 'Je ne sais pas encore'];
-const OCCUPIED_OPTIONS = ['Oui, entièrement', 'Partiellement', 'Non, le logement sera vide'];
-const TIMELINE_OPTIONS = ['Dès que possible', 'Dans le mois', 'Dans 1 à 3 mois', 'Plus tard dans l’année', 'Pas encore de date'];
-const BUDGET_OPTIONS = [
-  'Moins de 10 000 €',
-  '10 000 à 30 000 €',
-  '30 000 à 80 000 €',
-  'Plus de 80 000 €',
-  'Je préfère en discuter',
-];
-const OWNER_STATUS_OPTIONS = ['Je suis propriétaire', 'Je suis locataire'];
-
-/* Chaudrel intervient dans toute la Belgique : l'étape du lieu commence par la
-   province. Les noms viennent de src/data/belgium.js (mêmes données que la
-   carte de couverture). */
-const PROVINCE_NAMES = PROVINCES.map((p) => p.name);
-
-const STEPS = ['Projet', 'Description', 'Lieu', 'Calendrier & budget', 'Coordonnées'];
-
-/* Destination du repli « envoyer par e-mail » - provisoire, pour les tests.
-   Passer à BRAND.email en production. */
-const QUOTE_FALLBACK_EMAIL = 'amineazouzi2009@gmail.com';
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_RE = /^[+0-9][0-9\s./-]{7,}$/;
-const POSTAL_RE = /^\d{4}$/;
-
-/* Limites des pièces jointes - à garder dans l'enveloppe de l'endpoint Vercel
-   (4,5 Mo max sur le corps) : 5 photos/plans, une vidéo courte, 3 Mo au total. */
-const ATTACH = {
-  maxFiles: 5, // images + documents
-  maxVideo: 1,
-  perFile: 1 * 1024 * 1024, // image/PDF
-  perVideo: 1.5 * 1024 * 1024,
-  total: 3 * 1024 * 1024,
-};
-/* Le corps voyage en base64 (+33 %) : on garde donc une marge sous la limite
-   de l'endpoint en comparant les chaînes encodées. */
-const ATTACH_TOTAL_B64 = Math.ceil(ATTACH.total * 1.4);
+const DRAFT_KEY = 'chaudrel:devis';
+const DRAFT_FIELDS = ['projectType', 'propertyType', 'description', 'postalCode', 'commune', 'timeline', 'budget'];
+const RESEND_AFTER = 30;
 
 const EMPTY = {
   projectType: '',
   propertyType: '',
-  surface: '',
   description: '',
-  occupied: '',
-  province: '',
   postalCode: '',
   commune: '',
   timeline: '',
   budget: '',
-  ownerStatus: '',
   firstName: '',
   lastName: '',
-  phone: '',
   email: '',
+  phone: '',
+  contactPref: 'email',
   consent: false,
   company: '',
-  files: [],
 };
 
-/* ---------- Brouillon de devis ----------
-   Le client peut recharger la page (F5) ou revenir plus tard : ce qu'il a
-   rempli ne doit pas disparaître. Le brouillon se garde dans le navigateur et
-   se restaure à l'arrivée. Les photos peuvent peser lourd : si le stockage est
-   saturé, on ne garde que le texte. */
-const DRAFT_KEY = 'chaudrel:devis:draft';
+/* Champ → étape, pour renvoyer le visiteur au bon endroit après une erreur. */
+const FIELD_STEP = {
+  projectType: 1,
+  propertyType: 1,
+  description: 1,
+  postalCode: 2,
+  commune: 2,
+  timeline: 2,
+  budget: 2,
+  firstName: 3,
+  lastName: 3,
+  email: 3,
+  phone: 3,
+  contactPref: 3,
+  consent: 3,
+};
 
-function loadDraft() {
-  if (typeof localStorage === 'undefined') return null;
-  try {
-    const raw = localStorage.getItem(DRAFT_KEY);
-    if (!raw) return null;
-    const v = JSON.parse(raw);
-    if (!v || typeof v !== 'object' || !v.data) return null;
-    return v;
-  } catch {
-    return null;
-  }
-}
-
-function hasDraftContent(d) {
-  return Object.keys(EMPTY).some((k) => {
-    if (k === 'consent') return Boolean(d[k]);
-    if (k === 'files') return (d[k] || []).length > 0;
-    return Boolean(d[k]);
+async function post(url, payload) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
   });
+  // Sans réponse JSON, ce n'est pas notre fonction qui répond (aperçu local
+  // sans API, coupure réseau) : on le dit plutôt que de simuler un succès.
+  if (!(res.headers.get('content-type') || '').includes('application/json')) {
+    return { ok: false, status: res.status, body: { code: 'unreachable' } };
+  }
+  return { ok: res.ok, status: res.status, body: await res.json().catch(() => ({})) };
 }
 
 export default function Quote() {
-  const { openDialog } = useContactDialog();
-  const [draft] = useState(loadDraft);
-  const [step, setStep] = useState(() =>
-    draft && draft.step >= 1 && draft.step <= STEPS.length ? draft.step : 1
-  );
-  const [data, setData] = useState(() => ({ ...EMPTY, ...(draft?.data || {}) }));
+  const [step, setStep] = useState(1);
+  const [reached, setReached] = useState(1);
+  const [editing, setEditing] = useState(false);
+  const [data, setData] = useState(EMPTY);
+  const [files, setFiles] = useState([]);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle');
-  const [started, setStarted] = useState(false);
-  const [serverError, setServerError] = useState('');
-  const [unconfigured, setUnconfigured] = useState(false);
+  const [busy, setBusy] = useState('');
+  const [notice, setNotice] = useState(null);
+  const [otp, setOtp] = useState({ token: '', sentTo: '', sentAt: 0, proof: '', proofFor: '' });
+  const [code, setCode] = useState('');
+  const [done, setDone] = useState(false);
+  const started = useRef(false);
+  const headRef = useRef(null);
+  const formRef = useRef(null);
+  const stepRef = useRef(step);
+  stepRef.current = step;
 
-  /* Sauvegarde différée (400 ms après la dernière frappe) : le brouillon suit
-     le visiteur, F5 ou retour compris. */
+  /* Arrivée : brouillon de la session, puis métier passé dans l'adresse. */
   useEffect(() => {
-    if (status === 'success') return undefined;
+    let draft = {};
+    try {
+      draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || '{}');
+    } catch {
+      draft = {};
+    }
+    const metier = new URLSearchParams(window.location.search).get('metier');
+    const fromUrl = PROJECT_TYPES.find((t) => t.service && t.service === metier)?.value;
+    const restored = Object.fromEntries(
+      DRAFT_FIELDS.filter((k) => typeof draft[k] === 'string' && draft[k]).map((k) => [k, draft[k]])
+    );
+    setData((d) => ({ ...d, ...restored, ...(fromUrl && !restored.projectType ? { projectType: fromUrl } : {}) }));
+  }, []);
+
+  /* Brouillon : le projet seulement, le temps de la session. */
+  useEffect(() => {
+    if (done) return undefined;
     const id = setTimeout(() => {
-      const payload = { step, data };
       try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(Object.fromEntries(DRAFT_FIELDS.map((k) => [k, data[k]]))));
       } catch {
-        // Quota atteint : on garde le texte, on lâche les fichiers.
-        try {
-          localStorage.setItem(DRAFT_KEY, JSON.stringify({ step, data: { ...data, files: [] } }));
-        } catch {
-          /* rien de grave, le brouillon reste en mémoire */
-        }
+        /* stockage indisponible : le brouillon reste en mémoire */
       }
     }, 400);
     return () => clearTimeout(id);
-  }, [step, data, status]);
+  }, [data, done]);
 
-  const clearDraft = () => {
-    if (typeof localStorage !== 'undefined') localStorage.removeItem(DRAFT_KEY);
-    setData(EMPTY);
-    setStep(1);
-    setErrors({});
-    track(EVENTS.QUOTE_START, { reset: true });
-  };
-
-  const hasDraft = started || (draft ? hasDraftContent(data) : false);
+  /* Abandon : mesuré à la fermeture de la page si le formulaire a été commencé. */
+  useEffect(() => {
+    const onHide = () => {
+      if (started.current && !done) track(EVENTS.QUOTE_ABANDON, { step: stepRef.current });
+    };
+    window.addEventListener('pagehide', onHide);
+    return () => window.removeEventListener('pagehide', onHide);
+  }, [done]);
 
   const set = (key) => (value) => {
     setData((d) => ({ ...d, [key]: value }));
-    setErrors((e) => ({ ...e, [key]: undefined }));
-    if (!started) {
-      setStarted(true);
+    setErrors((e) => (e[key] ? { ...e, [key]: undefined } : e));
+    if (!started.current) {
+      started.current = true;
       track(EVENTS.QUOTE_START);
     }
   };
 
-  const validate = (s) => {
-    const e = {};
-    if (s === 1) {
-      if (!data.projectType) e.projectType = 'Sélectionnez un type de projet.';
-      if (!data.propertyType) e.propertyType = 'Indiquez de quel type de bien il s’agit.';
-      if (!data.surface) e.surface = 'Précisez l’ordre de grandeur de la surface.';
-    }
-    if (s === 2) {
-      if (data.description.trim().length < 10) e.description = 'Décrivez le projet en quelques mots : pièces concernées et état actuel.';
-      if (!data.occupied) e.occupied = 'Le logement sera-t-il occupé pendant les travaux ?';
-    }
-    if (s === 3) {
-      if (!data.province) e.province = 'Indiquez la province du chantier.';
-      if (!POSTAL_RE.test(data.postalCode.trim())) e.postalCode = 'Code postal à 4 chiffres. Exemple : 1030.';
-    }
-    if (s === 4) {
-      if (!data.budget) e.budget = 'Sélectionnez une fourchette pour avancer.';
-      if (!data.timeline) e.timeline = 'Indiquez l’échéance souhaitée.';
-      if (!data.ownerStatus) e.ownerStatus = 'Précisez votre situation - c’est elle qui détermine les autorisations.';
-    }
-    if (s === 5) {
-      if (data.firstName.trim().length < 2) e.firstName = 'Indiquez votre prénom.';
-      if (data.lastName.trim().length < 2) e.lastName = 'Indiquez votre nom.';
-      if (!PHONE_RE.test(data.phone.trim())) e.phone = 'Numéro incomplet. Exemple : 0477 27 31 18.';
-      if (!EMAIL_RE.test(data.email.trim())) e.email = 'Adresse e-mail incomplète. Exemple : prenom@exemple.be';
-      if (!data.consent) e.consent = 'Votre accord est nécessaire pour vous recontacter.';
-    }
+  const goTo = (n, { edit = false, keepNotice = false } = {}) => {
+    setStep(n);
+    setReached((r) => Math.max(r, n));
+    setEditing(edit);
+    if (!keepNotice) setNotice(null);
+    requestAnimationFrame(() => {
+      const top = formRef.current?.getBoundingClientRect().top ?? 0;
+      if (top < 0) window.scrollTo({ top: window.scrollY + top - 120, behavior: 'smooth' });
+      headRef.current?.focus({ preventScroll: true });
+    });
+  };
+
+  const check = (n) => {
+    const e = validateQuote(data, n);
     setErrors(e);
-    return Object.keys(e).length === 0;
+    const first = Object.keys(e)[0];
+    if (first) requestAnimationFrame(() => document.getElementById(`f-${first}`)?.focus());
+    return !first;
+  };
+
+  const email = data.email.trim().toLowerCase();
+  const verified = Boolean(otp.proof) && otp.proofFor === email;
+
+  /* Erreurs serveur : un message clair, et toujours une autre voie. */
+  const fail = (r, phase) => {
+    const unavailable = r.body?.code === 'email_unconfigured' || r.body?.code === 'unreachable';
+    setNotice({
+      // Code refusé par la limite ou envoi en échec : la demande ne doit pas se perdre.
+      fallback: unavailable || phase === 'submit' || r.status === 429 || r.status >= 500,
+      text: unavailable
+        ? 'L’envoi en ligne n’est pas disponible pour le moment. Votre demande est prête : envoyez-la par e-mail, ou passez par la page contact.'
+        : r.body?.error || 'Une erreur est survenue. Réessayez dans un instant.',
+    });
+  };
+
+  const sendCode = async () => {
+    setBusy('send');
+    setNotice(null);
+    try {
+      const r = await post('/api/otp', { action: 'send', email });
+      if (r.ok) {
+        setOtp((o) => ({ ...o, token: r.body.token, sentTo: email, sentAt: Date.now() }));
+        setCode('');
+        setErrors({});
+        track(EVENTS.QUOTE_VERIFY_SENT);
+        goTo(4, { edit: editing });
+      } else fail(r, 'send');
+    } catch {
+      fail({ body: { code: 'unreachable' } }, 'send');
+    } finally {
+      setBusy('');
+    }
+  };
+
+  const verify = async () => {
+    if (code.length !== 6) {
+      setErrors({ code: 'Saisissez les six chiffres reçus par e-mail.' });
+      document.getElementById('f-code')?.focus();
+      return;
+    }
+    setBusy('verify');
+    setNotice(null);
+    try {
+      const r = await post('/api/otp', { action: 'verify', email: otp.sentTo, code, token: otp.token });
+      if (r.ok) {
+        setOtp((o) => ({ ...o, proof: r.body.proof, proofFor: o.sentTo }));
+        track(EVENTS.QUOTE_VERIFY_OK);
+        track(EVENTS.QUOTE_REVIEW);
+        goTo(5);
+      } else {
+        track(EVENTS.QUOTE_VERIFY_FAIL, { reason: r.body.code });
+        if (r.body.code === 'code_wrong') {
+          setErrors({ code: r.body.error });
+          document.getElementById('f-code')?.select();
+        } else fail(r, 'verify');
+      }
+    } catch {
+      fail({ body: { code: 'unreachable' } }, 'verify');
+    } finally {
+      setBusy('');
+    }
   };
 
   const next = () => {
-    if (!validate(step)) return;
-    track(EVENTS.QUOTE_STEP, { step });
-    setStep((s) => Math.min(STEPS.length, s + 1));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!check(step)) return;
+    track(EVENTS.QUOTE_STEP, { step, name: STEPS[step - 1] });
+    if (step === 3) {
+      if (verified) {
+        track(EVENTS.QUOTE_REVIEW);
+        return goTo(5);
+      }
+      return sendCode();
+    }
+    if (editing) return verified ? goTo(5) : goTo(3, { edit: true });
+    return goTo(step + 1);
   };
 
-  const back = () => {
-    setStep((s) => Math.max(1, s - 1));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const submit = async (e) => {
-    e.preventDefault();
-    if (!validate(STEPS.length)) return;
-
-    setStatus('loading');
-    setServerError('');
-    setUnconfigured(false);
-    track(EVENTS.QUOTE_SUBMIT, { projectType: data.projectType, files: data.files.length });
-
+  const submit = async () => {
+    const all = validateQuote(data);
+    if (Object.keys(all).length) {
+      setErrors(all);
+      return goTo(FIELD_STEP[Object.keys(all)[0]], { edit: true });
+    }
+    setBusy('submit');
+    setNotice(null);
+    track(EVENTS.QUOTE_SUBMIT, { projectType: data.projectType, files: files.length });
     try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...data,
-          files: data.files.map((f) => ({ name: f.name, type: f.type, data: f.data })),
-          sentAt: new Date().toISOString(),
-        }),
+      const r = await post('/api/lead', {
+        ...data,
+        email,
+        proof: otp.proof,
+        files: files.map((f) => ({ name: f.name, type: f.type, data: f.data })),
       });
-      // Sans en-tête JSON, la réponse ne vient pas de l'endpoint (page de
-      // repli du serveur de dev local, par exemple) : mieux vaut un échec
-      // avoué qu'un « succès » qui n'a rien envoyé.
-      const ct = res.headers.get('content-type') || '';
-      if (!ct.includes('application/json')) {
-        throw new Error("Le serveur de devis n'est pas joignable ici. Utilisez l'envoi par e-mail ci-dessous.");
+      if (r.ok) {
+        setDone(true);
+        try {
+          sessionStorage.removeItem(DRAFT_KEY);
+        } catch {
+          /* rien à effacer */
+        }
+        track(EVENTS.QUOTE_SUCCESS, { projectType: data.projectType });
+        window.scrollTo({ top: 0 });
+        return undefined;
       }
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        if (body.code === 'email_unconfigured') setUnconfigured(true);
-        throw new Error(body.error || 'L’envoi a échoué.');
+      track(EVENTS.QUOTE_ERROR, { code: r.body.code ?? r.status });
+      if (r.body.code === 'unverified') {
+        setOtp((o) => ({ ...o, proof: '', proofFor: '' }));
+        return sendCode();
       }
-      setStatus('success');
-      if (typeof localStorage !== 'undefined') localStorage.removeItem(DRAFT_KEY);
-      track(EVENTS.QUOTE_SUCCESS, { projectType: data.projectType });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (err) {
-      setStatus('error');
-      setServerError(err.message);
-      track(EVENTS.QUOTE_ERROR, { message: err.message });
+      if (r.body.fields) {
+        setErrors(r.body.fields);
+        return goTo(FIELD_STEP[Object.keys(r.body.fields)[0]] ?? 1, { edit: true });
+      }
+      return fail(r, 'submit');
+    } catch {
+      return fail({ body: { code: 'unreachable' } }, 'submit');
+    } finally {
+      setBusy('');
     }
   };
 
-  /* Repli : la demande prête à partir depuis le client de messagerie du
-     visiteur, pré-remplie. Destination de test (amineazouzi2009@gmail.com) ;
-     passer à BRAND.email en production. */
-  const mailtoHref = useMemo(() => {
-    const lines = [
-      `Type de travaux : ${data.projectType}`,
-      `Type de bien : ${data.propertyType}`,
-      data.surface && `Surface : ${data.surface}`,
-      data.occupied && `Logement occupé pendant les travaux : ${data.occupied}`,
-      `Lieu : ${data.postalCode}${data.province ? `, ${data.province}` : ''}${data.commune ? ` (${data.commune})` : ''}`,
-      data.timeline && `Échéance : ${data.timeline}`,
-      data.budget && `Budget : ${data.budget}`,
-      data.ownerStatus && `Situation : ${data.ownerStatus}`,
-      '',
-      'Le projet :',
-      data.description,
-      data.files.length ? `\nPièces jointes à joindre : ${data.files.length} fichier(s).` : '',
-      '',
-      `Coordonnées : ${data.firstName} ${data.lastName} - ${data.phone} - ${data.email}`,
-    ]
-      .filter((l) => l)
-      .join('\n');
-    return `mailto:${QUOTE_FALLBACK_EMAIL}?subject=${encodeURIComponent(
-      `Demande de devis - ${data.projectType || 'rénovation'}`
-    )}&body=${encodeURIComponent(lines)}`;
-  }, [data]);
+  if (done) return <Done data={data} email={email} />;
 
-  const progress = useMemo(() => step / STEPS.length, [step]);
-
-  if (status === 'success') {
-    return (
-      <>
-        <PageHero title="C’est noté. Merci." />
-        <Section tone="cream" className="pt-block">
-          <Container className="max-w-[46rem]">
-            <p className="t-body measure text-ink/80">
-              Votre demande et ses fichiers viennent de partir. Vous recevez un e-mail de confirmation, puis nous
-              convenons d’une visite et préparons votre devis.
-            </p>
-            <ol className="mt-8">
-              <span className="t-label text-ink/65">La suite</span>
-              {[
-                { n: '01', title: 'Analyse', text: "Nous prenons connaissance de votre demande et de vos photos." },
-                { n: '02', title: 'Visite', text: 'Nous convenons d’un rendez-vous sur place, gratuit et sans engagement.' },
-                { n: '03', title: 'Devis', text: 'Un devis détaillé, poste par poste, dans un délai court.' },
-              ].map((s) => (
-                <li key={s.n} className="flex gap-8 border-b border-ink/12 py-6 first:border-t first:mt-5">
-                  <span className="t-num text-2xl text-ink/70">{s.n}</span>
-                  <div>
-                    <h2 className="t-h3">{s.title}</h2>
-                    <p className="t-small mt-1.5 text-ink/65">{s.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button to="/realisations" variant="solid">
-                Voir les réalisations
-              </Button>
-              <Button
-                href={whatsappUrl('Bonjour Chaudrel, je viens de vous envoyer une demande de devis.')}
-                variant="outline"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'quote_success' })}
-              >
-                WhatsApp
-              </Button>
-            </div>
-          </Container>
-        </Section>
-      </>
-    );
-  }
+  const label =
+    busy === 'send'
+      ? 'Envoi du code…'
+      : busy === 'verify'
+        ? 'Vérification…'
+        : busy === 'submit'
+          ? 'Envoi de la demande…'
+          : step === 3
+            ? verified
+              ? 'Voir le récapitulatif'
+              : 'Recevoir mon code'
+            : step === 4
+              ? 'Vérifier le code'
+              : step === 5
+                ? 'Envoyer ma demande'
+                : editing
+                  ? 'Enregistrer'
+                  : 'Continuer';
 
   return (
     <>
-      <PageHero title="Cinq questions, deux minutes." />
+      <PageHero title="Cinq étapes, deux minutes." />
 
       <Section tone="cream" className="pb-16 pt-block">
         <Container className="max-w-[46rem]">
-          {/* Progression */}
-          <div>
-            <div className="flex items-baseline justify-between">
-              <span className="t-label text-ink/65">
-                {String(step).padStart(2, '0')} - {STEPS[step - 1]}
-              </span>
-              <span className="t-label text-ink/65">
-                {step} / {STEPS.length}
-              </span>
-            </div>
-            <div
-              className="mt-4 h-1 w-full overflow-hidden rounded-full bg-ink/[0.09]"
-              role="progressbar"
-              aria-valuenow={step}
-              aria-valuemin={1}
-              aria-valuemax={STEPS.length}
-              aria-label="Progression du formulaire"
-            >
-              <div
-                className="h-full origin-left rounded-full bg-gold transition-transform duration-700 ease-soft"
-                style={{ transform: `scaleX(${progress})` }}
-              />
-            </div>
-          </div>
+          <div ref={formRef} className="scroll-mt-28">
+              <Progress step={step} />
 
-          <form onSubmit={submit} noValidate className="mt-10">
-            <div className="absolute left-[-9999px]" aria-hidden="true">
-              <label htmlFor="company">Ne pas remplir</label>
-              <input
-                id="company"
-                tabIndex={-1}
-                autoComplete="off"
-                value={data.company}
-                onChange={(e) => set('company')(e.target.value)}
-              />
-            </div>
-
-            {step === 1 && (
-              <Fieldset legend="Votre projet, en bref.">
-                <ChoiceGroup
-                  label="Type de travaux"
-                  name="projectType"
-                  options={PROJECT_TYPES}
-                  value={data.projectType}
-                  onChange={set('projectType')}
-                  error={errors.projectType}
-                />
-                <ChoiceGroup
-                  label="Type de bien"
-                  name="propertyType"
-                  options={PROPERTY_TYPES}
-                  value={data.propertyType}
-                  onChange={set('propertyType')}
-                  error={errors.propertyType}
-                />
-                <ChoiceGroup
-                  label="Surface approximative"
-                  name="surface"
-                  options={SURFACE_OPTIONS}
-                  value={data.surface}
-                  onChange={set('surface')}
-                  hint="Un ordre de grandeur suffit : il donne le cadre au devis."
-                  error={errors.surface}
-                />
-              </Fieldset>
-            )}
-
-            {step === 2 && (
-              <Fieldset legend="Décrivez votre projet." error={errors.description}>
-                <label htmlFor="description" className="t-small block text-ink/65">
-                  Pièces concernées, état actuel, ce que vous imaginez.
-                </label>
-                <textarea
-                  id="description"
-                  rows={5}
-                  value={data.description}
-                  onChange={(e) => set('description')(e.target.value)}
-                  aria-invalid={Boolean(errors.description)}
-                  placeholder="Ex. : appartement de 90 m² à Ixelles, cuisine et salle de bain à refaire, disponible à partir de septembre."
-                  className="field mt-4"
-                />
-
-                <ChoiceGroup
-                  label="Le logement sera-t-il occupé pendant les travaux ?"
-                  name="occupied"
-                  options={OCCUPIED_OPTIONS}
-                  value={data.occupied}
-                  onChange={set('occupied')}
-                  hint="Cela conditionne le planning : certains postes (peinture, poussière) sont plus simples logement vide."
-                  error={errors.occupied}
-                />
-
-                {/* Pièces jointes : photos, plan ou une courte vidéo. Elles
-                    partent dans le même e-mail que la demande. */}
-                <FileUpload files={data.files} onChange={set('files')} />
-              </Fieldset>
-            )}
-
-            {step === 3 && (
-              <Fieldset legend="Où se situe le projet ?" error={errors.province}>
-                <label htmlFor="province" className="t-label text-ink/70">
-                  Province
-                </label>
-                <select
-                  id="province"
-                  name="province"
-                  value={data.province}
-                  onChange={(e) => set('province')(e.target.value)}
-                  aria-invalid={Boolean(errors.province)}
-                  className="field mt-2"
-                >
-                  <option value="">Choisir une province…</option>
-                  {PROVINCE_NAMES.map((p) => (
-                    <option key={p} value={p}>
-                      {p}
-                    </option>
-                  ))}
-                </select>
-
-                <div className="mt-8 grid gap-8 sm:grid-cols-[1fr_2fr]">
-                  <Field
-                    id="postalCode"
-                    label="Code postal"
-                    value={data.postalCode}
-                    onChange={set('postalCode')}
-                    error={errors.postalCode}
-                    autoComplete="postal-code"
-                    inputMode="numeric"
-                  />
-                  <Field
-                    id="commune"
-                    label="Commune"
-                    value={data.commune}
-                    onChange={set('commune')}
-                    hint="Facultatif - le code postal suffit parfois."
-                    autoComplete="address-level2"
+              <form
+                noValidate
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (step === 4) verify();
+                  else if (step === 5) submit();
+                  else next();
+                }}
+                className="relative mt-10"
+              >
+                {/* Champ piège pour les robots : invisible, jamais rempli par un humain. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor="f-company">Ne pas remplir</label>
+                  <input
+                    id="f-company"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={data.company}
+                    onChange={(e) => set('company')(e.target.value)}
                   />
                 </div>
-                <p className="t-small mt-6 text-ink/65">{BRAND.zoneLong}.</p>
-              </Fieldset>
-            )}
 
-            {step === 4 && (
-              <Fieldset legend="Quand, et avec quel budget ?">
-                <ChoiceGroup
-                  label="Échéance souhaitée"
-                  name="timeline"
-                  options={TIMELINE_OPTIONS}
-                  value={data.timeline}
-                  onChange={set('timeline')}
-                  error={errors.timeline}
-                />
-                <ChoiceGroup
-                  label="Budget prévisionnel"
-                  name="budget"
-                  options={BUDGET_OPTIONS}
-                  value={data.budget}
-                  onChange={set('budget')}
-                  hint="Une fourchette large suffit. Si vous hésitez, dites-le : la visite nous aidera à cadrer."
-                  error={errors.budget}
-                />
-                <ChoiceGroup
-                  label="Vous êtes ?"
-                  name="ownerStatus"
-                  options={OWNER_STATUS_OPTIONS}
-                  value={data.ownerStatus}
-                  onChange={set('ownerStatus')}
-                  hint="Si vous êtes locataire, certains travaux nécessitent l’accord du propriétaire."
-                  error={errors.ownerStatus}
-                />
-              </Fieldset>
-            )}
+                <h2
+                  ref={headRef}
+                  tabIndex={-1}
+                  className="t-h2 outline-none"
+                >
+                  {TITLES[step - 1]}
+                </h2>
 
-            {step === 5 && (
-              <Fieldset legend="Comment vous joindre ?">
-                <div className="space-y-8">
-                  <div className="grid gap-8 sm:grid-cols-2">
-                    <Field
-                      id="firstName"
-                      label="Prénom"
-                      value={data.firstName}
-                      onChange={set('firstName')}
-                      error={errors.firstName}
-                      autoComplete="given-name"
+                {step === 1 && (
+                  <div className="mt-8 space-y-10">
+                    <Tiles
+                      id="projectType"
+                      legend="Type de travaux"
+                      options={PROJECT_TYPES.map((t) => t.value)}
+                      value={data.projectType}
+                      onChange={set('projectType')}
+                      error={errors.projectType}
+                    />
+                    <Pills
+                      id="propertyType"
+                      legend="Type de bien"
+                      options={PROPERTY_TYPES}
+                      value={data.propertyType}
+                      onChange={set('propertyType')}
+                      error={errors.propertyType}
                     />
                     <Field
-                      id="lastName"
-                      label="Nom"
-                      value={data.lastName}
-                      onChange={set('lastName')}
-                      error={errors.lastName}
-                      autoComplete="family-name"
+                      id="description"
+                      label="Décrivez votre projet"
+                      hint="Les pièces ou parties concernées, leur état, ce que vous souhaitez. Quelques phrases suffisent."
+                      error={errors.description}
+                    >
+                      {(props) => (
+                        <textarea
+                          {...props}
+                          rows={6}
+                          maxLength={LIMITS.description}
+                          value={data.description}
+                          onChange={(e) => set('description')(e.target.value)}
+                          placeholder="Ex. : maison des années 30, toiture en tuiles à refaire et combles à isoler ; infiltrations au-dessus de la salle de bain."
+                        />
+                      )}
+                    </Field>
+                    <FileUpload files={files} onChange={setFiles} />
+                  </div>
+                )}
+
+                {step === 2 && (
+                  <div className="mt-8 space-y-10">
+                    <div className="grid gap-6 sm:grid-cols-[minmax(0,11rem)_1fr]">
+                      <Field id="postalCode" label="Code postal du chantier" error={errors.postalCode}>
+                        {(props) => (
+                          <input
+                            {...props}
+                            inputMode="numeric"
+                            autoComplete="postal-code"
+                            maxLength={4}
+                            value={data.postalCode}
+                            onChange={(e) => set('postalCode')(e.target.value.replace(/\D/g, ''))}
+                          />
+                        )}
+                      </Field>
+                      <Field id="commune" label="Commune" optional error={errors.commune}>
+                        {(props) => (
+                          <input
+                            {...props}
+                            autoComplete="address-level2"
+                            maxLength={LIMITS.commune}
+                            value={data.commune}
+                            onChange={(e) => set('commune')(e.target.value)}
+                          />
+                        )}
+                      </Field>
+                    </div>
+                    <Pills
+                      id="timeline"
+                      legend="Quand souhaitez-vous commencer ?"
+                      optional
+                      options={TIMELINES}
+                      value={data.timeline}
+                      onChange={set('timeline')}
+                      error={errors.timeline}
+                    />
+                    <Pills
+                      id="budget"
+                      legend="Budget envisagé"
+                      optional
+                      hint="Une fourchette large suffit ; elle aide à proposer des solutions réalistes."
+                      options={BUDGETS}
+                      value={data.budget}
+                      onChange={set('budget')}
+                      error={errors.budget}
                     />
                   </div>
-                  <Field id="phone" label="Téléphone" type="tel" value={data.phone} onChange={set('phone')} error={errors.phone} autoComplete="tel" />
-                  <Field id="email" label="E-mail" type="email" value={data.email} onChange={set('email')} error={errors.email} autoComplete="email" />
-                </div>
-
-                <label className="t-small mt-8 flex cursor-pointer items-start gap-3 text-ink/65">
-                  <input
-                    type="checkbox"
-                    checked={data.consent}
-                    onChange={(e) => set('consent')(e.target.checked)}
-                    aria-invalid={Boolean(errors.consent)}
-                    className="mt-1 h-4 w-4 flex-shrink-0 rounded-xs accent-gold"
-                  />
-                  <span>
-                    J’accepte que Chaudrel utilise ces informations pour me recontacter.{' '}
-                    <a href="/legal/politique-mentions" className="link-line text-ink">
-                      Politique de confidentialité
-                    </a>
-                  </span>
-                </label>
-                {errors.consent && <FieldError>{errors.consent}</FieldError>}
-              </Fieldset>
-            )}
-
-            <div className="mt-12 flex flex-wrap items-center gap-4">
-              {step > 1 && (
-                <Button variant="outline" onClick={back} disabled={status === 'loading'}>
-                  Retour
-                </Button>
-              )}
-
-              {step < STEPS.length ? (
-                <Button variant="solid" onClick={next}>
-                  Continuer
-                </Button>
-              ) : (
-                <Button type="submit" variant="solid" size="lg" disabled={status === 'loading'}>
-                  {status === 'loading' ? 'Envoi en cours…' : 'Envoyer ma demande'}
-                </Button>
-              )}
-            </div>
-
-            {/* Le brouillon se garde d'une visite à l'autre ; une façon de le
-                perdre volontairement reste nécessaire. */}
-            {hasDraft && (
-              <div className="mt-5 flex items-center justify-between gap-4">
-                <span className="t-small text-ink/70">Votre brouillon est conservé.</span>
-                <button
-                  type="button"
-                  onClick={clearDraft}
-                  className="link-line t-label inline-flex items-center gap-1.5 pb-0.5 text-ink/70 transition-colors duration-fast hover:text-ink"
-                >
-                  Tout effacer
-                </button>
-              </div>
-            )}
-
-            <p aria-live="polite" className="sr-only">
-              {status === 'loading' ? 'Envoi de votre demande en cours' : ''}
-            </p>
-
-            {status === 'error' && (
-              <div role="alert" className="mt-8 rounded-md bg-error/[0.07] px-5 py-4">
-                <p className="t-body text-ink">Votre demande n’a pas pu être envoyée automatiquement.</p>
-                {serverError && (
-                  <p className="t-small mt-1 text-ink/65">
-                    {unconfigured
-                      ? "Momentanément indisponible : le serveur d'e-mails n'est pas encore branché. Votre demande est remplie ci-dessous, envoyez-la d'un clic."
-                      : serverError}
-                  </p>
                 )}
 
-                <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-                  <Button
-                    href={mailtoHref}
-                    variant="solid"
-                    onClick={() => track(EVENTS.EMAIL_CLICK, { source: 'quote_fallback' })}
-                  >
-                    Envoyer par e-mail
-                  </Button>
-                  <Button
-                    href={whatsappUrl(`Bonjour Chaudrel, voici ma demande : ${data.projectType} à ${data.postalCode}.`)}
-                    variant="outline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'quote_fallback' })}
-                  >
-                    WhatsApp
-                  </Button>
-                  <Button
-                    href={`tel:${BRAND.phones[0].tel}`}
-                    variant="outline"
-                    onClick={() => track(EVENTS.PHONE_CLICK, { source: 'quote_fallback' })}
-                  >
-                    Nous appeler
+                {step === 3 && (
+                  <div className="mt-8 space-y-8">
+                    <div className="grid gap-6 sm:grid-cols-2">
+                      <Field id="firstName" label="Prénom" error={errors.firstName}>
+                        {(props) => (
+                          <input
+                            {...props}
+                            autoComplete="given-name"
+                            maxLength={LIMITS.name}
+                            value={data.firstName}
+                            onChange={(e) => set('firstName')(e.target.value)}
+                          />
+                        )}
+                      </Field>
+                      <Field id="lastName" label="Nom" error={errors.lastName}>
+                        {(props) => (
+                          <input
+                            {...props}
+                            autoComplete="family-name"
+                            maxLength={LIMITS.name}
+                            value={data.lastName}
+                            onChange={(e) => set('lastName')(e.target.value)}
+                          />
+                        )}
+                      </Field>
+                    </div>
+                    <Field
+                      id="email"
+                      label="E-mail"
+                      hint="Nous y envoyons un code de vérification, puis l’accusé de réception de votre demande."
+                      error={errors.email}
+                    >
+                      {(props) => (
+                        <input
+                          {...props}
+                          type="email"
+                          autoComplete="email"
+                          inputMode="email"
+                          value={data.email}
+                          onChange={(e) => set('email')(e.target.value)}
+                        />
+                      )}
+                    </Field>
+                    <Pills
+                      id="contactPref"
+                      legend="Comment préférez-vous être recontacté ?"
+                      options={CONTACT_PREFS.map((c) => c.label)}
+                      value={CONTACT_PREFS.find((c) => c.value === data.contactPref)?.label}
+                      onChange={(l) => set('contactPref')(CONTACT_PREFS.find((c) => c.label === l).value)}
+                      error={errors.contactPref}
+                    />
+                    <Field
+                      id="phone"
+                      label="Téléphone"
+                      optional={data.contactPref === 'email'}
+                      hint={data.contactPref === 'email' ? 'Utile pour convenir d’une visite.' : undefined}
+                      error={errors.phone}
+                    >
+                      {(props) => (
+                        <input
+                          {...props}
+                          type="tel"
+                          autoComplete="tel"
+                          inputMode="tel"
+                          maxLength={LIMITS.phone}
+                          value={data.phone}
+                          onChange={(e) => set('phone')(e.target.value)}
+                        />
+                      )}
+                    </Field>
+                    <div>
+                      <label className="flex cursor-pointer items-start gap-3">
+                        <input
+                          id="f-consent"
+                          type="checkbox"
+                          checked={data.consent}
+                          onChange={(e) => set('consent')(e.target.checked)}
+                          aria-invalid={Boolean(errors.consent)}
+                          aria-describedby={errors.consent ? 'f-consent-error' : undefined}
+                          className="mt-1 h-[18px] w-[18px] flex-none"
+                        />
+                        <span className="t-small text-ink/80">
+                          J’accepte que Chaudrel Rénovation utilise ces informations pour répondre à ma demande.{' '}
+                          <Link to="/confidentialite" target="_blank" className="link-line text-ink">
+                            Confidentialité
+                          </Link>
+                        </span>
+                      </label>
+                      {errors.consent && <FieldError id="f-consent-error">{errors.consent}</FieldError>}
+                    </div>
+                  </div>
+                )}
+
+                {step === 4 && (
+                  <div className="mt-6 space-y-6">
+                    <p className="t-body max-w-[54ch] text-ink/80">
+                      Un code à six chiffres vient d’être envoyé à{' '}
+                      <strong className="font-medium text-ink">{otp.sentTo}</strong>. Saisissez-le ci-dessous. Il est
+                      valable dix minutes ; pensez à regarder dans les courriers indésirables.
+                    </p>
+                    <Field id="code" label="Code de vérification" error={errors.code}>
+                      {(props) => (
+                        <input
+                          {...props}
+                          inputMode="numeric"
+                          autoComplete="one-time-code"
+                          maxLength={6}
+                          value={code}
+                          onChange={(e) => {
+                            setCode(e.target.value.replace(/\D/g, '').slice(0, 6));
+                            setErrors({});
+                          }}
+                          className={cn(
+                            props.className,
+                            't-num max-w-[12rem] text-center text-[1.5rem] tracking-[0.4em]'
+                          )}
+                        />
+                      )}
+                    </Field>
+                    <ResendRow
+                      sentAt={otp.sentAt}
+                      busy={busy === 'send'}
+                      onResend={sendCode}
+                      onChangeEmail={() => goTo(3, { edit: editing })}
+                    />
+                  </div>
+                )}
+
+                {step === 5 && (
+                  <Review data={data} email={email} files={files} onEdit={(n) => goTo(n, { edit: true })} />
+                )}
+
+                {notice && <Notice notice={notice} data={data} />}
+
+                <div className="mt-10 flex flex-col-reverse gap-3 border-t border-ink/[0.09] pt-8 sm:flex-row sm:items-center sm:justify-between">
+                  {step > 1 && step < 5 && !editing ? (
+                    <Button variant="soft" onClick={() => goTo(step === 4 ? 3 : step - 1)} disabled={Boolean(busy)}>
+                      Retour
+                    </Button>
+                  ) : editing && step < 5 && verified ? (
+                    <Button variant="soft" onClick={() => goTo(5)} disabled={Boolean(busy)}>
+                      Revenir au récapitulatif
+                    </Button>
+                  ) : (
+                    <span />
+                  )}
+                  <Button type="submit" size="lg" arrow disabled={Boolean(busy)}>
+                    {label}
                   </Button>
                 </div>
-
-                {!unconfigured && (
-                  <p className="t-small mt-3 text-ink/65">
-                    Appelez-nous au{' '}
-                    <a href={`tel:${BRAND.phones[0].tel}`} className="link-line text-ink">
-                      {BRAND.phones[0].number}
-                    </a>{' '}
-                    ou écrivez sur{' '}
-                    <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="link-line text-ink">
-                      WhatsApp
-                    </a>
-                    .
+                {step === 5 && (
+                  <p className="t-caption mt-4 text-ink/60 sm:text-right">
+                    En envoyant, vous confirmez ces informations. Elles servent uniquement à vous répondre.
                   </p>
                 )}
+                <p aria-live="polite" className="sr-only">
+                  {busy ? 'Traitement en cours' : ''}
+                </p>
+              </form>
+          </div>
+
+          <Reassurance />
+        </Container>
+      </Section>
+    </>
+  );
+}
+
+/* ---------- Étapes ---------- */
+
+/** La progression de `main` : l'étape en cours et un filet bronze qui avance. */
+function Progress({ step }) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between">
+        <span className="t-label text-ink/65">
+          {String(step).padStart(2, '0')} - {STEPS[step - 1]}
+        </span>
+        <span className="t-label text-ink/65">
+          {step} / {STEPS.length}
+        </span>
+      </div>
+      <div
+        className="mt-4 h-1 w-full overflow-hidden rounded-full bg-ink/[0.09]"
+        role="progressbar"
+        aria-valuenow={step}
+        aria-valuemin={1}
+        aria-valuemax={STEPS.length}
+        aria-label={`Étape ${step} sur ${STEPS.length} : ${STEPS[step - 1]}`}
+      >
+        <div
+          className="h-full origin-left rounded-full bg-gold transition-transform duration-700 ease-soft"
+          style={{ transform: `scaleX(${step / STEPS.length})` }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Récapitulatif ---------- */
+
+function Review({ data, email, files, onEdit }) {
+  const pref = CONTACT_PREFS.find((c) => c.value === data.contactPref)?.label;
+  const groups = [
+    {
+      step: 1,
+      title: 'Projet',
+      rows: [
+        ['Type de travaux', data.projectType],
+        ['Type de bien', data.propertyType],
+        ['Description', data.description],
+        ['Pièces jointes', files.length ? files.map((f) => f.name).join(', ') : 'Aucune'],
+      ],
+    },
+    {
+      step: 2,
+      title: 'Lieu et calendrier',
+      rows: [
+        ['Lieu', [data.postalCode, data.commune].filter(Boolean).join(' ')],
+        ['Échéance', data.timeline || 'Non précisée'],
+        ['Budget', data.budget || 'Non précisé'],
+      ],
+    },
+    {
+      step: 3,
+      title: 'Coordonnées',
+      rows: [
+        ['Nom', `${data.firstName} ${data.lastName}`],
+        ['E-mail', `${email} (vérifiée)`],
+        ['Téléphone', data.phone || 'Non communiqué'],
+        ['Recontact', pref],
+      ],
+    },
+  ];
+  return (
+    <div className="mt-8 space-y-8">
+      {groups.map((g) => (
+        <section key={g.title} className="border-t border-ink/12 pt-5">
+          <div className="flex items-baseline justify-between gap-4">
+            <h3 className="t-h3">{g.title}</h3>
+            <button
+              type="button"
+              onClick={() => onEdit(g.step)}
+              className="t-label link-line pb-1 text-ink"
+              aria-label={`Modifier : ${g.title}`}
+            >
+              Modifier
+            </button>
+          </div>
+          <dl className="mt-4 grid gap-3">
+            {g.rows.map(([k, v]) => (
+              <div key={k} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                <dt className="t-small text-ink/60">{k}</dt>
+                <dd className="t-small whitespace-pre-line break-words text-ink/90">{v}</dd>
               </div>
-            )}
-          </form>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  );
+}
 
-          {/* Réassurance compacte : une ligne de traite après le formulaire, au
-              lieu de la colonne latérale qui doublonnait la page. */}
-          <div className="mt-14 border-t border-ink/12 pt-8">
-            <ul className="grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
-              {[
-                `${BRAND.promises.quote}.`,
-                `${BRAND.promises.responseTime} à votre demande.`,
-                'Photos, plans et vidéo partent dans le même e-mail.',
-                'Vos données servent uniquement à répondre.',
-              ].map((t) => (
-                <li key={t} className="t-small flex items-start gap-2.5 text-ink/65">
-                  <span aria-hidden="true" className="mt-[7px] h-1 w-1 flex-none rounded-full bg-gold" />
-                  {t}
-                </li>
-              ))}
-            </ul>
+/* ---------- Renvoyer le code ---------- */
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <span className="t-small text-ink/65">Vous préférez parler ?</span>
-              <a
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'quote_footer' })}
-                className="link-line t-label inline-block pb-1 text-ink"
-              >
-                WhatsApp
-              </a>
-              <button type="button" onClick={() => openDialog('quote_footer')} className="link-line t-label inline-block pb-1 text-ink">
-                Toutes nos coordonnées
-              </button>
-            </div>
+function ResendRow({ sentAt, busy, onResend, onChangeEmail }) {
+  const [now, setNow] = useState(Date.now());
+  const wait = Math.max(0, RESEND_AFTER - Math.floor((now - sentAt) / 1000));
+  useEffect(() => {
+    if (wait === 0) return undefined;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [wait]);
+  return (
+    <div className="t-small flex flex-wrap items-center gap-x-6 gap-y-2 text-ink/70">
+      <button
+        type="button"
+        onClick={onResend}
+        disabled={wait > 0 || busy}
+        className="link-line text-ink disabled:cursor-not-allowed disabled:text-ink/60 disabled:[background-size:0_1px]"
+      >
+        {wait > 0 ? `Renvoyer le code (dans ${wait} s)` : 'Renvoyer le code'}
+      </button>
+      <button type="button" onClick={onChangeEmail} className="link-line text-ink">
+        Modifier l’adresse e-mail
+      </button>
+    </div>
+  );
+}
+
+/* ---------- Message et voie de secours ---------- */
+
+function Notice({ notice, data }) {
+  const mailto = useMemo(() => {
+    const lines = [
+      `Type de travaux : ${data.projectType}`,
+      `Type de bien : ${data.propertyType}`,
+      `Lieu : ${[data.postalCode, data.commune].filter(Boolean).join(' ')}`,
+      data.timeline ? `Échéance : ${data.timeline}` : '',
+      data.budget ? `Budget : ${data.budget}` : '',
+      '',
+      data.description,
+      '',
+      [`${data.firstName} ${data.lastName}`, data.phone, data.email].filter(Boolean).join(' · '),
+    ];
+    return `mailto:${BRAND.email}?subject=${encodeURIComponent(
+      `Demande de devis : ${data.projectType || 'rénovation'}`
+    )}&body=${encodeURIComponent(lines.join('\n'))}`;
+  }, [data]);
+
+  return (
+    <div role="alert" className="mt-8 rounded-lg border border-error/40 bg-error/[0.07] px-5 py-4">
+      <p className="t-small text-ink">{notice.text}</p>
+      {notice.fallback && (
+        <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+          <Button href={mailto} size="sm" onClick={() => track(EVENTS.EMAIL_CLICK, { source: 'quote_fallback' })}>
+            Envoyer par e-mail
+          </Button>
+          {whatsappUrl() && (
+            <Button
+              href={whatsappUrl(
+                `Bonjour Chaudrel, je souhaite un devis : ${data.projectType || 'rénovation'}${data.postalCode ? ` à ${data.postalCode}` : ''}.`
+              )}
+              variant="soft"
+              size="sm"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'quote_fallback' })}
+            >
+              WhatsApp
+            </Button>
+          )}
+          {BRAND.phones[0] && (
+            <Button
+              href={`tel:${BRAND.phones[0].tel}`}
+              variant="soft"
+              size="sm"
+              onClick={() => track(EVENTS.PHONE_CLICK, { source: 'quote_fallback' })}
+            >
+              Appeler {BRAND.phones[0].name}
+            </Button>
+          )}
+          <Button to="/contact" variant="soft" size="sm">
+            Page contact
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Colonne latérale ---------- */
+
+/** Réassurance compacte sous le formulaire, comme sur `main`. Aucun délai non confirmé. */
+function Reassurance() {
+  const { openDialog } = useContactDialog();
+  return (
+    <div className="mt-14 border-t border-ink/12 pt-8">
+      <ul className="grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
+        {[
+          `${BRAND.promises.quote}.`,
+          'Une demande de projet, pas un devis automatique.',
+          'Photos et plans partent avec votre demande.',
+          'Vos données servent uniquement à vous répondre.',
+        ].map((t) => (
+          <li key={t} className="t-small flex items-start gap-2.5 text-ink/65">
+            <span aria-hidden="true" className="mt-[7px] h-1 w-1 flex-none rounded-full bg-gold" />
+            {t}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <span className="t-small text-ink/65">Vous préférez en parler ?</span>
+        <button type="button" onClick={() => openDialog('quote_footer')} className="link-line t-label inline-block pb-1 text-ink">
+          Toutes nos coordonnées
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Confirmation ---------- */
+
+function Done({ data, email }) {
+  const pref = CONTACT_PREFS.find((c) => c.value === data.contactPref)?.label;
+  return (
+    <>
+      <PageHero title="C’est noté. Merci." />
+      <Section tone="cream" className="pt-block">
+        <Container className="max-w-[46rem]">
+          <p className="t-body measure text-ink/80">
+            Merci {data.firstName}. Votre demande et ses fichiers viennent de partir ; un accusé de réception avec le
+            récapitulatif part vers {email}.
+          </p>
+          <ol className="mt-8">
+            <span className="t-label text-ink/65">La suite</span>
+            {[
+              ['01', 'Lecture', 'Nous prenons connaissance de votre demande et de vos photos.'],
+              ['02', 'Contact', `${pref}, comme vous l’avez choisi, pour parler du projet et, s’il le demande, convenir d’une visite.`],
+              ['03', 'Devis', 'Un devis détaillé, poste par poste, gratuit et sans engagement.'],
+            ].map(([n, t, d]) => (
+              <li key={n} className="flex gap-8 border-b border-ink/12 py-6 first:mt-5 first:border-t">
+                <span className="t-num text-2xl text-ink/70">{n}</span>
+                <div>
+                  <h3 className="t-h3">{t}</h3>
+                  <p className="t-small mt-1.5 text-ink/65">{d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="t-small mt-8 text-ink/70">
+            Pas d’e-mail reçu ? Regardez dans les courriers indésirables, ou écrivez-nous à{' '}
+            <a href={`mailto:${BRAND.email}`} className="link-line text-ink">
+              {EMAIL_DISPLAY}
+            </a>
+            .
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Button to="/realisations" variant="solid">
+              Voir les réalisations
+            </Button>
           </div>
         </Container>
       </Section>
@@ -683,222 +862,61 @@ export default function Quote() {
   );
 }
 
-/* ---------- Pièces jointes ---------- */
-
-const fmtBytes = (bytes) => {
-  if (bytes < 1024) return `${bytes} o`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} Ko`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} Mo`;
-};
-
-/** Lit un fichier en base64 (sans préfixe data URL). */
-function readAsBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = String(reader.result);
-      resolve({ dataUrl, base64: dataUrl.slice(dataUrl.indexOf(',') + 1) });
-    };
-    reader.onerror = () => reject(new Error(`Impossible de lire ${file.name}.`));
-    reader.readAsDataURL(file);
-  });
-}
-
-/** Réduit une image (canvas) pour qu'elle reste légère dans l'e-mail. */
-function shrinkImage(dataUrl, max = 1600, quality = 0.82) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, max / Math.max(img.width, img.height));
-      if (scale >= 1 && dataUrl.length < 400 * 1024) {
-        resolve(dataUrl.slice(dataUrl.indexOf(',') + 1));
-        return;
-      }
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(img.width * scale));
-      canvas.height = Math.max(1, Math.round(img.height * scale));
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      const out = canvas.toDataURL('image/jpeg', quality);
-      resolve(out.slice(out.indexOf(',') + 1));
-    };
-    img.onerror = () => resolve(dataUrl.slice(dataUrl.indexOf(',') + 1));
-    img.src = dataUrl;
-  });
-}
-
-function FileUpload({ files, onChange }) {
-  const inputRef = useRef(null);
-  const [error, setError] = useState('');
-
-  const addFiles = async (list) => {
-    setError('');
-    const incoming = Array.from(list);
-    let images = files.filter((f) => f.type !== 'video/mp4' && f.type !== 'video/webm' && f.type !== 'video/quicktime').length;
-    let videos = files.filter((f) => f.type.startsWith('video/')).length;
-
-    for (const file of incoming) {
-      const isVideo = file.type.startsWith('video/');
-      const isImage = file.type.startsWith('image/');
-      const isPdf = file.type === 'application/pdf';
-
-      if (!isVideo && !isImage && !isPdf) {
-        setError('Formats acceptés : JPG, PNG, WebP, PDF et une vidéo (MP4/WebM/MOV).');
-        return;
-      }
-      if (isVideo) {
-        if (videos >= ATTACH.maxVideo) {
-          setError('Une seule vidéo par demande.');
-          return;
-        }
-        if (file.size > ATTACH.perVideo) {
-          setError(`La vidéo dépasse ${fmtBytes(ATTACH.perVideo)}.`);
-          return;
-        }
-        videos += 1;
-      } else {
-        if (images >= ATTACH.maxFiles) {
-          setError(`Jusqu’à ${ATTACH.maxFiles} photos ou plans.`);
-          return;
-        }
-        if (file.size > ATTACH.perFile && isPdf) {
-          setError(`Le PDF dépasse ${fmtBytes(ATTACH.perFile)}.`);
-          return;
-        }
-        images += 1;
-      }
-    }
-
-    const processed = [];
-    for (const file of incoming) {
-      const isImage = file.type.startsWith('image/');
-      const raw = await readAsBase64(file);
-      const data = isImage ? await shrinkImage(raw.dataUrl) : raw.base64;
-
-      const sized = {
-        name: isImage && file.type !== 'image/jpeg' ? `${file.name.replace(/\.[^.]+$/, '')}.jpg` : file.name,
-        type: isImage ? 'image/jpeg' : file.type,
-        data,
-        size: Math.round((data.length * 3) / 4), // volume approximatif en octets
-        kind: file.type.startsWith('video/') ? 'video' : 'image',
-      };
-
-      // Total : on garde sous le plafond pour que l'envoi tienne dans l'endpoint.
-      const total = [...files, ...processed].reduce((acc, f) => f.data.length, 0);
-      if (total + sized.data.length > ATTACH_TOTAL_B64) {
-        setError(`L’ensemble des fichiers dépasse ${fmtBytes(ATTACH.total)}.`);
-        return;
-      }
-      processed.push(sized);
-    }
-
-    if (processed.length) onChange([...files, ...processed]);
-  };
-
-  const remove = (index) => onChange(files.filter((_, i) => i !== index));
-
-  return (
-    <div className="mt-10">
-      <span className="t-label text-ink/70">Photos, plan ou vidéo</span>
-      <span className="t-small mt-1 block text-ink/70">
-        Facultatif - jusqu’à {ATTACH.maxFiles} photos ou PDF et une courte vidéo ({fmtBytes(ATTACH.total)} au total).
-      </span>
-
-      <button
-        type="button"
-        onClick={() => inputRef.current?.click()}
-        className="mt-4 flex w-full flex-col items-center justify-center gap-1.5 rounded-md border border-dashed border-ink/20 bg-shell px-6 py-7 text-ink/70 transition-colors duration-fast hover:border-gold hover:text-ink"
-      >
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-          <path d="M12 5v14M5 12h14" strokeLinecap="round" />
-        </svg>
-        <span className="t-small">Choisir des fichiers, ou déposer ici</span>
-      </button>
-      <input
-        ref={inputRef}
-        type="file"
-        multiple
-        accept="image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm,video/quicktime"
-        onChange={(e) => {
-          if (e.target.files?.length) addFiles(e.target.files);
-          e.target.value = '';
-        }}
-        className="sr-only"
-      />
-
-      {files.length > 0 && (
-        <ul className="mt-4 space-y-2">
-          {files.map((f, i) => (
-            <li key={`${f.name}-${i}`} className="flex items-center gap-3 rounded-md border border-ink/10 bg-shell px-3 py-2">
-              {f.kind === 'image' && (
-                <img src={`data:${f.type};base64,${f.data}`} alt="" className="h-10 w-10 flex-none rounded-xs object-cover" />
-              )}
-              {f.kind === 'video' && (
-                <span className="grid h-10 w-10 flex-none place-items-center rounded-xs bg-gold/[0.09] text-gold-deep">
-                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                    <path d="M8 5.5v13l11-6.5-11-6.5Z" />
-                  </svg>
-                </span>
-              )}
-              <span className="min-w-0 flex-1">
-                <span className="block truncate t-small text-ink">{f.name}</span>
-                <span className="t-small text-ink/70">{fmtBytes(f.size)}</span>
-              </span>
-              <button
-                type="button"
-                onClick={() => remove(i)}
-                aria-label={`Retirer ${f.name}`}
-                className="grid h-8 w-8 flex-none place-items-center rounded-full text-ink/70 transition-colors duration-fast hover:bg-error/[0.08] hover:text-error"
-              >
-                <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M1 1l12 12M13 1L1 13" strokeLinecap="round" />
-                </svg>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {error && <FieldError>{error}</FieldError>}
-    </div>
-  );
-}
-
 /* ---------- Champs ---------- */
 
-function Fieldset({ legend, error, children }) {
+function FieldError({ id, children }) {
   return (
-    <Reveal as="fieldset" from="fade" className="border-0 p-0">
-      <legend className="t-h2 mb-8">{legend}</legend>
-      {children}
-      {error && <FieldError>{error}</FieldError>}
-    </Reveal>
-  );
-}
-
-function FieldError({ children }) {
-  return (
-    <p role="alert" className="t-small mt-4 text-error">
+    <p id={id} className="t-small mt-2 text-error">
       {children}
     </p>
   );
 }
 
-function Choice({ name, label, checked, onChange }) {
+/** Champ texte : libellé, aide et erreur reliés par aria-describedby. */
+function Field({ id, label, hint, error, optional, children }) {
+  const describedBy = [hint && `f-${id}-hint`, error && `f-${id}-error`].filter(Boolean).join(' ') || undefined;
+  return (
+    <div>
+      <label htmlFor={`f-${id}`} className="t-label block text-ink/70">
+        {label}
+        {optional && <span className="ml-2 normal-case tracking-normal text-ink/55">facultatif</span>}
+      </label>
+      {hint && (
+        <p id={`f-${id}-hint`} className="t-caption mt-1 text-ink/60">
+          {hint}
+        </p>
+      )}
+      <div className="mt-2.5">
+        {children({
+          id: `f-${id}`,
+          name: id,
+          className: 'field',
+          'aria-invalid': Boolean(error),
+          'aria-describedby': describedBy,
+        })}
+      </div>
+      {error && <FieldError id={`f-${id}-error`}>{error}</FieldError>}
+    </div>
+  );
+}
+
+/** Une option, dessinée comme sur `main` : une grande rangée et sa pastille ronde. */
+function Choice({ id, name, label, checked, onChange, onClick }) {
   return (
     <label
       className={cn(
-        'flex cursor-pointer items-center gap-4 rounded-md border px-5 py-4 transition-all duration-300 ease-soft',
+        'flex cursor-pointer items-center gap-4 rounded-md border px-5 py-4 transition-all duration-300 ease-soft has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/50',
         checked
           ? 'border-gold bg-gold/[0.06] text-ink shadow-soft'
           : 'border-ink/[0.12] bg-shell text-ink/70 hover:border-ink/25 hover:text-ink'
       )}
     >
-      <input type="radio" name={name} checked={checked} onChange={onChange} className="sr-only" />
+      <input id={id} type="radio" name={name} checked={checked} onChange={onChange} onClick={onClick} className="sr-only" />
       <span
         aria-hidden="true"
         className={cn(
           'grid h-[18px] w-[18px] flex-shrink-0 place-items-center rounded-full border transition-colors duration-300',
-          checked ? 'border-gold bg-gold' : 'border-ink/25 bg-shell'
+          checked ? 'border-gold bg-gold' : 'border-ink/25 bg-shell'
         )}
       >
         {checked && <span className="block h-1.5 w-1.5 rounded-full bg-cream" />}
@@ -908,45 +926,211 @@ function Choice({ name, label, checked, onChange }) {
   );
 }
 
-function ChoiceGroup({ label, name, options, value, onChange, error, hint }) {
+/** Un groupe d'options sur deux colonnes. Facultatif : un second clic désélectionne. */
+function ChoiceGroup({ id, legend, options, value, onChange, error, hint, optional }) {
   return (
-    <div className={cn(label && 'mt-10')}>
-      {label && <span className="t-label text-ink/70">{label}</span>}
-      <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-        {options.map((t) => (
-          <Choice key={t} name={name} label={t} checked={value === t} onChange={() => onChange(t)} />
-        ))}
-      </div>
-      {hint && <p className="t-small mt-3 text-ink/70">{hint}</p>}
-      {error && <FieldError>{error}</FieldError>}
-    </div>
-  );
-}
-
-function Field({ id, label, value, onChange, error, hint, type = 'text', className, ...rest }) {
-  return (
-    <div className={className}>
-      <label htmlFor={id} className="t-label text-ink/70">
-        {label}
-      </label>
-      <input
-        id={id}
-        name={id}
-        type={type}
-        value={value}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
-        onChange={(e) => onChange(e.target.value)}
-        className={cn('field mt-2', error && 'field-error')}
-        {...rest}
-      />
-      {hint && !error && (
-        <p id={`${id}-hint`} className="t-small mt-2 text-ink/70">
+    <fieldset
+      aria-describedby={[hint && `f-${id}-hint`, error && `f-${id}-error`].filter(Boolean).join(' ') || undefined}
+    >
+      <legend className="t-label text-ink/70">
+        {legend}
+        {optional && <span className="ml-2 normal-case tracking-normal text-ink/55">facultatif</span>}
+      </legend>
+      {hint && (
+        <p id={`f-${id}-hint`} className="t-small mt-1 text-ink/65">
           {hint}
         </p>
       )}
+      <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+        {options.map((o, i) => {
+          const on = value === o;
+          return (
+            <Choice
+              key={o}
+              id={i === 0 ? `f-${id}` : undefined}
+              name={id}
+              label={o}
+              checked={on}
+              onChange={() => onChange(o)}
+              onClick={() => optional && on && onChange('')}
+            />
+          );
+        })}
+      </div>
+      {error && <FieldError id={`f-${id}-error`}>{error}</FieldError>}
+    </fieldset>
+  );
+}
+
+const Tiles = ChoiceGroup;
+const Pills = ChoiceGroup;
+
+/* ---------- Pièces jointes ----------
+   Photos réduites dans le navigateur (JPEG, 1600 px) avant l'envoi ; PDF et
+   vidéo tels quels. Limites alignées sur le serveur (api/_lib/security.js). */
+
+const MB = 1024 * 1024;
+const LIMIT = { files: 5, video: 1, perFile: 1 * MB, perVideo: 1.5 * MB, total: 3 * MB };
+const fmt = (b) => (b < MB ? `${Math.max(1, Math.round(b / 1024))} Ko` : `${(b / MB).toFixed(1).replace('.', ',')} Mo`);
+const bytesOf = (b64) => Math.floor((b64.length * 3) / 4);
+
+function readDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result));
+    r.onerror = () => reject(new Error(`Impossible de lire « ${file.name} ».`));
+    r.readAsDataURL(file);
+  });
+}
+
+function shrink(dataUrl, max = 1600, quality = 0.82) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * scale));
+      c.height = Math.max(1, Math.round(img.height * scale));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = () => resolve(null);
+    img.src = dataUrl;
+  });
+}
+
+function FileUpload({ files, onChange }) {
+  const input = useRef(null);
+  const [error, setError] = useState('');
+  const [reading, setReading] = useState(false);
+
+  const add = async (list) => {
+    setError('');
+    setReading(true);
+    const next = [...files];
+    try {
+      for (const file of Array.from(list)) {
+        const isImage = /^image\/(jpeg|png|webp)$/.test(file.type);
+        const isVideo = /^video\/(mp4|webm)$/.test(file.type);
+        const isPdf = file.type === 'application/pdf';
+        if (!isImage && !isVideo && !isPdf)
+          throw new Error(`« ${file.name} » : format non accepté (JPG, PNG, WebP, PDF, vidéo MP4 ou WebM).`);
+        let dataUrl = await readDataUrl(file);
+        let name = file.name;
+        let type = file.type;
+        if (isImage) {
+          const small = await shrink(dataUrl);
+          if (!small) throw new Error(`« ${file.name} » ne peut pas être lue comme une image.`);
+          dataUrl = small;
+          type = 'image/jpeg';
+          name = `${file.name.replace(/\.[^.]+$/, '')}.jpg`;
+        }
+        const data = dataUrl.slice(dataUrl.indexOf(',') + 1);
+        const size = bytesOf(data);
+        const videos = next.filter((f) => f.kind === 'video').length;
+        if (isVideo && videos >= LIMIT.video) throw new Error('Une seule vidéo par demande.');
+        if (isVideo && size > LIMIT.perVideo) throw new Error(`La vidéo dépasse ${fmt(LIMIT.perVideo)}.`);
+        if (!isVideo && next.length - videos >= LIMIT.files) throw new Error(`Jusqu’à ${LIMIT.files} photos ou plans.`);
+        if (!isVideo && size > LIMIT.perFile) throw new Error(`« ${file.name} » dépasse ${fmt(LIMIT.perFile)}.`);
+        if (next.reduce((sum, f) => sum + f.size, 0) + size > LIMIT.total)
+          throw new Error(`L’ensemble des fichiers dépasse ${fmt(LIMIT.total)}.`);
+        next.push({
+          name,
+          type,
+          data,
+          size,
+          kind: isVideo ? 'video' : isImage ? 'image' : 'pdf',
+          preview: isImage ? dataUrl : null,
+        });
+      }
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setReading(false);
+      onChange(next);
+    }
+  };
+
+  return (
+    <div>
+      <p className="t-label text-ink/70">
+        Photos, plans ou vidéo <span className="ml-2 normal-case tracking-normal text-ink/55">facultatif</span>
+      </p>
+      <p id="f-files-hint" className="t-caption mt-1 text-ink/60">
+        Jusqu’à {LIMIT.files} photos ou PDF et une courte vidéo, {fmt(LIMIT.total)} au total. Les photos sont allégées
+        avant l’envoi.
+      </p>
+      <button
+        type="button"
+        onClick={() => input.current?.click()}
+        aria-describedby="f-files-hint"
+        className="mt-3 flex w-full items-center justify-center gap-3 rounded-[16px] border border-dashed border-ink/25 bg-shell px-5 py-6 text-ink/75 transition-colors hover:border-gold hover:text-ink"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
+        >
+          <path d="M12 16V4M7 9l5-5 5 5M5 20h14" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="t-small">{reading ? 'Préparation des fichiers…' : 'Ajouter des fichiers'}</span>
+      </button>
+      <input
+        ref={input}
+        type="file"
+        multiple
+        accept="image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm"
+        onChange={(e) => {
+          if (e.target.files?.length) add(e.target.files);
+          e.target.value = '';
+        }}
+        className="sr-only"
+        tabIndex={-1}
+        aria-hidden="true"
+      />
+      {files.length > 0 && (
+        <ul className="mt-3 divide-y divide-ink/10 border-y border-ink/10">
+          {files.map((f, i) => (
+            <li key={`${f.name}-${i}`} className="flex items-center gap-3 py-2.5">
+              {f.preview ? (
+                <img src={f.preview} alt="" className="h-10 w-10 flex-none rounded-[var(--r-photo)] object-cover" />
+              ) : (
+                <span className="t-label grid h-10 w-10 flex-none place-items-center rounded-[var(--r-photo)] bg-ink/[0.07] text-gold-light">
+                  {f.kind === 'pdf' ? 'PDF' : 'Vid'}
+                </span>
+              )}
+              <span className="min-w-0 flex-1">
+                <span className="t-small block truncate text-ink">{f.name}</span>
+                <span className="t-caption text-ink/55">{fmt(f.size)}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => onChange(files.filter((_, j) => j !== i))}
+                aria-label={`Retirer ${f.name}`}
+                className="grid h-10 w-10 place-items-center rounded-full text-ink/60 transition-colors hover:bg-error/10 hover:text-error"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M1 1l12 12M13 1 1 13" strokeLinecap="round" />
+                </svg>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       {error && (
-        <p id={`${id}-error`} role="alert" className="t-small mt-2 text-error">
+        <p role="alert" className="t-small mt-2 text-error">
           {error}
         </p>
       )}

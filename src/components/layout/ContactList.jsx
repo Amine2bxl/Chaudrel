@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { BRAND } from '@/data/site';
+import { BRAND, EMAIL_DISPLAY, whatsappUrl } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
-import { PhoneIcon } from '@/components/ui/BrandIcons';
+import { MailIcon, PhoneIcon, PinIcon, QuoteIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
 
 /**
  * Les rangées de la carte de liens - partagées par la page `/liens`, la
@@ -17,8 +17,8 @@ export function Chip({ icon: Icon, primary = false, compact = false, accent = fa
       aria-hidden="true"
       className={cn(
         'grid flex-none place-items-center rounded-full transition-colors duration-fast',
-        compact ? 'h-10 w-10' : 'h-11 w-11',
-        primary ? 'bg-bark/10 text-bark' : 'bg-ink/[0.06] group-hover:bg-ink/10',
+        compact ? 'h-10 w-10' : 'h-11 w-11',
+        primary ? 'bg-bark/10 text-bark' : 'bg-ink/[0.06] group-hover:bg-ink/10',
         !primary && (accent ? 'text-gold-light' : 'text-ink')
       )}
     >
@@ -54,7 +54,7 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
           strokeWidth="1.6"
           className={cn(
             'flex-none transition-transform duration-fast ease-soft group-hover:translate-x-0.5',
-            primary ? 'text-bark/60' : 'text-ink/60'
+            primary ? 'text-bark/60' : 'text-ink/60'
           )}
         >
           <path d="m6 2 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -66,7 +66,7 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
   const classes = cn(
     'group flex w-full items-center gap-3.5 rounded-lg text-left',
     linked && 'transition-[background-color,border-color,box-shadow,transform] duration-200 ease-soft active:scale-[0.98]',
-    compact ? 'px-4 py-3' : 'px-5 py-4',
+    compact ? 'px-4 py-3' : 'px-5 py-4',
     primary
       ? 'bg-gold text-bark shadow-soft hover:bg-gold-hover hover:shadow-lift'
       : cn('border border-ink/[0.09] bg-shell', linked && 'hover:border-ink/20 hover:shadow-soft'),
@@ -96,6 +96,11 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
   return <div className={classes}>{inner}</div>;
 }
 
+/** Une liste de rangées, espacées comme sur la page de liens. */
+export function RowList({ className, children }) {
+  return <div className={cn('space-y-2.5', className)}>{children}</div>;
+}
+
 /** Intertitre de groupe : un mot, un filet. */
 export function GroupLabel({ children }) {
   return (
@@ -106,23 +111,84 @@ export function GroupLabel({ children }) {
   );
 }
 
-/** Les deux fondateurs, une ligne directe chacun : le nom, le rôle, le numéro. */
+/** Une ligne directe par numéro publié : le prénom et le numéro (rôles non publiés, D-027). */
 export function FounderRows({ source, className }) {
   return (
-    <div className={cn('space-y-2.5', className)}>
-      {BRAND.founders.map((f) => {
-        const phone = BRAND.phones.find((p) => p.name === f.name);
+    <RowList className={className}>
+      {/* Dans l'ordre des numéros : le numéro principal d'abord. */}
+      {BRAND.phones.map((phone) => {
+        const f = BRAND.team.find((x) => x.name === phone.name) || { name: phone.name, role: null };
         return (
           <Row
-            key={f.name}
-            href={phone && `tel:${phone.tel}`}
+            key={phone.tel}
+            href={`tel:${phone.tel}`}
             icon={PhoneIcon}
             label={f.name}
-            hint={phone ? `${f.role} · ${phone.number}` : f.role}
-            onClick={() => track(EVENTS.PHONE_CLICK, { source })}
+            hint={f.role ? `${f.role} · ${phone.number}` : phone.number}
+            onClick={() => track(EVENTS.PHONE_CLICK, { source, line: phone.name })}
           />
         );
       })}
-    </div>
+    </RowList>
   );
+}
+
+/* ============================================================
+   Ajouts de la refonte : la même liste de contacts pour la fenêtre,
+   la page /contact, la page de liens et le devis, en rangées PR #7.
+   ============================================================ */
+
+export function contactItems(source) {
+  return [
+    {
+      id: 'quote',
+      to: '/devis',
+      icon: QuoteIcon,
+      label: 'Demander un devis',
+      hint: 'Formulaire en ligne, quelques minutes',
+      primary: true,
+      onClick: () => track(EVENTS.QUOTE_CTA, { source }),
+    },
+    whatsappUrl() && {
+      id: 'whatsapp',
+      href: whatsappUrl(),
+      icon: WhatsappIcon,
+      label: 'WhatsApp',
+      hint: 'Écrivez-nous, photos comprises',
+      onClick: () => track(EVENTS.WHATSAPP_CLICK, { source }),
+    },
+    ...BRAND.phones.map((p) => ({
+      id: `tel-${p.name}`,
+      href: `tel:${p.tel}`,
+      icon: PhoneIcon,
+      label: `Appeler ${p.name}`,
+      hint: p.number,
+      onClick: () => track(EVENTS.PHONE_CLICK, { source, line: p.name }),
+    })),
+    {
+      id: 'mail',
+      href: `mailto:${BRAND.email}`,
+      icon: MailIcon,
+      label: 'Nous écrire',
+      hint: EMAIL_DISPLAY,
+      onClick: () => track(EVENTS.EMAIL_CLICK, { source }),
+    },
+  ].filter(Boolean);
+}
+
+export const addressLine = `${BRAND.address.street}, ${BRAND.address.postalCode} ${BRAND.address.city}`;
+
+export function ContactRows({ source, items, compact = false, className }) {
+  const list = items ?? contactItems(source);
+  return (
+    <RowList className={className}>
+      {list.map(({ id, ...it }) => (
+        <Row key={id} {...it} compact={compact} />
+      ))}
+    </RowList>
+  );
+}
+
+export function AddressRow({ className }) {
+  return <Row icon={PinIcon} label="Siège" hint={addressLine} className={className} />;
 }

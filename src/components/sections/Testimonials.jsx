@@ -1,80 +1,32 @@
 import Reveal from '@/lib/reveal';
-import { Container, Label, Section, SectionHeading } from '@/components/ui';
-import { TESTIMONIALS, TESTIMONIALS_VALIDATED, GOOGLE_REVIEWS_URL } from '@/data/testimonials';
-import { cn } from '@/lib/utils';
+import { Container, Section, SectionHead, TextLink } from '@/components/ui';
+import { GOOGLE_REVIEWS_URL, TESTIMONIALS, TESTIMONIALS_VALIDATED } from '@/data/testimonials';
 
 /**
- * Avis clients - présentation éditoriale, sans carte ni étoiles décoratives.
- *
- * ⚠️ PLACEHOLDER : les avis proviennent de la V1 et ne sont pas vérifiés
- * (`TESTIMONIALS_VALIDATED = false` dans src/data/testimonials.js).
- * La structure est en place ; le contenu doit être remplacé par de vrais avis
- * - idéalement des avis Google - avant la mise en production.
+ * Avis clients : rien ne s'affiche tant que Chaudrel n'a pas validé les avis
+ * (TESTIMONIALS_VALIDATED, docs/CONTENT_INVENTORY.md). Prénom et initiale
+ * seulement ; pas d'étoiles ni de note tant qu'aucune fiche Google n'existe.
  */
-export default function Testimonials({ limit, tone = 'white' }) {
-  const items = limit ? TESTIMONIALS.slice(0, limit) : TESTIMONIALS;
-
+export default function Testimonials() {
+  if (!TESTIMONIALS_VALIDATED || !TESTIMONIALS.length) return null;
   return (
-    <Section tone={tone} id="avis">
+    <Section tone="paper">
       <Container>
-        <SectionHeading
-          title={
-            <>
-              Ce qu’en disent
-              <br />
-              celles et ceux qui nous ont fait confiance.
-            </>
-          }
+        <SectionHead
+          title="Ce qu’en disent nos clients."
+          aside={GOOGLE_REVIEWS_URL && <TextLink href={GOOGLE_REVIEWS_URL}>Tous les avis Google</TextLink>}
         />
-
-        {/* Le premier avis est traité comme une citation d'ouverture, les
-            suivants comme des notes en marge. Pas de colonnes identiques. */}
-        <div className="mt-block lg:grid lg:grid-cols-12 lg:gap-16">
-          {items[0] && (
-            <Reveal as="figure" className="lg:col-span-7">
-              <blockquote className="t-h2 text-[1.375rem] leading-[1.45] text-ink sm:text-[1.625rem]">
-                « {items[0].quote} »
-              </blockquote>
-              <figcaption className="mt-8 flex items-baseline gap-4 border-t border-ink/12 pt-4">
-                <span className="t-h3">{items[0].name}</span>
-                <span className="t-label text-ink/65">{items[0].location}</span>
-                <span className="t-small ml-auto text-ink/65">{items[0].project}</span>
-              </figcaption>
+        <ul className="mt-block grid gap-x-8 gap-y-12 md:grid-cols-3">
+          {TESTIMONIALS.slice(0, 3).map((t, i) => (
+            <Reveal as="li" key={t.id} delay={i * 80} className="border-t border-ink/25 pt-6">
+              <blockquote className="t-body text-ink/85">« {t.quote} »</blockquote>
+              <p className="t-small mt-5 text-ink">
+                {t.name}
+                <span className="text-ink/55"> · {[t.project, t.location].filter(Boolean).join(', ')}</span>
+              </p>
             </Reveal>
-          )}
-
-          <div className="mt-block space-y-10 lg:col-span-4 lg:col-start-9 lg:mt-0">
-            {items.slice(1).map((t, i) => (
-              <Reveal as="figure" key={t.id} delay={120 + i * 90} className="border-t border-ink/12 pt-5">
-                <blockquote className="t-small text-ink/70">« {t.quote} »</blockquote>
-                <figcaption className="t-label mt-4 text-ink/65">
-                  {t.name} - {t.location}
-                </figcaption>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3">
-          {GOOGLE_REVIEWS_URL && (
-            <a
-              href={GOOGLE_REVIEWS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-line t-label text-ink"
-            >
-              Voir les avis Google
-            </a>
-          )}
-          {!TESTIMONIALS_VALIDATED && (
-            <p className={cn('t-small text-ink/65')}>
-              <Label>À valider</Label>{' '}
-              <span className="ml-2">
-                avis repris de l’ancien site, à confirmer ou à remplacer par des avis Google avant publication.
-              </span>
-            </p>
-          )}
-        </div>
+          ))}
+        </ul>
       </Container>
     </Section>
   );

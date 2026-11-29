@@ -1,4 +1,5 @@
 @import './styles/tokens.css';
+@import './styles/house.css';
 
 @tailwind base;
 @tailwind components;
@@ -648,4 +649,159 @@ details[open] .faq-a {
   .rv-veil::after {
     display: none;
   }
+}
+
+/* ============================================================
+   AJOUTS DE LA REFONTE (PR #8), DANS LE LANGAGE DE LA PR #7
+   Fonctions nouvelles (articles, galerie, avant/après, emplacements
+   photo, en-têtes enrichis) habillées avec les rayons, le verre et les
+   teintes de l'identité existante. Aucune nouvelle direction visuelle.
+   ============================================================ */
+@layer components {
+  .t-h4 {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    letter-spacing: -0.006em;
+  }
+  .t-caption {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .link-under {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgb(var(--c-ink-rgb) / 0.35);
+    transition: text-decoration-color var(--dur) ease;
+  }
+  .link-under:hover {
+    text-decoration-color: currentColor;
+  }
+  /* Cadre photo : rayon des photos de la PR #7, place réservée, jamais déformée. */
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-photo);
+    background-color: rgb(var(--c-sand-rgb));
+  }
+  .frame > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Photo à venir : hachures fines dans une case vitrée. */
+  .slot {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-photo);
+    color: rgb(var(--c-ink-rgb) / 0.6);
+    background:
+      repeating-linear-gradient(135deg, rgb(var(--c-ink-rgb) / 0.05) 0 1px, transparent 1px 11px),
+      rgb(var(--c-bark-rgb) / 0.55);
+    box-shadow: inset 0 0 0 1px rgb(var(--c-ink-rgb) / 0.1);
+  }
+  /* Article (mode lecture). */
+  .prose-c {
+    max-width: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .prose-c > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-c h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.3vw, 1.9rem);
+    line-height: 1.15;
+    letter-spacing: -0.014em;
+    margin-top: 2.2em;
+    scroll-margin-top: 7rem;
+  }
+  .prose-c > :first-child > h2:first-child {
+    margin-top: 0;
+  }
+  .prose-c section > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-c ul {
+    list-style: none;
+    padding: 0;
+  }
+  .prose-c ul > li {
+    position: relative;
+    padding-left: 1.4em;
+  }
+  .prose-c ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0.15em;
+    top: 0.62em;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 999px;
+    background: var(--c-gold);
+  }
+  .prose-c ol {
+    list-style: decimal;
+    padding-left: 1.25em;
+  }
+  .prose-c li + li {
+    margin-top: 0.45em;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%23AE8A56' stroke-width='1.6'%3E%3Cpath d='M2 5l5 5 5-5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--c-error);
+  }
+}
+
+.scroll-x {
+  scrollbar-width: none;
+}
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Entrée de page des en-têtes et des étapes du devis. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter-rise {
+    animation: door-rise 0.9s var(--ease-soft) var(--d, 0ms) both;
+  }
+}
+
+/* Agrandissement d'une photo (galerie des chantiers). */
+dialog.lightbox {
+  width: min(100% - 1.5rem, 82rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 0;
+  margin: auto;
+  background: transparent;
+  color: #eae0d3;
+}
+dialog.lightbox::backdrop {
+  background: rgb(10 8 6 / 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Avant / après : le volet de l'après glisse sur l'avant. */
+.ba-after {
+  clip-path: inset(0 0 0 var(--ba, 50%));
+}
+.ba-handle {
+  left: var(--ba, 50%);
 }

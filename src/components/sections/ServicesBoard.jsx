@@ -18,7 +18,9 @@ import { imageAttrs, SIZES } from '@/lib/image';
  */
 export default function ServicesBoard({ services = SERVICES, visual = false, className }) {
   const [hoverSlug, setHoverSlug] = useState(null);
-  const shown = hoverSlug ?? services[0]?.slug;
+  // Les métiers sans photo réelle (intérieur, piscine) gardent la photo affichée.
+  const pictured = services.filter((s) => s.image);
+  const shown = (pictured.find((s) => s.slug === hoverSlug) ?? pictured[0])?.slug;
 
   const list = (
     <Reveal>
@@ -45,10 +47,10 @@ export default function ServicesBoard({ services = SERVICES, visual = false, cla
     <div className={cn('lg:grid lg:grid-cols-12 lg:items-center lg:gap-10', className)}>
       <div className="hidden lg:col-span-5 lg:block">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-sand">
-          {services.map((s) => (
+          {pictured.map((s) => (
             <img
               key={s.slug}
-              {...imageAttrs(s.image, SIZES.half)}
+              {...imageAttrs(s.image.src, SIZES.half)}
               alt=""
               aria-hidden="true"
               loading="lazy"

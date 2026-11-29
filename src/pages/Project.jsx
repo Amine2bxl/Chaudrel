@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Lightbox } from '@/components/sections/Gallery';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import PageHero from '@/components/sections/PageHero';
 import BeforeAfter from '@/components/sections/BeforeAfter';
@@ -24,6 +26,7 @@ function Spec({ label, children }) {
 export default function Project() {
   const { slug } = useParams();
   const project = getProject(slug);
+  const [zoom, setZoom] = useState(null);
 
   if (!project) {
     // Ancienne adresse de fiche : on mène au dossier qui contient sa photo.
@@ -99,16 +102,23 @@ export default function Project() {
               <SectionHeading title="Sur le chantier." />
               <div className="mt-10 grid gap-8 lg:grid-cols-12">
                 {gallery.map((im, i) => (
-                  <Media
+                  <button
                     key={im.src}
-                    src={im.src}
-                    alt={im.alt}
-                    ratio={i === 0 ? 'aspect-[16/10]' : 'aspect-[4/5]'}
-                    className={i === 0 ? 'lg:col-span-12' : 'lg:col-span-6'}
-                    priority={i === 0}
-                  />
+                    type="button"
+                    onClick={() => setZoom(i)}
+                    aria-label={`Agrandir la photo : ${im.alt}`}
+                    className={cn('block w-full cursor-zoom-in text-left', i === 0 ? 'lg:col-span-12' : 'lg:col-span-6')}
+                  >
+                    <Media
+                      src={im.src}
+                      alt={im.alt}
+                      ratio={i === 0 ? 'aspect-[16/10]' : 'aspect-[4/5]'}
+                      priority={i === 0}
+                    />
+                  </button>
                 ))}
               </div>
+              <Lightbox images={gallery} index={zoom} onChange={setZoom} />
             </div>
           )}
 
@@ -116,7 +126,7 @@ export default function Project() {
       </Section>
 
       {/* La navigation entre chantiers quitte le corps de page pour se coller
-          en bas : c'est une commande permanente, pas un paragraphe qu'on
+          en bas : c'est une commande permanente, pas un paragraphe qu'on
           dépasse en défilant. */}
       <SiblingBar
         label="Chantier"

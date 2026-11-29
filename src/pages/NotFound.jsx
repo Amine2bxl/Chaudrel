@@ -7,7 +7,7 @@ export default function NotFound() {
       <PageHero title="Cette page n’existe pas" />
       <Section tone="cream">
         {/* Deux issues, pas trois. La troisième - « Devis gratuit » - est déjà
-            dans la barre de navigation et dans la barre d'action mobile : la
+            dans la barre de navigation et dans la barre d'action mobile : la
             répéter ici mettait trois portes de même taille devant quelqu'un qui
             cherchait autre chose. */}
         <Container className="flex flex-wrap gap-3">

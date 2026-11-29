@@ -1,5 +1,7 @@
 # À valider avec Chaudrel avant mise en production
 
+> Inventaire à jour des informations à confirmer : `docs/CONTENT_INVENTORY.md` (refonte de novembre 2026). Ce fichier garde l'historique de la V2.
+
 Règle appliquée dans tout le projet : **aucun contenu factuel inventé**. Tout ce qui
 n'a pas pu être vérifié depuis le repository a été retiré du site ou marqué ici.
 
@@ -91,10 +93,12 @@ Le formulaire `/devis` collecte désormais les questions de qualification
 ou PDF et une vidéo courte (3 Mo au total), envoyées en pièces jointes de la
 notification interne.
 
-> ⚠️ **PROVISOIRE (tests)** - tant que `LEAD_TO_EMAIL` n'est pas défini dans
-> Vercel, les demandes partent vers `amineazouzi2009@gmail.com` (destinataire de
-> test dans `api/lead.js`). La confirmation automatique au visiteur part, elle,
-> sur l'adresse saisie dans le formulaire.
+> ⚠️ **Obligatoire** - sans `LEAD_TO_EMAIL` dans Vercel, aucun envoi ne part
+> (réponse 503, le formulaire propose téléphone, WhatsApp et e-mail). Pendant les
+> tests, y mettre l'adresse provisoire fournie dans le brief ; la remplacer par la
+> boîte officielle de Chaudrel avant la mise en ligne. Aucune adresse personnelle
+> n'est écrite dans le dépôt (public). La confirmation au visiteur part sur
+> l'adresse saisie dans le formulaire.
 
 Tant que ces variables sont absentes, `/api/lead` répond 503 et le formulaire
 affiche téléphone + WhatsApp en repli : **aucun lead n'est perdu silencieusement**.

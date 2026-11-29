@@ -55,10 +55,10 @@ function Side({ item, dir }) {
   return (
     <Link
       to={item.to}
-      aria-label={`${before ? 'Précédent' : 'Suivant'} : ${item.title}`}
+      aria-label={`${before ? 'Précédent' : 'Suivant'} : ${item.title}`}
       className={cn(
         'group flex min-w-0 flex-1 items-center gap-3 py-4 text-ink/70 transition-colors duration-fast hover:text-ink',
-        before ? 'justify-start' : 'justify-end'
+        before ? 'justify-start' : 'justify-end'
       )}
     >
       <Chevron dir={dir} className={before ? 'group-hover:-translate-x-1' : 'order-last group-hover:translate-x-1'} />

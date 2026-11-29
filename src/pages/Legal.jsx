@@ -1,24 +1,32 @@
 import PageHero from '@/components/sections/PageHero';
-import { Container, Section } from '@/components/ui';
+import { Container, Panel, Section } from '@/components/ui';
+import { CheckIcon } from '@/components/ui/Icons';
 import { BRAND, EMAIL_DISPLAY } from '@/data/site';
+
+/**
+ * Mentions légales et politique de confidentialité (deux pages), un bloc
+ * par carte de verre.
+ * Données officielles reprises de la V1 (BCE, assurance) : à revalider avec
+ * Chaudrel (docs/CONTENT_INVENTORY.md §1).
+ */
 
 function Block({ title, children }) {
   return (
-    <section className="border-t border-ink/10 py-10 first:border-t-0 first:pt-0">
-      <h2 className="font-display text-2xl text-ink">{title}</h2>
-      <div className="mt-4 space-y-4 text-[15px] font-light leading-[1.85] text-ink/70">{children}</div>
-    </section>
+    <Panel as="section" pad="p-6 sm:p-8" className="grid gap-4 lg:grid-cols-12 lg:gap-8">
+      <h2 className="font-display text-[1.35rem] leading-tight text-ink lg:col-span-4">{title}</h2>
+      <div className="t-body space-y-3 text-ink/80 lg:col-span-8 [&_strong]:font-medium [&_strong]:text-ink">
+        {children}
+      </div>
+    </Panel>
   );
 }
 
 function List({ items }) {
   return (
-    <ul className="space-y-2">
+    <ul className="space-y-1.5">
       {items.map((it, i) => (
-        <li key={i} className="flex gap-3">
-          <span className="text-gold-deep" aria-hidden="true">
-            -
-          </span>
+        <li key={i} className="flex items-start gap-3">
+          <CheckIcon size={16} aria-hidden="true" className="mt-[5px] flex-none text-gold-light" />
           <span>{it}</span>
         </li>
       ))}
@@ -26,204 +34,184 @@ function List({ items }) {
   );
 }
 
-/**
- * Mentions légales & politique de confidentialité.
- * Données officielles reprises de la V1 (BCE / BNB / assurance).
- * ⚠️ À revalider annuellement avec Chaudrel.
- */
-export default function Legal() {
+const Mail = () => (
+  <a href={`mailto:${BRAND.email}`} className="link-line text-ink">
+    {EMAIL_DISPLAY}
+  </a>
+);
+
+const address = `${BRAND.address.street}, ${BRAND.address.postalCode} ${BRAND.address.city} (Belgique)`;
+
+export function LegalNotice() {
   return (
     <>
-      <PageHero title="Mentions légales & confidentialité" />
-
-      <Section tone="cream">
-        <Container className="max-w-3xl">
-          <Block title="1. Éditeur du site">
+      <PageHero title="Mentions légales." />
+      <Section className="pt-block">
+        <Container className="space-y-4">
+          <Block title="Éditeur du site">
             <List
               items={[
                 <>
-                  <strong>Raison sociale :</strong> Chaudrel Rénovation SRL
+                  <strong>Raison sociale :</strong> {BRAND.legalName} {BRAND.legalForm}
                 </>,
                 <>
-                  <strong>Siège social :</strong> {BRAND.address.street}, {BRAND.address.postalCode}{' '}
-                  {BRAND.address.city} (Belgique)
+                  <strong>Siège social :</strong> {address}
                 </>,
                 <>
-                  <strong>Numéro d’entreprise / TVA :</strong> BE 0812.283.245
+                  <strong>Numéro d’entreprise et TVA :</strong> {BRAND.vatDisplay}
                 </>,
                 <>
                   <strong>Date de constitution :</strong> 15 juin 2009
                 </>,
                 <>
-                  <strong>Activité principale (NACE) :</strong> 43.910 - Travaux de couverture
+                  <strong>Activité principale (NACE) :</strong> 43.910, travaux de couverture
                 </>,
                 <>
-                  <strong>E-mail :</strong>{' '}
-                  <a href={`mailto:${BRAND.email}`} className="link-line tap text-gold-deep">
-                    {EMAIL_DISPLAY}
-                  </a>
+                  <strong>E-mail :</strong> <Mail />
                 </>,
-                <>
-                  <strong>Téléphone :</strong> {BRAND.phones[1].number}
-                </>,
-                <>
-                  <strong>Directeur de la publication :</strong> {BRAND.founders[1].name}, en qualité de fondateur
-                </>,
+                ...(BRAND.phones[0]
+                  ? [
+                      <>
+                        <strong>Téléphone :</strong> {BRAND.phones[0].number}
+                      </>,
+                    ]
+                  : []),
               ]}
             />
           </Block>
-
-          <Block title="2. Hébergeur">
+          <Block title="Hébergement">
             <p>
-              Le site est hébergé par <strong>Vercel Inc.</strong>, 340 S Lemon Ave #4133, Walnut, CA 91789, USA -{' '}
-              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="link-line tap text-gold-deep">
-                vercel.com
-              </a>
-              .
+              Le site est hébergé par <strong>Vercel Inc.</strong>, 440 N Barranca Ave #4133, Covina, CA 91723,
+              États-Unis (vercel.com).
             </p>
           </Block>
-
-          <Block title="3. Activité & assurances">
+          <Block title="Activité et assurance">
             <List
               items={[
                 <>
-                  <strong>Activité :</strong> entreprise générale de rénovation et construction
+                  <strong>Activité :</strong> entreprise de rénovation et de construction
                 </>,
                 <>
-                  <strong>Zone d&apos;intervention :</strong> toute la Belgique
+                  <strong>Zone d’intervention :</strong> toute la Belgique
                 </>,
                 <>
-                  <strong>Assureur responsabilité civile professionnelle :</strong> AXA Belgium - police
-                  010.330.000.014, couverture Belgique
+                  <strong>Responsabilité civile professionnelle :</strong> AXA Belgium, police 010.330.000.014
                 </>,
               ]}
             />
           </Block>
-
-          <Block title="4. Propriété intellectuelle">
+          <Block title="Propriété intellectuelle">
             <p>
-              L’ensemble du contenu de ce site (textes, images, logos, photographies, vidéos, icônes) est la propriété
-              exclusive de Chaudrel Rénovation SRL ou de ses partenaires. Toute reproduction, représentation ou
-              diffusion, totale ou partielle, est interdite sans autorisation écrite préalable.
+              Les textes, photographies, logos et éléments graphiques de ce site appartiennent à {BRAND.legalName}{' '}
+              {BRAND.legalForm} ou à ses partenaires. Toute reproduction, totale ou partielle, demande une autorisation
+              écrite préalable.
             </p>
           </Block>
-
-          <Block title="5. Données officielles (BCE / BNB)">
+          <Block title="Données officielles">
             <List
               items={[
-                'Banque-Carrefour des Entreprises (BCE) - n° 0812.283.245',
-                'Banque Nationale de Belgique (BNB) - comptes annuels déposés',
-                'Moniteur Belge - publications légales',
+                `Banque-Carrefour des Entreprises (BCE) : n° ${BRAND.vatDisplay.replace('BE ', '')}`,
+                'Banque nationale de Belgique (BNB) : comptes annuels déposés',
+                'Moniteur belge : publications légales',
               ]}
             />
           </Block>
-
-          <Block title="6. Droit applicable">
+          <Block title="Droit applicable">
             <p>
-              Les présentes mentions légales sont régies par le <strong>droit belge</strong>. En cas de litige et après
-              tentative de recherche d’une solution amiable, les tribunaux de l’arrondissement judiciaire de Bruxelles
-              seront seuls compétents.
+              Ces mentions sont régies par le droit belge. En cas de litige, et après recherche d’une solution amiable,
+              les tribunaux de l’arrondissement judiciaire de Bruxelles sont compétents.
             </p>
           </Block>
+        </Container>
+      </Section>
+    </>
+  );
+}
 
-          <Block title="7. Responsable du traitement des données">
+export function Privacy() {
+  return (
+    <>
+      <PageHero title="Confidentialité." />
+      <Section className="pt-block">
+        <Container className="space-y-4">
+          <Block title="Responsable du traitement">
             <p>
-              Chaudrel Rénovation SRL, {BRAND.address.street}, {BRAND.address.postalCode} {BRAND.address.city} -{' '}
-              <a href={`mailto:${BRAND.email}`} className="link-line tap text-gold-deep">
-                {EMAIL_DISPLAY}
-              </a>
-              .
+              {BRAND.legalName} {BRAND.legalForm}, {address}. Contact : <Mail />.
             </p>
           </Block>
-
-          <Block title="8. Données collectées">
-            <p>Nous collectons uniquement ce que vous nous transmettez via le formulaire, par téléphone ou par e-mail :</p>
+          <Block title="Données collectées">
+            <p>
+              Uniquement ce que vous nous transmettez par le formulaire de devis, par téléphone, par WhatsApp ou par
+              e-mail :
+            </p>
             <List
               items={[
-                'Nom',
-                'Adresse e-mail',
-                'Numéro de téléphone',
-                'Commune et code postal du chantier',
-                'Type de projet et budget indicatif',
-                'Description de votre projet (message libre)',
+                'nom, prénom, adresse e-mail, téléphone et moyen de contact préféré ;',
+                'code postal et commune du chantier ;',
+                'type de projet, type de bien, description, échéance et budget indicatif ;',
+                'photos, plans ou vidéo que vous choisissez de joindre.',
               ]}
             />
           </Block>
-
-          <Block title="9. Finalités et base légale">
-            <p>Vos données servent exclusivement à :</p>
+          <Block title="Finalités et base légale">
             <List
               items={[
-                "Répondre à votre demande de devis ou d’information",
-                'Vous recontacter dans le cadre de votre projet',
-                'Établir une proposition adaptée',
-                'Assurer le suivi du chantier',
-                'Tenir notre comptabilité (obligations légales)',
+                'répondre à votre demande et vous recontacter au sujet de votre projet ;',
+                'préparer une visite et un devis ;',
+                'assurer le suivi du chantier et la facturation, si vous nous confiez les travaux.',
               ]}
             />
             <p>
-              Les traitements reposent sur votre <strong>consentement</strong> (formulaire de contact) ou sur
-              l'<strong>exécution d’un contrat</strong> (devis, chantier, facturation). La conservation comptable est
-              fondée sur une <strong>obligation légale</strong>.
+              Les traitements reposent sur votre consentement (formulaire), sur l’exécution d’un contrat ou de mesures
+              précontractuelles (devis, chantier) et, pour la comptabilité, sur une obligation légale.
             </p>
           </Block>
-
-          <Block title="10. Durée de conservation">
+          <Block title="Vérification de votre adresse e-mail">
+            <p>
+              Avant l’envoi d’une demande de devis, un code à six chiffres est envoyé à l’adresse indiquée. Ce code
+              n’est pas conservé : seule une empreinte chiffrée, valable dix minutes, circule entre votre navigateur et
+              notre serveur pour vérifier ce que vous saisissez.
+            </p>
+          </Block>
+          <Block title="Destinataires et sous-traitants">
             <List
               items={[
-                'Prospects (sans devis signé) : 3 ans après le dernier contact',
-                'Clients (devis, factures, plans) : 10 ans après la dernière prestation (obligation comptable)',
+                'les responsables de Chaudrel Rénovation qui traitent votre demande ;',
+                'Vercel Inc. (hébergement du site et du formulaire) ;',
+                'Resend (envoi des e-mails du formulaire : code de vérification, accusé de réception, transmission de la demande).',
+              ]}
+            />
+            <p>
+              Ces prestataires peuvent traiter des données hors de l’Union européenne, dans le cadre des garanties
+              prévues par le RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis). Vos
+              données ne sont ni vendues ni utilisées à des fins publicitaires.
+            </p>
+          </Block>
+          <Block title="Durée de conservation">
+            <List
+              items={[
+                'demandes sans suite : trois ans après le dernier contact ;',
+                'clients (devis, factures, plans) : dix ans après la dernière prestation, au titre des obligations comptables.',
               ]}
             />
           </Block>
-
-          <Block title="11. Vos droits (RGPD)">
+          <Block title="Cookies et stockage dans le navigateur">
             <p>
-              Vous disposez d’un droit d’accès, de rectification, d’effacement, de portabilité, de limitation et
-              d’opposition au traitement de vos données. Pour les exercer, écrivez-nous à{' '}
-              <a href={`mailto:${BRAND.email}`} className="link-line tap text-gold-deep">
-                {EMAIL_DISPLAY}
-              </a>{' '}
-              - nous répondons dans un délai d’un mois.
-            </p>
-            <p>
-              En cas de réclamation, vous pouvez saisir l'<strong>Autorité de protection des données</strong> - Rue de la
-              Presse 35, 1000 Bruxelles -{' '}
-              <a
-                href="https://www.autoriteprotectiondonnees.be"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-line tap text-gold-deep"
-              >
-                autoriteprotectiondonnees.be
-              </a>
-              .
+              Le site ne dépose aucun cookie publicitaire ni de mesure d’audience. Pendant que vous remplissez le
+              formulaire de devis, votre navigateur garde un brouillon du projet (sans vos coordonnées ni vos fichiers)
+              le temps de la session : il disparaît à la fermeture de l’onglet ou à l’envoi de la demande.
             </p>
           </Block>
-
-          <Block title="12. Cookies">
+          <Block title="Vos droits">
             <p>
-              Ce site n’utilise <strong>aucun cookie publicitaire</strong> ni tracker tiers. Aucune donnée n’est
-              transmise à des fins marketing. Si un outil de mesure d’audience est ajouté ultérieurement, un bandeau de
-              consentement sera mis en place.
+              Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, leur portabilité, la
+              limitation du traitement ou vous y opposer, et retirer votre consentement à tout moment. Écrivez-nous à{' '}
+              <Mail /> : nous répondons dans un délai d’un mois.
             </p>
-          </Block>
-
-          <Block title="13. Sécurité">
             <p>
-              Les données transitent chiffrées via HTTPS/TLS. Aucune donnée n’est transférée vers un pays tiers sans
-              garanties conformes au RGPD.
+              Vous pouvez aussi introduire une réclamation auprès de l’Autorité de protection des données, rue de la
+              Presse 35, 1000 Bruxelles (autoriteprotectiondonnees.be).
             </p>
-          </Block>
-
-          <Block title="14. Crédits">
-            <List
-              items={[
-                'Typographies : Schibsted Grotesk · Marcellus (Google Fonts)',
-                'Photographies : Chaudrel Rénovation',
-                'Icônes : Lucide',
-              ]}
-            />
           </Block>
         </Container>
       </Section>

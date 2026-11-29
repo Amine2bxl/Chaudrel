@@ -36,7 +36,7 @@ export default function ProcessStairs({ steps = METHOD, className }) {
             </div>
             <div>
               <h3 className="font-display text-[1.75rem] leading-tight text-ink">{s.title}</h3>
-              <p className="t-small mt-3 text-ink/70">{s.text}</p>
+              <p className="t-small mt-3 text-ink/70">{s.short ?? s.text}</p>
             </div>
           </Panel>
         </Reveal>

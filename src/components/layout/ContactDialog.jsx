@@ -126,7 +126,9 @@ export default function ContactDialog() {
             {/* Les gestes, sans détail : le libellé suffit. */}
             <div className="space-y-2 px-5 pb-5">
               <Row to="/devis" icon={QuoteIcon} label="Devis gratuit" onClick={t(EVENTS.QUOTE_CTA)} primary compact />
-              <Row href={whatsappUrl()} icon={WhatsappIcon} label="WhatsApp" onClick={t(EVENTS.WHATSAPP_CLICK)} compact />
+              {whatsappUrl() && (
+                <Row href={whatsappUrl()} icon={WhatsappIcon} label="WhatsApp" onClick={t(EVENTS.WHATSAPP_CLICK)} compact />
+              )}
               {BRAND.phones.map((p) => (
                 <Row
                   key={p.tel}
@@ -151,7 +153,7 @@ export default function ContactDialog() {
             {/* Les réseaux, en barre d'icônes comme sur /liens. */}
             <ul className="flex justify-center gap-2.5 border-t border-ink/10 px-5 py-4">
               {SOCIALS.map(({ key, label, icon: Icon }) =>
-                BRAND.socials[key] ? (
+                BRAND.socials[key] ? (
                   <li key={key}>
                     <a
                       href={BRAND.socials[key]}

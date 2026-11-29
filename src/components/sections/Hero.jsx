@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom';
 import { useEffect, useId, useRef } from 'react';
 import { Button } from '@/components/ui';
 import { BronzeGradient, DOOR_POINTS, LETTERS_PATH, MONO_VIEWBOX } from '@/components/ui/Logo';
-import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
-import { BRAND, whatsappUrl } from '@/data/site';
+import { PhoneIcon } from '@/components/ui/BrandIcons';
+import { BRAND } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
 import { imageAttrs, SIZES } from '@/lib/image';
 import usePointerGlow from '@/lib/usePointerGlow';
@@ -202,26 +203,22 @@ export default function Hero() {
             >
               Devis gratuit
             </Button>
-            <a
-              href={`tel:${BRAND.phones[0].tel}`}
-              onClick={() => track(EVENTS.PHONE_CLICK, { source: 'hero' })}
-              aria-label={`Appeler ${BRAND.phones[0].name} au ${BRAND.phones[0].number}`}
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]"
-            >
-              <PhoneIcon width={16} height={16} aria-hidden="true" />
-              <span className="hidden tabular-nums sm:inline">{BRAND.phones[0].number}</span>
-            </a>
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'hero' })}
-              aria-label="Écrire sur WhatsApp"
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]"
-            >
-              <WhatsappIcon width={17} height={17} />
-              <span className="hidden sm:inline">WhatsApp</span>
-            </a>
+            {/* D1 / D2 : le numéro de Matteo seulement une fois confirmé ; d'ici là, la page contact. Pas de WhatsApp public. */}
+            {BRAND.phones[0] ? (
+              <a
+                href={`tel:${BRAND.phones[0].tel}`}
+                onClick={() => track(EVENTS.PHONE_CLICK, { source: 'hero' })}
+                aria-label={`Appeler ${BRAND.phones[0].name} au ${BRAND.phones[0].number}`}
+                className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]"
+              >
+                <PhoneIcon width={16} height={16} aria-hidden="true" />
+                <span className="hidden tabular-nums sm:inline">{BRAND.phones[0].number}</span>
+              </a>
+            ) : (
+              <Link to="/contact" className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]">
+                Contact
+              </Link>
+            )}
           </div>
         </div>
 
@@ -255,8 +252,8 @@ export default function Hero() {
         >
           <h2 className="t-h2">Bienvenue chez vous.</h2>
           <p className="t-lead mt-4 text-cream/85">
-            Façades, toitures, châssis et rénovations complètes. {BRAND.founders[0].name} et {BRAND.founders[1].name}{' '}
-            suivent chaque chantier en personne, du devis à la remise des clés.
+            Rénovation complète et six métiers, de la toiture aux finitions. {BRAND.team[0].name} suit votre projet
+            en personne, du devis à la remise des clés.
           </p>
           <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
             <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}>
@@ -267,7 +264,7 @@ export default function Hero() {
             </Button>
           </div>
           <p className="t-small mt-5 text-cream/70">
-            {BRAND.promises.quote} · {BRAND.promises.responseTime}
+            {BRAND.promises.quote} · {BRAND.zone}
           </p>
         </div>
       </div>

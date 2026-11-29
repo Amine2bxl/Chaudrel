@@ -64,7 +64,7 @@ export default function Links() {
 
         <Reveal delay={100} className="mt-10">
           {/* La colonne de liens vit dans une carte : c'est la lecture « link
-              tree » attendue d'une bio - une seule carte, un geste par ligne,
+              tree » attendue d'une bio - une seule carte, un geste par ligne,
               pas de page derrière. */}
           <Panel>
             <GroupLabel>Votre projet</GroupLabel>
@@ -73,24 +73,28 @@ export default function Links() {
               to="/devis"
               icon={QuoteIcon}
               label="Devis gratuit"
-              hint={`Sans engagement · ${BRAND.promises.responseTime}`}
+              hint="Gratuit et sans engagement"
               onClick={t(EVENTS.QUOTE_CTA)}
               primary
             />
-            <Row
-              href={whatsappUrl()}
-              icon={WhatsappIcon}
-              label="WhatsApp"
-              hint="Écrivez-nous, photos bienvenues"
-              onClick={t(EVENTS.WHATSAPP_CLICK)}
-            />
-            <Row
-              href={`tel:${BRAND.phones[0].tel}`}
-              icon={PhoneIcon}
-              label={`Appeler ${BRAND.phones[0].name}`}
-              hint={BRAND.phones[0].number}
-              onClick={t(EVENTS.PHONE_CLICK)}
-            />
+            {whatsappUrl() && (
+              <Row
+                href={whatsappUrl()}
+                icon={WhatsappIcon}
+                label="WhatsApp"
+                hint="Écrivez-nous, photos bienvenues"
+                onClick={t(EVENTS.WHATSAPP_CLICK)}
+              />
+            )}
+            {BRAND.phones[0] && (
+              <Row
+                href={`tel:${BRAND.phones[0].tel}`}
+                icon={PhoneIcon}
+                label={`Appeler ${BRAND.phones[0].name}`}
+                hint={BRAND.phones[0].number}
+                onClick={t(EVENTS.PHONE_CLICK)}
+              />
+            )}
             <Row
               href={`mailto:${BRAND.email}`}
               icon={MailIcon}
@@ -103,7 +107,7 @@ export default function Links() {
           <GroupLabel>Le travail</GroupLabel>
           <div className="space-y-2.5">
             <Row to="/realisations" icon={GalleryIcon} label="Nos réalisations" hint="Chantiers livrés, photos réelles" />
-            <Row to="/services" icon={PinIcon} label="Nos métiers" hint="Intérieur, extérieur, toiture, façade, piscine" />
+            <Row to="/services" icon={PinIcon} label="Nos métiers" hint="Six métiers, de la toiture aux finitions" />
           </div>
 
           <GroupLabel>Nous suivre</GroupLabel>
@@ -113,7 +117,7 @@ export default function Links() {
               chantier. Le nom reste dans le libellé accessible. */}
           <ul className="flex flex-wrap justify-center gap-2.5">
             {SOCIALS.map(({ key, label, icon: Icon }) =>
-              BRAND.socials[key] ? (
+              BRAND.socials[key] ? (
                 <li key={key}>
                   <a
                     href={BRAND.socials[key]}

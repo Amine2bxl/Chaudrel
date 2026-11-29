@@ -10,7 +10,7 @@ import { QuoteIcon } from '@/components/ui/BrandIcons';
 import { EVENTS, track } from '@/lib/analytics';
 import Reveal from '@/lib/reveal';
 import { SERVICES, getService } from '@/data/services';
-import { projectsForTags } from '@/data/projects';
+import { projectsForService } from '@/data/projects';
 
 /**
  * Anciens métiers de la V1 vers les métiers réels.
@@ -43,14 +43,14 @@ export default function Service() {
     return <Navigate to={moved ? `/services/${moved}` : '/services'} replace />;
   }
 
-  const related = projectsForTags(service.projectTags || [], 3);
+  const related = projectsForService(service.slug, 3);
   const others = SERVICES.filter((s) => s.slug !== service.slug);
 
   return (
     <>
       <PageHero
         title={service.title}
-        image={service.image}
+        image={service.image?.src}
       />
 
       <Section>

@@ -2,10 +2,11 @@ import { Button, Container, Panel } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { useContactDialog } from '@/lib/contactDialog';
 import { EVENTS, track } from '@/lib/analytics';
+import { BRAND } from '@/data/site';
 
 /**
  * Fin de page, la même partout : une carte de verre, un titre, deux gestes.
- * Le devis en bronze, et « Nous appeler » qui ouvre la fenêtre de contact
+ * Le devis en bronze, et « Nous contacter » (« Nous appeler » une fois un numéro confirmé) qui ouvre la fenêtre de contact
  * (les deux lignes directes, WhatsApp, l'e-mail). Une lueur bronze derrière.
  */
 export default function CTASection({ source = 'cta' }) {
@@ -29,7 +30,7 @@ export default function CTASection({ source = 'cta' }) {
                 Demander un devis gratuit
               </Button>
               <Button variant="outline" size="lg" onClick={() => openDialog(source)}>
-                Nous appeler
+                {BRAND.phones.length ? 'Nous appeler' : 'Nous contacter'}
               </Button>
             </div>
           </Panel>

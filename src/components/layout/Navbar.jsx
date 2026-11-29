@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { PhoneIcon } from '@/components/ui/BrandIcons';
-import { BRAND, NAV } from '@/data/site';
+import { BRAND, NAV, NAV_MORE } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { useContactDialog } from '@/lib/contactDialog';
@@ -83,7 +83,7 @@ export default function Navbar() {
                 className={({ isActive: active }) =>
                   cn(
                     'relative rounded-full px-4 py-2.5 text-[14px] transition-colors duration-200',
-                    active ? 'text-cream' : 'text-cream/70 hover:text-cream',
+                    active ? 'text-cream' : 'text-cream/70 hover:text-cream',
                   )
                 }
               >
@@ -169,7 +169,7 @@ export default function Navbar() {
                       className={({ isActive: active }) =>
                         cn(
                           'flex items-center justify-between gap-4 py-4 font-display text-[2rem] leading-tight tracking-[-0.015em]',
-                          active ? 'text-cream' : 'text-cream/60',
+                          active ? 'text-cream' : 'text-cream/60',
                         )
                       }
                     >
@@ -196,13 +196,22 @@ export default function Navbar() {
                 <Button variant="outlineLight" size="lg" onClick={() => openDialog('menu')}>
                   Nous joindre
                 </Button>
-                <a
-                  href={`tel:${BRAND.phones[0].tel}`}
-                  onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
-                  className="t-small mt-3 text-center tabular-nums text-cream/70"
-                >
-                  {BRAND.phones[0].name} · {BRAND.phones[0].number}
-                </a>
+                <div className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2">
+                  {NAV_MORE.map((item) => (
+                    <Link key={item.to} to={item.to} className="t-small text-cream/70 hover:text-cream">
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+                {BRAND.phones[0] && (
+                  <a
+                    href={`tel:${BRAND.phones[0].tel}`}
+                    onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
+                    className="t-small mt-3 text-center tabular-nums text-cream/70"
+                  >
+                    {BRAND.phones[0].name} · {BRAND.phones[0].number}
+                  </a>
+                )}
               </motion.div>
             </nav>
           </motion.div>

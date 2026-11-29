@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { PlusIcon } from '@/components/ui/Icons';
 import Reveal from '@/lib/reveal';
 import { cn } from '@/lib/utils';
@@ -35,7 +36,7 @@ export default function FaqAccordion({ items = [], tone = 'dark', className }) {
           <summary
             className={cn(
               'flex cursor-pointer list-none items-start justify-between gap-5 px-6 py-5 sm:px-7 sm:py-4',
-              light ? 'text-cream' : 'text-ink'
+              light ? 'text-cream' : 'text-ink'
             )}
           >
             {f.icon && (
@@ -43,7 +44,7 @@ export default function FaqAccordion({ items = [], tone = 'dark', className }) {
                 aria-hidden="true"
                 className={cn(
                   'mt-0.5 grid h-10 w-10 flex-none place-items-center rounded-full',
-                  light ? 'bg-cream/10 text-gold-light' : 'bg-gold/15 text-gold-deep'
+                  light ? 'bg-cream/10 text-gold-light' : 'bg-gold/15 text-gold-deep'
                 )}
               >
                 <f.icon size={20} />
@@ -76,6 +77,11 @@ export default function FaqAccordion({ items = [], tone = 'dark', className }) {
               className={cn('mb-4 block h-px w-9 transition-colors duration-300', light ? 'bg-gold-light/70' : 'bg-gold/70')}
             />
             <p className={cn('faq-a t-body max-w-[62ch]', light ? 'text-cream/70' : 'text-ink/70')}>{f.a}</p>
+            {f.link && (
+              <Link to={f.link.to} className="link-line t-label mt-4 inline-block pb-1 text-gold-light">
+                {f.link.label}
+              </Link>
+            )}
           </div>
         </Reveal>
       ))}

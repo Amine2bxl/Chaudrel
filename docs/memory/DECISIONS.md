@@ -94,3 +94,87 @@
 - Décision : site, e-mail (info@chaudrelrenovation.be), QR, certificats, documents et vêtements passent sur chaudrelrenovation.be ; `vercel.json` redirige chaudrel.be et les www vers lui.
 - Contexte : aucun des deux domaines n'est encore relié au projet Vercel (production sur *.vercel.app).
 - Conséquences : avant la mise en production, relier le domaine à Vercel et créer la boîte e-mail, sinon les e-mails du site rebondissent.
+
+## D-017 — Vrai verre sur photo, boutons en verre à texte blanc
+- Date : 2026-11-21 · Statut : acceptée (demande client)
+- Décision : les sections clés (métiers, étapes, appel final) sont des `Scene` (photo voilée) où les panneaux `Panel glass` floutent réellement l'image ; les légendes des chantiers sont des plaques de verre sur les photos ; chaque page s'ouvre sur une photo. Boutons : `.btn-bronze` (verre bronze sombre, texte blanc) et `.btn-glass` (verre clair, texte crème). Faits sous le hero : titres seuls. Matteo = numéro principal (ordre de `BRAND.phones`).
+- Conséquences : le flou d'arrière-plan ne sert que là où une photo est derrière ; les autres panneaux gardent la carte sans flou.
+
+## D-018 — Retour au visuel de main, boutons à plat, zigzag (remplace D-017)
+- Date : 2026-11-21 · Statut : acceptée (retour client) · D-017 remplacée
+- Contexte : le client préfère le visuel de main au vrai verre sur photo ; il trouve les boutons « brillants ».
+- Décision : sections et pages reviennent à main ; boutons à plat façon Revolut (`.btn-solid` bronze sombre #8C6B3E texte blanc, `.btn-soft` voile blanc 10 % texte blanc) ; pages Services et Réalisations en zigzag (`Zigzag` : photo d'un côté, titre + texte de l'autre, en alternance). Gardés : faits en titres seuls, Matteo numéro principal.
+
+## D-019 — Maison 3D en CSS, porte du logo qui s'entrouvre
+- Date : 2026-11-22 · Statut : acceptée (demande client)
+- Contexte : le client veut une maison en 3D sur Réalisations, qui se tourne au défilement vers la partie dont parle chaque bloc, et une porte du logo qui se lit comme une porte qui s'ouvre.
+- Décision : `House3D` en CSS 3D (plans `preserve-3d`, aucune bibliothèque) ; caméra = première ligne des travaux (`focusFor`), animée par une view-timeline CSS (`--h3`), vue finale fixe sans prise en charge ou avec moins de mouvement. Hero : béquille crème qui s'abaisse, porte qui pivote de 38° sur ses gonds (bord gauche), lumière chaude dans l'embrasure ; au défilement elle finit de s'ouvrir puis s'efface.
+- Alternatives écartées : Three.js (≈150 ko, rendu JavaScript à chaque image, contraire à D-008) ; vidéo de maquette (lourde, pas de parties allumées).
+- Conséquences : Firefox voit la maison déjà tournée (pas de view-timeline) ; Services garde le schéma 2D.
+
+## D-020 — Passe 6 : police du nom, maquette 3D partout, mosaïque, zigzag à trois temps
+- Date : 2026-11-22 · Statut : acceptée (retours client)
+- Décision : le nom CHAUDREL de la barre de navigation revient en Marcellus (police de l'ancien site, auto-hébergée via @fontsource) ; la maquette `House3D` remplace le schéma 2D aussi sur Services (vue penchée d'en haut, caméra qui glisse d'un métier à l'autre, intérieur en coupe de verre) et `HouseDiagram.jsx` est supprimé ; « Des chantiers, pas des promesses » devient une mosaïque sans vide (légende sur la photo) ; `Zigzag` alterne trois mises en page (split, duo avec seconde photo, panoramique) ; faits sous le hero sur une plaque de vrai verre avec lueurs bronze ; lueur bronze derrière les métiers de l'accueil ; porte du hero : panneau en creux et petite béquille ton sur ton.
+- Alternatives écartées : maquette qui suit le pointeur sur Services (la caméra bougerait sous la souris, boucle de survol).
+
+## D-021 — Réalisations symétrique, maquette 3D dans sa case
+- Date : 2026-11-22 · Statut : acceptée (retour client : « super symétrique, bien organisé », la 3D ne doit pas sortir des cases)
+- Décision : chaque chantier = une carte de verre à deux cases égales (vraie photo | maquette 3D), légende sous chaque case (chantier à gauche, travaux + lien à droite), même structure pour tous ; filtres centrés, compteur retiré. `House3D` rend sa propre case 4/3 (`overflow: clip`, échelle en `cqw`) ; cadrage de chaque caméra mesuré (≈ 6 % de marge, centré). Services garde le zigzag varié.
+- Conséquences : `Zigzag` ne sert plus qu'à Services.
+
+## D-022 — Métiers épurés (remplace la partie Services de D-020)
+- Date : 2026-11-22 · Statut : acceptée (retour client : « épure complètement », navigation simple et structurée, valeur comprise tout de suite)
+- Décision : « Votre maison, métier par métier » retiré (`ServicesHouse.jsx` supprimé) ; /services = grille de six cartes identiques (photo, icône, nom, phrase de valeur `excerpt`) ; chaque page métier a une barre des six métiers sous l'en-tête (métier en cours en bronze, centré sur mobile) et une seule carte : intro + devis à gauche, postes à droite ; la liste « Autres métiers » de la colonne est retirée. `Zigzag.jsx` supprimé (plus utilisé).
+
+## D-023 — Intro jouée seule et une seule fois ; page métier visuelle ; devis guidé
+- Date : 2026-11-22 · Statut : acceptée (retours client)
+- Décision : l'intro de la porte se joue toute seule (plus de défilement épinglé) à la première visite, puis plus jamais : `localStorage['chaudrel-intro']`, lu avant le premier rendu par `public/intro.js` (script externe, CSP `script-src 'self'`) qui pose `data-intro="seen"` sur `<html>` ; un geste (molette, toucher, touche) saute l'intro. Page métier : en-tête sans photo, grande photo claire + carte « valeur » (phrase, intro, devis), « Ce que nous prenons en charge » = maquette 3D du métier + postes cochés par groupe ; questions retirées. Devis : étapes numérotées cliquables, tuiles à icônes pour le type de travaux, formulaire sur carte de verre, colonne « Votre demande » qui se remplit en direct + garanties + fondateurs.
+- Conséquences : D-008 (« rien à l'arrêt ») tenu : animations jouées une fois puis annulées, l'état final est en CSS.
+
+## D-024 — Intro une fois par chargement (remplace la partie « une seule fois » de D-023)
+- Date : 2026-11-22 · Statut : acceptée (retour client : l'intro avait disparu pour de bon)
+- Décision : l'intro se rejoue à chaque chargement de page (arrivée, F5, Cmd+R) ; pendant la navigation dans le site, revenir sur l'accueil l'affiche directement terminée (`data-intro="seen"` sur `<html>`, en mémoire seulement). `localStorage` et `public/intro.js` retirés ; `prefers-reduced-motion` passe par une media query CSS.
+
+## D-025 — Défilement de base, faits sur la photo, maquette sur l'accueil, photo + 3D dès l'arrivée
+- Date : 2026-11-22 · Statut : acceptée (retours client)
+- Décision : `history.scrollRestoration = 'manual'` (chaque chargement repart du haut, on défile soi-même) ; un geste pendant l'intro la termine sans faire défiler. La plaque des faits mord sur la photo du hero (lg, -mt-28, vrai flou) et n'apparaît qu'après l'intro. Accueil : section « Chaque chantier, sur la maquette. » (`ProjectsHouse` : maquette live + liste des chantiers + photo + liens chantier / métier). Pages métier et chantier : en-tête titre seul, puis photo | maquette côte à côte, format 16/10 (mobile) – 16/11 (lg), mesurées pour tenir dans le premier écran (1440×900, 1366×768, iPhone 13) ; puis carte valeur + postes cochés (métier) ou récit + travaux cochés + lien vers le métier (chantier) ; galerie en cases égales.
+- Détail technique : `.h3-box` lit `--h3-ratio` et `--h3-fit` (format et échelle de la case).
+
+## D-026 — Refonte intégrale selon le brief du 2026-11-28
+- Date : 2026-11-28 · Statut : acceptée (brief client)
+- Contexte : nouveau cahier des charges complet (stratégie, DA, 6 métiers, maison 3D, réalisations, devis vérifié, SEO, QA). Il écarte les cartes omniprésentes et le glassmorphisme, et valide un hero en vraie photo.
+- Décision : DA architecturale et éditoriale sur la palette du logo ; champs nuit et papier alternés ; plus de carte de verre comme structure (remplace D-013) ; hero = vraie photo de chantier, intro de la porte retirée (remplace D-019 pour le hero, D-023, D-024, D-025) ; Motion retiré au profit de CSS et `<dialog>` natif ; maison 3D réutilisée comme outil de découverte. Détail : `docs/DESIGN_DECISIONS.md`.
+- Alternatives écartées : polir le système de verre existant (contraire au brief) ; passer en fond clair (choix client D-009).
+- Conséquences : toutes les pages sont recomposées ; la PR de la branche inclut la PR #7.
+
+## D-027 — Trois responsables, rôles en attente
+- Date : 2026-11-28 · Statut : acceptée (brief)
+- Décision : Matteo, Lorenzo et Alberto sont présentés par leur prénom ; aucun rôle ni récit publié tant que Chaudrel ne l'a pas confirmé. « Deux fondateurs » retiré partout (site, JSON-LD, PRODUCT.md).
+
+## D-028 — Informations en attente centralisées
+- Date : 2026-11-28 · Statut : acceptée
+- Décision : `PENDING` dans `src/data/site.js` regroupe les drapeaux (horaires, délai de réponse, emplacements photo). Les emplacements de photos manquantes sont des dessins identifiés « Photo à venir », masqués quand `showPlaceholders` passe à `false`.
+
+## D-029 — Devis vérifié par code e-mail, sans base de données
+- Date : 2026-11-28 · Statut : acceptée (brief)
+- Décision : `/api/otp` envoie un code à 6 chiffres et renvoie un jeton signé HMAC (e-mail + empreinte du code + expiration 10 min) ; la vérification renvoie une preuve signée (1 h) exigée par `/api/lead`. Limites de débit en mémoire par IP et par adresse. Brouillon en `sessionStorage`, sans coordonnées ni fichiers.
+- Alternatives écartées : base Redis/KV (service payant ou compte à créer), lien magique par e-mail (redirection, sort du parcours).
+- Conséquences : `OTP_SECRET` à créer dans Vercel ; tentatives limitées par IP et par instance (best effort), documenté.
+
+## D-030 — PR #7 pour le langage visuel, PR #8 pour le produit (remplace la partie DA de D-026)
+- Date : 2026-11-28 · Statut : acceptée (correction stratégique du client)
+- Contexte : la refonte (D-026) avait remplacé l'identité de la PR #7 par une DA éditoriale sans verre. Le client voulait une refonte structurelle, fonctionnelle et technique, pas un changement d'identité : « La PR #7 constitue notre référence visuelle. »
+- Décision : couche visuelle de la PR #7 restaurée telle quelle (jetons, `index.css`, primitives `Panel` / `Row` / `Chip` / `GroupLabel` / `Button`, navigation en verre, barre mobile, fenêtre de contact Motion, pied de page, intro de la porte du logo, bandeau des faits, escalier, carrousel, carte, accordéon, bandeau de fin). Chaque page de la PR #8 est recomposée avec ces pièces : en-tête profond à porte (`PageHeader`) + fil d'Ariane, cartes de verre, rangées à pastille. Tout l'apport PR #8 est gardé : architecture, routes, contenus, maison 3D (explorateur, caméras, repères), réalisations (filtre, galerie, avant/après), devis vérifié, SEO, redirections, tests. Motion revient (D-005 rétablie pour les menus et la fenêtre de contact).
+- Exception : derrière la porte, une vraie photo Chaudrel (`pf-4`) remplace l'image de banque de la PR #7 (brief : jamais de stock présenté comme chantier). Retour à l'image PR #7 : `HERO_PHOTO` dans `src/components/sections/Hero.jsx`.
+- Alternatives écartées : retour arrière global vers la PR #7 (perdrait le produit PR #8) ; ajouter quelques cartes de verre à la DA PR #8 (refusé explicitement).
+- Conséquences : `DESIGN.md` = système PR #7 + section « Additions from the redesign » ; DD-02, DD-03, DD-04, DD-06, DD-08 remplacées (docs/DESIGN_DECISIONS.md). Toute nouvelle page se construit avec ces pièces.
+
+## D-031 — Mission master : décisions D1 à D9 et système visuel du LOT 2
+- Date : 2026-11-29 · Statut : acceptée (validation du LOT 1 par le client)
+- Décisions : Hero de `main` restauré au LOT 3 avec seules corrections de contenu (D1) ; Matteo seul contact public, WhatsApp et numéro d'Alberto retirés, téléphone de Matteo masqué tant que `PENDING.phone` est faux, appels à l'action vers devis / contact (D2) ; `hero.webp` gardé comme image d'ambiance (D3) ; 3D = modèle professionnel acheté ou commandé + rendus pré-calculés pour mobile, aucun achat sans accord (D4) ; Supabase en Europe pour dossiers et fichiers, compte créé par le client (D5) ; modèles d'e-mails en fichiers dans le dépôt (D6) ; 21st.dev en inspiration seulement (D7) ; branche `claude/clever-shannon-vvwwuo` (D8) ; pas de réécriture d'historique (D9).
+- LOT 2 : palette minérale (charbon, ardoise, graphite, minéral, pierre, ivoire, bronze), quatre surfaces (verre fumé, verre photographique, minéral, sélection), `Panel` par variante, `Row` sans cadre + `RowList`, `PageHeader` compact, nouveau bloc sous le Hero. Remplace la palette brune de D-006 / D-009 (identité conservée : logo, Prata, Albert Sans, bronze, verre).
+- Conséquences : la planche `/planche` (noindex) sert à la validation et sera retirée ensuite ; la généralisation aux pages attend la validation du LOT 2.
+
+## D-032 — `main` est la référence visuelle ; direction du LOT 2 refusée
+- Date : 2026-11-29 · Statut : acceptée (client)
+- Décision : préserver l'identité de `main` (palette brune et bronze, verre, échelle typographique, compositions, bandeaux, bloc sous le Hero) ; amélioration ciblée seulement (finition, espacement, hiérarchie, lisibilité, responsive). Moins de texte, copywriting soigné, maison 3D réduite à quelques vues changeables et navigables. Remplace la partie visuelle de D-030 et du LOT 2 de D-031 (les décisions D1 à D9 restent valables).

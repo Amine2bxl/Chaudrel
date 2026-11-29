@@ -1,44 +1,32 @@
 # STATE
 
 ## Objectif
-Refonte complète du site Chaudrel (nouvelle DA tirée du nouveau logo, verre animé, animations Motion + Lenis), puis kit de marque dans `brand/` (carte de visite, t-shirts, fiche Google Business, documents).
+Perfectionner le site de `main` (référence visuelle, D-032) sans le remplacer : restauration faite (étape 1), puis améliorations ciblées page par page avec captures `main` / après en 1440 et 375. Produit de la branche conservé (devis vérifié, SEO, redirections, sécurité). Matteo seul contact public.
 
 ## État actuel
-- 2026-11-21 : PR #3 puis PR #4 fusionnées dans `main` (refonte + passe 2 + kit de marque) — `main` = nouveau site.
-- Ancien `main` figé : branche `archive/site-v2-avant-refonte` (78795e9) et PR #5 (draft) qui restaure l'ancien site ; ne la fusionner que pour revenir en arrière. Tag impossible (proxy Git refuse les tags).
-- Logo client vectorisé : `marque/logo/*.svg`, monogramme dans `src/components/ui/Logo.jsx`.
-- 2026-11-21 (PR #6) : `brand/` → `marque/` (par support) + `studio/` (modèle réutilisable : `generer.cjs` lit `marque/marque.json`, `coffret.cjs`, `ETAPES.md` A → Z). Bug corrigé : la CSP bloquait les polices auto-hébergées en production (font-src 'self').
-- Coffret : certificat de réalisation (PDF) + page `/c/#id.clé` chiffrée (AES-GCM, clé seulement dans le QR) ; fiches clients dans `marque/coffret/chantiers/` (hors Git, dépôt public).
-- Système documenté : `DESIGN.md`, `.impeccable/design.json`, brief `.impeccable/surfaces/`.
-- Kit de marque livré (PR #4, choix client ; aujourd'hui dans `marque/`) : logos PNG/PDF/variantes, carte Canva exportée, t-shirts noirs (or métallisé, crème + bronze), fiche Google, réseaux, charte PDF, papier à en-tête, signatures e-mail ; régénération `node brand/outils/generer.cjs`.
+- Branche `claude/clever-shannon-vvwwuo`, PR #8 (brouillon, contient la PR #7). PR #5 = ancien site figé.
+- Lots 0 à 9 faits (PROJECT_STATUS). Correction DA faite : couche visuelle PR #7 restaurée, toutes les pages PR #8 recomposées en cartes de verre ; recette verte (build, 20 tests, e2e devis, e2e site 30 routes × 3 largeurs avec axe).
+- Suivi : `docs/PROJECT_STATUS.md`, `docs/DESIGN_DECISIONS.md`, `docs/CONTENT_INVENTORY.md`, `docs/ASSET_INVENTORY.md`, `docs/QA_REPORT.md`. Système visuel : `DESIGN.md`.
 
 ## Décisions clés
-- D-001 : kit de marque dans `brand/` — seul dépôt accessible.
 - D-002 : réécriture libre, zéro invention.
-- D-003 : cible = propriétaires, rénovations complètes.
-- D-004 : direction « La porte qui s'ouvre » — choisie par le client parmi 3 maquettes.
-- D-005 : Motion limité aux menus/dialogue ; Lenis retiré (D-008).
-- D-008 : perf d'abord — défilement natif, animations CSS/WAAPI sur la carte graphique, rien à l'arrêt.
-- D-009 : palette sombre dominante adoucie (choix client), crème en encarts.
-- D-006 : crème/nuit/bronze, Prata + Albert Sans — relevés sur le logo.
-- D-007 : photo d'ambiance (stock) gardée derrière la porte, jamais légendée comme chantier.
-
-- D-013 : un seul bloc pour tout le corps du site = la carte de verre de /liens (`Panel` + `Row` + `GroupLabel`) ; titres seuls (ni sous-titre, ni intro, ni fil d'Ariane) ; même bandeau « Parlons de votre projet. » en fin de page.
-- Passes 3 et 4 (branche de session, PR #6) : icônes Chaudrel (lucide-react retiré), grille éditoriale des chantiers, escalier des 4 étapes, puis passe 4 : fenêtre de contact au visuel de /liens, carte de Belgique en verre (provinces qui s'allument), faits/métiers/fondateurs/méthode/FAQ/pages métier et chantier sur la carte de verre ; bloc « Quel est votre projet ? » et présélection `?projet=` retirés.
-
-- D-014 : `marque/` (client) + `studio/` (modèle générique, piloté par `marque.json`) ; site à la racine (Vercel inchangé).
-- D-015 : page de remerciement privée = statique chiffrée, clé dans le fragment du QR ; rien de personnel dans le dépôt public.
-- D-016 : domaine principal = chaudrelrenovation.be (choix client) ; chaudrel.be et www redirigent vers lui.
+- D-006 / D-009 : nuit chaude, bronze, Prata + Albert Sans (logo).
+- D-016 : domaine chaudrelrenovation.be.
+- D-027 : trois responsables (Matteo, Lorenzo, Alberto), rôles non publiés tant que non confirmés.
+- D-028 : informations en attente dans `PENDING` (`src/data/site.js`).
+- D-029 : devis = saisie → code e-mail (HMAC, sans base) → récapitulatif → envoi.
+- D-030 : **PR #7 = langage visuel, PR #8 = produit.** Toute page se construit avec `PageHeader`, `Panel`, `Row` / `Chip` / `GroupLabel`, boutons bronze en pilule ; aucune nouvelle identité. Remplace la partie DA de D-026.
+- D-030 (exception, remplacée par la mission du 2026-11-29) : le Hero de référence devient celui de `main`, `hero.webp` compris (décision D3 de AUDIT_V3).
 
 ## Prochaines étapes
-1. Vérifier le site en production après le déploiement de `main`.
-1b. Recevoir de vraies paires avant/après (même point de vue) → `beforeAfter` dans projects.js.
-2. Carte de visite : copie Canva enregistrée (mise en page d'origine, logo CR, QR doré vers chaudrelrenovation.be/devis) ; PDF dans `marque/carte-de-visite/` sans fonds perdus (à ajouter à l'export Canva « PDF impression »). Scanner le QR doré avec plusieurs téléphones avant impression.
-2c. Domaine chaudrelrenovation.be : l'acheter si besoin, le relier au projet Vercel, créer la boîte info@chaudrelrenovation.be AVANT de fusionner la PR #6.
-2d. T-shirt photo : Higgsfield à 0 crédit ; générer le t-shirt vierge dans Grok ou Gemini (Nano Banana), puis poser le vrai logo.
-2b. Renseigner `avisGoogle` dans `marque/marque.json` dès que la fiche Google existe ; valider le contenu physique du coffret.
-3. Remplacer `public/photos/hero.webp` par une vraie photo de chantier.
+0. Étape 1 faite (2026-11-29) : couche visuelle et pages de `main` restaurées, planche et styles du LOT 2 retirés, recette verte. Suite : améliorations ciblées page par page (Accueil, Services, métiers, Réalisations, chantier, Méthode, À propos, Contact, FAQ, Conseils, Devis, légal). 3D : seulement sur Services, 5 à 6 vues, après validation (aucun achat). Navigation : « Notre méthode » ; FAQ dans le pied de page.
+1. Validation visuelle du client ; photo de chantier 1920 px pour le hero.
+2. Revue de sécurité faite et corrigée (QA_REPORT) ; à revérifier sur un déploiement Vercel configuré.
+3. Chaudrel : informations de `docs/CONTENT_INVENTORY.md` §1 et photos de `docs/ASSET_INVENTORY.md`.
+4. Vercel : `RESEND_API_KEY`, `LEAD_FROM_EMAIL`, `LEAD_TO_EMAIL` (obligatoire, plus de repli dans le code), `OTP_SECRET` (≥ 32 caractères) ; relier le domaine ; créer info@.
+5. Fusion et mise en production : seulement avec l'accord explicite du client.
 
 ## Questions ouvertes
-- Fichier vectoriel natif du logo disponible chez le graphiste ?
-- Horaires réels, avis Google, chiffres validés (voir docs/VERIFICATION.md).
+- Rôles des responsables, horaires, délai de réponse, partenaires (châssis, piscine).
+- Garder la photo réelle derrière la porte ou revenir à l'image d'ambiance PR #7 ?
+- Fichier vectoriel natif du logo chez le graphiste ?

@@ -71,7 +71,7 @@ export default function MobileBar() {
       className={cn(
         'on-dark fixed inset-x-0 bottom-0 z-40 px-3 lg:hidden',
         'transition-[transform,opacity] duration-slow ease-soft motion-reduce:transition-none',
-        hidden ? 'pointer-events-none translate-y-6 opacity-0' : 'translate-y-0 opacity-100'
+        hidden ? 'pointer-events-none translate-y-6 opacity-0' : 'translate-y-0 opacity-100'
       )}
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}
     >

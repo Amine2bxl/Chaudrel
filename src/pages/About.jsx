@@ -1,7 +1,7 @@
 import PageHero from '@/components/sections/PageHero';
 import CTASection from '@/components/sections/CTASection';
 import { Container, Media, Panel, Section } from '@/components/ui';
-import { FounderRows } from '@/components/layout/ContactList';
+import { ContactRows, contactItems } from '@/components/layout/ContactList';
 import Reveal from '@/lib/reveal';
 import { BRAND } from '@/data/site';
 
@@ -38,14 +38,12 @@ export default function About() {
 
             <Reveal delay={120} className="mt-10 space-y-6">
               <p className="t-body measure text-ink/65">
-                {BRAND.founders[0].name} est sur les chantiers : technique, coordination, exécution.{' '}
-                {BRAND.founders[1].name} s’occupe du dessin, des matériaux et de la relation avec vous. À deux, ils
-                voient passer chaque décision - c’est ce qui permet de tenir la qualité sans multiplier les
-                intermédiaires.
+                Chaudrel est une entreprise familiale. {BRAND.team[0].name} suit votre projet en personne, de la
+                première visite à la remise des clés : vous savez toujours à qui parler, sans intermédiaire.
               </p>
               <p className="t-body measure text-ink/65">
-                Nous travaillons pour des particuliers et des commerces, partout en Belgique. Un studio à rafraîchir ou
-                une maison à reprendre entièrement : la méthode ne change pas, seule la durée du chantier bouge.
+                Nous travaillons pour des particuliers, partout en Belgique. Un studio à rafraîchir ou
+                une maison à reprendre entièrement : la méthode ne change pas, seule la durée du chantier bouge.
               </p>
               <p className="t-body measure text-ink/65">
                 L’entreprise est enregistrée sous le numéro de TVA {BRAND.vat}, à {BRAND.address.city}, et couverte par
@@ -55,7 +53,7 @@ export default function About() {
 
             <Reveal delay={200} className="mt-12">
               <Panel>
-                <FounderRows source="about" />
+                <ContactRows source="about" items={contactItems('about').filter((i) => i.id !== 'mail')} />
               </Panel>
             </Reveal>
           </div>

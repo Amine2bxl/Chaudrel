@@ -124,7 +124,7 @@ export function CheckIcon({ draw = true, ...props }) {
         d="m3.2 8.4 3.3 3.3 6.3-7.4"
         style={{
           strokeDasharray: CHECK_LEN,
-          strokeDashoffset: draw ? 0 : CHECK_LEN,
+          strokeDashoffset: draw ? 0 : CHECK_LEN,
           transition: 'stroke-dashoffset 620ms var(--ease-soft)',
         }}
       />

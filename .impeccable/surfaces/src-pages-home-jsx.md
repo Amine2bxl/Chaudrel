@@ -2,26 +2,28 @@
 version: 1
 slug: "src-pages-home-jsx"
 primary_target: "src/pages/Home.jsx"
-related_targets: ["src/components/sections/Hero.jsx"]
+related_targets: ["src/components/layout/Navbar.jsx","src/components/layout/Footer.jsx"]
 ---
 
 # Home (/) — surface brief
 
-Scope: home page, and the shared chrome (nav, footer, contact dialog) every route inherits. Mode: Persuade.
-Audience: homeowners planning a whole-home renovation (Brussels, Belgium). Action: request a free quote (/devis), call, WhatsApp.
-Proof: real job photos (exteriors: doors, frames, facades, roofs), founders since 2009, reply within 48 h. Nothing invented.
-Constraints: logo-pinned palette and type; client brief = ultra-clean animated glassmorphism, library animations (Motion + Lenis). Hero photo is a stock ambience image, never captioned as a Chaudrel job.
+> Superseded by D-030 (2026-11-28): the visual direction below (monograph, no glass) was rejected by the client. The home page follows DESIGN.md (PR #7 identity: door intro, glass cards). Kept for history.
+
+Scope: home page and the shared chrome (nav, footer closing, contact sheet) every route inherits. Mode: Persuade.
+Audience: homeowners in Belgium planning a whole-home renovation or one trade (roof, facade, finishes, outdoor, pool). Action: request a quote (/devis), call, WhatsApp.
+Proof: real job photos (exteriors only: brick houses, frames, rendered facades, roofs, driveway), company founded 2009 in Schaerbeek, three named team members (roles unconfirmed). Nothing invented; missing photos shown as identified "Photo à venir" drawings.
+Constraints: logo-pinned palette (night, cream paper, bronze) and type (Prata, Albert Sans, Marcellus wordmark); flat buttons (D-018); dark-dominant (D-009); performance first, CSS motion only.
 
 ## Direction contract
 
-THESIS: The logo's bronze door is the entrance to the site: the visitor walks through it into a finished home. Refuses the category default of a full-bleed house photo with headline and three buttons on top.
+THESIS: A builder's project monograph: real site photographs set on a strict grid with factual captions, hairline rules like plan lines, and a drawn 3D house used as a discovery tool. Refuses the stock-house hero with three buttons and the stack of glass cards.
 
-OWN-WORLD: Night #191714 and cream #FCF4EC in alternating fields, warm ink #24221E, bronze #AE8A56 as the only accent (doors, actions, rules). Prata for display, Albert Sans for everything else, wide-tracked caps echoing RÉNOVATION. Glass is the window material: frosted panels over photos and night fields, cream hairline edge, inner top highlight.
+OWN-WORLD: Warm night #231E1A as the page, cream paper #EAE0D3 fields in alternation, deep #1A1613 for the close; bronze #AE8A56 only for what is lit or actionable (rules, active nav, lit model parts, flat #8C6B3E action buttons). Prata titles, Albert Sans text, small tracked caps for captions only. Photos at 4px radius, never glass on content.
 
-STORY: Understand what Chaudrel does and who runs it, believe it through real jobs and the founders' single point of contact, act by asking for the quote.
+STORY: Understand what Chaudrel renovates and where in Belgium; believe it through real jobs, the four-step method and named people; act through the quote request, phone or WhatsApp.
 
-FIRST VIEWPORT: Night field, cream CR monogram centred at about 45% width with the bronze door; headline in Prata below; a glass action bar holding Demander un devis gratuit (bronze), phone, WhatsApp. Scrolling opens the door: monogram scales through the door, the door becomes the photo, which straightens to full-bleed; a glass card carries the promise and actions.
+FIRST VIEWPORT: Desktop: left six columns, Prata H1 "Rénover votre maison, de la toiture aux finitions." over a two-line lead, solid quote button and soft projects button, three bronze-ticked facts under a hairline; right six columns, the real brick-house photo bleeding to the viewport edge, opening from its left edge like the logo's door, factual caption plate bottom-right. Mobile: photo first (4:5), then H1, lead, stacked buttons.
 
-FORM: door-opening scroll sequence, position 1 on my ordered list; dealt card 3 of 3, picked by the user; seed:3efc11159446ef3f
+FORM: seed: none (pinned) — brief: "identité visuelle premium, architecturale, minimaliste, intemporelle et humaine", "Grande photographie réelle d'une réalisation Chaudrel. Composition éditoriale immersive."
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
