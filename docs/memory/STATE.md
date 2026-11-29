@@ -1,6 +1,8 @@
 # STATE
 
 ## Objectif
+**Mission master du 2026-11-29 (6 lots séquentiels, validation à chaque lot)** : LOT 1 (audit) livré dans `docs/AUDIT_V3.md`, en attente de validation. Hero de référence = celui de `main` (piloté par le défilement), plus celui de la PR #7. Matteo seul contact public. Palette minérale, verre stratégique, 3D réaliste guidée au défilement, devis QCM 8 étapes.
+
 Refonte structurelle, fonctionnelle et technique du site Chaudrel (brief du 2026-11-28) **dans l'identité visuelle de la PR #7** (D-030). Kit de marque dans `marque/` (inchangé).
 
 ## État actuel
@@ -16,9 +18,10 @@ Refonte structurelle, fonctionnelle et technique du site Chaudrel (brief du 2026
 - D-028 : informations en attente dans `PENDING` (`src/data/site.js`).
 - D-029 : devis = saisie → code e-mail (HMAC, sans base) → récapitulatif → envoi.
 - D-030 : **PR #7 = langage visuel, PR #8 = produit.** Toute page se construit avec `PageHeader`, `Panel`, `Row` / `Chip` / `GroupLabel`, boutons bronze en pilule ; aucune nouvelle identité. Remplace la partie DA de D-026.
-- D-030 (exception) : vraie photo Chaudrel derrière la porte (`HERO_PHOTO` dans `Hero.jsx`), pas l'image de banque.
+- D-030 (exception, remplacée par la mission du 2026-11-29) : le Hero de référence devient celui de `main`, `hero.webp` compris (décision D3 de AUDIT_V3).
 
 ## Prochaines étapes
+0. Attendre la validation du LOT 1 et les décisions D1 à D9 (`docs/AUDIT_V3.md` §16) avant le LOT 2.
 1. Validation visuelle du client ; photo de chantier 1920 px pour le hero.
 2. Revue de sécurité faite et corrigée (QA_REPORT) ; à revérifier sur un déploiement Vercel configuré.
 3. Chaudrel : informations de `docs/CONTENT_INVENTORY.md` §1 et photos de `docs/ASSET_INVENTORY.md`.

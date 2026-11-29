@@ -85,3 +85,10 @@
 - Aucune faille critique. Corrigé : origine (`fromOwnForm`), clé de boîte (`mailboxKey`), plafonds journaliers, preuve 20 min, 2 demandes / h / adresse, compteur borné, jetons typés (`t`), PDF / MP4 contrôlés et réencodés, CSP + HSTS, serveur local sur 127.0.0.1.
 - Le dépôt est **public** : plus aucune adresse personnelle dans le code ni les docs ; `LEAD_TO_EMAIL` obligatoire. L'ancienne adresse reste dans l'historique git (réécriture non faite : destructive).
 - Leçon : un `fetch` en `no-cors` avec corps `text/plain` passe sans contrôle préalable ; exiger `application/json` suffit à imposer CORS.
+
+## 2026-11-29 — Mission master, LOT 1 (audit)
+- Hero de `main` = porte pilotée par le défilement (`ViewTimeline`, repli `scroll`), section de 200 vh, `hero.webp`. La branche portait l'intro automatique de la PR #7 : à remplacer au LOT 3.
+- Mesures : bandeaux internes jusqu'à 464 px (1440×900) et 504 px (375×812) avant le contenu ; jusqu'à 19 cadres bordés dans des panneaux de verre (/realisations).
+- `Panel` coupe `backdrop-filter` : le verre du corps des pages est un dégradé brun opaque, d'où l'effet « rectangle ».
+- Essai three.js abandonné dans `7e6b3da` (géométrie et textures calculées) : ne pas refaire sans vrai modèle.
+- Worktree de `main` : `<scratchpad>/main`, servi par `python3 -m http.server 4181` depuis `dist/`.
