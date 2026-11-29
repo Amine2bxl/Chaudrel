@@ -63,7 +63,7 @@ export default function App() {
   return (
       <MotionConfig reducedMotion="user">
     <ContactDialogProvider>
-        <div className="min-h-screen">
+        <div className="min-h-screen bg-cream">
           <Seo />
           <Navbar />
           <main id="main">

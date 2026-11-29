@@ -1,4 +1,4 @@
-import PageHeader from '@/components/sections/PageHeader';
+import PageHero from '@/components/sections/PageHero';
 import { Container, Panel, Section } from '@/components/ui';
 import { CheckIcon } from '@/components/ui/Icons';
 import { BRAND, EMAIL_DISPLAY } from '@/data/site';
@@ -45,7 +45,7 @@ const address = `${BRAND.address.street}, ${BRAND.address.postalCode} ${BRAND.ad
 export function LegalNotice() {
   return (
     <>
-      <PageHeader title="Mentions légales." crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Mentions légales' }]} />
+      <PageHero title="Mentions légales." />
       <Section className="pt-block">
         <Container className="space-y-4">
           <Block title="Éditeur du site">
@@ -131,11 +131,7 @@ export function LegalNotice() {
 export function Privacy() {
   return (
     <>
-      <PageHeader
-        title="Confidentialité."
-        intro="Ce que nous faisons des informations que vous nous confiez, combien de temps nous les gardons, et comment exercer vos droits."
-        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Confidentialité' }]}
-      />
+      <PageHero title="Confidentialité." />
       <Section className="pt-block">
         <Container className="space-y-4">
           <Block title="Responsable du traitement">

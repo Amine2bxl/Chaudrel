@@ -64,6 +64,7 @@ export const BRAND = {
     responseTime: 'Réponse sous 48 h ouvrées',
   },
   zone: 'Toute la Belgique',
+  zoneLong: 'De Schaerbeek à toute la Belgique',
   zoneSentence:
     'Notre siège est à Schaerbeek. Nous intervenons à Bruxelles et dans les dix provinces, en Wallonie comme en Flandre.',
   socials: {

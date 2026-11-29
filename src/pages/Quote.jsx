@@ -1,23 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import PageHeader from '@/components/sections/PageHeader';
-import { Button, Container, Panel, Section } from '@/components/ui';
-import { Chip, ContactRows, contactItems } from '@/components/layout/ContactList';
-import {
-  CheckIcon,
-  FacadeIcon,
-  HouseIcon,
-  KeyIcon,
-  LandscapeIcon,
-  PersonIcon,
-  PlusIcon,
-  PoolIcon,
-  QuoteDocIcon,
-  RollerIcon,
-  RoofIcon,
-} from '@/components/ui/Icons';
+import PageHero from '@/components/sections/PageHero';
+import { useContactDialog } from '@/lib/contactDialog';
+import { Button, Container, Section } from '@/components/ui';
 import { EVENTS, track } from '@/lib/analytics';
-import { BRAND, EMAIL_DISPLAY, PENDING, whatsappUrl } from '@/data/site';
+import { BRAND, EMAIL_DISPLAY, whatsappUrl } from '@/data/site';
 import { BUDGETS, CONTACT_PREFS, LIMITS, PROJECT_TYPES, PROPERTY_TYPES, TIMELINES, validateQuote } from '@/data/quote';
 import { cn } from '@/lib/utils';
 
@@ -32,17 +19,6 @@ import { cn } from '@/lib/utils';
  * Brouillon : seulement le projet (pas les coordonnées, pas les fichiers),
  * en sessionStorage, effacé à la fermeture de l'onglet ou à l'envoi.
  */
-
-/* Le symbole de chaque type de travaux, comme les tuiles de la PR #7. */
-const PROJECT_ICONS = {
-  'Rénovation complète': HouseIcon,
-  'Finitions intérieures': RollerIcon,
-  'Aménagement extérieur': LandscapeIcon,
-  Toiture: RoofIcon,
-  Façade: FacadeIcon,
-  Piscine: PoolIcon,
-  'Autre projet': PlusIcon,
-};
 
 const STEPS = ['Projet', 'Lieu et calendrier', 'Coordonnées', 'Vérification', 'Récapitulatif'];
 const TITLES = [
@@ -333,17 +309,12 @@ export default function Quote() {
 
   return (
     <>
-      <PageHeader
-        title="Demander un devis."
-        intro="Quelques questions pour comprendre votre projet. C’est gratuit et sans engagement : nous revenons vers vous pour en parler et, si le projet le demande, venir voir sur place."
-        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Demander un devis' }]}
-      />
+      <PageHero title="Cinq étapes, deux minutes." />
 
-      <Section className="pt-block">
-        <Container className="grid gap-6 lg:grid-cols-12 lg:items-start">
-          <div ref={formRef} className="scroll-mt-28 lg:col-span-8">
-            <Panel pad="p-6 sm:p-10">
-              <Stepper step={step} reached={reached} onGo={(n) => goTo(n, { edit: reached >= 5 })} />
+      <Section tone="cream" className="pb-16 pt-block">
+        <Container className="max-w-[46rem]">
+          <div ref={formRef} className="scroll-mt-28">
+              <Progress step={step} />
 
               <form
                 noValidate
@@ -370,7 +341,7 @@ export default function Quote() {
                 <h2
                   ref={headRef}
                   tabIndex={-1}
-                  className="font-display text-[1.9rem] leading-tight text-ink outline-none sm:text-[2.3rem]"
+                  className="t-h2 outline-none"
                 >
                   {TITLES[step - 1]}
                 </h2>
@@ -384,7 +355,6 @@ export default function Quote() {
                       value={data.projectType}
                       onChange={set('projectType')}
                       error={errors.projectType}
-                      icons={PROJECT_ICONS}
                     />
                     <Pills
                       id="propertyType"
@@ -623,10 +593,9 @@ export default function Quote() {
                   {busy ? 'Traitement en cours' : ''}
                 </p>
               </form>
-            </Panel>
           </div>
 
-          <Aside data={data} files={files} verified={verified} />
+          <Reassurance />
         </Container>
       </Section>
     </>
@@ -635,54 +604,32 @@ export default function Quote() {
 
 /* ---------- Étapes ---------- */
 
-/** Les cinq étapes en un coup d'œil (dessin de la PR #7) : faites (cochées,
-    cliquables pour y revenir), en cours (bronze), à venir. L'étape du code
-    ne se rouvre pas d'un clic : elle suit l'envoi d'un nouveau code. */
-function Stepper({ step, reached, onGo }) {
+/** La progression de `main` : l'étape en cours et un filet bronze qui avance. */
+function Progress({ step }) {
   return (
-    <ol className="flex items-start" aria-label={`Étape ${step} sur ${STEPS.length} : ${STEPS[step - 1]}`}>
-      {STEPS.map((name, i) => {
-        const n = i + 1;
-        const on = n === step;
-        const done = n !== step && n <= reached;
-        const can = done && n !== 4;
-        const Dot = can ? 'button' : 'span';
-        return (
-          <li
-            key={name}
-            aria-current={on ? 'step' : undefined}
-            className="relative flex flex-1 flex-col items-center text-center"
-          >
-            {i > 0 && (
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'absolute left-[calc(-50%+24px)] right-[calc(50%+24px)] top-[17px] h-px transition-colors duration-500',
-                  n <= Math.max(step, reached) ? 'bg-gold' : 'bg-ink/15'
-                )}
-              />
-            )}
-            <Dot
-              {...(can ? { type: 'button', onClick: () => onGo(n), 'aria-label': `Aller à l’étape ${name}` } : {})}
-              className={cn(
-                'grid h-9 w-9 place-items-center rounded-full text-[13px] font-medium tabular-nums transition-colors duration-300',
-                done && 'bg-gold text-white',
-                can && 'hover:bg-gold-hover',
-                on && 'border-2 border-gold bg-gold/10 text-ink',
-                !done && !on && 'border border-ink/15 text-ink/50'
-              )}
-            >
-              {done ? <CheckIcon size={16} aria-hidden="true" /> : n}
-            </Dot>
-            <span
-              className={cn('t-small mt-2.5 px-1 leading-tight', on ? 'block text-ink' : 'hidden text-ink/60 sm:block')}
-            >
-              {name}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
+    <div>
+      <div className="flex items-baseline justify-between">
+        <span className="t-label text-ink/65">
+          {String(step).padStart(2, '0')} - {STEPS[step - 1]}
+        </span>
+        <span className="t-label text-ink/65">
+          {step} / {STEPS.length}
+        </span>
+      </div>
+      <div
+        className="mt-4 h-1 w-full overflow-hidden rounded-full bg-ink/[0.09]"
+        role="progressbar"
+        aria-valuenow={step}
+        aria-valuemin={1}
+        aria-valuemax={STEPS.length}
+        aria-label={`Étape ${step} sur ${STEPS.length} : ${STEPS[step - 1]}`}
+      >
+        <div
+          className="h-full origin-left rounded-full bg-gold transition-transform duration-700 ease-soft"
+          style={{ transform: `scaleX(${step / STEPS.length})` }}
+        />
+      </div>
+    </div>
   );
 }
 
@@ -722,11 +669,11 @@ function Review({ data, email, files, onEdit }) {
     },
   ];
   return (
-    <div className="mt-8 space-y-3">
+    <div className="mt-8 space-y-8">
       {groups.map((g) => (
-        <section key={g.title} className="rounded-lg border border-ink/[0.09] bg-shell px-5 py-5 sm:px-6">
+        <section key={g.title} className="border-t border-ink/12 pt-5">
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-display text-[1.35rem] leading-tight text-ink">{g.title}</h3>
+            <h3 className="t-h3">{g.title}</h3>
             <button
               type="button"
               onClick={() => onEdit(g.step)}
@@ -840,60 +787,31 @@ function Notice({ notice, data }) {
 
 /* ---------- Colonne latérale ---------- */
 
-function Aside({ data, files, verified }) {
-  const rows = [
-    ['Travaux', data.projectType],
-    ['Bien', data.propertyType],
-    ['Lieu', [data.postalCode, data.commune].filter(Boolean).join(' ')],
-    ['Échéance', data.timeline],
-    ['Budget', data.budget],
-    ['Fichiers', files.length ? `${files.length} joint${files.length > 1 ? 's' : ''}` : ''],
-  ];
-  const promises = [
-    [QuoteDocIcon, `${BRAND.promises.quote}.`],
-    PENDING.responseTime && [KeyIcon, `${BRAND.promises.responseTime}.`],
-    [PersonIcon, 'Une demande de projet, pas un devis automatique : nous revenons vers vous pour en parler.'],
-    [HouseIcon, 'Si le projet le demande, une visite sur place avant le devis.'],
-    [KeyIcon, 'Vos données servent uniquement à vous répondre.'],
-  ].filter(Boolean);
+/** Réassurance compacte sous le formulaire, comme sur `main`. Aucun délai non confirmé. */
+function Reassurance() {
+  const { openDialog } = useContactDialog();
   return (
-    <aside className="space-y-6 lg:sticky lg:top-28 lg:col-span-4">
-      {/* À côté : la demande qui se construit (grand écran), et pourquoi c'est sans risque. */}
-      <Panel pad="p-6 sm:p-7" className="hidden lg:block">
-        <p className="t-label text-gold-light">Votre demande</p>
-        <dl className="mt-4 divide-y divide-ink/10">
-          {rows.map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-4 py-2.5">
-              <dt className="t-small text-ink/60">{k}</dt>
-              <dd className={cn('t-small text-right', v ? 'text-ink' : 'text-ink/55')}>{v || '-'}</dd>
-            </div>
-          ))}
-        </dl>
-        {verified && (
-          <p className="t-small mt-4 flex items-center gap-2 text-green">
-            <CheckIcon size={16} aria-hidden="true" /> Adresse e-mail vérifiée.
-          </p>
-        )}
-      </Panel>
-
-      <Panel pad="p-6 sm:p-7">
-        <ul className="space-y-3.5">
-          {promises.map(([Icon, t]) => (
-            <li key={t} className="t-small flex items-start gap-3 text-ink/75">
-              <Icon size={18} aria-hidden="true" className="mt-px flex-none text-gold-light" />
-              {t}
-            </li>
-          ))}
-        </ul>
-        <p className="t-label mt-8 text-ink/60">Vous préférez en parler ?</p>
-        <ContactRows
-          source="quote_aside"
-          compact
-          items={contactItems('quote_aside').filter((i) => i.id !== 'quote' && i.id !== 'mail')}
-          className="mt-3"
-        />
-      </Panel>
-    </aside>
+    <div className="mt-14 border-t border-ink/12 pt-8">
+      <ul className="grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
+        {[
+          `${BRAND.promises.quote}.`,
+          'Une demande de projet, pas un devis automatique.',
+          'Photos et plans partent avec votre demande.',
+          'Vos données servent uniquement à vous répondre.',
+        ].map((t) => (
+          <li key={t} className="t-small flex items-start gap-2.5 text-ink/65">
+            <span aria-hidden="true" className="mt-[7px] h-1 w-1 flex-none rounded-full bg-gold" />
+            {t}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <span className="t-small text-ink/65">Vous préférez en parler ?</span>
+        <button type="button" onClick={() => openDialog('quote_footer')} className="link-line t-label inline-block pb-1 text-ink">
+          Toutes nos coordonnées
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -903,48 +821,41 @@ function Done({ data, email }) {
   const pref = CONTACT_PREFS.find((c) => c.value === data.contactPref)?.label;
   return (
     <>
-      <PageHeader
-        title="Votre demande est envoyée."
-        intro={`Merci ${data.firstName}. Un accusé de réception avec le récapitulatif vient de partir vers ${email}.`}
-        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Demande envoyée' }]}
-      />
-      <Section className="pt-block">
-        <Container className="grid gap-6 lg:grid-cols-12 lg:items-start">
-          <Panel as="ol" pad="p-6 sm:p-10" className="space-y-3 lg:col-span-8">
+      <PageHero title="C’est noté. Merci." />
+      <Section tone="cream" className="pt-block">
+        <Container className="max-w-[46rem]">
+          <p className="t-body measure text-ink/80">
+            Merci {data.firstName}. Votre demande et ses fichiers viennent de partir ; un accusé de réception avec le
+            récapitulatif part vers {email}.
+          </p>
+          <ol className="mt-8">
+            <span className="t-label text-ink/65">La suite</span>
             {[
-              ['Nous lisons votre demande', 'Photos et plans compris, pour arriver préparés.'],
-              [
-                'Nous vous recontactons',
-                `${pref}, comme vous l’avez choisi, pour parler du projet et, s’il le demande, convenir d’une visite.`,
-              ],
-              [
-                'Vous recevez un devis détaillé',
-                'Poste par poste, gratuit et sans engagement. La décision reste la vôtre.',
-              ],
-            ].map(([t, d], i) => (
-              <li key={t} className="flex items-start gap-4 rounded-lg border border-ink/[0.09] bg-shell px-5 py-5">
-                <span className="grid h-9 w-9 flex-none place-items-center rounded-full border-2 border-gold bg-gold/10 text-[13px] font-medium tabular-nums text-ink">
-                  {i + 1}
-                </span>
-                <span>
-                  <span className="block font-display text-[1.3rem] leading-tight text-ink">{t}</span>
-                  <span className="t-small mt-1.5 block text-ink/75">{d}</span>
-                </span>
+              ['01', 'Lecture', 'Nous prenons connaissance de votre demande et de vos photos.'],
+              ['02', 'Contact', `${pref}, comme vous l’avez choisi, pour parler du projet et, s’il le demande, convenir d’une visite.`],
+              ['03', 'Devis', 'Un devis détaillé, poste par poste, gratuit et sans engagement.'],
+            ].map(([n, t, d]) => (
+              <li key={n} className="flex gap-8 border-b border-ink/12 py-6 first:mt-5 first:border-t">
+                <span className="t-num text-2xl text-ink/70">{n}</span>
+                <div>
+                  <h3 className="t-h3">{t}</h3>
+                  <p className="t-small mt-1.5 text-ink/65">{d}</p>
+                </div>
               </li>
             ))}
-          </Panel>
-          <Panel pad="p-6 sm:p-7" className="space-y-5 lg:col-span-4">
-            <p className="t-small text-ink/70">
-              Pas d’e-mail reçu ? Regardez dans les courriers indésirables, ou écrivez-nous à{' '}
-              <a href={`mailto:${BRAND.email}`} className="link-line text-ink">
-                {EMAIL_DISPLAY}
-              </a>
-              .
-            </p>
-            <Button to="/realisations" variant="soft" size="lg">
-              Voir nos réalisations
+          </ol>
+          <p className="t-small mt-8 text-ink/70">
+            Pas d’e-mail reçu ? Regardez dans les courriers indésirables, ou écrivez-nous à{' '}
+            <a href={`mailto:${BRAND.email}`} className="link-line text-ink">
+              {EMAIL_DISPLAY}
+            </a>
+            .
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Button to="/realisations" variant="solid">
+              Voir les réalisations
             </Button>
-          </Panel>
+          </div>
         </Container>
       </Section>
     </>
@@ -989,45 +900,34 @@ function Field({ id, label, hint, error, optional, children }) {
   );
 }
 
-const choice = (on) =>
-  on
-    ? 'border-gold/70 bg-gold/[0.1] text-ink'
-    : 'border-ink/[0.12] bg-shell text-ink/80 hover:border-ink/25 hover:text-ink';
-
-/** Choix en tuiles (type de travaux). */
-function Tiles({ id, legend, options, value, onChange, error, icons }) {
+/** Une option, dessinée comme sur `main` : une grande rangée et sa pastille ronde. */
+function Choice({ id, name, label, checked, onChange, onClick }) {
   return (
-    <fieldset aria-describedby={error ? `f-${id}-error` : undefined}>
-      <legend className="t-label text-ink/70">{legend}</legend>
-      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        {options.map((o, i) => (
-          <label
-            key={o}
-            className={cn(
-              'flex cursor-pointer flex-col items-start gap-3 rounded-[16px] border p-4 text-[15px] leading-snug transition-[border-color,background-color,color] duration-300 ease-soft has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/50',
-              choice(value === o)
-            )}
-          >
-            {icons?.[o] && <Chip icon={icons[o]} accent compact />}
-            <input
-              id={i === 0 ? `f-${id}` : undefined}
-              type="radio"
-              name={id}
-              checked={value === o}
-              onChange={() => onChange(o)}
-              className="sr-only"
-            />
-            {o}
-          </label>
-        ))}
-      </div>
-      {error && <FieldError id={`f-${id}-error`}>{error}</FieldError>}
-    </fieldset>
+    <label
+      className={cn(
+        'flex cursor-pointer items-center gap-4 rounded-md border px-5 py-4 transition-all duration-300 ease-soft has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/50',
+        checked
+          ? 'border-gold bg-gold/[0.06] text-ink shadow-soft'
+          : 'border-ink/[0.12] bg-shell text-ink/70 hover:border-ink/25 hover:text-ink'
+      )}
+    >
+      <input id={id} type="radio" name={name} checked={checked} onChange={onChange} onClick={onClick} className="sr-only" />
+      <span
+        aria-hidden="true"
+        className={cn(
+          'grid h-[18px] w-[18px] flex-shrink-0 place-items-center rounded-full border transition-colors duration-300',
+          checked ? 'border-gold bg-gold' : 'border-ink/25 bg-shell'
+        )}
+      >
+        {checked && <span className="block h-1.5 w-1.5 rounded-full bg-cream" />}
+      </span>
+      <span className="t-body">{label}</span>
+    </label>
   );
 }
 
-/** Choix en pilules (bien, échéance, budget, recontact). Facultatif : un second clic désélectionne. */
-function Pills({ id, legend, options, value, onChange, error, hint, optional }) {
+/** Un groupe d'options sur deux colonnes. Facultatif : un second clic désélectionne. */
+function ChoiceGroup({ id, legend, options, value, onChange, error, hint, optional }) {
   return (
     <fieldset
       aria-describedby={[hint && `f-${id}-hint`, error && `f-${id}-error`].filter(Boolean).join(' ') || undefined}
@@ -1037,32 +937,23 @@ function Pills({ id, legend, options, value, onChange, error, hint, optional }) 
         {optional && <span className="ml-2 normal-case tracking-normal text-ink/55">facultatif</span>}
       </legend>
       {hint && (
-        <p id={`f-${id}-hint`} className="t-caption mt-1 text-ink/60">
+        <p id={`f-${id}-hint`} className="t-small mt-1 text-ink/65">
           {hint}
         </p>
       )}
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {options.map((o, i) => {
           const on = value === o;
           return (
-            <label
+            <Choice
               key={o}
-              className={cn(
-                'cursor-pointer rounded-full border px-4 py-2.5 text-[14.5px] transition-[border-color,background-color,color] duration-300 ease-soft has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/50',
-                choice(on)
-              )}
-            >
-              <input
-                id={i === 0 ? `f-${id}` : undefined}
-                type="radio"
-                name={id}
-                checked={on}
-                onChange={() => onChange(o)}
-                onClick={() => optional && on && onChange('')}
-                className="sr-only"
-              />
-              {o}
-            </label>
+              id={i === 0 ? `f-${id}` : undefined}
+              name={id}
+              label={o}
+              checked={on}
+              onChange={() => onChange(o)}
+              onClick={() => optional && on && onChange('')}
+            />
           );
         })}
       </div>
@@ -1070,6 +961,9 @@ function Pills({ id, legend, options, value, onChange, error, hint, optional }) 
     </fieldset>
   );
 }
+
+const Tiles = ChoiceGroup;
+const Pills = ChoiceGroup;
 
 /* ---------- Pièces jointes ----------
    Photos réduites dans le navigateur (JPEG, 1600 px) avant l'envoi ; PDF et

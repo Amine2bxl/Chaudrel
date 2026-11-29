@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
-import PageHeader from '@/components/sections/PageHeader';
+import PageHero from '@/components/sections/PageHero';
+import CTASection from '@/components/sections/CTASection';
 import { Button, Container, Panel, Section, SectionHeading } from '@/components/ui';
 import { Row } from '@/components/layout/ContactList';
 import { QuoteDocIcon, SERVICE_ICONS, HouseIcon } from '@/components/ui/Icons';
@@ -47,16 +48,7 @@ export default function Article() {
 
   return (
     <>
-      <PageHeader
-        title={a.title}
-        intro={a.intro}
-        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Conseils', to: '/conseils' }, { label: a.title }]}
-        aside={
-          <p className="t-label text-gold-light">
-            {a.topic} · {readingTime(a)} min de lecture
-          </p>
-        }
-      />
+      <PageHero title={a.title} />
       <Section className="pt-block">
         <Container className="grid gap-5 lg:grid-cols-12 lg:gap-8">
           <nav aria-label="Sommaire" className="lg:col-span-4 xl:col-span-3">
@@ -75,6 +67,10 @@ export default function Article() {
           </nav>
           <div className="lg:col-span-8 xl:col-span-8 xl:col-start-5">
             <Panel as="article" pad="p-7 sm:p-10 lg:p-12" className="prose-c">
+              <p className="t-label !mt-0 text-gold-light">
+                {a.topic} · {readingTime(a)} min de lecture
+              </p>
+              <p className="t-lead text-ink/85">{a.intro}</p>
               {a.sections.map((s) => (
                 <section key={s.h}>
                   <h2 id={anchor(s.h)} className="scroll-mt-28">
@@ -128,6 +124,7 @@ export default function Article() {
           </Panel>
         </Container>
       </Section>
+      <CTASection source="article" />
     </>
   );
 }

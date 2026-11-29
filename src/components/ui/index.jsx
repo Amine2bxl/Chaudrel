@@ -2,7 +2,6 @@ import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { imageAttrs, SIZES as IMG_SIZES } from '@/lib/image';
-import { PENDING } from '@/data/site';
 import Reveal from '@/lib/reveal';
 import usePointerGlow from '@/lib/usePointerGlow';
 
@@ -15,24 +14,20 @@ export function Container({ className, children, as: Tag = 'div' }) {
 }
 
 const TONES = {
-  // Transparent : la matière de la page (lumières, grain) passe sous les sections.
-  cream: 'text-ink',
+  cream: 'bg-cream text-ink',
   white: 'bg-shell text-ink', // « white » historique : coquille, jamais blanc pur
   shell: 'bg-shell text-ink',
   sand: 'bg-sand text-ink',
   // `on-dark` déclenche la compensation typographique du texte clair.
   bark: 'bg-bark text-cream on-dark',
-  // Tons des pages de la refonte, ramenés à l'identité de la PR #7 : une
-  // seule nuit chaude, ce sont les cartes de verre qui rythment la page.
-  paper: 'text-ink',
-  deep: 'text-ink',
+  night: 'bg-bark text-cream on-dark',
 };
 
-export function Section({ id, tone = 'cream', className, children, as: Tag = 'section', ...rest }) {
+export function Section({ id, tone = 'cream', className, children, ...rest }) {
   return (
-    <Tag id={id} className={cn('py-section', TONES[tone], className)} {...rest}>
+    <section id={id} className={cn('py-section', TONES[tone], className)} {...rest}>
       {children}
-    </Tag>
+    </section>
   );
 }
 
@@ -78,12 +73,10 @@ export function SectionHeading({ title, tone = 'dark', className, children }) {
 
 const VARIANTS = {
   // Libellé en `bark` : foncé dans tous les contextes (5,6:1 sur le bronze).
-  solid: 'btn-solid',
+  solid: 'bg-gold text-bark shadow-soft hover:bg-gold-hover hover:shadow-lift',
   solidLight: 'bg-cream text-ink shadow-soft hover:bg-shell hover:shadow-lift',
-  outline: 'btn-soft',
-  outlineLight: 'btn-soft',
-  soft: 'btn-soft',
-  line: 'btn-soft',
+  outline: 'border border-ink/20 text-ink hover:border-ink/45 hover:bg-ink/[0.04]',
+  outlineLight: 'border border-cream/25 text-cream hover:border-cream/60 hover:bg-cream/[0.08]',
 };
 
 const SIZES = {
@@ -95,12 +88,10 @@ const SIZES = {
 /* Pastille de flèche logée dans la pilule : elle donne la direction et
    glisse au survol. Décorative - le libellé dit déjà où l'on va. */
 const ARROW_TONE = {
-  solid: 'bg-white/15 text-white',
+  solid: 'bg-bark/10 text-bark',
   solidLight: 'bg-ink/[0.08] text-ink',
-  outline: 'bg-white/10 text-white',
-  outlineLight: 'bg-white/10 text-white',
-  soft: 'bg-white/10 text-white',
-  line: 'bg-white/10 text-white',
+  outline: 'bg-ink/[0.07] text-ink',
+  outlineLight: 'bg-cream/15 text-cream',
 };
 
 function ArrowChip({ variant }) {
@@ -241,40 +232,18 @@ export function Media({
 }
 
 /**
- * Surface d'un bloc, choisie par sa fonction (LOT 2) :
- * - `smoke` (défaut) : verre fumé, vrai flou, pour le panneau qui porte la
- *   section. Un ou deux par page, pas plus : c'est la matière la plus chère.
- * - `mineral` : surface secondaire mate, sans flou ni reflet.
- * - `photo` : verre clair posé sur une image.
- * `selected` passe la surface en état bronze. `interactive` allume l'arête
- * en bronze sous le pointeur (seulement sur ce qui se clique).
- * `pad` et `radius` se remplacent en entier (pas de fusion de classes ici).
+ * Carte de verre - celle de la page de liens, reprise par chaque section du
+ * site : un seul matériau pour tout le corps des pages. Le reflet suit le
+ * pointeur. `pad` et `radius` se remplacent en entier (pas de fusion de
+ * classes ici). Pas de flou d'arrière-plan : derrière, il n'y a qu'un dégradé, le
+ * flou ne s'y verrait pas et coûterait à chaque image du défilement.
  */
-const SURFACES = { smoke: 'glass-light', mineral: 'surface-mineral', photo: 'glass-dark' };
-
-export function Panel({
-  variant = 'smoke',
-  selected = false,
-  interactive = false,
-  pad = 'p-5 sm:p-8',
-  radius = 'rounded-[28px]',
-  className,
-  children,
-  as: Tag = 'div',
-  ...rest
-}) {
+export function Panel({ pad = 'p-5 sm:p-8', radius = 'rounded-[28px]', className, children, as: Tag = 'div', ...rest }) {
   const glow = usePointerGlow();
   return (
     <Tag
-      {...(variant === 'mineral' ? {} : glow)}
-      className={cn(
-        SURFACES[variant],
-        interactive && 'glass-interactive',
-        selected && 'is-selected',
-        pad,
-        radius,
-        className
-      )}
+      {...glow}
+      className={cn('glass-light [-webkit-backdrop-filter:none] [backdrop-filter:none]', pad, radius, className)}
       {...rest}
     >
       {children}

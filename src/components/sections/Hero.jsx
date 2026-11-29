@@ -14,8 +14,6 @@ const DOOR_D = `M${DOOR_POINTS.map((p) => p.join(' ')).join(' L')} Z`;
 /* Centre de la porte, en fraction du monogramme : c'est là qu'on entre. */
 const ORIGIN_X = ((DOOR_POINTS.reduce((s, p) => s + p[0], 0) / 4 - VX) / VW) * 100;
 const ORIGIN_Y = ((DOOR_POINTS.reduce((s, p) => s + p[1], 0) / 4 - VY) / VH) * 100;
-/* Les gonds : le bord gauche de la porte. */
-const HINGE = `${((DOOR_POINTS[0][0] - VX) / VW) * 100}% 50%`;
 /* La nuit autour de la porte : un grand aplat percé de la porte, assez large
    pour couvrir l'écran à l'échelle 1 sur n'importe quelle largeur. */
 const M = 2400;
@@ -34,9 +32,7 @@ const zoom = (p) => 1 + Math.pow(range(p, 0, 0.82), 2.4) * (ZOOM - 1);
 const LAYERS = {
   door: (p) => ({ transform: `scale(${zoom(p)})` }),
   letters: (p) => ({ opacity: 1 - range(p, 0.08, 0.3) }),
-  /* La porte finit de s'ouvrir, puis s'efface ; la lumière ensuite. */
-  panel: (p) => ({ transform: `rotateY(${44 * range(p, 0, 0.16)}deg)`, opacity: 1 - range(p, 0.1, 0.24) }),
-  light: (p) => ({ opacity: 1 - range(p, 0.12, 0.3) }),
+  panel: (p) => ({ opacity: 1 - range(p, 0.03, 0.2) }),
   mask: (p) => ({ opacity: 1 - range(p, 0.55, 0.86) }),
   glow: (p) => ({ opacity: 1 - range(p, 0, 0.35) }),
   photo: (p) => ({ transform: `scale(${1.14 - 0.14 * range(p, 0.25, 0.8)})` }),
@@ -47,42 +43,28 @@ const LAYERS = {
 const STOPS = 32;
 const framesFor = (fn) => Array.from({ length: STOPS + 1 }, (_, i) => ({ offset: i / STOPS, ...fn(i / STOPS) }));
 
-/* L'intro se joue une fois par chargement de page : une fois vue, `data-intro`
-   reste posé sur <html> tant qu'on navigue dans le site ; F5 le remet à zéro. */
-const ZOOM_DELAY = 2400; // après l'ouverture de la porte (CSS, ~2,5 s)
-const ZOOM_MS = 2400;
-
 /**
  * Hero - la porte du logo s'ouvre sur une maison.
  *
- * À chaque chargement (arrivée sur le site, F5) : le monogramme CR sur la
- * nuit, la promesse et les trois issues (devis, appel, WhatsApp) ; la porte
- * s'entrouvre, puis la caméra la traverse toute seule jusqu'à la photo, et
- * une carte de verre porte l'offre. Aucun défilement à faire ; un geste
- * (molette, toucher, touche) passe directement à la fin. Retour sur l'accueil
- * en naviguant, et `prefers-reduced-motion` : la photo et la carte d'emblée.
+ * Premier écran : le monogramme CR sur la nuit, la porte bronze, la promesse
+ * et les trois issues (devis, appel, WhatsApp). Un seul écran de défilement
+ * suffit à entrer : la porte s'efface et laisse voir la photo à travers son
+ * contour, on avance vers elle jusqu'au plein cadre, puis une carte de verre
+ * porte l'offre.
  *
  * Performance : la nuit est un aplat percé de la porte que l'on agrandit par
- * `transform` ; les couches sont des Web Animations jouées par la carte
- * graphique, une seule fois. À l'arrêt, rien ne tourne.
+ * `transform` - jamais de `clip-path` ni de calcul de mise en page. Les
+ * animations sont des Web Animations pilotées par la `ViewTimeline` native :
+ * le navigateur les joue sur la carte graphique, sans JavaScript à chaque
+ * image. Sans `ViewTimeline`, un écouteur passif ne travaille que pendant le
+ * défilement. À l'arrêt, rien ne tourne.
+ *
+ * `prefers-reduced-motion` : pas d'épinglage, l'état final s'affiche
+ * directement (CSS seul, aucun saut au chargement).
  *
  * La photo est une image d'ambiance : elle ne montre pas un chantier
  * Chaudrel et n'est jamais légendée comme tel.
  */
-/**
- * La maison derrière la porte. Le brief interdit de présenter une image de
- * banque comme un chantier : la porte de la PR #7 s'ouvre donc sur un vrai
- * chantier Chaudrel. À remplacer par une photo plus grande (1920 px et plus)
- * dès que Chaudrel en fournit une (docs/ASSET_INVENTORY.md).
- */
-const HERO_PHOTO = {
-  src: '/photos/pf-4.webp',
-  alt: 'Maison en brique rouge, toiture neuve en tuiles sombres et volume enduit au rez-de-chaussée',
-  w: 1400,
-  h: 933,
-  position: '50% 55%',
-};
-
 export default function Hero() {
   const sectionRef = useRef(null);
   const refs = useRef({});
@@ -93,48 +75,48 @@ export default function Hero() {
   };
 
   useEffect(() => {
-    const root = document.documentElement;
-    const seen = () => {
-      root.dataset.intro = 'seen';
-    };
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (root.dataset.intro === 'seen' || reduce || !sectionRef.current?.animate) return seen();
+    const section = sectionRef.current;
+    if (!section || !section.animate) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const native = typeof window.ViewTimeline === 'function';
+    const timeline = native ? new window.ViewTimeline({ subject: section, axis: 'block' }) : null;
 
     const animations = [];
     for (const [name, fn] of Object.entries(LAYERS)) {
       const els = name === 'fade' ? [refs.current.fade, refs.current.fade2, refs.current.fade3] : [refs.current[name]];
+      const frames = framesFor(fn);
       for (const el of els) {
-        if (el) animations.push(el.animate(framesFor(fn), { duration: ZOOM_MS, delay: ZOOM_DELAY, fill: 'both' }));
+        if (!el) continue;
+        const anim = native
+          ? el.animate(frames, { timeline, rangeStart: 'contain 0%', rangeEnd: 'contain 100%', fill: 'both' })
+          : el.animate(frames, { duration: 1000, fill: 'both' });
+        if (!native) anim.pause();
+        animations.push(anim);
       }
     }
 
-    // Un geste pendant l'intro la termine sans faire défiler la page : on
-    // arrive sur l'accueil, et c'est le geste suivant qui descend.
-    const skip = (e) => {
-      if (e.type !== 'keydown') e.preventDefault();
-      animations.forEach((a) => a.finish());
-      gestures.forEach((g) => window.removeEventListener(g, skip));
-    };
-    const gestures = ['wheel', 'touchmove', 'keydown'];
-    gestures.forEach((g) => window.addEventListener(g, skip, { passive: false }));
-    let alive = true;
-    const t0 = performance.now();
-    Promise.all(animations.map((a) => a.finished))
-      .then(() => {
-        if (!alive) return;
-        seen();
-        // L'état final est désormais tenu par le CSS : on libère les animations.
-        animations.forEach((a) => a.cancel());
-      })
-      .catch(() => {});
+    if (native) return () => animations.forEach((a) => a.cancel());
 
+    // Repli : on ne calcule que lorsque la page défile, une fois par image.
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const span = section.offsetHeight - window.innerHeight;
+      const p = span > 0 ? clamp01((window.scrollY - section.offsetTop) / span) : 1;
+      for (const a of animations) a.currentTime = p * 1000;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
+    sync();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
-      alive = false;
-      gestures.forEach((g) => window.removeEventListener(g, skip));
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       animations.forEach((a) => a.cancel());
-      // Quitter l'accueil en pleine intro compte comme vue (le double montage
-      // de StrictMode, lui, est immédiat et ne compte pas).
-      if (performance.now() - t0 > 300) seen();
     };
   }, []);
 
@@ -146,11 +128,10 @@ export default function Hero() {
         {/* La maison derrière la porte. */}
         <img
           ref={bind('photo')}
-          {...imageAttrs(HERO_PHOTO.src, SIZES.full)}
-          alt={HERO_PHOTO.alt}
-          width={HERO_PHOTO.w}
-          height={HERO_PHOTO.h}
-          style={{ objectPosition: HERO_PHOTO.position }}
+          {...imageAttrs('/photos/hero.webp', SIZES.full)}
+          alt="Maison contemporaine à façade sombre, intérieur éclairé à la tombée du jour"
+          width="1920"
+          height="1080"
           decoding="async"
           fetchpriority="low"
           className="door-photo absolute inset-0 h-full w-full object-cover"
@@ -161,7 +142,7 @@ export default function Hero() {
         <div
           ref={bind('door')}
           aria-hidden="true"
-          className="door-mono relative z-[1] aspect-[476/372] [container-type:inline-size] w-[min(72vw,360px,58svh)] sm:w-[min(50vw,460px,60svh)] lg:w-[min(38vw,540px,62vh)]"
+          className="door-mono relative z-[1] aspect-[476/372] w-[min(72vw,360px,58svh)] sm:w-[min(50vw,460px,60svh)] lg:w-[min(38vw,540px,62vh)]"
           style={{ transformOrigin: `${ORIGIN_X}% ${ORIGIN_Y}%` }}
         >
           <svg
@@ -176,43 +157,13 @@ export default function Hero() {
               <path d={LETTERS_PATH} fillRule="evenodd" className="fill-cream" />
             </svg>
           </div>
-          {/* La lumière de la maison, dans l'embrasure : on la voit quand la porte s'entrouvre. */}
-          <div className="door-light-in absolute inset-0">
-            <svg ref={bind('light')} viewBox={MONO_VIEWBOX} className="absolute inset-0 h-full w-full">
+          <div className="door-panel-in absolute inset-0" style={{ transformOrigin: `${((600 - VX) / VW) * 100}% 50%` }}>
+            <svg ref={bind('panel')} viewBox={MONO_VIEWBOX} className="door-panel absolute inset-0 h-full w-full">
               <defs>
-                <linearGradient id={`${gid}-light`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#F7E4BC" />
-                  <stop offset="1" stopColor="#D6A964" />
-                </linearGradient>
+                <BronzeGradient id={gid} />
               </defs>
-              <path d={DOOR_D} fill={`url(#${gid}-light)`} />
+              <path d={DOOR_D} fill={`url(#${gid})`} />
             </svg>
-          </div>
-          {/* La porte sur ses gonds : elle s'entrouvre vers l'intérieur, poignée d'abord. */}
-          <div className="door-letters-in absolute inset-0" style={{ perspective: '60cqw', perspectiveOrigin: HINGE }}>
-            <div className="door-panel-in absolute inset-0" style={{ transformOrigin: HINGE }}>
-              <svg
-                ref={bind('panel')}
-                viewBox={MONO_VIEWBOX}
-                className="door-panel absolute inset-0 h-full w-full"
-                style={{ transformOrigin: HINGE }}
-              >
-                <defs>
-                  <BronzeGradient id={gid} />
-                </defs>
-                <path d={DOOR_D} fill={`url(#${gid})`} />
-                {/* En tournant, la porte quitte la lumière : elle s'assombrit un peu. */}
-                <path d={DOOR_D} className="door-shade fill-bark" />
-                {/* Un panneau en creux et une petite béquille ton sur ton : une porte, sans rien ajouter au logo. */}
-                <path d="M607 544 L660 514 L660 656.6 L607 638.4 Z" className="fill-none stroke-bark/25" strokeWidth="0.8" />
-                <g transform="rotate(-6 659 585.3)">
-                  <g className="door-handle fill-bark/60">
-                    <rect x="650" y="584" width="10" height="2.6" rx="1.3" />
-                    <circle cx="659" cy="585.3" r="2.4" />
-                  </g>
-                </g>
-              </svg>
-            </div>
           </div>
         </div>
 
@@ -252,7 +203,7 @@ export default function Hero() {
             >
               Devis gratuit
             </Button>
-            {/* D1/D2 : téléphone de Matteo seulement une fois confirmé ; d'ici là, la page contact. */}
+            {/* D1 / D2 : le numéro de Matteo seulement une fois confirmé ; d'ici là, la page contact. Pas de WhatsApp public. */}
             {BRAND.phones[0] ? (
               <a
                 href={`tel:${BRAND.phones[0].tel}`}
@@ -265,7 +216,7 @@ export default function Hero() {
               </a>
             ) : (
               <Link to="/contact" className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]">
-                Nous contacter
+                Contact
               </Link>
             )}
           </div>
@@ -297,12 +248,12 @@ export default function Hero() {
           ref={bind('final')}
           data-page-cta
           {...glow}
-          className="door-final glass-dark absolute inset-x-4 bottom-4 z-[4] rounded-[28px] p-6 sm:inset-x-auto sm:bottom-10 sm:left-8 sm:w-[34rem] sm:p-9 lg:bottom-40 lg:left-12"
+          className="door-final glass-dark absolute inset-x-4 bottom-4 z-[4] rounded-[28px] p-6 sm:inset-x-auto sm:bottom-10 sm:left-8 sm:w-[34rem] sm:p-9 lg:bottom-14 lg:left-12"
         >
           <h2 className="t-h2">Bienvenue chez vous.</h2>
           <p className="t-lead mt-4 text-cream/85">
-            Rénovations complètes et six métiers du bâtiment, de la toiture aux finitions. Une entreprise familiale de
-            Schaerbeek, sur les chantiers de toute la Belgique.
+            Rénovation complète et six métiers, de la toiture aux finitions. {BRAND.team[0].name} suit votre projet
+            en personne, du devis à la remise des clés.
           </p>
           <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
             <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}>

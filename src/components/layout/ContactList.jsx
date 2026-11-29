@@ -18,8 +18,8 @@ export function Chip({ icon: Icon, primary = false, compact = false, accent = fa
       className={cn(
         'grid flex-none place-items-center rounded-full transition-colors duration-fast',
         compact ? 'h-10 w-10' : 'h-11 w-11',
-        primary ? 'bg-white/15 text-white' : 'bg-ink/[0.06] group-hover:bg-ink/10',
-        !primary && (accent ? 'text-stone group-hover:text-gold-light' : 'text-ink')
+        primary ? 'bg-bark/10 text-bark' : 'bg-ink/[0.06] group-hover:bg-ink/10',
+        !primary && (accent ? 'text-gold-light' : 'text-ink')
       )}
     >
       <Icon width={compact ? 16 : 17} height={compact ? 16 : 17} />
@@ -29,9 +29,7 @@ export function Chip({ icon: Icon, primary = false, compact = false, accent = fa
 
 /** Une rangée : pastille, libellé, description, chevron. Sans `to` ni `href`,
     la rangée est une simple ligne d'information (ni lien, ni chevron).
-    `compact` la resserre pour les fenêtres. Pas de cadre (LOT 2) : dans un
-    panneau, les rangées se séparent par un filet (`RowList`) et le survol
-    éclaire la ligne ; seule la rangée principale (l'action) est pleine. */
+    `compact` la resserre pour les fenêtres. */
 export function Row({ to, href, icon, label, hint, onClick, primary = false, compact = false, className }) {
   const linked = Boolean(to || href);
   const inner = (
@@ -39,9 +37,9 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
       <Chip icon={icon} primary={primary} compact={compact} />
 
       <span className="min-w-0 flex-1">
-        <span className={cn('block text-[15px] font-medium leading-snug', primary ? 'text-white' : 'text-ink')}>{label}</span>
+        <span className={cn('block text-[15px] font-medium leading-snug', primary ? 'text-bark' : 'text-ink')}>{label}</span>
         {hint && (
-          <span className={cn('mt-0.5 block t-small [overflow-wrap:anywhere]', primary ? 'text-white/80' : 'text-ink/70')}>{hint}</span>
+          <span className={cn('mt-0.5 block t-small', primary ? 'text-bark/75' : 'text-ink/70')}>{hint}</span>
         )}
       </span>
 
@@ -56,7 +54,7 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
           strokeWidth="1.6"
           className={cn(
             'flex-none transition-transform duration-fast ease-soft group-hover:translate-x-0.5',
-            primary ? 'text-white/70' : 'text-ink/60'
+            primary ? 'text-bark/60' : 'text-ink/60'
           )}
         >
           <path d="m6 2 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -66,10 +64,12 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
   );
 
   const classes = cn(
-    'group flex w-full items-center gap-3.5 rounded-[14px] text-left',
-    linked && 'transition-[background-color,transform] duration-200 ease-soft active:scale-[0.98]',
-    compact ? 'px-3 py-3' : 'px-3 py-3.5',
-    primary ? 'btn-solid my-1 px-4' : linked && 'hover:bg-ink/[0.05]',
+    'group flex w-full items-center gap-3.5 rounded-lg text-left',
+    linked && 'transition-[background-color,border-color,box-shadow,transform] duration-200 ease-soft active:scale-[0.98]',
+    compact ? 'px-4 py-3' : 'px-5 py-4',
+    primary
+      ? 'bg-gold text-bark shadow-soft hover:bg-gold-hover hover:shadow-lift'
+      : cn('border border-ink/[0.09] bg-shell', linked && 'hover:border-ink/20 hover:shadow-soft'),
     className
   );
 
@@ -96,9 +96,9 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
   return <div className={classes}>{inner}</div>;
 }
 
-/** Une liste de rangées : un filet d'un pixel entre deux, jamais de cadre. */
+/** Une liste de rangées, espacées comme sur la page de liens. */
 export function RowList({ className, children }) {
-  return <div className={cn('divide-y divide-ink/[0.08]', className)}>{children}</div>;
+  return <div className={cn('space-y-2.5', className)}>{children}</div>;
 }
 
 /** Intertitre de groupe : un mot, un filet. */

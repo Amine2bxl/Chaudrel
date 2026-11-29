@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import PageHeader from '@/components/sections/PageHeader';
+import PageHero from '@/components/sections/PageHero';
+import CTASection from '@/components/sections/CTASection';
 import { Container, Panel, Section } from '@/components/ui';
 import { ArrowIcon } from '@/components/ui/Icons';
 import Reveal from '@/lib/reveal';
@@ -9,11 +10,7 @@ import { ARTICLES, readingTime } from '@/data/articles';
 export default function Advice() {
   return (
     <>
-      <PageHeader
-        title="Des repères avant de rénover."
-        intro="Préparer un projet, comprendre les travaux, comparer les solutions : des repères concrets pour aborder une rénovation sereinement."
-        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Conseils' }]}
-      />
+      <PageHero title="Des repères avant de rénover." />
       <Section className="pt-block">
         <Container>
           <ul className="grid gap-5 md:grid-cols-2">
@@ -43,6 +40,7 @@ export default function Advice() {
           </ul>
         </Container>
       </Section>
+      <CTASection source="advice" />
     </>
   );
 }

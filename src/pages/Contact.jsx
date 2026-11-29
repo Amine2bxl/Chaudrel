@@ -1,4 +1,4 @@
-import PageHeader from '@/components/sections/PageHeader';
+import PageHero from '@/components/sections/PageHero';
 import { AddressRow, ContactRows, GroupLabel, Row } from '@/components/layout/ContactList';
 import SocialLinks from '@/components/layout/SocialLinks';
 import { Container, Panel, Section, TextLink } from '@/components/ui';
@@ -15,11 +15,7 @@ import { BRAND, PENDING } from '@/data/site';
 export default function Contact() {
   return (
     <>
-      <PageHeader
-        title="Parlons de votre projet."
-        intro="Pour un projet, le formulaire de devis est le plus rapide : il nous donne ce qu’il faut pour vous répondre utilement. Pour une question, écrivez-nous."
-        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Contact' }]}
-      />
+      <PageHero title="Parlons de votre projet." />
 
       <Section className="pt-block">
         <Container className="grid gap-5 lg:grid-cols-12">

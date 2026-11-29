@@ -85,7 +85,7 @@ const PNG = Buffer.from(
 
   // Envoi.
   await page.getByRole('button', { name: 'Envoyer ma demande' }).click();
-  await page.getByRole('heading', { name: 'Votre demande est envoyée.' }).waitFor();
+  await page.getByRole('heading', { name: 'C’est noté. Merci.' }).waitFor();
   const sent = mails().slice(before);
   const notif = sent.find((m) => m.subject.startsWith('Demande de devis'));
   const ack = sent.find((m) => /bien reçue/.test(m.subject));

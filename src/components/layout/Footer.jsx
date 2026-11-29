@@ -1,7 +1,6 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { BRAND, EMAIL_DISPLAY, LEGAL_NAV, NAV, NAV_MORE } from '@/data/site';
 import { SERVICES } from '@/data/services';
-import CTASection from '@/components/sections/CTASection';
 import { useContactDialog } from '@/lib/contactDialog';
 import { EVENTS, track } from '@/lib/analytics';
 import SocialLinks from '@/components/layout/SocialLinks';
@@ -17,12 +16,7 @@ import { MailIcon, PhoneIcon, PinIcon } from '@/components/ui/BrandIcons';
  * pb mobile = hauteur de la barre d'action fixe, sinon elle recouvre la
  * dernière ligne.
  */
-/* Pages qui portent déjà leur propre action de contact : pas de bandeau final. */
-const NO_CLOSING = new Set(['/devis', '/contact', '/liens']);
-
 export default function Footer() {
-  const { pathname } = useLocation();
-  const closing = !NO_CLOSING.has(pathname.replace(/\/+$/, '') || '/');
   const year = new Date().getFullYear();
   const { openDialog } = useContactDialog();
   const { address } = BRAND;
@@ -30,7 +24,6 @@ export default function Footer() {
 
   return (
     <>
-    {closing && <CTASection source={`closing_${pathname}`} />}
     <footer className="on-dark border-t border-cream/10 bg-bark text-cream">
       <div className="mx-auto w-full max-w-page px-5 pb-[calc(80px+1rem)] pt-12 sm:px-8 lg:px-12 lg:pb-8 lg:pt-14">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">

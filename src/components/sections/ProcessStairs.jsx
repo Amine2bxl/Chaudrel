@@ -32,7 +32,7 @@ export default function ProcessStairs({ steps = METHOD, className }) {
           >
             <div className="flex items-start justify-between">
               <Chip icon={ICONS[i] ?? TapeIcon} accent />
-              <span className="font-display text-[3.25rem] leading-none text-ink/20 tabular-nums">{String(s.n).padStart(2, '0')}</span>
+              <span className="font-display text-[3.25rem] leading-none text-ink/20 tabular-nums">{s.n}</span>
             </div>
             <div>
               <h3 className="font-display text-[1.75rem] leading-tight text-ink">{s.title}</h3>

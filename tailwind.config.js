@@ -21,8 +21,6 @@ export default {
         // Albert Sans pour l'interface et le texte, Prata pour les titres.
         sans: ['var(--font-ui)'],
         display: ['var(--font-display)'],
-        // Marcellus : le nom CHAUDREL seul, comme sur l'ancien site (choix client).
-        wordmark: ['var(--font-wordmark)'],
       },
       colors: {
         cream: rgb('cream'),
@@ -30,9 +28,6 @@ export default {
         sand: rgb('sand'),
         ink: rgb('ink'),
         bark: rgb('bark'),
-        slate: rgb('slate'),
-        mineral: rgb('mineral'),
-        stone: rgb('stone'),
         gold: {
           DEFAULT: rgb('gold'),
           deep: rgb('gold-deep'),

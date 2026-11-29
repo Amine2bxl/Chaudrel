@@ -122,28 +122,11 @@ async function axe(page, route) {
   };
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${BASE}/services`, { waitUntil: 'networkidle' });
-  await check('maquette : la liste choisit un métier et la fiche suit', async () => {
-    await page.getByRole('button', { name: 'Toiture', exact: true }).click();
-    await page.locator('#trade-panel').getByRole('heading', { name: 'Toiture' }).waitFor();
-    if (!(await page.locator('.h3-face.is-lit').count())) throw new Error('aucune partie allumée');
-  });
-  await check('maquette : un clic sur la piscine choisit le métier Piscine', async () => {
-    await page.getByRole('button', { name: 'Vue d’ensemble' }).click();
-    await page.waitForTimeout(1100);
-    const pool = page.locator('.h3-pool').first();
-    const box = await pool.boundingBox();
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-    await page.locator('#trade-panel').getByRole('heading', { name: 'Piscine' }).waitFor();
-  });
-  await check('maquette : lien direct /services#facade', async () => {
-    await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-    await page.goto(`${BASE}/services#facade`, { waitUntil: 'networkidle' });
-    await page.locator('#trade-panel').getByRole('heading', { name: 'Façade' }).waitFor();
-  });
-  await check('réalisations : filtre par métier', async () => {
+  // Explorateur 3D retiré de /services : la nouvelle maison (LOT 4) attend sa validation.
+  await check('réalisations : filtre par catégorie', async () => {
     await page.goto(`${BASE}/realisations`, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Toiture' }).click();
-    await page.getByText(/^1 chantier/).waitFor();
+    await page.getByText('01 / 06').waitFor();
   });
   await check('galerie : ouverture, flèche, fermeture par Échap', async () => {
     await page.goto(`${BASE}/realisations/chassis-et-volets`, { waitUntil: 'networkidle' });

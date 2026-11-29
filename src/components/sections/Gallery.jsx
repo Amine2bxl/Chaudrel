@@ -9,18 +9,7 @@ import { cn } from '@/lib/utils';
  * passer d'une photo à l'autre.
  */
 export default function Gallery({ images, className }) {
-  const ref = useRef(null);
   const [i, setI] = useState(null);
-
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (i !== null && !d.open) d.showModal();
-    if (i === null && d.open) d.close();
-  }, [i]);
-
-  const go = (step) => setI((v) => (v + step + images.length) % images.length);
-  const cur = i !== null ? images[i] : null;
 
   return (
     <>
@@ -54,47 +43,68 @@ export default function Gallery({ images, className }) {
         ))}
       </ul>
 
-      <dialog
-        ref={ref}
-        className="lightbox"
-        aria-label="Photo agrandie"
-        onClose={() => setI(null)}
-        onClick={(e) => e.target === e.currentTarget && setI(null)}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowRight') go(1);
-          if (e.key === 'ArrowLeft') go(-1);
-        }}
-      >
-        {cur && (
-          <figure className="flex flex-col items-center">
-            <img
-              {...imageAttrs(cur.src, '90vw')}
-              alt={cur.alt}
-              width={cur.w}
-              height={cur.h}
-              className="max-h-[78dvh] w-auto rounded-[var(--r-photo)] object-contain"
-            />
-            <figcaption className="mt-4 flex w-full max-w-[60rem] flex-wrap items-center justify-between gap-4 px-1">
-              <span className="t-small text-[#eae0d3]/80">
-                {cur.alt}{' '}
-                <span className="t-num text-[#eae0d3]/50">
-                  · {i + 1} / {images.length}
-                </span>
-              </span>
-              <span className="flex gap-2">
-                {images.length > 1 && (
-                  <>
-                    <LbButton label="Photo précédente" onClick={() => go(-1)} d="M9 2 4 7l5 5" />
-                    <LbButton label="Photo suivante" onClick={() => go(1)} d="m5 2 5 5-5 5" />
-                  </>
-                )}
-                <LbButton label="Fermer" onClick={() => setI(null)} d="M2 2l10 10M12 2 2 12" />
-              </span>
-            </figcaption>
-          </figure>
-        )}
-      </dialog>
+      <Lightbox images={images} index={i} onChange={setI} />
     </>
+  );
+}
+
+/** L'agrandissement seul : `index` nul = fermé. Partagé par la galerie et la fiche chantier. */
+export function Lightbox({ images, index, onChange }) {
+  const ref = useRef(null);
+  const i = index;
+  const setI = onChange;
+
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (i !== null && !d.open) d.showModal();
+    if (i === null && d.open) d.close();
+  }, [i]);
+
+  const go = (step) => setI((v) => (v + step + images.length) % images.length);
+  const cur = i !== null ? images[i] : null;
+
+  return (
+    <dialog
+      ref={ref}
+      className="lightbox"
+      aria-label="Photo agrandie"
+      onClose={() => setI(null)}
+      onClick={(e) => e.target === e.currentTarget && setI(null)}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') go(1);
+        if (e.key === 'ArrowLeft') go(-1);
+      }}
+    >
+      {cur && (
+        <figure className="flex flex-col items-center">
+          <img
+            {...imageAttrs(cur.src, '90vw')}
+            alt={cur.alt}
+            width={cur.w}
+            height={cur.h}
+            className="max-h-[78dvh] w-auto rounded-[var(--r-photo)] object-contain"
+          />
+          <figcaption className="mt-4 flex w-full max-w-[60rem] flex-wrap items-center justify-between gap-4 px-1">
+            <span className="t-small text-[#eae0d3]/80">
+              {cur.alt}{' '}
+              <span className="t-num text-[#eae0d3]/50">
+                · {i + 1} / {images.length}
+              </span>
+            </span>
+            <span className="flex gap-2">
+              {images.length > 1 && (
+                <>
+                  <LbButton label="Photo précédente" onClick={() => go(-1)} d="M9 2 4 7l5 5" />
+                  <LbButton label="Photo suivante" onClick={() => go(1)} d="m5 2 5 5-5 5" />
+                </>
+              )}
+              <LbButton label="Fermer" onClick={() => setI(null)} d="M2 2l10 10M12 2 2 12" />
+            </span>
+          </figcaption>
+        </figure>
+      )}
+    </dialog>
   );
 }
 
