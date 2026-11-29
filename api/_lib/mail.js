@@ -61,5 +61,5 @@ export async function sendEmail(cfg, { to, subject, text, replyTo, attachments =
 export const UNCONFIGURED = {
   code: 'email_unconfigured',
   error:
-    'L’envoi en ligne est momentanément indisponible. Appelez-nous ou écrivez-nous sur WhatsApp : votre demande sera traitée de la même façon.',
+    'L’envoi en ligne est momentanément indisponible. Écrivez-nous à info@chaudrelrenovation.be : votre demande sera traitée de la même façon.',
 };

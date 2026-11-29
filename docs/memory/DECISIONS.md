@@ -168,3 +168,9 @@
 - Exception : derrière la porte, une vraie photo Chaudrel (`pf-4`) remplace l'image de banque de la PR #7 (brief : jamais de stock présenté comme chantier). Retour à l'image PR #7 : `HERO_PHOTO` dans `src/components/sections/Hero.jsx`.
 - Alternatives écartées : retour arrière global vers la PR #7 (perdrait le produit PR #8) ; ajouter quelques cartes de verre à la DA PR #8 (refusé explicitement).
 - Conséquences : `DESIGN.md` = système PR #7 + section « Additions from the redesign » ; DD-02, DD-03, DD-04, DD-06, DD-08 remplacées (docs/DESIGN_DECISIONS.md). Toute nouvelle page se construit avec ces pièces.
+
+## D-031 — Mission master : décisions D1 à D9 et système visuel du LOT 2
+- Date : 2026-11-29 · Statut : acceptée (validation du LOT 1 par le client)
+- Décisions : Hero de `main` restauré au LOT 3 avec seules corrections de contenu (D1) ; Matteo seul contact public, WhatsApp et numéro d'Alberto retirés, téléphone de Matteo masqué tant que `PENDING.phone` est faux, appels à l'action vers devis / contact (D2) ; `hero.webp` gardé comme image d'ambiance (D3) ; 3D = modèle professionnel acheté ou commandé + rendus pré-calculés pour mobile, aucun achat sans accord (D4) ; Supabase en Europe pour dossiers et fichiers, compte créé par le client (D5) ; modèles d'e-mails en fichiers dans le dépôt (D6) ; 21st.dev en inspiration seulement (D7) ; branche `claude/clever-shannon-vvwwuo` (D8) ; pas de réécriture d'historique (D9).
+- LOT 2 : palette minérale (charbon, ardoise, graphite, minéral, pierre, ivoire, bronze), quatre surfaces (verre fumé, verre photographique, minéral, sélection), `Panel` par variante, `Row` sans cadre + `RowList`, `PageHeader` compact, nouveau bloc sous le Hero. Remplace la palette brune de D-006 / D-009 (identité conservée : logo, Prata, Albert Sans, bronze, verre).
+- Conséquences : la planche `/planche` (noindex) sert à la validation et sera retirée ensuite ; la généralisation aux pages attend la validation du LOT 2.

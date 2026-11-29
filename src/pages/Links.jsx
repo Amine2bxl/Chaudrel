@@ -86,20 +86,24 @@ export default function Links() {
                 onClick={t(EVENTS.QUOTE_CTA)}
                 primary
               />
-              <Row
-                href={whatsappUrl()}
-                icon={WhatsappIcon}
-                label="WhatsApp"
-                hint="Écrivez-nous, photos bienvenues"
-                onClick={t(EVENTS.WHATSAPP_CLICK)}
-              />
-              <Row
-                href={`tel:${BRAND.phones[0].tel}`}
-                icon={PhoneIcon}
-                label={`Appeler ${BRAND.phones[0].name}`}
-                hint={BRAND.phones[0].number}
-                onClick={t(EVENTS.PHONE_CLICK)}
-              />
+              {whatsappUrl() && (
+                <Row
+                  href={whatsappUrl()}
+                  icon={WhatsappIcon}
+                  label="WhatsApp"
+                  hint="Écrivez-nous, photos bienvenues"
+                  onClick={t(EVENTS.WHATSAPP_CLICK)}
+                />
+              )}
+              {BRAND.phones[0] && (
+                <Row
+                  href={`tel:${BRAND.phones[0].tel}`}
+                  icon={PhoneIcon}
+                  label={`Appeler ${BRAND.phones[0].name}`}
+                  hint={BRAND.phones[0].number}
+                  onClick={t(EVENTS.PHONE_CLICK)}
+                />
+              )}
               <Row
                 href={`mailto:${BRAND.email}`}
                 icon={MailIcon}

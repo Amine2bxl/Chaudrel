@@ -31,7 +31,7 @@ export const localBusinessLd = () => ({
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/chaudrel-logo.jpg`,
   image: DEFAULT_OG,
-  telephone: BRAND.phones.map((p) => p.tel),
+  ...(BRAND.phones.length ? { telephone: BRAND.phones.map((p) => p.tel) } : {}),
   email: BRAND.email,
   vatID: BRAND.vat,
   foundingDate: String(BRAND.founded),
@@ -173,6 +173,12 @@ const STATIC = {
     description:
       'Données collectées par le formulaire de devis, finalités, sous-traitants, durées de conservation et exercice de vos droits.',
     priority: '0.2',
+    ld: () => [],
+  },
+  '/planche': {
+    title: 'Planche de référence | Chaudrel',
+    description: 'Planche de validation du système visuel (usage interne).',
+    robots: 'noindex, nofollow',
     ld: () => [],
   },
   '/liens': {

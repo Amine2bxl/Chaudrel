@@ -203,13 +203,15 @@ export default function Navbar() {
                     </Link>
                   ))}
                 </div>
-                <a
-                  href={`tel:${BRAND.phones[0].tel}`}
-                  onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
-                  className="t-small mt-3 text-center tabular-nums text-cream/70"
-                >
-                  {BRAND.phones[0].name} · {BRAND.phones[0].number}
-                </a>
+                {BRAND.phones[0] && (
+                  <a
+                    href={`tel:${BRAND.phones[0].tel}`}
+                    onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
+                    className="t-small mt-3 text-center tabular-nums text-cream/70"
+                  >
+                    {BRAND.phones[0].name} · {BRAND.phones[0].number}
+                  </a>
+                )}
               </motion.div>
             </nav>
           </motion.div>

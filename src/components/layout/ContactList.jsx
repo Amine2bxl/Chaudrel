@@ -19,7 +19,7 @@ export function Chip({ icon: Icon, primary = false, compact = false, accent = fa
         'grid flex-none place-items-center rounded-full transition-colors duration-fast',
         compact ? 'h-10 w-10' : 'h-11 w-11',
         primary ? 'bg-white/15 text-white' : 'bg-ink/[0.06] group-hover:bg-ink/10',
-        !primary && (accent ? 'text-gold-light' : 'text-ink')
+        !primary && (accent ? 'text-stone group-hover:text-gold-light' : 'text-ink')
       )}
     >
       <Icon width={compact ? 16 : 17} height={compact ? 16 : 17} />
@@ -29,7 +29,9 @@ export function Chip({ icon: Icon, primary = false, compact = false, accent = fa
 
 /** Une rangée : pastille, libellé, description, chevron. Sans `to` ni `href`,
     la rangée est une simple ligne d'information (ni lien, ni chevron).
-    `compact` la resserre pour les fenêtres. */
+    `compact` la resserre pour les fenêtres. Pas de cadre (LOT 2) : dans un
+    panneau, les rangées se séparent par un filet (`RowList`) et le survol
+    éclaire la ligne ; seule la rangée principale (l'action) est pleine. */
 export function Row({ to, href, icon, label, hint, onClick, primary = false, compact = false, className }) {
   const linked = Boolean(to || href);
   const inner = (
@@ -39,7 +41,7 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
       <span className="min-w-0 flex-1">
         <span className={cn('block text-[15px] font-medium leading-snug', primary ? 'text-white' : 'text-ink')}>{label}</span>
         {hint && (
-          <span className={cn('mt-0.5 block t-small', primary ? 'text-white/80' : 'text-ink/70')}>{hint}</span>
+          <span className={cn('mt-0.5 block t-small [overflow-wrap:anywhere]', primary ? 'text-white/80' : 'text-ink/70')}>{hint}</span>
         )}
       </span>
 
@@ -64,12 +66,10 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
   );
 
   const classes = cn(
-    'group flex w-full items-center gap-3.5 rounded-lg text-left',
-    linked && 'transition-[background-color,border-color,box-shadow,transform] duration-200 ease-soft active:scale-[0.98]',
-    compact ? 'px-4 py-3' : 'px-5 py-4',
-    primary
-      ? 'btn-solid'
-      : cn('border border-ink/[0.09] bg-shell', linked && 'hover:border-ink/20 hover:shadow-soft'),
+    'group flex w-full items-center gap-3.5 rounded-[14px] text-left',
+    linked && 'transition-[background-color,transform] duration-200 ease-soft active:scale-[0.98]',
+    compact ? 'px-3 py-3' : 'px-3 py-3.5',
+    primary ? 'btn-solid my-1 px-4' : linked && 'hover:bg-ink/[0.05]',
     className
   );
 
@@ -96,6 +96,11 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
   return <div className={classes}>{inner}</div>;
 }
 
+/** Une liste de rangées : un filet d'un pixel entre deux, jamais de cadre. */
+export function RowList({ className, children }) {
+  return <div className={cn('divide-y divide-ink/[0.08]', className)}>{children}</div>;
+}
+
 /** Intertitre de groupe : un mot, un filet. */
 export function GroupLabel({ children }) {
   return (
@@ -109,7 +114,7 @@ export function GroupLabel({ children }) {
 /** Une ligne directe par numéro publié : le prénom et le numéro (rôles non publiés, D-027). */
 export function FounderRows({ source, className }) {
   return (
-    <div className={cn('space-y-2.5', className)}>
+    <RowList className={className}>
       {/* Dans l'ordre des numéros : le numéro principal d'abord. */}
       {BRAND.phones.map((phone) => {
         const f = BRAND.team.find((x) => x.name === phone.name) || { name: phone.name, role: null };
@@ -124,7 +129,7 @@ export function FounderRows({ source, className }) {
           />
         );
       })}
-    </div>
+    </RowList>
   );
 }
 
@@ -144,7 +149,7 @@ export function contactItems(source) {
       primary: true,
       onClick: () => track(EVENTS.QUOTE_CTA, { source }),
     },
-    {
+    whatsappUrl() && {
       id: 'whatsapp',
       href: whatsappUrl(),
       icon: WhatsappIcon,
@@ -168,7 +173,7 @@ export function contactItems(source) {
       hint: EMAIL_DISPLAY,
       onClick: () => track(EVENTS.EMAIL_CLICK, { source }),
     },
-  ];
+  ].filter(Boolean);
 }
 
 export const addressLine = `${BRAND.address.street}, ${BRAND.address.postalCode} ${BRAND.address.city}`;
@@ -176,11 +181,11 @@ export const addressLine = `${BRAND.address.street}, ${BRAND.address.postalCode}
 export function ContactRows({ source, items, compact = false, className }) {
   const list = items ?? contactItems(source);
   return (
-    <div className={cn('space-y-2.5', className)}>
+    <RowList className={className}>
       {list.map(({ id, ...it }) => (
         <Row key={id} {...it} compact={compact} />
       ))}
-    </div>
+    </RowList>
   );
 }
 

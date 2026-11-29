@@ -23,6 +23,23 @@
     overflow-x: clip;
   }
 
+  /* La matière de la page : deux lumières très douces et un grain. Le verre a
+     ainsi quelque chose à adoucir ; la couche est fixe, peinte une seule fois. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(1100px 720px at 8% -8%, rgb(255 255 255 / 0.05), transparent 62%),
+      radial-gradient(900px 640px at 100% 38%, rgb(var(--c-gold-rgb) / 0.045), transparent 66%),
+      radial-gradient(1000px 760px at 30% 112%, rgb(var(--c-mineral-rgb) / 0.09), transparent 62%),
+      var(--grain);
+    background-size: auto, auto, auto, 160px 160px;
+    opacity: 1;
+  }
+
   body {
     font-family: var(--font-ui);
     background-color: var(--c-cream);
@@ -183,20 +200,45 @@
     backdrop-filter: blur(var(--glass-blur)) saturate(160%);
   }
 
+  /* Verre photographique : sur une image. */
   .glass-dark {
-    background: var(--glass-dark-bg);
+    background:
+      var(--glass-dark-bg),
+      linear-gradient(var(--glass-dark-tint), var(--glass-dark-tint));
     border: 1px solid var(--glass-dark-edge);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
       0 30px 60px -32px rgb(0 0 0 / 0.6);
   }
 
+  /* Verre fumé : panneau principal. Le reflet en biais occupe le tiers haut,
+     l'arête haute capte la lumière, l'ombre est longue et douce. */
   .glass-light {
-    background: var(--glass-light-bg);
+    background:
+      var(--glass-light-bg),
+      linear-gradient(var(--glass-light-tint), var(--glass-light-tint));
     border: 1px solid var(--glass-light-edge);
     box-shadow:
       inset 0 1px 0 var(--glass-light-hi),
-      0 26px 54px -30px rgb(var(--c-shadow-rgb) / 0.6);
+      0 1px 2px rgb(var(--c-shadow-rgb) / 0.3),
+      0 28px 56px -32px rgb(var(--c-shadow-rgb) / 0.75);
+  }
+
+  /* Surface minérale : secondaire, mate, sans flou ni ombre portée. */
+  .surface-mineral {
+    position: relative;
+    background:
+      var(--grain),
+      linear-gradient(var(--mineral-bg), var(--mineral-bg));
+    background-size: 160px 160px, auto;
+    background-blend-mode: soft-light, normal;
+    border: 1px solid var(--mineral-edge);
+  }
+
+  /* État sélectionné : la seule surface teintée de bronze. */
+  .is-selected {
+    background-color: rgb(var(--c-gold-rgb) / 0.1);
+    border-color: rgb(var(--c-gold-rgb) / 0.55) !important;
   }
 
   /* Reflet : une lueur douce sous le pointeur, et le bord qui s'allume en
@@ -210,8 +252,8 @@
     border-radius: inherit;
     pointer-events: none;
     background: radial-gradient(
-      380px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(255 255 255 / 0.12),
+      420px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(255 255 255 / 0.06),
       transparent 65%
     );
     opacity: var(--glow, 0);
@@ -226,9 +268,11 @@
     border-radius: inherit;
     padding: 1px;
     pointer-events: none;
+    /* L'arête s'éclaire sous le pointeur : blanche sur un panneau, bronze
+       seulement sur ce qui se clique (`.glass-interactive`). */
     background: radial-gradient(
       240px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(var(--c-gold-light-rgb) / 0.75),
+      rgb(255 255 255 / 0.28),
       transparent 70%
     );
     -webkit-mask:
@@ -240,6 +284,14 @@
       linear-gradient(#000 0 0);
     opacity: var(--glow, 0);
     transition: opacity var(--dur-slow) var(--ease-soft);
+  }
+
+  .glass-interactive::after {
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(var(--c-gold-light-rgb) / 0.7),
+      transparent 70%
+    );
   }
 
   /* Sans flou d'arrière-plan, le verre devient une surface presque opaque :
@@ -729,43 +781,6 @@ details[open] .faq-a {
 }
 .btn-soft:hover {
   background-color: rgb(255 255 255 / 0.16);
-}
-
-
-/* ============================================================
-   FAITS (FactsBand) : plaque de vrai verre sur deux lueurs bronze.
-   ============================================================ */
-.facts-glow {
-  position: absolute;
-  inset: -2.5rem 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(30% 70% at 22% 55%, rgb(var(--c-gold-rgb) / 0.26), transparent 70%),
-    radial-gradient(26% 60% at 78% 45%, rgb(var(--c-gold-light-rgb) / 0.14), transparent 70%);
-}
-.facts-glass {
-  background: linear-gradient(180deg, rgb(var(--c-ink-rgb) / 0.08), rgb(var(--c-ink-rgb) / 0.025));
-  border-color: rgb(var(--c-ink-rgb) / 0.12);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  box-shadow:
-    inset 0 1px 0 rgb(var(--c-ink-rgb) / 0.16),
-    0 30px 70px -36px rgb(0 0 0 / 0.7);
-}
-
-/* Sur grand écran, la plaque des faits mord sur la photo du hero : le verre
-   floute vraiment l'image. Elle n'apparaît qu'une fois l'intro terminée. */
-.facts-band {
-  transition: opacity 0.6s var(--ease-soft);
-}
-:root:not([data-intro='seen']) .facts-band {
-  opacity: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-intro='seen']) .facts-band {
-    opacity: 1;
-  }
 }
 
 

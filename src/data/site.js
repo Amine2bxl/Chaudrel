@@ -9,6 +9,9 @@
 
 export const SITE_URL = 'https://chaudrelrenovation.be';
 
+/** Numéro de Matteo, en attente de confirmation (ne s'affiche pas tant que PENDING.phone est faux). */
+const MATTEO_PHONE = { name: 'Matteo', number: '+32 493 97 25 17', tel: '+32493972517' };
+
 export const BRAND = {
   name: 'Chaudrel',
   legalName: 'Chaudrel Rénovation',
@@ -28,22 +31,26 @@ export const BRAND = {
     country: 'BE',
     geo: { lat: 50.868, lng: 4.3806 },
   },
-  // Numéros publiés sur le site historique. Matteo d'abord (choix client).
-  phones: [
-    { name: 'Matteo', number: '+32 493 97 25 17', tel: '+32493972517' },
-    { name: 'Alberto', number: '+32 477 27 31 18', tel: '+32477273118' },
-  ],
-  // TODO_VALIDATION : numéro WhatsApp Business à confirmer.
-  whatsapp: '32477273118',
+  /**
+   * Contact public : Matteo seul (décisions D1, D2 du 2026-11-29). Son numéro
+   * (repris du site historique) ne s'affiche qu'une fois confirmé : tant que
+   * PENDING.phone est faux, la liste publique est vide et les appels à
+   * l'action mènent au devis ou à la page contact. Aucun WhatsApp public
+   * tant que Matteo n'a pas confirmé un numéro.
+   */
+  get phones() {
+    return PENDING.phone ? [MATTEO_PHONE] : [];
+  },
+  whatsapp: null,
   /**
    * Les responsables. Rôles volontairement absents (brief, D-027) : rien
    * n'est publié tant que Chaudrel ne l'a pas confirmé. `role` et `portrait`
    * se remplissent ici, l'affichage suit.
    */
   team: [
+    // Matteo seul est présenté publiquement (règle du 2026-11-29). Les autres
+    // responsables n'apparaissent pas tant que leurs rôles ne sont pas confirmés.
     { name: 'Matteo', role: null, portrait: null },
-    { name: 'Lorenzo', role: null, portrait: null },
-    { name: 'Alberto', role: null, portrait: null },
   ],
   /** Horaires provisoires : non publiés tant que PENDING.hours est faux. */
   hours: [
@@ -73,6 +80,8 @@ export const BRAND = {
  * Passer un drapeau à `true` seulement après validation écrite de Chaudrel.
  */
 export const PENDING = {
+  /** Numéro de téléphone public de Matteo (D2). */
+  phone: false,
   /** Horaires d'ouverture (BRAND.hours). */
   hours: false,
   /** Délai de réponse affiché (BRAND.promises.responseTime). */
@@ -87,9 +96,9 @@ export const PENDING = {
 
 export const EMAIL_DISPLAY = BRAND.email.toLowerCase();
 
-export const whatsappUrl = (
-  message = 'Bonjour Chaudrel, je souhaite parler d’un projet de rénovation.'
-) => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(message)}`;
+/** Lien WhatsApp, ou `null` tant qu'aucun numéro WhatsApp public n'est confirmé (D2). */
+export const whatsappUrl = (message = 'Bonjour Chaudrel, je souhaite parler d’un projet de rénovation.') =>
+  BRAND.whatsapp ? `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(message)}` : null;
 
 /** Navigation principale (brief) : cinq entrées et le devis. */
 export const NAV = [

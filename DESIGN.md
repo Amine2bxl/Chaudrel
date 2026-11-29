@@ -2,16 +2,19 @@
 name: Chaudrel Rénovation
 description: Rénovation complète et six métiers du bâtiment, depuis Schaerbeek dans toute la Belgique.
 colors:
-  page: "#231E1A"
-  raised: "#2C2621"
-  inset: "#1D1916"
-  deep: "#1A1613"
-  text: "#EAE0D3"
+  charcoal-page: "#1E1E1D"
+  graphite-surface: "#292928"
+  inset: "#181818"
+  slate-deep: "#151618"
+  slate: "#26282B"
+  mineral-grey: "#707273"
+  stone: "#B8B0A3"
+  ivory-text: "#ECE7DE"
   bronze: "#AE8A56"
   bronze-light: "#CDAE7E"
   bronze-hover: "#BE9A64"
-  insert-cream: "#EAE0D3"
-  insert-ink: "#24221E"
+  insert-ivory: "#ECE7DE"
+  insert-ink: "#1E1E1D"
   insert-bronze: "#6E532C"
   green: "#7FB08D"
   error: "#E8917A"
@@ -120,6 +123,8 @@ components:
 
 # Design System: Chaudrel Rénovation
 
+> **Mission master (2026-11-29).** Identity kept, execution raised: mineral palette, four surfaces, no nested frames, compact page headers (LOT 2). The Hero of reference is the one on `main` (scroll-driven door, `hero.webp`), restored in LOT 3. Matteo is the only named public contact; no phone or WhatsApp is shown until his number is confirmed (`PENDING.phone`).
+
 > **Rule D-030 (2026-11-28): PR #7 is the visual language, PR #8 is the product.** This file is the PR #7
 > system, restored after the PR #8 redesign had replaced it with an editorial, glass-free direction the client
 > did not ask for. Every page, existing or future, is built with the pieces below (deep page hero, glass `Panel`,
@@ -144,24 +149,42 @@ Glass is the house's one material. Over a photo or the scrolling page (navigatio
 
 ## Colors
 
-A softened warm dark with a single brushed-bronze accent. Tailwind names keep their original roles (`bg-cream` page, `text-ink` text); at the root the page is dark, and `.on-dark` / `.on-light` scopes restore the light-text-on-deep and dark-text-on-cream pairs.
+**Mineral palette (LOT 2, 2026-11-29, replaces the all-brown night).** Dark, mineral and balanced: near-neutral charcoals and slates carry the page; warmth comes from stone, ivory and bronze. Tailwind names keep their original roles (`bg-cream` = page, `text-ink` = text at the root; `.on-dark` / `.on-light` restore light-on-deep and dark-on-ivory).
 
-### Primary
-- **Door Bronze** (#AE8A56): the logo's door. Primary button fill with a deep label (`text-bark`, 5.6:1), rules, door marks, active-page dot, focus ring, selection. 5.2:1 on the page.
-- **Light Bronze** (#CDAE7E): bronze text on dark (7.8:1 on the page).
-- **Insert Bronze** (#6E532C): bronze text on cream inserts (5.5:1).
+| Role | Token | Value | Use |
+|---|---|---|---|
+| Charcoal | `cream` | #1E1E1D | page ground (transparent `Section`s let the page matter through) |
+| Slate deep | `bark` | #151618 | page headers, footer, Hero, deep fields |
+| Graphite | `shell` | #292928 | secondary surfaces, fields |
+| Inset | `sand` | #181818 | image placeholders |
+| Slate | `slate` | #26282B | cool nuance, glass over deep fields |
+| Mineral grey | `mineral` | #707273 | strong hairlines, inactive icons |
+| Stone | `stone` | #B8B0A3 | secondary text, resting icon chips (7.6:1) |
+| Ivory | `ink` | #ECE7DE | text (14:1), never pure white |
+| Bronze | `gold` | #AE8A56 | **action and selection only**: primary buttons, selected state, focus |
+| Warm gold | `gold-light` | #CDAE7E | rare details (hover arrows, active marker) |
 
-### Neutral
-- **Page** (#231E1A): page ground (`bg-cream` at the root).
-- **Raised** (#2C2621): cards, fields, alternate sections (`bg-shell`).
-- **Inset** (#1D1916): image placeholders (`bg-sand`).
-- **Deep** (#1A1613): hero, method, footer, navigation tint (`bg-bark`).
-- **Text** (#EAE0D3): body and titles, 12.7:1 on the page; secondary at 70% (6.9:1), never below 55%.
+**Page matter.** `body::before` (fixed, painted once): a soft white light top-left, a faint bronze light right, a mineral light bottom, and a 4.5 % fractal grain. Sections are transparent so glass always has something to soften.
 
 ### Named Rules
-**The One Metal Rule.** Bronze is the only accent. Green means "done and verified", red means error; neither is decorative.
+**The Bronze Budget Rule.** Bronze means "act" or "chosen". Labels, icons at rest and secondary text use stone or ivory, never bronze.
 
-**The Soft Night Rule.** No pure white and no near-black: text is #EAE0D3, the darkest field is #1A1613.
+**The Soft Night Rule.** No pure white, no pure black: text is #ECE7DE, the darkest field is #151618.
+
+## Surfaces (LOT 2)
+
+Four materials, chosen by the block's function, never by habit:
+
+| Surface | Class / `Panel variant` | Recipe | For |
+|---|---|---|---|
+| Smoked glass | `.glass-light` / `smoke` (default) | real `backdrop-filter: blur(18px) saturate(160%)`, graphite tint 58 %, diagonal sheen on the top third, 1px light edge (8.5 %), top highlight, long soft shadow | the one or two panels that carry a section |
+| Photographic glass | `.glass-dark` / `photo` | lighter tint, stronger edge, blur over an image | anything sitting on a photo: Hero card, project captions, navigation |
+| Mineral surface | `.surface-mineral` / `mineral` | matte graphite 78 % + grain, 1px edge 6 %, no blur, no glow, no drop shadow | secondary content: checklists, legal facts, help |
+| Selected | `.is-selected` / `selected` | bronze tint 10 %, bronze edge 55 % | the visitor's current choice |
+
+- Pointer light: a white sheen (6 %) and a white edge (28 %) follow the pointer on glass; the edge turns bronze only on clickable glass (`interactive`).
+- **No nested frames.** Inside a panel, items are rows separated by 1px hairlines (`RowList`), never bordered boxes. Only the primary action row is filled (bronze).
+- Smoked glass is the costliest material: at most one or two per screen; everything else is mineral, plain rows or photography.
 
 ## Typography
 
@@ -216,8 +239,11 @@ Controls are pills; images and panels 24px; glass cards and windows 28–32px; f
 ### Navigation
 Deep-tinted glass pill fixed at the top and always visible: logo (monogram + CHAUDREL) left, links centred, contact icon + primary button right. A glass pill slides between links (`layoutId`), a bronze dot marks the current page. Mobile: full-height glass sheet, Prata links, staggered entrance. Page changes cross-fade with native View Transitions; the navigation is excluded and stays still.
 
-### Glass card and rows (the site's one block)
-`Panel` (`src/components/ui`): the links-page card, 28px radius, light edge, top highlight, pointer-following glow and bronze edge. Inside it, `Row` (`src/components/layout/ContactList.jsx`): icon in a round chip, label 15px medium, optional one-line hint, chevron when it links; the primary row is bronze. `GroupLabel` splits a card into groups. Services, steps, map table, founders, method, FAQ, service and project details, the contact dialog and the links page all use these three pieces, nothing else.
+### Panel, rows and page header (LOT 2)
+- `Panel` (`src/components/ui/index.jsx`): `variant` (`smoke` | `mineral` | `photo`), `selected`, `interactive`, `pad`, `radius`.
+- `Row` (`src/components/layout/ContactList.jsx`): round chip (stone at rest, bronze on hover), label, optional hint, chevron when it links; no border, no background, hover tint 5 %; `primary` = filled bronze action. `RowList` draws the hairlines.
+- `PageHeader`: compact slate field (content starts at 210–252 px on a 1440×900 screen, 179–326 px on 375×812), breadcrumb and title left (Prata, max 2.6rem), short lead right on desktop, smaller door motif, 1px bottom edge. `--header-gap` sets the space to the content.
+- Block under the Hero (`FactsBand.jsx`): one smoked-glass panel; left, the company in one descriptive sentence (H2), what sets it apart, two ways to start (`Décrire mon projet`, `Nous contacter`), Matteo as the named contact; right, the six trades as direct links separated by hairlines.
 
 ### Door hero (signature)
 The cream monogram on deep with its bronze door, then the headline "Du premier plan à la dernière clé." and the contact pill. One screen of scroll: a deep mask pierced by the door scales up by `transform` around the door, the bronze panel fades to reveal the photo through it, the mask fades out and a glass card brings the offer. Web Animations driven by the native `ViewTimeline` (no JS per frame); passive-scroll fallback. Reduced motion shows the final state directly.
@@ -226,7 +252,7 @@ The cream monogram on deep with its bronze door, then the headline "Du premier p
 Editorial grid on two unequal columns (7/5, then 5/7, offset by 6rem), large photos with 24px radius, type label and Prata title underneath, round arrow button. The photo is revealed once by a sliding veil and scales to 1.04 on hover; nothing moves on scroll. A last project alone on its row spans the full width.
 
 ### Facts
-The four verified facts on one glass card: monogram, then one bronze chip per fact. The response delay comes from `BRAND.promises.responseTime`, never typed in a component.
+Replaced in LOT 2 by the block under the Hero (see Panel, rows and page header).
 
 ### Stairs (four steps)
 Four glass cards rising like a staircase (14 → 23rem), bronze nosing on top, bronze chip and a large faint numeral; the last step tinted bronze and carrying the key. Steps rise one after the other on entry; on phones they stack with an increasing indent.

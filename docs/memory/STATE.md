@@ -21,7 +21,7 @@ Refonte structurelle, fonctionnelle et technique du site Chaudrel (brief du 2026
 - D-030 (exception, remplacée par la mission du 2026-11-29) : le Hero de référence devient celui de `main`, `hero.webp` compris (décision D3 de AUDIT_V3).
 
 ## Prochaines étapes
-0. Attendre la validation du LOT 1 et les décisions D1 à D9 (`docs/AUDIT_V3.md` §16) avant le LOT 2.
+0. LOT 1 validé (D-031). LOT 2 livré : planche `/planche` en attente de validation avant généralisation, puis LOT 3 (Hero de `main`).
 1. Validation visuelle du client ; photo de chantier 1920 px pour le hero.
 2. Revue de sécurité faite et corrigée (QA_REPORT) ; à revérifier sur un déploiement Vercel configuré.
 3. Chaudrel : informations de `docs/CONTENT_INVENTORY.md` §1 et photos de `docs/ASSET_INVENTORY.md`.

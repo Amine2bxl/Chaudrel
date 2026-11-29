@@ -15,7 +15,8 @@ export function Container({ className, children, as: Tag = 'div' }) {
 }
 
 const TONES = {
-  cream: 'bg-cream text-ink',
+  // Transparent : la matière de la page (lumières, grain) passe sous les sections.
+  cream: 'text-ink',
   white: 'bg-shell text-ink', // « white » historique : coquille, jamais blanc pur
   shell: 'bg-shell text-ink',
   sand: 'bg-sand text-ink',
@@ -23,8 +24,8 @@ const TONES = {
   bark: 'bg-bark text-cream on-dark',
   // Tons des pages de la refonte, ramenés à l'identité de la PR #7 : une
   // seule nuit chaude, ce sont les cartes de verre qui rythment la page.
-  paper: 'bg-cream text-ink',
-  deep: 'bg-cream text-ink',
+  paper: 'text-ink',
+  deep: 'text-ink',
 };
 
 export function Section({ id, tone = 'cream', className, children, as: Tag = 'section', ...rest }) {
@@ -240,18 +241,40 @@ export function Media({
 }
 
 /**
- * Carte de verre - celle de la page de liens, reprise par chaque section du
- * site : un seul matériau pour tout le corps des pages. Le reflet suit le
- * pointeur. `pad` et `radius` se remplacent en entier (pas de fusion de
- * classes ici). Pas de flou d'arrière-plan : derrière, il n'y a qu'un dégradé, le
- * flou ne s'y verrait pas et coûterait à chaque image du défilement.
+ * Surface d'un bloc, choisie par sa fonction (LOT 2) :
+ * - `smoke` (défaut) : verre fumé, vrai flou, pour le panneau qui porte la
+ *   section. Un ou deux par page, pas plus : c'est la matière la plus chère.
+ * - `mineral` : surface secondaire mate, sans flou ni reflet.
+ * - `photo` : verre clair posé sur une image.
+ * `selected` passe la surface en état bronze. `interactive` allume l'arête
+ * en bronze sous le pointeur (seulement sur ce qui se clique).
+ * `pad` et `radius` se remplacent en entier (pas de fusion de classes ici).
  */
-export function Panel({ pad = 'p-5 sm:p-8', radius = 'rounded-[28px]', className, children, as: Tag = 'div', ...rest }) {
+const SURFACES = { smoke: 'glass-light', mineral: 'surface-mineral', photo: 'glass-dark' };
+
+export function Panel({
+  variant = 'smoke',
+  selected = false,
+  interactive = false,
+  pad = 'p-5 sm:p-8',
+  radius = 'rounded-[28px]',
+  className,
+  children,
+  as: Tag = 'div',
+  ...rest
+}) {
   const glow = usePointerGlow();
   return (
     <Tag
-      {...glow}
-      className={cn('glass-light [-webkit-backdrop-filter:none] [backdrop-filter:none]', pad, radius, className)}
+      {...(variant === 'mineral' ? {} : glow)}
+      className={cn(
+        SURFACES[variant],
+        interactive && 'glass-interactive',
+        selected && 'is-selected',
+        pad,
+        radius,
+        className
+      )}
       {...rest}
     >
       {children}

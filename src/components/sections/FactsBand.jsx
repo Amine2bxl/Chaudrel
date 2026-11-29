@@ -1,49 +1,96 @@
-import { Container } from '@/components/ui';
-import usePointerGlow from '@/lib/usePointerGlow';
-import Reveal from '@/lib/reveal';
+import { Link } from 'react-router-dom';
+import { Button, Container, Panel } from '@/components/ui';
 import { Chip } from '@/components/layout/ContactList';
-import { HouseIcon, QuoteDocIcon, RoofIcon } from '@/components/ui/Icons';
-import { PinIcon } from '@/components/ui/BrandIcons';
+import { HouseIcon, SERVICE_ICONS } from '@/components/ui/Icons';
+import Reveal from '@/lib/reveal';
+import { EVENTS, track } from '@/lib/analytics';
+import { SERVICES } from '@/data/services';
 import { BRAND } from '@/data/site';
-import { cn } from '@/lib/utils';
 
 /**
- * Les quatre faits, en titres seuls, sur une plaque de vrai verre : deux
- * lueurs bronze derrière, que le verre dépoli adoucit, un filet de lumière
- * sur l'arête haute, des séparations fines plutôt que quatre cartes. Faits
- * vérifiables uniquement (docs/VERIFICATION.md) ; le délai vient de BRAND.
+ * Le bloc sous le Hero (LOT 2). Après la promesse, le visiteur doit savoir en
+ * cinq secondes qui est Chaudrel, ce que l'entreprise fait, où, et comment
+ * commencer. Un seul panneau de verre fumé :
+ *   - à gauche, l'entreprise en une phrase (le premier titre descriptif de la
+ *     page), ce qui la distingue, et les deux façons de commencer ;
+ *   - à droite, les six métiers en accès direct, séparés par des filets,
+ *     chacun menant à sa page.
+ * Aucun chiffre non validé : fondée en 2009, six métiers, toute la Belgique,
+ * devis gratuit (docs/VERIFICATION.md). Matteo est le seul contact nommé.
  */
 export default function FactsBand() {
-  const glow = usePointerGlow();
-  const facts = [
-    // Faits confirmés seulement (docs/CONTENT_INVENTORY.md) : ni délai, ni « interlocuteur unique ».
-    { icon: HouseIcon, title: `Depuis ${BRAND.founded}` },
-    { icon: RoofIcon, title: 'Six métiers' },
-    { icon: QuoteDocIcon, title: 'Devis gratuit' },
-    { icon: PinIcon, title: 'Toute la Belgique' },
-  ];
-
   return (
-    <section aria-label="Chaudrel en quatre faits" className="facts-band relative isolate z-10 pt-section lg:-mt-28 lg:pt-0">
-      <Container className="relative">
-        <div aria-hidden="true" className="facts-glow" />
+    <section aria-labelledby="intro-title" className="relative isolate pt-section">
+      {/* Une lumière derrière le panneau : le verre a quelque chose à adoucir. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(48%_60%_at_72%_42%,rgb(var(--c-gold-rgb)/0.06),transparent_72%),radial-gradient(40%_55%_at_18%_30%,rgb(255_255_255/0.05),transparent_70%)]"
+      />
+      <Container>
         <Reveal>
-          <ul {...glow} className="glass-light facts-glass grid grid-cols-2 rounded-[28px] lg:grid-cols-4">
-            {facts.map(({ icon, title }, i) => (
-              <li
-                key={title}
-                className={cn(
-                  'flex flex-col items-start gap-3 px-5 py-5 sm:flex-row sm:items-center sm:gap-4 sm:px-7 sm:py-6 lg:gap-3.5 lg:px-5 lg:py-7 xl:px-7',
-                  i % 2 === 1 && 'border-l border-ink/10',
-                  i > 1 && 'border-t border-ink/10 lg:border-t-0',
-                  i === 2 && 'lg:border-l'
-                )}
-              >
-                <Chip icon={icon} accent compact />
-                <span className="font-display text-[1.1rem] leading-snug text-ink sm:text-[1.3rem] lg:whitespace-nowrap lg:text-[1.125rem] xl:text-[1.25rem]">{title}</span>
-              </li>
-            ))}
-          </ul>
+          <Panel pad="p-6 sm:p-10 lg:p-12" radius="rounded-[32px]" className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="flex flex-col lg:col-span-5">
+              <h2 id="intro-title" className="text-balance font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.1] tracking-[-0.016em] text-ink">
+                Entreprise de rénovation à Schaerbeek, sur les chantiers de toute la Belgique.
+              </h2>
+              <p className="t-body mt-5 max-w-[44ch] text-stone">
+                Fondée en {BRAND.founded}, Chaudrel rénove des maisons et des appartements de bout en bout, ou un seul
+                poste. Six métiers coordonnés par la même entreprise, dans le bon ordre.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-auto lg:pt-10">
+                <Button
+                  to="/devis"
+                  size="lg"
+                  arrow
+                  data-page-cta
+                  onClick={() => track(EVENTS.QUOTE_CTA, { source: 'home_intro' })}
+                >
+                  Décrire mon projet
+                </Button>
+                <Button to="/contact" variant="soft" size="lg">
+                  Nous contacter
+                </Button>
+              </div>
+              <p className="t-small mt-4 text-stone/90">
+                {BRAND.promises.quote} · Votre interlocuteur : {BRAND.team[0].name}
+              </p>
+            </div>
+
+            <nav aria-label="Les six métiers" className="lg:col-span-7">
+              <ul className="grid divide-y divide-ink/[0.08] sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0">
+                {SERVICES.map((s, i) => (
+                  <li key={s.slug} className={i > 1 ? 'sm:border-t sm:border-ink/[0.08]' : undefined}>
+                    <Link
+                      to={`/services/${s.slug}`}
+                      onClick={() => track(EVENTS.SERVICE_VIEW, { service: s.slug, source: 'home_intro' })}
+                      className="group -mx-3 flex h-full items-start gap-4 rounded-[16px] px-3 py-4 transition-colors duration-200 ease-soft hover:bg-ink/[0.045] sm:py-5"
+                    >
+                      <Chip icon={SERVICE_ICONS[s.slug] || HouseIcon} accent compact />
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center gap-2 font-display text-[1.2rem] leading-tight text-ink">
+                          {s.title}
+                          <svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 16 16"
+                            aria-hidden="true"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            className="flex-none text-gold-light opacity-0 transition-[opacity,transform] duration-200 ease-soft group-hover:translate-x-0.5 group-hover:opacity-100"
+                          >
+                            <path d="m6 2 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                        <span className="t-small mt-1.5 block text-stone">{s.excerpt}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </Panel>
         </Reveal>
       </Container>
     </section>

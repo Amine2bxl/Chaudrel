@@ -17,7 +17,7 @@ export default function Contact() {
     <>
       <PageHeader
         title="Parlons de votre projet."
-        intro="Pour un projet, le formulaire de devis est le plus rapide : il nous donne ce qu’il faut pour vous répondre utilement. Pour une question, appelez-nous ou écrivez-nous."
+        intro="Pour un projet, le formulaire de devis est le plus rapide : il nous donne ce qu’il faut pour vous répondre utilement. Pour une question, écrivez-nous."
         crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Contact' }]}
       />
 

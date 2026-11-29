@@ -92,3 +92,8 @@
 - `Panel` coupe `backdrop-filter` : le verre du corps des pages est un dégradé brun opaque, d'où l'effet « rectangle ».
 - Essai three.js abandonné dans `7e6b3da` (géométrie et textures calculées) : ne pas refaire sans vrai modèle.
 - Worktree de `main` : `<scratchpad>/main`, servi par `python3 -m http.server 4181` depuis `dist/`.
+
+## 2026-11-29 — LOT 2 (système visuel)
+- Piège : `<div className="min-h-screen bg-cream">` dans `App.jsx` et `Section tone="cream"` couvraient la couche de matière fixe (`body::before`) ; les fonds sont désormais transparents.
+- Piège : `scripts/fr-typo.mjs` insère des espaces insécables dans le code (ternaires `a ? b`), sans effet sur l'exécution mais gênant pour les remplacements exacts ; utiliser une recherche tolérante (`scratchpad/rep.py`). À corriger au LOT 6.
+- Mesures : bandeaux 210–252 px (1440×900), 179–326 px (375×812) ; article 354 / 448 px (titre long + chapeau).

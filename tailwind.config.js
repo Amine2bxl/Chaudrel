@@ -30,6 +30,9 @@ export default {
         sand: rgb('sand'),
         ink: rgb('ink'),
         bark: rgb('bark'),
+        slate: rgb('slate'),
+        mineral: rgb('mineral'),
+        stone: rgb('stone'),
         gold: {
           DEFAULT: rgb('gold'),
           deep: rgb('gold-deep'),

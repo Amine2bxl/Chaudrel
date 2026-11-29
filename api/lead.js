@@ -81,7 +81,7 @@ export default async function handler(req, res) {
 
   // Une adresse vérifiée n'ouvre pas un envoi illimité vers la boîte de Chaudrel.
   if (limited(`lead-to:${mailboxKey(lead.email)}`, 2, HOUR)) {
-    return res.status(429).json({ code: 'too_many', error: 'Votre demande a déjà été envoyée. Pour la compléter, appelez-nous ou écrivez-nous.' });
+    return res.status(429).json({ code: 'too_many', error: 'Votre demande a déjà été envoyée. Pour la compléter, écrivez-nous.' });
   }
 
   const att = checkAttachments(body.files);
@@ -127,11 +127,10 @@ export default async function handler(req, res) {
     });
   } catch (err) {
     console.error('[lead] transmission impossible', err.status ?? err.message);
-    return res.status(502).json({ code: 'send_failed', error: 'L’envoi a échoué. Réessayez, ou appelez-nous si cela se reproduit.' });
+    return res.status(502).json({ code: 'send_failed', error: 'L’envoi a échoué. Réessayez, ou écrivez-nous si cela se reproduit.' });
   }
 
   try {
-    const phone = BRAND.phones[0];
     await sendEmail(cfg, {
       to: lead.email,
       subject: 'Chaudrel Rénovation : votre demande de devis est bien reçue',
@@ -148,7 +147,9 @@ export default async function handler(req, res) {
         '2. Si le projet le demande, nous convenons d’une visite sur place.',
         '3. Vous recevez un devis détaillé, poste par poste, gratuit et sans engagement.',
         '',
-        `Une question d’ici là ? Appelez ${phone.name} au ${phone.number}.`,
+        BRAND.phones[0]
+          ? `Une question d’ici là ? Appelez ${BRAND.phones[0].name} au ${BRAND.phones[0].number}.`
+          : `Une question d’ici là ? Répondez simplement à cet e-mail, ou écrivez-nous à ${BRAND.email.toLowerCase()}.`,
         '',
         'À bientôt,',
         'Chaudrel Rénovation',

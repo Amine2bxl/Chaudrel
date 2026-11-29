@@ -17,6 +17,7 @@ import Method from '@/pages/Method';
 import About from '@/pages/About';
 import Faq from '@/pages/Faq';
 import Quote from '@/pages/Quote';
+import Planche from '@/pages/Planche';
 import Links from '@/pages/Links';
 import { LegalNotice, Privacy } from '@/pages/Legal';
 import Contact from '@/pages/Contact';
@@ -62,7 +63,7 @@ export default function App() {
   return (
       <MotionConfig reducedMotion="user">
     <ContactDialogProvider>
-        <div className="min-h-screen bg-cream">
+        <div className="min-h-screen">
           <Seo />
           <Navbar />
           <main id="main">
@@ -83,6 +84,8 @@ export default function App() {
               <Route path="/confidentialite" element={<Privacy />} />
               {/* Page de liens, destination des bios réseaux (noindex). */}
               <Route path="/liens" element={<Links />} />
+              {/* Planche de référence du LOT 2 (noindex, à retirer après validation). */}
+              <Route path="/planche" element={<Planche />} />
               {REDIRECTS.map(([from, to]) => (
                 <Route key={from} path={from} element={<Navigate to={to} replace />} />
               ))}

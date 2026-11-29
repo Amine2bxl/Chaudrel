@@ -69,9 +69,13 @@ export function LegalNotice() {
                 <>
                   <strong>E-mail :</strong> <Mail />
                 </>,
-                <>
-                  <strong>Téléphone :</strong> {BRAND.phones[0].number}
-                </>,
+                ...(BRAND.phones[0]
+                  ? [
+                      <>
+                        <strong>Téléphone :</strong> {BRAND.phones[0].number}
+                      </>,
+                    ]
+                  : []),
               ]}
             />
           </Block>

@@ -199,7 +199,7 @@ export default function Quote() {
       // Code refusé par la limite ou envoi en échec : la demande ne doit pas se perdre.
       fallback: unavailable || phase === 'submit' || r.status === 429 || r.status >= 500,
       text: unavailable
-        ? 'L’envoi en ligne n’est pas disponible pour le moment. Votre demande est prête : envoyez-la par e-mail, sur WhatsApp, ou appelez-nous.'
+        ? 'L’envoi en ligne n’est pas disponible pour le moment. Votre demande est prête : envoyez-la par e-mail, ou passez par la page contact.'
         : r.body?.error || 'Une erreur est survenue. Réessayez dans un instant.',
     });
   };
@@ -805,25 +805,32 @@ function Notice({ notice, data }) {
           <Button href={mailto} size="sm" onClick={() => track(EVENTS.EMAIL_CLICK, { source: 'quote_fallback' })}>
             Envoyer par e-mail
           </Button>
-          <Button
-            href={whatsappUrl(
-              `Bonjour Chaudrel, je souhaite un devis : ${data.projectType || 'rénovation'}${data.postalCode ? ` à ${data.postalCode}` : ''}.`
-            )}
-            variant="soft"
-            size="sm"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'quote_fallback' })}
-          >
-            WhatsApp
-          </Button>
-          <Button
-            href={`tel:${BRAND.phones[0].tel}`}
-            variant="soft"
-            size="sm"
-            onClick={() => track(EVENTS.PHONE_CLICK, { source: 'quote_fallback' })}
-          >
-            Appeler {BRAND.phones[0].name}
+          {whatsappUrl() && (
+            <Button
+              href={whatsappUrl(
+                `Bonjour Chaudrel, je souhaite un devis : ${data.projectType || 'rénovation'}${data.postalCode ? ` à ${data.postalCode}` : ''}.`
+              )}
+              variant="soft"
+              size="sm"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'quote_fallback' })}
+            >
+              WhatsApp
+            </Button>
+          )}
+          {BRAND.phones[0] && (
+            <Button
+              href={`tel:${BRAND.phones[0].tel}`}
+              variant="soft"
+              size="sm"
+              onClick={() => track(EVENTS.PHONE_CLICK, { source: 'quote_fallback' })}
+            >
+              Appeler {BRAND.phones[0].name}
+            </Button>
+          )}
+          <Button to="/contact" variant="soft" size="sm">
+            Page contact
           </Button>
         </div>
       )}
