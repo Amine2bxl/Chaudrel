@@ -90,8 +90,8 @@ export default function ContactDialog() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: EASE }}
-            className="absolute inset-0 cursor-default bg-bark/55 backdrop-blur-md"
+            transition={{ duration: 0.2, ease: EASE }}
+            className="absolute inset-0 cursor-default bg-ink/45 backdrop-blur-sm"
           />
 
           <motion.div
@@ -100,22 +100,22 @@ export default function ContactDialog() {
             aria-modal="true"
             aria-labelledby="contact-dialog-title"
             tabIndex={-1}
-            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+            initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6, transition: { duration: 0.18, ease: EASE } }}
-            transition={{ duration: 0.38, ease: EASE }}
-            className="glass-light relative max-h-[calc(100svh-2rem)] w-full max-w-sm overflow-y-auto rounded-[28px] outline-none"
+            transition={{ duration: 0.26, ease: EASE }}
+            className="relative max-h-[calc(100svh-2rem)] w-full max-w-sm overflow-y-auto rounded-lg bg-paper shadow-lift outline-none"
           >
             {/* En-tête : un titre, une croix. Rien d'autre. */}
             <div className="flex items-center justify-between gap-4 px-5 pb-2 pt-5">
-              <h2 id="contact-dialog-title" className="t-h2 text-[1.4rem]">
+              <h2 id="contact-dialog-title" className="t-h3 uppercase">
                 Nous joindre
               </h2>
               <button
                 type="button"
                 onClick={closeDialog}
                 aria-label="Fermer"
-                className="-mr-1 grid h-10 w-10 flex-none place-items-center rounded-full text-ink/70 transition-colors duration-fast hover:bg-ink/5 hover:text-ink"
+                className="-mr-1 grid h-10 w-10 flex-none place-items-center rounded-md text-ink/70 transition-colors duration-fast hover:bg-ink/5 hover:text-ink"
               >
                 <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M1 1l12 12M13 1L1 13" strokeLinecap="round" />
@@ -159,7 +159,7 @@ export default function ContactDialog() {
                       rel="noopener noreferrer"
                       aria-label={label}
                       onClick={t(EVENTS.SOCIAL_CLICK)}
-                      className="grid h-11 w-11 place-items-center rounded-md border border-ink/[0.09] bg-shell text-ink/70 transition-all duration-fast ease-soft hover:border-ink/20 hover:text-ink active:translate-y-px"
+                      className="grid h-11 w-11 place-items-center rounded-md border border-ink/10 bg-card text-ink/70 transition-all duration-fast ease-soft hover:border-ink/20 hover:text-ink active:translate-y-px"
                     >
                       <Icon width="18" height="18" />
                     </a>

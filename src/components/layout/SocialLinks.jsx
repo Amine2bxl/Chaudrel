@@ -23,10 +23,10 @@ const NETWORKS = [
 export default function SocialLinks({ tone = 'dark', source = 'footer', size = 'md', className }) {
   const light = tone === 'light';
   const circle = cn(
-    'grid place-items-center rounded-full transition-all duration-fast ease-soft',
-    size === 'sm' ? 'h-9 w-9' : 'h-10 w-10',
+    'grid place-items-center rounded-md transition-[background-color,border-color,color,transform] duration-fast ease-soft active:scale-[0.94]',
+    'h-11 w-11',
     light
-      ? 'border border-cream/20 text-cream/70 hover:border-cream/45 hover:bg-cream/10 hover:text-cream'
+      ? 'border border-paper/20 text-paper/75 hover:border-paper/50 hover:bg-paper/10 hover:text-paper'
       : 'border border-ink/15 text-ink/70 hover:border-ink/30 hover:bg-ink/5 hover:text-ink',
     className
   );

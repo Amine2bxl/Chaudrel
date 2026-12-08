@@ -54,7 +54,7 @@ export function Monogram({ tone = 'ink', className, doorRef, lettersRef, title }
         ref={lettersRef}
         d={LETTERS_PATH}
         fillRule="evenodd"
-        className={tone === 'cream' ? 'fill-cream' : 'fill-ink'}
+        className={tone === 'cream' ? 'fill-paper' : 'fill-ink'}
       />
       <path ref={doorRef} d={DOOR_PATH} fill={`url(#${gid})`} />
     </svg>
@@ -74,7 +74,7 @@ export function Logo({ tone = 'ink', className, size = 'md' }) {
         className={cn(
           'font-medium uppercase leading-none tracking-[0.26em]',
           size === 'lg' ? 'text-[18px]' : 'text-[14px] sm:text-[15px]',
-          tone === 'cream' ? 'text-cream' : 'text-ink',
+          tone === 'cream' ? 'text-paper' : 'text-ink',
         )}
       >
         Chaudrel

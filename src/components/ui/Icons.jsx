@@ -148,6 +148,35 @@ export const ArrowIcon = make(<path d="M4 12h16M14 6l6 6-6 6" />);
 /** Lien sortant. */
 export const ArrowUpRightIcon = make(<path d="M7 17 17 7M9 7h8v8" />);
 
+/** Appartement - immeuble à étages, la porte en pied. */
+export const ApartmentIcon = make(
+  <>
+    <path d="M5.5 20.5V3.5h13v17" />
+    <path d="M8.5 7h2M13.5 7h2M8.5 10.5h2M13.5 10.5h2M8.5 14h2M13.5 14h2" />
+    <Door />
+    <path d="M3.5 20.5h17" />
+  </>
+);
+
+/** Commerce - vitrine sous un auvent. */
+export const ShopIcon = make(
+  <>
+    <path d="M3.5 9 5 4.5h14L20.5 9" />
+    <path d="M3.5 9c0 1.4 1.1 2.5 2.4 2.5S8.3 10.4 8.3 9c0 1.4 1.1 2.5 2.4 2.5s2.4-1.1 2.4-2.5c0 1.4 1.1 2.5 2.4 2.5S18 10.4 18 9c0 1.4 1.1 2.5 2.5 2.5" />
+    <path d="M5 11.5v9h14v-9" />
+    <path d="M8 20.5v-5h4v5M14.5 15h2.5v2.5h-2.5z" />
+  </>
+);
+
+/** Autre - trois points. */
+export const DotsIcon = make(
+  <>
+    <circle cx="6" cy="12" r="1.2" />
+    <circle cx="12" cy="12" r="1.2" />
+    <circle cx="18" cy="12" r="1.2" />
+  </>
+);
+
 /** Un symbole par métier (slug de src/data/services.js). */
 export const SERVICE_ICONS = {
   'renovation-complete': HouseIcon,

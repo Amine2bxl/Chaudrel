@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useContactDialog } from '@/lib/contactDialog';
+import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
+import { BRAND, whatsappUrl } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
@@ -8,25 +9,18 @@ import { cn } from '@/lib/utils';
 const HIDDEN_ON = new Set(['/devis', '/liens']);
 
 /**
- * Barre d'action mobile - deux gestes, à portée de pouce, et jamais en double.
+ * Dock mobile : les trois gestes qui comptent, à portée de pouce.
+ * Devis (large, bronze), appeler Alberto, WhatsApp.
  *
- * Elle s'efface dès qu'un appel à l'action de la page entre dans l'écran :
- * proposer « Devis gratuit » en bas alors que le même bouton est visible au
- * milieu de la page, c'est demander deux fois la même chose et manger de la
- * hauteur pour rien. Les blocs à surveiller se déclarent avec `data-page-cta` -
- * aucune liste à tenir à jour ici.
- *
- * Elle reste basse et n'apparaît qu'après un début de défilement : sur le
- * premier écran, le hero porte déjà ses propres boutons.
+ * Il s'efface sur le premier écran (le hero porte ses boutons) et dès qu'un
+ * bloc d'action de la page est visible : les blocs se déclarent avec
+ * `data-page-cta`, aucune liste à tenir ici.
  */
 export default function MobileBar() {
   const { pathname } = useLocation();
-  const { openDialog } = useContactDialog();
   const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
-    // Le questionnaire est lui-même l'action, et la page de liens porte déjà
-    // devis, appel et WhatsApp en pleine largeur : pas de barre par-dessus.
     if (HIDDEN_ON.has(pathname)) return undefined;
 
     const visible = new Set();
@@ -43,9 +37,7 @@ export default function MobileBar() {
               }
               sync();
             },
-            // Marge basse : un CTA compte comme « à l'écran » un peu avant
-            // d'atteindre la barre, sinon les deux se croisent une seconde.
-            { rootMargin: '0px 0px -96px 0px', threshold: 0.35 }
+            { rootMargin: '0px 0px -96px 0px', threshold: 0.2 }
           );
 
     // Le DOM de la route vient d'être remplacé : on attend la peinture.
@@ -53,7 +45,6 @@ export default function MobileBar() {
       document.querySelectorAll('[data-page-cta]').forEach((t) => observer?.observe(t));
       sync();
     });
-
     window.addEventListener('scroll', sync, { passive: true });
 
     return () => {
@@ -65,33 +56,50 @@ export default function MobileBar() {
 
   if (HIDDEN_ON.has(pathname)) return null;
 
+  const [main] = BRAND.phones;
+  const tab = hidden ? -1 : undefined;
+  const side =
+    'grid h-[52px] w-[52px] flex-none place-items-center rounded-md text-ink transition-[transform,background-color] duration-200 hover:bg-ink/[0.06] active:scale-[0.94]';
+
   return (
     <div
       aria-hidden={hidden}
       className={cn(
-        'on-dark fixed inset-x-0 bottom-0 z-40 px-3 lg:hidden',
+        'fixed inset-x-0 bottom-0 z-40 px-2.5 lg:hidden',
         'transition-[transform,opacity] duration-slow ease-soft motion-reduce:transition-none',
         hidden ? 'pointer-events-none translate-y-6 opacity-0' : 'translate-y-0 opacity-100'
       )}
-      style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}
+      style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.625rem)' }}
     >
-      <div className="glass-dark flex gap-1.5 rounded-full bg-bark/70 p-1.5">
+      <div className="glass mx-auto flex max-w-md items-center gap-1 rounded-lg p-1.5">
         <Link
           to="/devis"
-          tabIndex={hidden ? -1 : undefined}
+          tabIndex={tab}
           onClick={() => track(EVENTS.QUOTE_CTA, { source: 'mobile_bar' })}
-          className="flex min-h-[50px] flex-1 items-center justify-center rounded-full bg-gold text-[15px] font-medium text-bark transition-transform duration-200 active:scale-[0.97]"
+          className="flex h-[52px] flex-1 items-center justify-center rounded-md bg-bronze text-[15px] font-semibold text-ink transition-transform duration-200 active:scale-[0.97]"
         >
-          Devis gratuit
+          Estimer mon projet
         </Link>
-        <button
-          type="button"
-          tabIndex={hidden ? -1 : undefined}
-          onClick={() => openDialog('mobile_bar')}
-          className="flex min-h-[50px] flex-1 items-center justify-center rounded-full text-[15px] font-medium text-cream transition-[transform,background-color] duration-200 hover:bg-cream/10 active:scale-[0.97]"
+        <a
+          href={`tel:${main.tel}`}
+          tabIndex={tab}
+          aria-label={`Appeler ${main.name}`}
+          onClick={() => track(EVENTS.PHONE_CLICK, { source: 'mobile_bar' })}
+          className={side}
         >
-          Nous joindre
-        </button>
+          <PhoneIcon width={20} height={20} aria-hidden="true" />
+        </a>
+        <a
+          href={whatsappUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={tab}
+          aria-label="WhatsApp"
+          onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'mobile_bar' })}
+          className={side}
+        >
+          <WhatsappIcon width={20} height={20} aria-hidden="true" />
+        </a>
       </div>
     </div>
   );

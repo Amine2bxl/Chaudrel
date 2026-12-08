@@ -10,6 +10,7 @@ const VARIANTS = {
   line: 'rv-line',
   lineY: 'rv-line-y',
   veil: 'rv-veil',
+  words: 'rv-words',
 };
 
 /**

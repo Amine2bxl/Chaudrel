@@ -1,70 +1,68 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { PhoneIcon } from '@/components/ui/BrandIcons';
-import { BRAND, NAV } from '@/data/site';
+import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
+import { BRAND, NAV, whatsappUrl } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { useContactDialog } from '@/lib/contactDialog';
 import { EASE, SPRING } from '@/lib/motion';
-import usePointerGlow from '@/lib/usePointerGlow';
 import { Button } from '@/components/ui';
 import { Logo } from '@/components/ui/Logo';
 
 /** Deux traits qui deviennent une croix. */
 function MenuIcon({ open }) {
-  const bar = 'block h-px w-6 bg-cream transition-transform duration-300 ease-soft';
+  const bar = 'block h-[1.5px] w-5 rounded-full bg-ink transition-transform duration-300 ease-soft';
   return (
-    <span className="relative flex h-6 w-6 flex-col items-center justify-center gap-[6px]">
-      <span className={cn(bar, open && 'translate-y-[3.5px] rotate-45')} />
-      <span className={cn(bar, open && '-translate-y-[3.5px] -rotate-45')} />
+    <span className="relative flex h-6 w-6 flex-col items-center justify-center gap-[5px]">
+      <span className={cn(bar, open && 'translate-y-[3.25px] rotate-45')} />
+      <span className={cn(bar, open && '-translate-y-[3.25px] -rotate-45')} />
     </span>
   );
 }
 
 /**
- * Une seule barre de navigation pour tout le site : une capsule de verre
- * nuit, la même sur fond clair comme sur photo, toujours visible.
- *
- * La page courante est marquée par une pastille de verre qui glisse d'un
- * onglet à l'autre (animation de mise en page partagée, `layoutId`).
+ * Îlot de navigation : une barre de verre papier qui flotte au-dessus de tout,
+ * la même sur chaque page. Le logo, cinq liens, et une seule action forte :
+ * le devis. Le téléphone ouvre la fenêtre qui porte tous les canaux.
+ * Sous 1024 px : logo, devis, menu plein écran.
  */
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(null);
   const { openDialog } = useContactDialog();
   const { pathname } = useLocation();
-  const glow = usePointerGlow();
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // Menu ouvert : la page derrière ne défile plus.
+  // Menu ouvert : la page derrière ne défile plus ; Échap le ferme.
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return undefined;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
-  const isActive = (to) => (to === '/' ? pathname === '/' : pathname.startsWith(to));
+  const isActive = (to) => pathname.startsWith(to);
   const pill = hovered ?? NAV.find((n) => isActive(n.to))?.to;
 
   return (
     <>
-      <header className="on-dark fixed inset-x-0 top-0 z-50" style={{ viewTransitionName: 'site-nav' }}>
+      <header className="fixed inset-x-0 top-0 z-50" style={{ viewTransitionName: 'site-nav' }}>
         <a
           href="#main"
-          className="t-label sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-5 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-cream"
+          className="sr-only rounded-md bg-ink px-5 py-3 text-[14px] font-semibold text-paper focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70]"
         >
           Aller au contenu
         </a>
 
-        <div
-          {...glow}
-          className="glass-dark mx-auto mt-3 flex bg-bark/85 w-[calc(100%-1.25rem)] max-w-[1180px] items-center justify-between gap-6 rounded-full py-2 pl-5 pr-2 text-cream sm:mt-4 lg:pl-6"
-        >
-          <Link to="/" aria-label="Chaudrel - accueil" className="rounded-full">
-            <Logo tone="cream" />
+        <div className="glass mx-auto mt-2.5 flex h-16 w-[calc(100%-1.25rem)] max-w-[1296px] items-center justify-between gap-4 rounded-lg pl-4 pr-2 sm:mt-3 sm:pl-5">
+          <Link to="/" aria-label="Chaudrel Rénovation - accueil" className="tap flex-none rounded-sm">
+            <Logo tone="ink" />
           </Link>
 
           <nav
@@ -76,14 +74,13 @@ export default function Navbar() {
               <NavLink
                 key={item.to}
                 to={item.to}
-                end={item.to === '/'}
                 onMouseEnter={() => setHovered(item.to)}
                 onFocus={() => setHovered(item.to)}
                 onBlur={() => setHovered(null)}
                 className={({ isActive: active }) =>
                   cn(
-                    'relative rounded-full px-4 py-2.5 text-[14px] transition-colors duration-200',
-                    active ? 'text-cream' : 'text-cream/70 hover:text-cream',
+                    'relative isolate rounded-md px-3.5 py-2.5 text-[14px] font-medium transition-colors duration-200 xl:px-4',
+                    active ? 'text-ink' : 'text-ink/70 hover:text-ink'
                   )
                 }
               >
@@ -92,47 +89,46 @@ export default function Navbar() {
                     layoutId="nav-pill"
                     transition={SPRING}
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 rounded-full bg-cream/[0.1] ring-1 ring-inset ring-cream/[0.12]"
+                    className="absolute inset-0 -z-10 rounded-md bg-ink/[0.06]"
                   />
                 )}
                 {item.label}
                 {isActive(item.to) && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold-light"
-                  />
+                  <span aria-hidden="true" className="absolute inset-x-3.5 bottom-1 h-px bg-bronze-deep xl:inset-x-4" />
                 )}
               </NavLink>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2 lg:flex">
-            {/* Une seule action de contact : l'icône ouvre la fenêtre qui porte
-              tous les canaux (appel, WhatsApp, e-mail, adresse). */}
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => openDialog('navbar')}
               aria-label="Nous joindre"
               title="Nous joindre"
-              className="grid h-10 w-10 place-items-center rounded-full text-cream/75 transition-[background-color,color,transform] duration-200 hover:bg-cream/10 hover:text-cream active:scale-[0.94]"
+              className="hidden h-11 w-11 place-items-center rounded-md text-ink/75 transition-[background-color,color,transform] duration-200 hover:bg-ink/[0.06] hover:text-ink active:scale-[0.94] sm:grid"
             >
-              <PhoneIcon width={17} height={17} aria-hidden="true" />
+              <PhoneIcon width={18} height={18} aria-hidden="true" />
             </button>
-            <Button to="/devis" size="sm" onClick={() => track(EVENTS.QUOTE_CTA, { source: 'navbar' })}>
-              Devis gratuit
+            <Button
+              to="/devis"
+              size="sm"
+              className="px-3.5 sm:px-4"
+              onClick={() => track(EVENTS.QUOTE_CTA, { source: 'navbar' })}
+            >
+              Devis<span className="hidden sm:inline">&nbsp;gratuit</span>
             </Button>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+              className="grid h-11 w-11 place-items-center rounded-md transition-[background-color,transform] duration-200 hover:bg-ink/[0.06] active:scale-[0.94] lg:hidden"
+            >
+              <MenuIcon open={open} />
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-            className="grid h-11 w-11 place-items-center rounded-full transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.94] lg:hidden"
-          >
-            <MenuIcon open={open} />
-          </button>
         </div>
       </header>
 
@@ -140,43 +136,38 @@ export default function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="on-dark fixed inset-x-2.5 bottom-2.5 top-[78px] z-40 overflow-y-auto rounded-[28px] lg:hidden"
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.2, ease: EASE } }}
-            transition={{ duration: 0.4, ease: EASE }}
-            style={{ transformOrigin: 'top center' }}
+            className="fixed inset-x-2.5 bottom-2.5 top-[82px] z-40 overflow-y-auto rounded-lg bg-paper shadow-lift ring-1 ring-ink/[0.06] lg:hidden"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6, transition: { duration: 0.16, ease: EASE } }}
+            transition={{ duration: 0.28, ease: EASE }}
           >
-            <nav
-              aria-label="Navigation mobile"
-              className="glass-dark flex min-h-full flex-col rounded-[28px] bg-bark/80 p-6 text-cream"
-            >
+            <nav aria-label="Navigation mobile" className="flex min-h-full flex-col p-5 sm:p-7">
               <motion.ul
-                className="divide-y divide-cream/10"
                 initial="hidden"
                 animate="show"
-                variants={{ show: { transition: { staggerChildren: 0.045, delayChildren: 0.06 } } }}
+                variants={{ show: { transition: { staggerChildren: 0.04, delayChildren: 0.04 } } }}
               >
                 {NAV.map((item) => (
                   <motion.li
                     key={item.to}
-                    variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
-                    transition={{ duration: 0.5, ease: EASE }}
+                    className="border-b border-ink/10"
+                    variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
+                    transition={{ duration: 0.3, ease: EASE }}
                   >
                     <NavLink
                       to={item.to}
-                      end={item.to === '/'}
                       className={({ isActive: active }) =>
                         cn(
-                          'flex items-center justify-between gap-4 py-4 font-display text-[2rem] leading-tight tracking-[-0.015em]',
-                          active ? 'text-cream' : 'text-cream/60',
+                          'flex items-center justify-between gap-4 py-4 font-display text-[1.625rem] font-bold uppercase leading-none [font-stretch:118%]',
+                          active ? 'text-ink' : 'text-ink/70'
                         )
                       }
                     >
                       {({ isActive: active }) => (
                         <>
                           {item.label}
-                          {active && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold-light" />}
+                          {active && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-bronze" />}
                         </>
                       )}
                     </NavLink>
@@ -184,26 +175,37 @@ export default function Navbar() {
                 ))}
               </motion.ul>
 
-              <motion.div
-                className="mt-auto flex flex-col gap-3 pt-10"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: EASE, delay: 0.25 }}
-              >
-                <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: 'menu' })}>
-                  Demander un devis gratuit
+              <div className="mt-auto grid gap-2.5 pt-10">
+                <Button to="/devis" size="lg" arrow block onClick={() => track(EVENTS.QUOTE_CTA, { source: 'menu' })}>
+                  Estimer mon projet
                 </Button>
-                <Button variant="outlineLight" size="lg" onClick={() => openDialog('menu')}>
-                  Nous joindre
-                </Button>
-                <a
-                  href={`tel:${BRAND.phones[0].tel}`}
-                  onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
-                  className="t-small mt-3 text-center tabular-nums text-cream/70"
+                <div className="grid grid-cols-2 gap-2.5">
+                  {BRAND.phones.map((p) => (
+                    <Button
+                      key={p.tel}
+                      href={`tel:${p.tel}`}
+                      variant="ghost"
+                      size="lg"
+                      icon={PhoneIcon}
+                      onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
+                    >
+                      {p.name}
+                    </Button>
+                  ))}
+                </div>
+                <Button
+                  href={whatsappUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="ghost"
+                  size="lg"
+                  icon={WhatsappIcon}
+                  block
+                  onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'menu' })}
                 >
-                  {BRAND.phones[0].name} · {BRAND.phones[0].number}
-                </a>
-              </motion.div>
+                  WhatsApp
+                </Button>
+              </div>
             </nav>
           </motion.div>
         )}
