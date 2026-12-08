@@ -80,7 +80,7 @@ export default function Navbar() {
                 className={({ isActive: active }) =>
                   cn(
                     'relative isolate rounded-md px-3.5 py-2.5 text-[14px] font-medium transition-colors duration-200 xl:px-4',
-                    active ? 'text-ink' : 'text-ink/70 hover:text-ink'
+                    active ? 'text-ink' : 'text-ink/70 hover:text-ink',
                   )
                 }
               >
@@ -116,7 +116,9 @@ export default function Navbar() {
               className="px-3.5 sm:px-4"
               onClick={() => track(EVENTS.QUOTE_CTA, { source: 'navbar' })}
             >
-              Devis<span className="hidden sm:inline">&nbsp;gratuit</span>
+              <span>
+                Devis<span className="hidden sm:inline"> gratuit</span>
+              </span>
             </Button>
             <button
               type="button"
@@ -139,20 +141,31 @@ export default function Navbar() {
             className="fixed inset-x-2.5 bottom-2.5 top-[82px] z-40 overflow-y-auto rounded-lg bg-paper shadow-lift ring-1 ring-ink/[0.06] lg:hidden"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6, transition: { duration: 0.16, ease: EASE } }}
+            exit={{
+              opacity: 0,
+              y: -6,
+              transition: { duration: 0.16, ease: EASE },
+            }}
             transition={{ duration: 0.28, ease: EASE }}
           >
             <nav aria-label="Navigation mobile" className="flex min-h-full flex-col p-5 sm:p-7">
               <motion.ul
                 initial="hidden"
                 animate="show"
-                variants={{ show: { transition: { staggerChildren: 0.04, delayChildren: 0.04 } } }}
+                variants={{
+                  show: {
+                    transition: { staggerChildren: 0.04, delayChildren: 0.04 },
+                  },
+                }}
               >
                 {NAV.map((item) => (
                   <motion.li
                     key={item.to}
                     className="border-b border-ink/10"
-                    variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
+                    variants={{
+                      hidden: { opacity: 0, y: 10 },
+                      show: { opacity: 1, y: 0 },
+                    }}
                     transition={{ duration: 0.3, ease: EASE }}
                   >
                     <NavLink
@@ -160,7 +173,7 @@ export default function Navbar() {
                       className={({ isActive: active }) =>
                         cn(
                           'flex items-center justify-between gap-4 py-4 font-display text-[1.625rem] font-bold uppercase leading-none [font-stretch:118%]',
-                          active ? 'text-ink' : 'text-ink/70'
+                          active ? 'text-ink' : 'text-ink/70',
                         )
                       }
                     >

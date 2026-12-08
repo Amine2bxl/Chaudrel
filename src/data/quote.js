@@ -115,3 +115,14 @@ export function quoteSummary(d) {
     .filter(Boolean)
     .join('\n');
 }
+
+/** Catégorie de réalisation → type de projet du devis (pour « Un projet similaire »). */
+const CATEGORY_TO_TYPE = {
+  menuiseries: 'chassis-et-portes',
+  facade: 'facade',
+  toiture: 'toiture',
+  exterieur: 'amenagement-exterieur',
+  'gros-oeuvre': 'renovation-complete',
+};
+export const quoteSlugForCategories = (categories = []) =>
+  CATEGORY_TO_TYPE[categories.find((c) => CATEGORY_TO_TYPE[c])] ?? null;

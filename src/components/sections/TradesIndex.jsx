@@ -40,7 +40,7 @@ export default function TradesIndex({ className }) {
               <span className="min-w-0 flex-1">
                 <span
                   className={cn(
-                    'block font-display text-[1.375rem] font-bold uppercase leading-none [font-stretch:118%] sm:text-[1.75rem] lg:text-[2.125rem]',
+                    'block font-display text-[clamp(1.125rem,5.8vw,1.375rem)] font-bold uppercase leading-none [font-stretch:118%] sm:text-[1.75rem] lg:text-[2.125rem]',
                     'transition-[color,transform] duration-300 ease-soft lg:group-hover:translate-x-2',
                     active === i ? 'lg:text-ink' : 'lg:text-ink/45'
                   )}
@@ -51,7 +51,7 @@ export default function TradesIndex({ className }) {
               </span>
               <span
                 className={cn(
-                  'grid h-11 w-11 flex-none place-items-center rounded-md border transition-[background-color,border-color,color,transform] duration-300 ease-soft',
+                  'hidden h-11 w-11 flex-none place-items-center rounded-md border sm:grid transition-[background-color,border-color,color,transform] duration-300 ease-soft',
                   active === i ? 'lg:border-ink lg:bg-ink lg:text-paper' : 'border-ink/15',
                   'group-hover:translate-x-0.5'
                 )}

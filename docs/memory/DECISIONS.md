@@ -18,7 +18,7 @@
 - Décision : propriétaires qui rénovent une maison ou un appartement entier.
 
 ## D-004 — Direction « La porte qui s'ouvre »
-- Date : 2026-11-21 · Statut : acceptée
+- Date : 2026-11-21 · Statut : remplacée par D-017 (2026-12-08)
 - Contexte : trois maquettes animées présentées (Élévation, Zone d'abord, Porte).
 - Décision : accueil sur le monogramme CR ; au défilement, la porte bronze devient une fenêtre sur la photo puis le plein cadre, carte de verre avec l'offre.
 - Alternatives écartées : règle de niveaux d'architecte (A), carte de Belgique en ouverture (B, aucune commune de chantier confirmée).
@@ -31,13 +31,13 @@
 - Conséquences : passer par `useSectionProgress` pour tout `useScroll({ target })` + `useTransform` (voir LOG 2026-11-21).
 
 ## D-006 — Palette et typographie tirées du logo
-- Date : 2026-11-21 · Statut : acceptée
+- Date : 2026-11-21 · Statut : remplacée par D-017 (2026-12-08) ; bronze #AE8A56 gardé
 - Décision : crème #FCF4EC, encre #24221E, nuit #191714, bronze #AE8A56 (+ #7D6035 lisible sur crème, #C9A876 sur nuit) ; Prata (titres, proche du monogramme) et Albert Sans (proche du wordmark).
 - Alternatives écartées : Bodoni Moda (contraste trop fin), Montserrat (trop large en texte courant).
 - Conséquences : noms Tailwind inchangés (cream, ink, bark, gold…), seules les valeurs ont changé.
 
 ## D-007 — Photo d'ambiance du hero
-- Date : 2026-11-21 · Statut : acceptée (provisoire)
+- Date : 2026-11-21 · Statut : remplacée par D-018 (2026-12-08) ; la règle « jamais légendée comme chantier » reste
 - Contexte : `hero.webp` est une photo de banque d'images, pas un chantier.
 - Décision : le client garde cette photo d'ambiance ; aucune légende ne la présente comme un chantier Chaudrel.
 - Conséquences : à remplacer dès qu'une vraie photo de qualité existe (docs/VERIFICATION.md).
@@ -49,12 +49,12 @@
 - Conséquences : 0 callback rAF et ~1 ms CPU sur 5 s au repos (mesuré) ; Motion ne sert qu'aux menus, dialogue et pastille de navigation.
 
 ## D-009 — Sombre dominant adouci
-- Date : 2026-11-21 · Statut : acceptée (choix client parmi 3)
+- Date : 2026-11-21 · Statut : remplacée par D-017 (2026-12-08)
 - Décision : page #231E1A, texte #EAE0D3 (12,7:1), sections profondes #1A1613, crème seulement en encarts. Rôles Tailwind inchangés, inversés à la racine ; `.on-dark` / `.on-light` restaurent le sens premier.
 - Conséquences : tout `text-cream` doit vivre dans un bloc `.on-dark` ; libellés sur bronze en `text-bark`.
 
 ## D-010 — Hero court, cartes empilées, avant/après à poignée
-- Date : 2026-11-21 · Statut : acceptée (choix client)
+- Date : 2026-11-21 · Statut : remplacée par D-017 (2026-12-08), sauf l'avant/après à poignée (gardé)
 - Décision : porte sur un seul écran (masque agrandi par transform), chantiers en cartes empilées, comparateur à poignée porte bronze, View Transitions entre pages.
 - Conséquences : avant/après masqué tant qu'aucune vraie paire n'est renseignée.
 
@@ -69,7 +69,7 @@
 - Conséquences : revenir en arrière = fusionner la PR #5 ; l'historique de la refonte reste dans `main`.
 
 ## D-013 — Un seul bloc de verre pour tout le corps du site
-- Date : 2026-11-21 · Statut : acceptée (choix client par QCM)
+- Date : 2026-11-21 · Statut : remplacée par D-017 (2026-12-08)
 - Contexte : le client aime l'accueil, le pied de page et /liens ; le milieu du site lui paraît disparate (« chaque page différente »), trop long.
 - Décision : la carte de /liens devient le bloc unique (`Panel` dans `src/components/ui`, `Row`/`Chip`/`GroupLabel`/`FounderRows` dans `ContactList.jsx`). Titres de section seuls ; en-têtes de page sans intro ni fil d'Ariane ; bandeau de verre identique en fin de page ; fenêtre de contact au visuel de /liens, sans description sous WhatsApp ni le devis.
 - Alternatives écartées : plaques de laiton partout (trop lourd), verre seulement sur 2-3 blocs (moins de marque), bloc final centré ou bande bronze.
@@ -94,3 +94,22 @@
 - Décision : site, e-mail (info@chaudrelrenovation.be), QR, certificats, documents et vêtements passent sur chaudrelrenovation.be ; `vercel.json` redirige chaudrel.be et les www vers lui.
 - Contexte : aucun des deux domaines n'est encore relié au projet Vercel (production sur *.vercel.app).
 - Conséquences : avant la mise en production, relier le domaine à Vercel et créer la boîte e-mail, sinon les e-mails du site rebondissent.
+
+## D-017 — Direction « Le carnet de chantier »
+- Date : 2026-12-08 · Statut : acceptée (demande client : refonte A → Z, référence Beirut)
+- Contexte : site jugé « trop IA », trop de cases, monotone (tout sombre, une seule carte de verre partout, Prata peu lisible sur téléphone). Audit : `docs/AUDIT-REFONTE.md`.
+- Décision : papier crème dominant (#F5EFE6), bandes d'encre (#1C1916) pour le rythme, pied de page nuit ; bronze #AE8A56 réservé au devis ; Hubot Sans large en capitales (titres) + Mona Sans (texte), auto-hébergées ; angles 10/14/20/28 px ; verre seulement au-dessus d'une photo ou de la page qui défile. Accueil en chapitres : hero photo, réalisations en reels 9:16, index des métiers, histoire, méthode, vision + carte, appel final commun (`ProjectStart`). Système complet : `DESIGN.md`.
+- Alternatives écartées : garder la DA sombre et polir (le client voulait du neuf), copie du site Beirut (même esprit, pas le même look).
+- Conséquences : Prata/Albert Sans, porte animée, escalier, carousel, bande de faits, témoignages et lueur au pointeur supprimés ; `/devis?projet=` relu (présélection depuis l'appel final et les pages métier).
+
+## D-018 — Hero sur photo réelle, photos de remplacement marquées
+- Date : 2026-12-08 · Statut : acceptée
+- Contexte : `hero.webp` (banque d'images) ne montrait pas le métier ; seules des photos extérieures réelles existent.
+- Décision : le hero utilise une vraie photo de chantier (`maison-brique`) ; les sujets sans photo réelle (intérieur, chantier intérieur, piscine) prennent une photo Unsplash marquée `stock: true` dans `services.js`, jamais légendée comme chantier.
+- Conséquences : remplacer chaque `stock: true` dès que Chaudrel fournit la vraie photo ; `hero.webp` n'est plus utilisé sur l'accueil.
+
+## D-019 — Devis en sept étapes, une question par écran
+- Date : 2026-12-08 · Statut : acceptée
+- Contexte : ancien devis = 5 étapes denses, 17 boutons radio texte, budget et description obligatoires.
+- Décision : 7 écrans courts (type en tuiles photo, bien, surface, délai, budget, lieu, contact), avance automatique 240 ms, code postal qui donne la province, description facultative, préférence de contact, récapitulatif vivant, repli WhatsApp avec récapitulatif complet. `/api/lead` accepte une description vide et `contactPref`.
+- Conséquences : `docs/VERIFICATION.md` inchangé ; aucune fourchette de prix tant qu'aucune grille n'est validée.

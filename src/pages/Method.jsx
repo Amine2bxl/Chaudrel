@@ -1,11 +1,10 @@
 import { HouseIcon, KeyIcon, PersonIcon, QuoteDocIcon } from '@/components/ui/Icons';
 import PageHero from '@/components/sections/PageHero';
-import CTASection from '@/components/sections/CTASection';
-import { Container, Panel, Section } from '@/components/ui';
-import { Row } from '@/components/layout/ContactList';
-import Reveal from '@/lib/reveal';
+import MethodSteps from '@/components/sections/MethodSteps';
+import ProjectStart from '@/components/sections/ProjectStart';
+import { Container, Section } from '@/components/ui';
 
-const PRINCIPES = [
+const RULES = [
   {
     icon: QuoteDocIcon,
     title: 'Ce qui est prévu est écrit',
@@ -31,24 +30,38 @@ const PRINCIPES = [
 export default function Method() {
   return (
     <>
-      <PageHero title="Notre méthode." />
+      <PageHero
+        title="Notre méthode."
+        lead="Quatre étapes et quatre règles. À chaque moment, vous savez où en est votre chantier et qui vous répond."
+      />
 
-      <Section tone="cream" className="pt-block">
+      <Section tone="ink">
         <Container>
-          {/* Les quatre règles : une rangée chacune, sur la carte de verre. */}
-          <Reveal>
-            <Panel as="ul" className="grid gap-2.5 sm:grid-cols-2">
-              {PRINCIPES.map((p) => (
-                <li key={p.title}>
-                  <Row icon={p.icon} label={p.title} hint={p.text} className="h-full" />
-                </li>
-              ))}
-            </Panel>
-          </Reveal>
+          <h2 className="t-h2">Les étapes.</h2>
+          <MethodSteps className="mt-block" />
         </Container>
       </Section>
 
-      <CTASection source="method" />
+      <Section>
+        <Container>
+          <h2 className="t-h2">Nos règles.</h2>
+          <ul className="mt-block grid gap-x-12 border-t border-ink/15 sm:grid-cols-2">
+            {RULES.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-5 border-b border-ink/15 py-8">
+                <span className="grid h-12 w-12 flex-none place-items-center rounded-md bg-stone text-bronze-deep">
+                  <Icon size={24} />
+                </span>
+                <span>
+                  <h3 className="t-h3 uppercase">{title}</h3>
+                  <p className="mt-2.5 text-[16px] leading-relaxed text-ink/75">{text}</p>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+
+      <ProjectStart source="method" />
     </>
   );
 }

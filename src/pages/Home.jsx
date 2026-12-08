@@ -84,14 +84,16 @@ function Story() {
             sizes="(min-width: 1024px) 44vw, 90vw"
             reveal
           />
-          <Photo
-            src="/photos/svc-cuisine.webp"
-            alt="Porte d'entrée taupe, fentes vitrées et poignée droite"
-            className="absolute bottom-0 right-0 aspect-[3/4] w-[42%] rounded-lg shadow-lift ring-[6px] ring-stone"
-            sizes="(min-width: 1024px) 18vw, 38vw"
-            reveal
-            delay={150}
-          />
+          <div className="absolute bottom-0 right-0 w-[42%] rounded-lg shadow-lift ring-[6px] ring-stone">
+            <Photo
+              src="/photos/svc-cuisine.webp"
+              alt="Porte d'entrée taupe, fentes vitrées et poignée droite"
+              className="aspect-[3/4]"
+              sizes="(min-width: 1024px) 18vw, 38vw"
+              reveal
+              delay={150}
+            />
+          </div>
         </div>
 
         <div className="lg:col-span-6">
@@ -146,7 +148,7 @@ function Vision() {
     <Section id="vision">
       <Container>
         <h2 className="t-h2">Notre vision.</h2>
-        <Reveal as="p" from="words" className="t-display mt-10 max-w-[15ch] lg:mt-14">
+        <Reveal as="p" from="words" className="t-display mt-10 max-w-[15ch] text-[clamp(1.75rem,8.6vw,6rem)] lg:mt-14">
           {TAGLINE.map((w, i) => (
             <span key={`${w}-${i}`} style={{ '--w': i }}>
               {w}{' '}

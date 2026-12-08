@@ -85,7 +85,7 @@ export default function Reels({ reels, className }) {
   return (
     <ul
       className={cn(
-        'rail -mx-5 flex gap-3 px-5 pb-2 sm:-mx-8 sm:px-8',
+        'rail -mx-5 flex gap-3 scroll-px-5 px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8',
         'lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-10',
         className
       )}

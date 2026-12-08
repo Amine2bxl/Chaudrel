@@ -17,7 +17,7 @@ export default function HomeHero() {
   const { photo, inset } = HOME_HERO;
 
   return (
-    <section className="relative bg-paper pb-14 pt-[5.75rem] sm:pt-28 lg:pb-20 lg:pt-32">
+    <section className="relative bg-paper pb-14 pt-[5.75rem] sm:pt-28 lg:flex lg:min-h-[max(100svh,760px)] lg:items-center lg:pb-16 lg:pt-28">
       <Container className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         {/* La photo */}
         <div className="relative lg:order-2 lg:col-span-5">
@@ -51,9 +51,9 @@ export default function HomeHero() {
             </div>
           </div>
 
-          {/* Le reel posé en travers du cadre (grand écran seulement). */}
+          {/* Le reel posé dans le cadre (grand écran seulement). */}
           <div
-            className="enter absolute -left-14 top-10 hidden aspect-[9/16] w-[34%] overflow-hidden rounded-lg bg-stone shadow-lift ring-4 ring-paper xl:block"
+            className="enter absolute left-4 top-4 hidden aspect-[9/16] w-[30%] overflow-hidden rounded-lg bg-stone shadow-lift ring-[3px] ring-paper/90 lg:block"
             style={{ '--i': 4 }}
           >
             <img
@@ -99,7 +99,7 @@ export default function HomeHero() {
           <ul className="enter mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/10 pt-6 sm:grid-cols-4 lg:mt-14" style={{ '--i': 3 }}>
             {HOME_HERO.facts.map((f) => (
               <li key={f.value}>
-                <span className="block font-display text-[1.125rem] font-bold uppercase leading-none [font-stretch:115%]">{f.value}</span>
+                <span className="block whitespace-nowrap font-display text-[1rem] font-bold uppercase leading-none [font-stretch:110%] sm:text-[1.0625rem]">{f.value}</span>
                 <span className="mt-1.5 block text-[14px] text-ink/70">{f.label}</span>
               </li>
             ))}

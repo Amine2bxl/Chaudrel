@@ -47,7 +47,10 @@ export default function ProjectStart({ source = 'page', title = 'Votre projet en
                         className="h-10 w-10 rounded-sm object-cover"
                       />
                     ) : (
-                      <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-sm bg-paper/10 text-[18px] leading-none">
+                      <span
+                        aria-hidden="true"
+                        className="grid h-10 w-10 place-items-center rounded-sm bg-paper/10 text-[18px] leading-none"
+                      >
                         +
                       </span>
                     )}
@@ -61,29 +64,32 @@ export default function ProjectStart({ source = 'page', title = 'Votre projet en
               <Button to="/devis" size="lg" arrow onClick={go('cta')}>
                 Estimer mon projet
               </Button>
-              {BRAND.phones.map((p) => (
+              <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+                {BRAND.phones.map((p) => (
+                  <Button
+                    key={p.tel}
+                    href={`tel:${p.tel}`}
+                    variant="ghostLight"
+                    size="lg"
+                    icon={PhoneIcon}
+                    onClick={() => track(EVENTS.PHONE_CLICK, { source: `start:${source}` })}
+                  >
+                    {p.name}
+                  </Button>
+                ))}
                 <Button
-                  key={p.tel}
-                  href={`tel:${p.tel}`}
+                  href={whatsappUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   variant="ghostLight"
                   size="lg"
-                  icon={PhoneIcon}
-                  onClick={() => track(EVENTS.PHONE_CLICK, { source: `start:${source}` })}
+                  icon={WhatsappIcon}
+                  className="col-span-2"
+                  onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: `start:${source}` })}
                 >
-                  {p.name}
+                  WhatsApp
                 </Button>
-              ))}
-              <Button
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghostLight"
-                size="lg"
-                icon={WhatsappIcon}
-                onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: `start:${source}` })}
-              >
-                WhatsApp
-              </Button>
+              </div>
             </div>
           </div>
         </div>

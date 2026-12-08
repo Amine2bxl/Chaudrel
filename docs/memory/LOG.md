@@ -40,3 +40,13 @@
 - Bug production : CSP `font-src https://fonts.gstatic.com` bloquait Prata / Albert Sans auto-hébergées depuis la passe 2 → `font-src 'self'` (vérifié en local avec la CSP appliquée).
 - Canva MCP : pas de vignette pour une transaction non enregistrée ; les formes insérées passent devant (faire `layer_element back`) ; `update_fill` recadre en mode couvrir (corriger avec `crop_media`). Pas de choix de police par l'API.
 - Coffret testé : bonne clé → page ; mauvaise clé / id inconnu → message d'erreur ; relancer garde le même QR.
+
+## 2026-12-08 — Refonte « carnet de chantier » (D-017 à D-019)
+- Nouvelle DA, nav îlot de verre, dock mobile, reels, index des métiers, méthode, carte, devis 7 étapes, toutes les pages internes refaites. Build : 21 pages, sitemap 20 URLs ; `node src/data/quote.test.mjs` ok.
+- Vérifié en navigateur (Playwright, pré-rendu servi par `vite preview`) à 1440, 1024, 768, 390, 320 : aucun débordement (sauf le pot de miel du devis, voulu), aucune erreur console hors `/api/lead` absent en preview.
+- Bug : `.rv-veil { position: relative }` (CSS hors couche) écrasait `absolute` de Tailwind sur la 2e photo du collage → envelopper la photo dans un `div` absolu.
+- Bug : `.rail` sans `overflow-x: auto` élargissait l'accueil mobile à 1117 px. Le défilement à crans ignore le padding : ajouter `scroll-px-*` égal à la marge.
+- Bug : à 320 px, « AMÉNAGEMENT » débordait (index des métiers, tuiles du devis) → taille `clamp()` + flèche masquée sous 640 px.
+- Corrigé (A11) : poids total des pièces jointes (`acc + f.data.length`).
+- Leçon : Prettier sans config de projet repasse en guillemets doubles ; lancer avec `--single-quote --print-width 120`.
+

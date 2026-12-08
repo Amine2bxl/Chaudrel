@@ -96,7 +96,7 @@
     font-stretch: 125%;
     font-weight: 720;
     text-transform: uppercase;
-    font-size: clamp(2.125rem, 0.2rem + 8.4vw, 5.25rem);
+    font-size: clamp(1.875rem, 0.2rem + 8.4vw, 5.25rem);
     line-height: 0.92;
     letter-spacing: -0.01em;
     text-wrap: balance;
@@ -245,6 +245,8 @@
 
   /* Rail horizontal (reels, tuiles) : défilement natif, accroché, sans barre. */
   .rail {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -455,7 +457,7 @@ details[open] .faq-a {
 /* Étape du devis : la question suivante entre par la droite (ou la gauche
    en revenant). */
 .step-in {
-  animation: step-in 0.42s var(--ease-soft) both;
+  animation: step-in 0.26s var(--ease-soft) both;
 }
 .step-in[data-dir='back'] {
   animation-name: step-back;
@@ -463,13 +465,13 @@ details[open] .faq-a {
 @keyframes step-in {
   from {
     opacity: 0;
-    transform: translate3d(28px, 0, 0);
+    transform: translate3d(16px, 0, 0);
   }
 }
 @keyframes step-back {
   from {
     opacity: 0;
-    transform: translate3d(-28px, 0, 0);
+    transform: translate3d(-16px, 0, 0);
   }
 }
 
