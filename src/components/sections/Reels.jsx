@@ -35,7 +35,7 @@ function ReelCard({ reel, className }) {
     <Link
       to={`/realisations/${reel.slug}`}
       className={cn(
-        'group relative block aspect-[9/16] overflow-hidden rounded-lg bg-ink/40 ring-1 ring-paper/10',
+        'on-dark group relative block aspect-[9/16] overflow-hidden rounded-lg bg-ink/40 ring-1 ring-paper/10',
         'transition-transform duration-300 ease-soft hover:-translate-y-0.5',
         className
       )}

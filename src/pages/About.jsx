@@ -24,7 +24,7 @@ export default function About() {
 
       <Section tone="stone">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <p className="font-display text-[1.75rem] font-bold uppercase leading-[1.02] [font-stretch:118%] sm:text-[2.25rem] lg:col-span-6 lg:text-[2.75rem]">
+          <p className="font-display text-[1.75rem] leading-[1.12] sm:text-[2.25rem] lg:col-span-6 lg:text-[2.75rem]">
             {STORY.quote}
           </p>
           <div className="t-body space-y-6 text-ink/80 lg:col-span-5 lg:col-start-8">
@@ -53,7 +53,7 @@ export default function About() {
               const phone = BRAND.phones.find((p) => p.name === f.name);
               return (
                 <article key={f.name} className="flex flex-col rounded-xl bg-stone p-7 sm:p-10">
-                  <h3 className="font-display text-[2.5rem] font-bold uppercase leading-none [font-stretch:125%] sm:text-[3.25rem]">
+                  <h3 className="font-display text-[2.5rem] leading-[1.1] sm:text-[3.25rem]">
                     {f.name}
                   </h3>
                   <p className="mt-3 text-[15px] font-semibold text-bronze-deep">{f.role}</p>

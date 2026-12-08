@@ -52,7 +52,7 @@ export default function Method() {
                   <Icon size={24} />
                 </span>
                 <span>
-                  <h3 className="t-h3 uppercase">{title}</h3>
+                  <h3 className="t-h3">{title}</h3>
                   <p className="mt-2.5 text-[16px] leading-relaxed text-ink/75">{text}</p>
                 </span>
               </li>

@@ -11,8 +11,9 @@ export function Container({ className, children, as: Tag = 'div' }) {
   return <Tag className={cn('mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12', className)}>{children}</Tag>;
 }
 
-/* Quatre fonds, pas un de plus : le papier, la pierre (alternance), l'encre
-   (bandes fortes) et la nuit (pied de page). `on-dark` règle le focus. */
+/* Quatre fonds, pas un de plus : la page, la pierre (en creux), la bande
+   profonde et la nuit (pied de page). `on-dark` bascule les rôles : dans une
+   bande, `bg-ink` est la nuit et `text-paper` le crème (tokens.css). */
 const TONES = {
   paper: 'bg-paper text-ink',
   stone: 'bg-stone text-ink',
@@ -29,7 +30,7 @@ export function Section({ id, tone = 'paper', className, children, ...rest }) {
 }
 
 /**
- * Tête de section : le titre (capitales larges, point final), une phrase
+ * Tête de section : le titre (Prata, point final), une phrase
  * facultative dessous, une action facultative en regard. Jamais de sur-titre.
  */
 export function SectionHead({ title, lead, children, className, as: Tag = 'h2', dark = false }) {
@@ -45,13 +46,13 @@ export function SectionHead({ title, lead, children, className, as: Tag = 'h2', 
 }
 
 /* ---------- Boutons ----------
-   Une recette : rectangle aux angles adoucis (14 px), libellé Mona 600.
-   Le bronze est réservé au devis ; l'encre pour le reste. Survol : un pixel
-   plus haut, flèche qui avance ; pression : 0,97. */
+   Une recette : pilule, libellé Albert Sans 600. Le bronze est réservé au
+   devis (libellé nuit) ; `dark` est la surface surélevée de la page. Survol :
+   un pixel plus haut, flèche qui avance ; pression : 0,97. */
 
 const VARIANTS = {
-  primary: 'bg-bronze text-ink shadow-soft hover:bg-bronze-hover hover:shadow-lift',
-  dark: 'bg-ink text-paper shadow-soft hover:bg-ink/90 hover:shadow-lift',
+  primary: 'bg-bronze text-night shadow-soft hover:bg-bronze-hover hover:shadow-lift',
+  dark: 'bg-card text-ink shadow-soft ring-1 ring-inset ring-ink/10 hover:ring-ink/25 hover:shadow-lift',
   ghost: 'border border-ink/20 text-ink hover:border-ink/50 hover:bg-ink/[0.04]',
   light: 'bg-paper text-ink shadow-soft hover:bg-white',
   ghostLight: 'border border-paper/25 text-paper hover:border-paper/60 hover:bg-paper/[0.07]',
@@ -94,7 +95,7 @@ export function Button({
   ...rest
 }) {
   const classes = cn(
-    'group/btn inline-flex select-none items-center justify-center whitespace-nowrap rounded-md font-semibold tracking-[-0.005em]',
+    'group/btn inline-flex select-none items-center justify-center whitespace-nowrap rounded-full font-semibold tracking-[-0.005em]',
     'transition-[background-color,box-shadow,transform,border-color,color] duration-200 ease-soft',
     'hover:-translate-y-px active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50',
     VARIANTS[variant],

@@ -42,6 +42,8 @@ Ce qui était bon et reste : pré-rendu statique, SEO local (JSON-LD, sitemap), 
 - **Accueil en chapitres** : héros → faits → réalisations (reels) → métiers → histoire → méthode → vision → démarrer le devis.
 - **Devis en une minute** : une question par écran, tuiles photo, avance automatique au toucher, code postal qui reconnaît la province, récapitulatif vivant, envoi par WhatsApp du récapitulatif complet.
 
+> **Mise à jour du 2026-12-08 (D-020)** : à la demande du client, l'habillage d'origine revient (sombre #231E1A, bronze, Prata + Albert Sans, verre et reflet au pointeur, hero de la porte, animations d'origine). Les points « Direction » et « Typographie » ci-dessus sont remplacés ; « Moins de cases », « Accueil en chapitres » et « Devis en une minute » restent.
+
 ## 4. Idées à valeur ajoutée
 
 Faites dans cette refonte :

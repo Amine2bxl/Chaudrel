@@ -18,7 +18,7 @@ export default function ProjectGrid({ projects, className }) {
           <Link
             to={`/realisations/${p.slug}`}
             className={cn(
-              'group relative block aspect-[4/5] overflow-hidden rounded-lg bg-stone transition-transform duration-300 ease-soft hover:-translate-y-0.5',
+              'on-dark group relative block aspect-[4/5] overflow-hidden rounded-lg bg-stone transition-transform duration-300 ease-soft hover:-translate-y-0.5',
               solo && 'sm:aspect-[21/9]'
             )}
           >
@@ -35,7 +35,7 @@ export default function ProjectGrid({ projects, className }) {
             <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4 text-paper">
               <span>
                 <span className="block text-[13px] font-semibold text-paper/80">{categoryLabel(p.categories[0])}</span>
-                <span className="mt-1 block font-display text-[1.375rem] font-bold uppercase leading-none [font-stretch:115%]">
+                <span className="mt-1 block font-display text-[1.375rem] leading-[1.1]">
                   {p.title}
                 </span>
               </span>

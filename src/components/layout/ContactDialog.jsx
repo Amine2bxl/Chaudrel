@@ -108,7 +108,7 @@ export default function ContactDialog() {
           >
             {/* En-tête : un titre, une croix. Rien d'autre. */}
             <div className="flex items-center justify-between gap-4 px-5 pb-2 pt-5">
-              <h2 id="contact-dialog-title" className="t-h3 uppercase">
+              <h2 id="contact-dialog-title" className="t-h3">
                 Nous joindre
               </h2>
               <button

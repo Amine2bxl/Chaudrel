@@ -343,7 +343,7 @@ export default function Quote() {
                             )}
                           >
                             <Icon size={34} className={on ? 'text-bronze-light' : 'text-bronze-deep'} />
-                            <span className="font-display text-[1.125rem] font-bold uppercase leading-none [font-stretch:115%] sm:text-[1.25rem]">
+                            <span className="font-display text-[1.125rem] leading-[1.1] sm:text-[1.25rem]">
                               {p}
                             </span>
                           </button>
@@ -523,7 +523,7 @@ export default function Quote() {
               )}
             </div>
             <div className="p-6">
-              <p className="font-display text-[1.25rem] font-bold uppercase leading-none [font-stretch:115%]">
+              <p className="font-display text-[1.25rem] leading-[1.1]">
                 {data.projectType || 'Votre projet'}
               </p>
               <dl className="mt-5 border-t border-ink/15">
@@ -584,7 +584,7 @@ function PhotoTile({ type, selected, onSelect }) {
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.03]"
           />
-          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/80 to-transparent" />
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/85 to-transparent" />
         </>
       ) : (
         <span aria-hidden="true" className="absolute inset-0 grid place-items-center text-ink/40">
@@ -593,14 +593,14 @@ function PhotoTile({ type, selected, onSelect }) {
       )}
       <span
         className={cn(
-          'absolute inset-x-2.5 bottom-2.5 font-display text-[clamp(0.8125rem,4vw,1rem)] font-bold uppercase leading-[1.05] [font-stretch:100%] sm:inset-x-3 sm:bottom-3 sm:text-[1.125rem] sm:[font-stretch:112%]',
-          type.image ? 'text-paper' : 'text-ink'
+          'absolute inset-x-2.5 bottom-2.5 font-display text-[1rem] leading-[1.15] sm:inset-x-3 sm:bottom-3 sm:text-[1.1875rem]',
+          'text-ink'
         )}
       >
         {type.label}
       </span>
       {selected && (
-        <span className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-bronze text-ink">
+        <span className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-bronze text-night">
           <CheckIcon width={16} height={16} aria-hidden="true" />
         </span>
       )}
@@ -624,7 +624,7 @@ function OptionRow({ label, selected, onSelect }) {
         aria-hidden="true"
         className={cn(
           'grid h-6 w-6 flex-none place-items-center rounded-full border transition-colors duration-200',
-          selected ? 'border-bronze bg-bronze text-ink' : 'border-ink/25 group-hover:border-ink/50'
+          selected ? 'border-bronze bg-bronze text-night' : 'border-ink/25 group-hover:border-ink/50'
         )}
       >
         {selected && <CheckIcon width={13} height={13} />}

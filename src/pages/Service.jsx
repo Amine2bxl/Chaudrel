@@ -57,7 +57,7 @@ export default function Service() {
             <div className="mt-block grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {service.groups.map((g) => (
                 <div key={g.title} className="border-t border-ink/20 pt-6">
-                  <h3 className="t-h3 uppercase">{g.title}</h3>
+                  <h3 className="t-h3">{g.title}</h3>
                   <ul className="mt-5 grid gap-2.5">
                     {g.items.map((item) => (
                       <li key={item} className="flex gap-3 text-[16px] text-ink/80">
@@ -93,7 +93,7 @@ export default function Service() {
 
       <Section>
         <Container>
-          <h2 className="t-h3 uppercase">Nos autres métiers</h2>
+          <h2 className="t-h3">Nos autres métiers</h2>
           <ul className="mt-6 flex flex-wrap gap-2.5">
             {others.map((s) => (
               <li key={s.slug}>

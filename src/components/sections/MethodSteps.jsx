@@ -18,14 +18,14 @@ export default function MethodSteps({ className }) {
       />
       {METHOD.map((step) => (
         <li key={step.n} className="relative">
-          <span className="block font-display text-[4rem] font-bold leading-none text-paper/15 [font-stretch:125%] lg:text-[4.5rem]">
+          <span className="block font-display text-[4rem] leading-[1.1] text-paper/15 lg:text-[4.5rem]">
             {step.n}
           </span>
           <span
             aria-hidden="true"
             className="mt-3 block h-3 w-3 rounded-full bg-bronze ring-4 ring-ink lg:mt-2.5"
           />
-          <h3 className="t-h3 mt-6 uppercase">{step.title}</h3>
+          <h3 className="t-h3 mt-6">{step.title}</h3>
           <p className="mt-3 max-w-[30ch] text-[15px] leading-relaxed text-paper/70">{step.text}</p>
         </li>
       ))}

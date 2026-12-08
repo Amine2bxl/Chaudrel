@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T19:55:41Z",
+  "generatedAt": "2026-12-08T20:35:45Z",
   "title": "Design System: Chaudrel Rénovation",
   "extensions": {
     "colorMeta": {
@@ -12,95 +12,101 @@
       "bronze-hover": {
         "role": "primary",
         "displayName": "Bronze Hover",
-        "canonical": "#BF9B65"
-      },
-      "bronze-deep": {
-        "role": "primary",
-        "displayName": "Deep Bronze",
-        "canonical": "#7A5A2E"
+        "canonical": "#BE9A64"
       },
       "bronze-light": {
         "role": "primary",
         "displayName": "Light Bronze",
-        "canonical": "#CFAE7B"
+        "canonical": "#CDAE7E"
       },
-      "paper": {
+      "insert-bronze": {
+        "role": "primary",
+        "displayName": "Insert Bronze",
+        "canonical": "#6E532C"
+      },
+      "page": {
         "role": "neutral",
-        "displayName": "Paper",
-        "canonical": "#F5EFE6"
+        "displayName": "Page",
+        "canonical": "#231E1A"
       },
       "stone": {
         "role": "neutral",
-        "displayName": "Stone",
-        "canonical": "#EAE1D4"
+        "displayName": "Inset",
+        "canonical": "#1D1916"
       },
       "card": {
         "role": "neutral",
-        "displayName": "Card",
-        "canonical": "#FBF7F1"
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#1C1916"
+        "displayName": "Raised",
+        "canonical": "#2C2621"
       },
       "night": {
         "role": "neutral",
-        "displayName": "Night",
-        "canonical": "#141210"
+        "displayName": "Deep",
+        "canonical": "#1A1613"
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#EAE0D3"
+      },
+      "insert-cream": {
+        "role": "neutral",
+        "displayName": "Insert Cream",
+        "canonical": "#EAE0D3"
+      },
+      "insert-ink": {
+        "role": "neutral",
+        "displayName": "Insert Ink",
+        "canonical": "#24221E"
       },
       "green": {
         "role": "semantic",
         "displayName": "Success",
-        "canonical": "#2F6B48"
+        "canonical": "#7FB08D"
       },
       "error": {
         "role": "semantic",
         "displayName": "Error",
-        "canonical": "#9A3B23"
+        "canonical": "#E8917A"
       }
     },
     "typographyMeta": {
-      "hero": {
-        "displayName": "Hero",
-        "purpose": "First-screen H1 only."
-      },
       "display": {
         "displayName": "Display",
-        "purpose": "One statement per page at most (vision)."
+        "purpose": "One statement per page at most."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Page H1 and the closing call."
+        "purpose": "Page H1, hero title."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Section H2, ends with a period."
+        "purpose": "Section H2."
       },
       "subtitle": {
         "displayName": "Subtitle",
-        "purpose": "Step, group and founder titles."
+        "purpose": "Albert Sans 600: step, group and trade titles."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Meta only, never above a heading."
+        "purpose": "Spaced caps markers, never above a heading."
       }
     },
     "shadows": [
       {
         "name": "soft",
-        "value": "0 1px 2px rgb(28 20 12 / .08), 0 10px 24px -12px rgb(28 20 12 / .22)",
+        "value": "0 1px 2px rgb(8 6 4 / .2), 0 12px 30px -16px rgb(8 6 4 / .55)",
         "purpose": "Buttons and resting cards."
       },
       {
         "name": "lift",
-        "value": "0 2px 6px rgb(28 20 12 / .1), 0 28px 56px -24px rgb(28 20 12 / .35)",
+        "value": "0 2px 4px rgb(8 6 4 / .25), 0 30px 60px -28px rgb(8 6 4 / .7)",
         "purpose": "Hover and open panels."
       },
       {
-        "name": "glass",
-        "value": "inset 0 1px 0 rgb(255 255 255 / .6), 0 12px 32px -18px rgb(28 20 12 / .35)",
-        "purpose": "Nav island, mobile dock, bands over photos."
+        "name": "glass-dark",
+        "value": "inset 0 1px 0 rgb(255 255 255 / .2), 0 30px 60px -32px rgb(0 0 0 / .6)",
+        "purpose": "Glass over photos and deep sections, pointer glow."
       }
     ],
     "motion": [
@@ -110,19 +116,24 @@
         "purpose": "Every entrance and state change; no ease-in."
       },
       {
-        "name": "enter",
-        "value": "CSS, staggered by --i, once on load",
-        "purpose": "Hero entrance."
+        "name": "door-hero",
+        "value": "WAAPI on ViewTimeline, contain 0%-100%",
+        "purpose": "Door opening over one screen of scroll."
       },
       {
         "name": "reveal",
-        "value": "CSS IntersectionObserver: up, fade, line, veil, words",
+        "value": "CSS, 28px rise + fade 0.9s, veil, line, words",
         "purpose": "Scroll entrances, transform/opacity only."
       },
       {
-        "name": "step-in",
-        "value": "0.26s, 16px",
-        "purpose": "Quote step change."
+        "name": "pointer-glow",
+        "value": "--mx/--my/--glow on glass",
+        "purpose": "Glass highlight following the mouse."
+      },
+      {
+        "name": "parallax",
+        "value": "animation-timeline: view()",
+        "purpose": "Story photo."
       }
     ],
     "breakpoints": [
@@ -146,27 +157,19 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "The quote action only.",
-      "html": "<a class=\"ds-btn\">Estimer mon projet</a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:14px;background:#AE8A56;color:#1C1916;font-weight:600}"
-    },
-    {
-      "name": "Dark Button",
-      "kind": "button",
-      "refersTo": "button-dark",
-      "description": "Secondary actions on paper.",
-      "html": "<a class=\"ds-btn-dark\">Appeler Alberto</a>",
-      "css": ".ds-btn-dark{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:14px;background:#1C1916;color:#F5EFE6;font-weight:600}"
+      "html": "<a class=\"ds-btn\">Demander un devis gratuit</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:9999px;background:#AE8A56;color:#1A1613;font-weight:600}"
     }
   ],
   "narrative": {
-    "northStar": "Le carnet de chantier",
-    "overview": "Cream paper, ink bands, wide uppercase titles like a site sign, real job photos, and one bronze action: the quote.",
+    "northStar": "La porte entrouverte, en moins de cases",
+    "overview": "The original dark, bronze, Prata and animated-glass identity, on the December 2026 structure: fewer boxes, big photos, reels, trades index, one-question-per-screen quote.",
     "keyCharacteristics": [
-      "Paper dominant, ink bands for rhythm",
-      "Hubot Sans wide caps + Mona Sans",
-      "Bronze reserved for the quote",
-      "Slightly rounded corners, no pills",
-      "Glass only over photos or scrolling content"
+      "Warm dark page, deep sections, cream text",
+      "Bronze for the quote and door echoes",
+      "Prata titles + Albert Sans",
+      "Pill controls, 24px photos",
+      "Glass with pointer glow where something shows behind"
     ]
   }
 }

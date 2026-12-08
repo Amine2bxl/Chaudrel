@@ -1,11 +1,12 @@
 # STATE
 
 ## Objectif
-Livrer le site Chaudrel refait de A à Z (DA « Le carnet de chantier », devis instantané, reels de chantier) ; kit de marque dans `marque/`, modèle réutilisable dans `studio/`.
+Livrer le site Chaudrel refait de A à Z (structure de la refonte, DA d'origine : sombre, bronze, Prata, verre, porte animée ; devis instantané, reels de chantier) ; kit de marque dans `marque/`, modèle réutilisable dans `studio/`.
 
 ## État actuel
 - 2026-12-08 : refonte complète sur la branche `claude/nifty-cori-luil5q` (PR draft vers `main`). Audit et solutions : `docs/AUDIT-REFONTE.md` ; système : `DESIGN.md` + `.impeccable/design.json`.
-- Accueil : hero photo réelle, reels 9:16 (photos en attendant les vidéos, `src/data/reels.js`), index des métiers, histoire, méthode, vision + carte de Belgique, appel final `ProjectStart` (commun à toutes les pages).
+- 2026-12-08 (D-020) : habillage d'origine remis (palette, polices, verre + reflet, hero porte, animations).
+- Accueil : hero porte, reels 9:16 (photos en attendant les vidéos, `src/data/reels.js`), index des métiers, histoire, méthode, vision + carte de Belgique, appel final `ProjectStart` (commun à toutes les pages).
 - Devis `/devis` : 7 écrans, tuiles photo, code postal → province, récapitulatif vivant, brouillon local, repli WhatsApp/appel/e-mail. `?projet=slug` présélectionne.
 - Vérifié : build (21 pages), test `quote.test.mjs`, parcours devis complet, captures 1440/1024/768/390/320 sans débordement ni erreur console.
 - `main` = site « porte » (PR #6 fusionnée). Ancien site v2 : branche `archive/site-v2-avant-refonte`.
@@ -18,8 +19,9 @@ Livrer le site Chaudrel refait de A à Z (DA « Le carnet de chantier », devis 
 - D-014 : `marque/` (client) + `studio/` (modèle) ; site à la racine.
 - D-015 : page de remerciement privée chiffrée, clé dans le fragment du QR.
 - D-016 : domaine principal chaudrelrenovation.be.
-- D-017 : DA « Le carnet de chantier » — papier, encre, bronze pour le devis, Hubot/Mona (remplace D-004, D-006, D-009, D-010, D-013).
-- D-018 : hero sur photo réelle ; photos Unsplash marquées `stock: true`, jamais légendées chantier.
+- D-017 : structure « carnet de chantier » (moins de cases, reels, index métiers, appel final) ; habillage remplacé par D-020.
+- D-020 : DA d'origine (sombre #231E1A, bronze, Prata + Albert Sans, verre, porte) sur cette structure.
+- D-018 : photos Unsplash marquées `stock: true`, jamais légendées chantier (hero porte : photo d'ambiance, D-007).
 - D-019 : devis 7 étapes, une question par écran, description facultative.
 
 ## Prochaines étapes

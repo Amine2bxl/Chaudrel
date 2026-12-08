@@ -2,8 +2,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
-import '@fontsource-variable/hubot-sans/wdth.css';
-import '@fontsource-variable/mona-sans/wdth.css';
+import '@fontsource/prata/latin-400.css';
+import '@fontsource-variable/albert-sans';
 import './index.css';
 import '@/lib/pwa';
 

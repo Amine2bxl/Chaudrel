@@ -1,4 +1,4 @@
-import HomeHero from '@/components/sections/HomeHero';
+import Hero from '@/components/sections/Hero';
 import Reels from '@/components/sections/Reels';
 import TradesIndex from '@/components/sections/TradesIndex';
 import MethodSteps from '@/components/sections/MethodSteps';
@@ -21,7 +21,7 @@ import { STORY, VISION } from '@/data/home';
 export default function Home() {
   return (
     <>
-      <HomeHero />
+      <Hero />
 
       <Section tone="ink" id="realisations">
         <Container>
@@ -81,6 +81,7 @@ function Story() {
             src="/photos/ba-allee-apres.webp"
             alt="Rangée de garages en brique, portes sectionnelles blanches"
             className="aspect-[4/3] rounded-xl"
+            imgClassName="parallax"
             sizes="(min-width: 1024px) 44vw, 90vw"
             reveal
           />
@@ -98,9 +99,7 @@ function Story() {
 
         <div className="lg:col-span-6">
           <h2 className="t-h2">Notre histoire.</h2>
-          <p className="mt-8 font-display text-[1.375rem] font-semibold leading-[1.25] [font-stretch:108%] sm:text-[1.625rem]">
-            « {STORY.quote} »
-          </p>
+          <p className="mt-8 font-display text-[1.375rem] leading-[1.25] sm:text-[1.625rem]">« {STORY.quote} »</p>
           <p className="t-body mt-6 max-w-[54ch] text-ink/75">
             Depuis {BRAND.founded}, à Schaerbeek. {STORY.text}
           </p>
@@ -109,11 +108,12 @@ function Story() {
             {BRAND.founders.map((f) => {
               const phone = BRAND.phones.find((p) => p.name === f.name);
               return (
-                <li key={f.name} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-ink/15 py-4">
+                <li
+                  key={f.name}
+                  className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-ink/15 py-4"
+                >
                   <span>
-                    <span className="block font-display text-[1.25rem] font-bold uppercase leading-none [font-stretch:118%]">
-                      {f.name}
-                    </span>
+                    <span className="block font-display text-[1.25rem] leading-[1.1]">{f.name}</span>
                     <span className="mt-1 block text-[15px] text-ink/70">{f.role}</span>
                   </span>
                   {phone && (

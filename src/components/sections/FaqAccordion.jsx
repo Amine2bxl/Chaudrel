@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 
 /**
  * Accordéon de questions : une liste à filets, sans boîte. La question en
- * Hubot, la réponse en Mona ; la croix tourne à l'ouverture.
+ * Prata, la réponse en Albert Sans ; la croix tourne à l'ouverture.
  */
 export default function FaqAccordion({ items = [], className }) {
   if (!items.length) return null;
@@ -13,7 +13,7 @@ export default function FaqAccordion({ items = [], className }) {
       {items.map((f, i) => (
         <details key={f.q + String(i)} className="group border-b border-ink/15">
           <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-6 py-5 sm:py-6 [&::-webkit-details-marker]:hidden">
-            <span className="font-display text-[1.125rem] font-semibold leading-snug [font-stretch:108%] sm:text-[1.25rem]">
+            <span className="font-display text-[1.125rem] leading-snug sm:text-[1.25rem]">
               {f.q}
             </span>
             <span

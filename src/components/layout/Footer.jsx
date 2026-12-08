@@ -14,7 +14,7 @@ export default function Footer() {
   const link = 'link-line text-paper/75 transition-colors duration-200 hover:text-paper';
 
   return (
-    <footer className="on-dark bg-night text-paper">
+    <footer className="on-dark border-t border-paper/10 bg-night text-paper">
       <div className="mx-auto w-full max-w-page px-5 pb-[calc(84px+1.5rem)] pt-14 sm:px-8 lg:px-12 lg:pb-10 lg:pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div>

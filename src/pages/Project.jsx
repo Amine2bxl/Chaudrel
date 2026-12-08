@@ -48,7 +48,7 @@ export default function Project() {
             <p className="t-lead text-ink/80">{project.description}</p>
             {project.works?.length > 0 && (
               <>
-                <h2 className="t-h3 mt-10 uppercase">Travaux réalisés</h2>
+                <h2 className="t-h3 mt-10">Travaux réalisés</h2>
                 <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                   {project.works.map((w) => (
                     <li key={w} className="flex gap-3 text-[16px] text-ink/80">
@@ -125,7 +125,7 @@ export default function Project() {
               {p.dir === 'prev' && <ArrowIcon size={16} className="rotate-180 transition-transform duration-300 ease-soft group-hover:-translate-x-1" />}
               <span>
                 <span className="block text-[14px] font-semibold text-ink/60">{p.dir === 'prev' ? 'Précédente' : 'Suivante'}</span>
-                <span className="mt-1 block font-display text-[1.25rem] font-bold uppercase leading-none [font-stretch:115%] sm:text-[1.5rem]">
+                <span className="mt-1 block font-display text-[1.25rem] leading-[1.1] sm:text-[1.5rem]">
                   {p.title}
                 </span>
               </span>

@@ -5,7 +5,7 @@ import { BRAND, EMAIL_DISPLAY } from '@/data/site';
 function Block({ title, children }) {
   return (
     <section className="border-t border-ink/10 py-10 first:border-t-0 first:pt-0">
-      <h2 className="t-h3 uppercase">{title}</h2>
+      <h2 className="t-h3">{title}</h2>
       <div className="mt-4 space-y-4 t-body text-ink/75">{children}</div>
     </section>
   );

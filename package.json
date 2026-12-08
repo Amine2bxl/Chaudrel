@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/hubot-sans": "^5.3.1",
-    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@fontsource-variable/albert-sans": "^5.3.1",
+    "@fontsource/prata": "^5.3.1",
     "motion": "^12.43.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

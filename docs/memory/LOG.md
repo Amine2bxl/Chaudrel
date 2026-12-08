@@ -50,3 +50,9 @@
 - Corrigé (A11) : poids total des pièces jointes (`acc + f.data.length`).
 - Leçon : Prettier sans config de projet repasse en guillemets doubles ; lancer avec `--single-quote --print-width 120`.
 
+## 2026-12-08 — Retour à la DA d'origine (D-020)
+- Jetons re-valués plutôt que renommés : les composants écrits pour « bande d'encre + texte papier » marchent dans `.on-dark` sans retouche.
+- Bouton bronze : libellé `text-night` (le texte crème sur bronze ne passait pas le contraste) ; rangée bronze de /liens en `.on-light`.
+- Faux défaut : le « à » du titre du hero manquait sur une capture pleine page ; présent à l'écran (vérifié par sonde et capture ciblée).
+- Vérifié : build, `quote.test.mjs`, porte à 4 positions de défilement (1440, 390), pages à 1440/1024/390/320 sans débordement ni erreur console.
+

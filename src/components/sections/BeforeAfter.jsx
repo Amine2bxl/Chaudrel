@@ -90,7 +90,7 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         className={cn(
-          'relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-xl bg-stone',
+          'on-dark relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-xl bg-stone',
           ratio
         )}
       >

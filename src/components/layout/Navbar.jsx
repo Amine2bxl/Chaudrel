@@ -9,6 +9,7 @@ import { useContactDialog } from '@/lib/contactDialog';
 import { EASE, SPRING } from '@/lib/motion';
 import { Button } from '@/components/ui';
 import { Logo } from '@/components/ui/Logo';
+import usePointerGlow from '@/lib/usePointerGlow';
 
 /** Deux traits qui deviennent une croix. */
 function MenuIcon({ open }) {
@@ -32,6 +33,7 @@ export default function Navbar() {
   const [hovered, setHovered] = useState(null);
   const { openDialog } = useContactDialog();
   const { pathname } = useLocation();
+  const glow = usePointerGlow();
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -60,7 +62,10 @@ export default function Navbar() {
           Aller au contenu
         </a>
 
-        <div className="glass mx-auto mt-2.5 flex h-16 w-[calc(100%-1.25rem)] max-w-[1296px] items-center justify-between gap-4 rounded-lg pl-4 pr-2 sm:mt-3 sm:pl-5">
+        <div
+          {...glow}
+          className="glass mx-auto mt-2.5 flex h-16 w-[calc(100%-1.25rem)] max-w-[1296px] items-center justify-between gap-4 rounded-full pl-4 pr-2 sm:mt-3 sm:pl-5"
+        >
           <Link to="/" aria-label="Chaudrel Rénovation - accueil" className="tap flex-none rounded-sm">
             <Logo tone="ink" />
           </Link>
@@ -172,7 +177,7 @@ export default function Navbar() {
                       to={item.to}
                       className={({ isActive: active }) =>
                         cn(
-                          'flex items-center justify-between gap-4 py-4 font-display text-[1.625rem] font-bold uppercase leading-none [font-stretch:118%]',
+                          'flex items-center justify-between gap-4 py-4 font-display text-[1.625rem] leading-[1.1]',
                           active ? 'text-ink' : 'text-ink/70',
                         )
                       }

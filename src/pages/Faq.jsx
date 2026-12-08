@@ -14,11 +14,11 @@ export default function Faq() {
 
       <Section className="pt-0">
         <Container className="grid gap-x-12 gap-y-16 lg:grid-cols-12">
-          <h2 className="t-h3 uppercase lg:col-span-4">Avant de commencer</h2>
+          <h2 className="t-h3 lg:col-span-4">Avant de commencer</h2>
           <FaqAccordion items={FAQS} className="lg:col-span-8" />
           {serviceFaqs.length > 0 && (
             <>
-              <h2 className="t-h3 uppercase lg:col-span-4">Par métier</h2>
+              <h2 className="t-h3 lg:col-span-4">Par métier</h2>
               <FaqAccordion items={serviceFaqs} className="lg:col-span-8" />
             </>
           )}

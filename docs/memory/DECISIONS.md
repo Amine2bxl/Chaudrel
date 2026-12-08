@@ -96,7 +96,7 @@
 - Conséquences : avant la mise en production, relier le domaine à Vercel et créer la boîte e-mail, sinon les e-mails du site rebondissent.
 
 ## D-017 — Direction « Le carnet de chantier »
-- Date : 2026-12-08 · Statut : acceptée (demande client : refonte A → Z, référence Beirut)
+- Date : 2026-12-08 · Statut : remplacée en partie par D-020 (habillage) ; la structure reste
 - Contexte : site jugé « trop IA », trop de cases, monotone (tout sombre, une seule carte de verre partout, Prata peu lisible sur téléphone). Audit : `docs/AUDIT-REFONTE.md`.
 - Décision : papier crème dominant (#F5EFE6), bandes d'encre (#1C1916) pour le rythme, pied de page nuit ; bronze #AE8A56 réservé au devis ; Hubot Sans large en capitales (titres) + Mona Sans (texte), auto-hébergées ; angles 10/14/20/28 px ; verre seulement au-dessus d'une photo ou de la page qui défile. Accueil en chapitres : hero photo, réalisations en reels 9:16, index des métiers, histoire, méthode, vision + carte, appel final commun (`ProjectStart`). Système complet : `DESIGN.md`.
 - Alternatives écartées : garder la DA sombre et polir (le client voulait du neuf), copie du site Beirut (même esprit, pas le même look).
@@ -113,3 +113,11 @@
 - Contexte : ancien devis = 5 étapes denses, 17 boutons radio texte, budget et description obligatoires.
 - Décision : 7 écrans courts (type en tuiles photo, bien, surface, délai, budget, lieu, contact), avance automatique 240 ms, code postal qui donne la province, description facultative, préférence de contact, récapitulatif vivant, repli WhatsApp avec récapitulatif complet. `/api/lead` accepte une description vide et `contactPref`.
 - Conséquences : `docs/VERIFICATION.md` inchangé ; aucune fourchette de prix tant qu'aucune grille n'est validée.
+
+## D-020 — DA d'origine sur la structure de la refonte
+- Date : 2026-12-08 · Statut : acceptée (demande client)
+- Contexte : après la refonte D-017, le client veut garder l'esprit de l'ancienne DA : ancien hero, anciennes animations, mêmes polices, verre, anciennes couleurs.
+- Décision : jetons re-valués à l'ancienne palette (page #231E1A, texte #EAE0D3, nuit #1A1613, bronze #AE8A56) sous les noms de rôle actuels ; bascules `.on-dark` (sections profondes, photos) et `.on-light` (encarts crème) ; Prata + Albert Sans ; verre d'origine avec reflet au pointeur ; hero de la porte restauré ; apparitions, parallaxe et porte des en-têtes d'origine ; boutons en pilule. Structure, reels, index des métiers, devis 7 étapes et appel final gardés.
+- Alternatives écartées : revenir à `main` (perd le devis et la structure), garder le papier clair avec quelques touches (ne répond pas à la demande).
+- Conséquences : D-007 revient de fait (photo d'ambiance derrière la porte, jamais légendée chantier) ; `HomeHero` supprimé ; DESIGN.md réécrit.
+
