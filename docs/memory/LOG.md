@@ -56,3 +56,10 @@
 - Faux défaut : le « à » du titre du hero manquait sur une capture pleine page ; présent à l'écran (vérifié par sonde et capture ciblée).
 - Vérifié : build, `quote.test.mjs`, porte à 4 positions de défilement (1440, 390), pages à 1440/1024/390/320 sans débordement ni erreur console.
 
+
+## 2026-12-08 — Matteo seul, palette crème/beige/or/blanc, réseaux, pied de page fin (D-021)
+- Contraste calculé avant de choisir l'or CTA : blanc sur #AE8A56 = 3,2:1 (refusé), sur #8E6A2C = 4,9:1, sur #80612C = 5,7:1. Or profond pour le texte sur clair #7A5C2E (4,6:1 sur beige).
+- Variables CSS imbriquées : une variable qui en utilise une autre est résolue là où elle est déclarée ; chaque ton (`.on-light`, `.on-dark`) redéclare donc ses `--glass-*`.
+- Icônes Instagram : identifiant de dégradé via `useId()` (un `id` en double dans un menu masqué casse le dégradé).
+- Bug : commentaire JSX sans `}` après remplacement scripté → « Unterminated regular expression » au build.
+- Vérifié : build 21 pages, `quote.test.mjs` ok, accueil et 11 pages à 1440/1024/390/320 sans débordement (hors pot de miel du devis) ni erreur console ; porte animée à 4 positions ; menu mobile, fenêtre de contact, nav sur fond clair.

@@ -2,11 +2,9 @@ import { useMemo, useState } from 'react';
 import PageHero from '@/components/sections/PageHero';
 import ProjectGrid from '@/components/sections/ProjectGrid';
 import ProjectStart from '@/components/sections/ProjectStart';
-import { Button, Container, Section } from '@/components/ui';
-import { InstagramIcon } from '@/components/ui/BrandIcons';
-import { BRAND } from '@/data/site';
+import FollowBand from '@/components/sections/FollowBand';
+import { Container, Section } from '@/components/ui';
 import { PROJECTS, activeCategories, projectsByCategory } from '@/data/projects';
-import { EVENTS, track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
 /** /realisations : le portfolio, filtrable par nature de travaux. */
@@ -17,21 +15,9 @@ export default function Projects() {
 
   return (
     <>
-      <PageHero title="Nos réalisations." lead="Des chantiers livrés, photographiés sur place. Les vidéos de chantier sont sur Instagram.">
-        <Button
-          href={BRAND.socials.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          variant="ghost"
-          size="lg"
-          icon={InstagramIcon}
-          onClick={() => track(EVENTS.SOCIAL_CLICK, { network: 'instagram', source: 'projects' })}
-        >
-          Suivre sur Instagram
-        </Button>
-      </PageHero>
+      <PageHero title="Nos réalisations." lead="Des chantiers livrés, photographiés sur place. Les vidéos de chantier sont sur nos réseaux." />
 
-      <Section className="pt-0">
+      <Section tone="cream">
         <Container>
           <div role="group" aria-label="Filtrer les réalisations" className="rail -mx-5 flex gap-2 scroll-px-5 px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
             {[{ id: 'all', label: 'Tout' }, ...categories].map((c) => {
@@ -56,6 +42,7 @@ export default function Projects() {
             {items.length} sur {PROJECTS.length} réalisations
           </p>
           <ProjectGrid projects={items} className="mt-8" />
+          <FollowBand source="projects" className="mt-block border-t border-ink/10 pt-block" />
         </Container>
       </Section>
 

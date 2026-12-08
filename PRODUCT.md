@@ -13,7 +13,7 @@ Homeowners in Brussels and its periphery (and more widely Belgium) planning a wh
 Showcase site, portfolio and quote-request tool for Chaudrel Rénovation (Schaerbeek, founded 2009). Success = qualified quote requests (`/devis`), phone calls and WhatsApp messages from owners with complete renovation projects.
 
 ## Positioning
-Two founders run every job themselves: Alberto (site and technique) and Matteo (design and client relationship). One contact from the quote to handing back the keys; Chaudrel coordinates every trade.
+Matteo (founder) runs Chaudrel and follows every job himself, from design and materials to the site and the client relationship. One contact from the quote to handing back the keys; Chaudrel coordinates every trade.
 
 ## Operating Context
 Visitors arrive from Google (local search, Google Business Profile), Instagram/TikTok/Facebook, word of mouth and printed material (business card QR to `/devis?utm_source=carte`). Leads are then qualified on WhatsApp, followed by a site visit and a detailed quote.

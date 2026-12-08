@@ -4,17 +4,14 @@ import { EVENTS, track } from '@/lib/analytics';
 import Reveal from '@/lib/reveal';
 import { GroupLabel, Row } from '@/components/layout/ContactList';
 import {
-  FacebookIcon,
   GalleryIcon,
-  InstagramIcon,
   MailIcon,
   PhoneIcon,
   PinIcon,
   QuoteIcon,
-  TiktokIcon,
   WhatsappIcon,
-  YoutubeIcon,
 } from '@/components/ui/BrandIcons';
+import { NETWORKS } from '@/components/layout/SocialLinks';
 
 /**
  * Page de liens - la destination des bios Instagram, TikTok et Facebook.
@@ -24,14 +21,6 @@ import {
  * (réalisations, métiers), enfin les réseaux.
  */
 
-/* Les réseaux, dans l'ordre où Chaudrel les alimente. Une clé absente de
-   BRAND.socials disparaît de la barre au lieu d'y laisser un trou. */
-const SOCIALS = [
-  { key: 'instagram', label: 'Instagram', icon: InstagramIcon },
-  { key: 'tiktok', label: 'TikTok', icon: TiktokIcon },
-  { key: 'facebook', label: 'Facebook', icon: FacebookIcon },
-  { key: 'youtube', label: 'YouTube', icon: YoutubeIcon },
-];
 
 export default function Links() {
   const t = (event, extra) => () => track(event, { source: 'links', ...extra });
@@ -97,27 +86,22 @@ export default function Links() {
           </div>
 
           <GroupLabel>Nous suivre</GroupLabel>
-          {/* Une barre d'icônes, pas quatre rangées. Une rangée pleine largeur
-              promet une phrase ; « Instagram » n'en est pas une, et quatre
-              d'affilée diluaient les six lignes qui, elles, amènent un
-              chantier. Le nom reste dans le libellé accessible. */}
-          <ul className="flex flex-wrap justify-center gap-2.5">
-            {SOCIALS.map(({ key, label, icon: Icon }) =>
-              BRAND.socials[key] ? (
-                <li key={key}>
-                  <a
-                    href={BRAND.socials[key]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    onClick={t(EVENTS.SOCIAL_CLICK, { network: key })}
-                    className="grid h-[3.25rem] w-[3.25rem] place-items-center rounded-md border border-ink/[0.09] bg-card text-ink/70 transition-all duration-fast ease-soft hover:border-ink/20 hover:text-ink hover:shadow-soft active:translate-y-px"
-                  >
-                    <Icon width="19" height="19" />
-                  </a>
-                </li>
-              ) : null
-            )}
+<ul className="grid grid-cols-3 gap-2.5">
+            {NETWORKS.map(({ id, label, url, Icon }) => (
+              <li key={id}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Suivre Chaudrel sur ${label}`}
+                  onClick={t(EVENTS.SOCIAL_CLICK, { network: id })}
+                  className="flex flex-col items-center gap-2 rounded-md border border-ink/[0.09] bg-card py-3.5 text-[13px] font-medium text-ink transition-[transform,box-shadow,border-color] duration-fast ease-soft hover:-translate-y-px hover:border-ink/20 hover:shadow-soft active:scale-[0.97]"
+                >
+                  <Icon width={32} height={32} />
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
           </div>
         </Reveal>

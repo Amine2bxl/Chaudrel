@@ -11,14 +11,19 @@ export function Container({ className, children, as: Tag = 'div' }) {
   return <Tag className={cn('mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12', className)}>{children}</Tag>;
 }
 
-/* Quatre fonds, pas un de plus : la page, la pierre (en creux), la bande
-   profonde et la nuit (pied de page). `on-dark` bascule les rôles : dans une
-   bande, `bg-ink` est la nuit et `text-paper` le crème (tokens.css). */
+/* Sept fonds, tous pris à la palette de tokens.css. Sombres : la page
+   (espresso), la pierre (en creux), la bande profonde et la nuit. Clairs :
+   crème, beige, blanc. `on-dark` bascule les rôles : dans une bande, `bg-ink`
+   est la nuit et `text-paper` le crème. Les tons clairs rebranchent papier,
+   encre et or : un composant s'écrit une fois, en rôles, et vaut partout. */
 const TONES = {
   paper: 'bg-paper text-ink',
   stone: 'bg-stone text-ink',
   ink: 'on-dark bg-ink text-paper',
   night: 'on-dark bg-night text-paper',
+  cream: 'on-light bg-paper text-ink',
+  beige: 'on-light on-beige bg-paper text-ink',
+  white: 'on-light on-white bg-paper text-ink',
 };
 
 export function Section({ id, tone = 'paper', className, children, ...rest }) {
@@ -46,12 +51,13 @@ export function SectionHead({ title, lead, children, className, as: Tag = 'h2', 
 }
 
 /* ---------- Boutons ----------
-   Une recette : pilule, libellé Albert Sans 600. Le bronze est réservé au
-   devis (libellé nuit) ; `dark` est la surface surélevée de la page. Survol :
-   un pixel plus haut, flèche qui avance ; pression : 0,97. */
+   Une recette : pilule, libellé Albert Sans 600. L'or CTA (`.cta`, libellé
+   blanc 4,9:1) est réservé aux actions ; `dark` est la surface surélevée de
+   la page. Survol : un pixel plus haut, or plus profond, flèche qui avance ;
+   pression : 0,97. */
 
 const VARIANTS = {
-  primary: 'bg-bronze text-night shadow-soft hover:bg-bronze-hover hover:shadow-lift',
+  primary: 'cta',
   dark: 'bg-card text-ink shadow-soft ring-1 ring-inset ring-ink/10 hover:ring-ink/25 hover:shadow-lift',
   ghost: 'border border-ink/20 text-ink hover:border-ink/50 hover:bg-ink/[0.04]',
   light: 'bg-paper text-ink shadow-soft hover:bg-white',

@@ -121,3 +121,17 @@
 - Alternatives écartées : revenir à `main` (perd le devis et la structure), garder le papier clair avec quelques touches (ne répond pas à la demande).
 - Conséquences : D-007 revient de fait (photo d'ambiance derrière la porte, jamais légendée chantier) ; `HomeHero` supprimé ; DESIGN.md réécrit.
 
+
+## D-021 — Matteo seul contact ; palette claire et sombre ; actions or, libellé blanc
+- Date : 2026-12-08 · Statut : acceptée (demande client)
+- Contexte : Alberto quitte Chaudrel, Matteo reprend tout officiellement. Le client trouve le site trop brun et veut crème, beige, doré et blanc dans un système centralisé, des CTA au libellé blanc, des liens pour suivre Chaudrel sur TikTok, Instagram et Facebook, des images rangées proprement, un pied de page très fin et un verre « liquid glass » façon iOS.
+- Décision :
+  - Alberto retiré du site, du JSON-LD, de `llms.txt`, de la 404, du certificat `/c/` et de l'e-mail de confirmation (`api/lead.js`). `BRAND.phones` et `BRAND.founders` ne gardent que Matteo (« Fondateur ») ; WhatsApp passe sur son numéro (à confirmer).
+  - Palette nommée `--sw-*` dans `tokens.css` ; les rôles y pointent. Tons de section `cream`, `beige`, `white` (`.on-light`, `.on-beige`, `.on-white`) en plus des sombres ; chaque page alterne.
+  - Action : or CTA #8E6A2C, libellé blanc (4,9:1), classe `.cta` (reflet haut, ourlet bas, survol #80612C).
+  - Réseaux : icônes officielles en couleur, bande « Suivez nos chantiers » (accueil, /realisations), icônes dans menu, fenêtre de contact, /liens, pied de page.
+  - Pied de page en une ligne (deux sur mobile) ; coordonnées laissées à l'appel final et à la fenêtre de contact.
+  - Verre : flou 22 px saturé, reflet spéculaire, bord en dégradé masqué, bord or au pointeur.
+  - Images : reels alignés, histoire en deux photos côte à côte, plus de parallaxe.
+- Alternatives écartées : or #AE8A56 avec libellé blanc (3,2:1, illisible) ; site entièrement clair (perd la DA sombre demandée en D-020) ; filtre SVG de réfraction pour le verre (non supporté par Safari).
+- Conséquences : l'avis client qui cite Alberto (`testimonials.js`, non publié) reste à revoir avec le client ; le kit `marque/` (carte, signature, papier à en-tête d'Alberto) n'est pas touché ; `docs/VERIFICATION.md` : téléphone et WhatsApp de Matteo à confirmer.

@@ -12,7 +12,7 @@ export default function Faq() {
     <>
       <PageHero title="Vos questions." lead="Les réponses aux questions qu’on nous pose le plus souvent. Une autre question ? Appelez-nous." />
 
-      <Section className="pt-0">
+      <Section tone="cream">
         <Container className="grid gap-x-12 gap-y-16 lg:grid-cols-12">
           <h2 className="t-h3 lg:col-span-4">Avant de commencer</h2>
           <FaqAccordion items={FAQS} className="lg:col-span-8" />

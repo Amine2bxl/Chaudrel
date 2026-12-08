@@ -1,53 +1,41 @@
 import { BRAND } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
-import { FacebookIcon, InstagramIcon, TiktokIcon, YoutubeIcon } from '@/components/ui/BrandIcons';
+import { FacebookColorIcon, InstagramColorIcon, TiktokColorIcon } from '@/components/ui/BrandIcons';
+
+/** Le dernier segment de l'adresse du profil, en @pseudo. */
+const handle = (url) => `@${url.split('/').filter(Boolean).pop().replace(/^@/, '')}`;
 
 /**
- * Lien vers un compte Chaudrel. Les glyphes viennent de `BrandIcons` - tracés
- * dans la charte, en `currentColor`, pour qu'ils prennent la teinte du contexte
- * au lieu d'importer leurs couleurs de marque.
- *
- * Emplacement voulu : pied de page et fenêtre de contact - là où on les
- * cherche. Pas dans la navigation : la barre garde une seule action (« Devis
- * gratuit ») et la fenêtre de contact porte toutes les coordonnées. Le rail
- * latéral qui les portait avant est supprimé.
+ * Les comptes Chaudrel, dans l'ordre où on les suit : Instagram, TikTok,
+ * Facebook. Une seule liste pour le site (pied de page, bande « Suivez nos
+ * chantiers », réalisations). Un compte absent de `BRAND.socials` disparaît.
  */
-const NETWORKS = [
-  { id: 'instagram', label: 'Instagram', url: BRAND.socials.instagram, Icon: InstagramIcon },
-  { id: 'tiktok', label: 'TikTok', url: BRAND.socials.tiktok, Icon: TiktokIcon },
-  { id: 'facebook', label: 'Facebook', url: BRAND.socials.facebook, Icon: FacebookIcon },
-  { id: 'youtube', label: 'YouTube', url: BRAND.socials.youtube, Icon: YoutubeIcon },
-];
+export const NETWORKS = [
+  { id: 'instagram', label: 'Instagram', url: BRAND.socials.instagram, Icon: InstagramColorIcon },
+  { id: 'tiktok', label: 'TikTok', url: BRAND.socials.tiktok, Icon: TiktokColorIcon },
+  { id: 'facebook', label: 'Facebook', url: BRAND.socials.facebook, Icon: FacebookColorIcon },
+]
+  .filter((n) => n.url)
+  .map((n) => ({ ...n, handle: n.id === 'facebook' ? BRAND.legalName : handle(n.url) }));
 
-export default function SocialLinks({ tone = 'dark', source = 'footer', size = 'md', className }) {
-  const light = tone === 'light';
-  const circle = cn(
-    'grid place-items-center rounded-md transition-[background-color,border-color,color,transform] duration-fast ease-soft active:scale-[0.94]',
-    'h-11 w-11',
-    light
-      ? 'border border-paper/20 text-paper/75 hover:border-paper/50 hover:bg-paper/10 hover:text-paper'
-      : 'border border-ink/15 text-ink/70 hover:border-ink/30 hover:bg-ink/5 hover:text-ink',
-    className
-  );
-
+/** Les icônes seules, en couleurs officielles, cible de 44 px. */
+export default function SocialLinks({ source = 'footer', className }) {
   return (
-    <ul className="flex items-center gap-2.5">
-      {NETWORKS.filter((n) => n.url).map(({ id, label, url, Icon }) => (
+    <ul className={cn('flex items-center gap-1', className)}>
+      {NETWORKS.map(({ id, label, url, Icon }) => (
         <li key={id}>
-          {url && (
-            <a
-              href={url}
-              aria-label={label}
-              title={label}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track(EVENTS.SOCIAL_CLICK, { network: id, source })}
-              className={circle}
-            >
-              <Icon width={17} height={17} />
-            </a>
-          )}
+          <a
+            href={url}
+            aria-label={`${label} : suivre Chaudrel`}
+            title={label}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track(EVENTS.SOCIAL_CLICK, { network: id, source })}
+            className="grid h-11 w-11 place-items-center rounded-full transition-[transform,background-color] duration-fast ease-soft hover:-translate-y-px hover:bg-white/10 active:scale-[0.94]"
+          >
+            <Icon width={26} height={26} />
+          </a>
         </li>
       ))}
     </ul>

@@ -5,31 +5,17 @@ import { BRAND, EMAIL_DISPLAY, whatsappUrl } from '@/data/site';
 import { useContactDialog } from '@/lib/contactDialog';
 import { EVENTS, track } from '@/lib/analytics';
 import { Row } from '@/components/layout/ContactList';
-import {
-  FacebookIcon,
-  InstagramIcon,
-  MailIcon,
-  PhoneIcon,
-  QuoteIcon,
-  TiktokIcon,
-  WhatsappIcon,
-  YoutubeIcon,
-} from '@/components/ui/BrandIcons';
+import { MailIcon, PhoneIcon, QuoteIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
+import { NETWORKS } from '@/components/layout/SocialLinks';
 
 /**
  * Fenêtre de contact - tout tient à l'écran, rien ne se plie.
  *
  * La carte de la page de liens, en fenêtre : un titre, les gestes (devis,
- * WhatsApp, les deux lignes, l'e-mail), les réseaux. Sans description sous
+ * WhatsApp, la ligne directe, l'e-mail), les réseaux. Sans description sous
  * les libellés : tout tient à l'écran d'un coup d'œil. Le fond se fige et se voile
  * à l'ouverture ; fermeture par Échap, par le fond, ou par une action.
  */
-const SOCIALS = [
-  { key: 'instagram', label: 'Instagram', icon: InstagramIcon },
-  { key: 'tiktok', label: 'TikTok', icon: TiktokIcon },
-  { key: 'facebook', label: 'Facebook', icon: FacebookIcon },
-  { key: 'youtube', label: 'YouTube', icon: YoutubeIcon },
-];
 
 export default function ContactDialog() {
   const { open, source, closeDialog } = useContactDialog();
@@ -74,9 +60,9 @@ export default function ContactDialog() {
     };
   }, [open, closeDialog]);
 
-  const t = (event) => () => {
+  const t = (event, extra) => () => {
     closeDialog();
-    track(event, { source: `dialog:${source}` });
+    track(event, { source: `dialog:${source}`, ...extra });
   };
 
   return (
@@ -148,24 +134,23 @@ export default function ContactDialog() {
               />
             </div>
 
-            {/* Les réseaux, en barre d'icônes comme sur /liens. */}
-            <ul className="flex justify-center gap-2.5 border-t border-ink/10 px-5 py-4">
-              {SOCIALS.map(({ key, label, icon: Icon }) =>
-                BRAND.socials[key] ? (
-                  <li key={key}>
-                    <a
-                      href={BRAND.socials[key]}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      onClick={t(EVENTS.SOCIAL_CLICK)}
-                      className="grid h-11 w-11 place-items-center rounded-md border border-ink/10 bg-card text-ink/70 transition-all duration-fast ease-soft hover:border-ink/20 hover:text-ink active:translate-y-px"
-                    >
-                      <Icon width="18" height="18" />
-                    </a>
-                  </li>
-                ) : null
-              )}
+            {/* Les réseaux, en tuiles couleur comme sur /liens. */}
+            <ul className="grid grid-cols-3 gap-2.5 border-t border-ink/10 px-5 py-4">
+              {NETWORKS.map(({ id, label, url, Icon }) => (
+                <li key={id}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Suivre Chaudrel sur ${label}`}
+                    onClick={t(EVENTS.SOCIAL_CLICK, { network: id })}
+                    className="flex flex-col items-center gap-2 rounded-md border border-ink/[0.09] bg-card py-3.5 text-[13px] font-medium text-ink transition-[transform,box-shadow,border-color] duration-fast ease-soft hover:-translate-y-px hover:border-ink/20 hover:shadow-soft active:scale-[0.97]"
+                  >
+                    <Icon width={32} height={32} />
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
       </motion.div>
     </div>

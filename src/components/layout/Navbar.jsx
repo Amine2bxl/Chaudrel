@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
 import { BRAND, NAV, whatsappUrl } from '@/data/site';
+import SocialLinks from '@/components/layout/SocialLinks';
 import { EVENTS, track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { useContactDialog } from '@/lib/contactDialog';
@@ -198,31 +199,31 @@ export default function Navbar() {
                   Estimer mon projet
                 </Button>
                 <div className="grid grid-cols-2 gap-2.5">
-                  {BRAND.phones.map((p) => (
-                    <Button
-                      key={p.tel}
-                      href={`tel:${p.tel}`}
-                      variant="ghost"
-                      size="lg"
-                      icon={PhoneIcon}
-                      onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
-                    >
-                      {p.name}
-                    </Button>
-                  ))}
+                  <Button
+                    href={`tel:${BRAND.phones[0].tel}`}
+                    variant="ghost"
+                    size="lg"
+                    icon={PhoneIcon}
+                    onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
+                  >
+                    {BRAND.phones[0].name}
+                  </Button>
+                  <Button
+                    href={whatsappUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="ghost"
+                    size="lg"
+                    icon={WhatsappIcon}
+                    onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'menu' })}
+                  >
+                    WhatsApp
+                  </Button>
                 </div>
-                <Button
-                  href={whatsappUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="ghost"
-                  size="lg"
-                  icon={WhatsappIcon}
-                  block
-                  onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'menu' })}
-                >
-                  WhatsApp
-                </Button>
+                <div className="mt-2 flex items-center justify-between border-t border-ink/10 pt-3">
+                  <span className="text-[14px] text-ink/70">Suivez nos chantiers</span>
+                  <SocialLinks source="menu" className="-mr-2.5" />
+                </div>
               </div>
             </nav>
           </motion.div>

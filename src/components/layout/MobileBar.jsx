@@ -10,7 +10,7 @@ const HIDDEN_ON = new Set(['/devis', '/liens']);
 
 /**
  * Dock mobile : les trois gestes qui comptent, à portée de pouce.
- * Devis (large, bronze), appeler Alberto, WhatsApp.
+ * Devis (large, bronze), appeler Matteo, WhatsApp.
  *
  * Il s'efface sur le premier écran (le hero porte ses boutons) et dès qu'un
  * bloc d'action de la page est visible : les blocs se déclarent avec
@@ -76,7 +76,7 @@ export default function MobileBar() {
           to="/devis"
           tabIndex={tab}
           onClick={() => track(EVENTS.QUOTE_CTA, { source: 'mobile_bar' })}
-          className="flex h-[52px] flex-1 items-center justify-center rounded-full bg-bronze text-[15px] font-semibold text-night transition-transform duration-200 active:scale-[0.97]"
+          className="flex h-[52px] flex-1 items-center justify-center cta rounded-full text-[15px] font-semibold transition-[transform,background-color] duration-200 active:scale-[0.97]"
         >
           Estimer mon projet
         </Link>

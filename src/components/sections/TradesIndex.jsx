@@ -42,7 +42,7 @@ export default function TradesIndex({ className }) {
                   className={cn(
                     'block font-display text-[clamp(1.125rem,5.8vw,1.375rem)] leading-[1.1] sm:text-[1.75rem] lg:text-[2.125rem]',
                     'transition-[color,transform] duration-300 ease-soft lg:group-hover:translate-x-2',
-                    active === i ? 'lg:text-ink' : 'lg:text-ink/45'
+                    active === i ? 'lg:text-ink' : 'lg:text-ink/55'
                   )}
                 >
                   {s.title}

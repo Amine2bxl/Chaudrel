@@ -31,6 +31,10 @@ export default {
           deep: rgb('bronze-deep'),
           light: rgb('bronze-light'),
         },
+        cta: {
+          DEFAULT: rgb('cta'),
+          hover: rgb('cta-hover'),
+        },
         green: rgb('green'),
         error: rgb('error'),
       },

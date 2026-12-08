@@ -42,7 +42,7 @@ export default function Project() {
         </Button>
       </PageHero>
 
-      <Section tone="stone">
+      <Section tone="cream">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <p className="t-lead text-ink/80">{project.description}</p>

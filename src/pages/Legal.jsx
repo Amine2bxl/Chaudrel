@@ -36,7 +36,7 @@ export default function Legal() {
     <>
       <PageHero title="Mentions légales." lead="Qui édite ce site, comment il est hébergé, et ce que nous faisons de vos données." />
 
-      <Section className="pt-0">
+      <Section tone="cream">
         <Container>
           <div className="max-w-3xl">
           <Block title="1. Éditeur du site">
@@ -65,10 +65,10 @@ export default function Legal() {
                   </a>
                 </>,
                 <>
-                  <strong>Téléphone :</strong> {BRAND.phones[1].number}
+                  <strong>Téléphone :</strong> {BRAND.phones[0].number}
                 </>,
                 <>
-                  <strong>Directeur de la publication :</strong> {BRAND.founders[1].name}, en qualité de fondateur
+                  <strong>Directeur de la publication :</strong> {BRAND.founders[0].name}, en qualité de fondateur
                 </>,
               ]}
             />

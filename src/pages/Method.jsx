@@ -42,7 +42,7 @@ export default function Method() {
         </Container>
       </Section>
 
-      <Section>
+      <Section tone="cream">
         <Container>
           <h2 className="t-h2">Nos règles.</h2>
           <ul className="mt-block grid gap-x-12 border-t border-ink/15 sm:grid-cols-2">

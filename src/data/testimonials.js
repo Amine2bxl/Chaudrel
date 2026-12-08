@@ -12,6 +12,8 @@
  */
 
 export const TESTIMONIALS_VALIDATED = false;
+// Le premier avis cite Alberto, qui a quitté Chaudrel : à revoir avec le
+// client avant toute publication (ne pas réécrire la citation d'un client).
 
 // TODO_VALIDATION : lien vers la fiche Google Business de Chaudrel.
 export const GOOGLE_REVIEWS_URL = null;

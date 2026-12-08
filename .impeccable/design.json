@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T20:35:45Z",
+  "generatedAt": "2026-12-08T20:57:45Z",
   "title": "Design System: Chaudrel Rénovation",
   "extensions": {
     "colorMeta": {
@@ -16,13 +16,8 @@
       },
       "bronze-light": {
         "role": "primary",
-        "displayName": "Light Bronze",
-        "canonical": "#CDAE7E"
-      },
-      "insert-bronze": {
-        "role": "primary",
-        "displayName": "Insert Bronze",
-        "canonical": "#6E532C"
+        "displayName": "Light Gold",
+        "canonical": "#D9BC8C"
       },
       "page": {
         "role": "neutral",
@@ -49,16 +44,6 @@
         "displayName": "Text",
         "canonical": "#EAE0D3"
       },
-      "insert-cream": {
-        "role": "neutral",
-        "displayName": "Insert Cream",
-        "canonical": "#EAE0D3"
-      },
-      "insert-ink": {
-        "role": "neutral",
-        "displayName": "Insert Ink",
-        "canonical": "#24221E"
-      },
       "green": {
         "role": "semantic",
         "displayName": "Success",
@@ -68,6 +53,46 @@
         "role": "semantic",
         "displayName": "Error",
         "canonical": "#E8917A"
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#F4EDE3"
+      },
+      "beige": {
+        "role": "neutral",
+        "displayName": "Beige",
+        "canonical": "#E8DCCA"
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "canonical": "#FBF8F3"
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF"
+      },
+      "gold-deep": {
+        "role": "primary",
+        "displayName": "Deep Gold",
+        "canonical": "#7A5C2E"
+      },
+      "cta": {
+        "role": "primary",
+        "displayName": "Action Gold",
+        "canonical": "#8E6A2C"
+      },
+      "cta-hover": {
+        "role": "primary",
+        "displayName": "Action Gold Hover",
+        "canonical": "#80612C"
+      },
+      "light-ink": {
+        "role": "neutral",
+        "displayName": "Espresso Ink",
+        "canonical": "#231E1A"
       }
     },
     "typographyMeta": {
@@ -156,20 +181,21 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The quote action only.",
+      "description": "Every main action (quote, call to action, mobile dock). White label on action gold, 4.9:1.",
       "html": "<a class=\"ds-btn\">Demander un devis gratuit</a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:9999px;background:#AE8A56;color:#1A1613;font-weight:600}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:9999px;background:#8E6A2C linear-gradient(180deg,rgb(255 255 255/.16),rgb(255 255 255/0) 42%,rgb(0 0 0/.1));color:#fff;font-weight:600;box-shadow:inset 0 1px 0 rgb(255 255 255/.32),inset 0 -1px 0 rgb(0 0 0/.14)}"
     }
   ],
   "narrative": {
     "northStar": "La porte entrouverte, en moins de cases",
-    "overview": "The original dark, bronze, Prata and animated-glass identity, on the December 2026 structure: fewer boxes, big photos, reels, trades index, one-question-per-screen quote.",
+    "overview": "The original dark, gold, Prata and liquid-glass identity, on the December 2026 structure, with sections alternating dark (espresso, night) and light (cream, beige, white): fewer boxes, big photos, reels, social follow band, trades index, one-question-per-screen quote.",
     "keyCharacteristics": [
-      "Warm dark page, deep sections, cream text",
-      "Bronze for the quote and door echoes",
+      "Sections alternate espresso, night, cream, beige and white from one token palette",
+      "Action gold with white labels for every call to action; gold accents elsewhere",
       "Prata titles + Albert Sans",
-      "Pill controls, 24px photos",
-      "Glass with pointer glow where something shows behind"
+      "Pill controls, 24px photos and cards",
+      "iOS-style liquid glass: specular highlight, gradient rim, saturated blur",
+      "One-line footer, full-colour social icons"
     ]
   }
 }

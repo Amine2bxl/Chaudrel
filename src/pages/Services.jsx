@@ -10,7 +10,7 @@ export default function Services() {
         title="Nos métiers."
         lead="Six métiers, un seul interlocuteur. Une rénovation complète, ou un seul poste : nous coordonnons tous les corps de métier."
       />
-      <Section className="pt-0">
+      <Section tone="cream">
         <Container>
           <TradesIndex />
         </Container>

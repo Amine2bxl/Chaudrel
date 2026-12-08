@@ -9,7 +9,7 @@ import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
 /**
  * Fin de chaque page : le devis commence ici, en un clic. Chaque type de
  * travaux ouvre le questionnaire déjà rempli à la première question
- * (`/devis?projet=…`). Pour qui préfère parler : les deux lignes directes
+ * (`/devis?projet=…`). Pour qui préfère parler : la ligne directe
  * et WhatsApp. `data-page-cta` : le dock mobile s'efface quand ce bloc est
  * à l'écran.
  */
@@ -74,7 +74,7 @@ export default function ProjectStart({ source = 'page', title = 'Votre projet en
                     icon={PhoneIcon}
                     onClick={() => track(EVENTS.PHONE_CLICK, { source: `start:${source}` })}
                   >
-                    {p.name}
+                    Appeler {p.name}
                   </Button>
                 ))}
                 <Button
@@ -84,7 +84,6 @@ export default function ProjectStart({ source = 'page', title = 'Votre projet en
                   variant="ghostLight"
                   size="lg"
                   icon={WhatsappIcon}
-                  className="col-span-2"
                   onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: `start:${source}` })}
                 >
                   WhatsApp

@@ -297,7 +297,7 @@ export default async function handler(req, res) {
       '2. Vous recevez un devis détaillé, poste par poste.',
       '3. Nous planifions le chantier ensemble, dates à l’appui.',
       '',
-      'Besoin de nous joindre avant ? Appelez le +32 477 27 31 18 ou écrivez-nous sur WhatsApp.',
+      'Besoin de nous joindre avant ? Appelez Matteo au +32 493 97 25 17 ou écrivez-nous sur WhatsApp.',
       '',
       'À bientôt,',
       'L’équipe Chaudrel',

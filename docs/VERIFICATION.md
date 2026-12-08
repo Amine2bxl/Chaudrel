@@ -62,7 +62,8 @@ Manquent pour être crédible : au moins 1 projet **salle de bain**, 1 **apparte
 | TVA / n° entreprise | BE 0812.283.245 | issu de la V1 - à confirmer |
 | Siège | Rue Henri Stacquet 49-51, 1030 Schaerbeek | à confirmer |
 | Constitution | 15 juin 2009 | à confirmer |
-| Téléphones | Alberto +32 477 27 31 18 / Matteo +32 493 97 25 17 | à confirmer |
+| Téléphone | Matteo +32 493 97 25 17 (seul contact depuis D-021) | à confirmer |
+| WhatsApp | wa.me/32493972517 (numéro de Matteo, avant : celui d'Alberto) | à confirmer |
 | E-mail | Info@chaudrelrenovation.be | à confirmer |
 | Assurance RC | AXA Belgium, police 010.330.000.014 | à confirmer + demander l'attestation |
 | **Numéro WhatsApp Business** | +32 477 27 31 18 (par défaut) | **à confirmer** - `BRAND.whatsapp` dans `src/data/site.js` |

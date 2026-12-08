@@ -7,12 +7,17 @@ colors:
   card: "#2C2621"
   text: "#EAE0D3"
   night: "#1A1613"
+  cream: "#F4EDE3"
+  beige: "#E8DCCA"
+  ivory: "#FBF8F3"
+  white: "#FFFFFF"
   bronze: "#AE8A56"
   bronze-hover: "#BE9A64"
-  bronze-light: "#CDAE7E"
-  insert-cream: "#EAE0D3"
-  insert-ink: "#24221E"
-  insert-bronze: "#6E532C"
+  bronze-light: "#D9BC8C"
+  gold-deep: "#7A5C2E"
+  cta: "#8E6A2C"
+  cta-hover: "#80612C"
+  light-ink: "#231E1A"
   green: "#7FB08D"
   error: "#E8917A"
   glass-edge: "rgb(255 255 255 / 0.15)"
@@ -133,14 +138,14 @@ spacing:
   section: "clamp(4rem, 2.5rem + 5vw, 7.5rem)"
 components:
   button-primary:
-    backgroundColor: "{colors.bronze}"
-    textColor: "{colors.night}"
+    backgroundColor: "{colors.cta}"
+    textColor: "{colors.white}"
     rounded: "{rounded.pill}"
     height: "48px"
     padding: "0 20px"
   button-primary-hover:
-    backgroundColor: "{colors.bronze-hover}"
-    textColor: "{colors.night}"
+    backgroundColor: "{colors.cta-hover}"
+    textColor: "{colors.white}"
   button-dark:
     backgroundColor: "{colors.card}"
     textColor: "{colors.text}"
@@ -163,22 +168,34 @@ components:
 
 **Creative North Star : « La porte entrouverte », en moins de cases**
 
-La DA d'origine, choisie par le client, sur la structure de la refonte de décembre 2026. Gardé de l'origine : fond sombre chaud, bronze de la porte du logo, Prata + Albert Sans, verre animé (reflet qui suit le pointeur), hero de la porte qui s'ouvre au défilement, apparitions douces, parallaxe, porte bronze dans les en-têtes. Gardé de la refonte : moins de cartes et de compartiments, photos en grand, reels 9:16, index des métiers, histoire et méthode sur l'accueil, appel final commun, devis en une question par écran.
+La DA d'origine, choisie par le client, sur la structure de la refonte de décembre 2026. Gardé de l'origine : fond sombre chaud, bronze de la porte du logo, Prata + Albert Sans, verre liquide (reflet qui suit le pointeur), hero de la porte qui s'ouvre au défilement, apparitions douces, porte bronze dans les en-têtes. Gardé de la refonte : moins de cartes et de compartiments, photos en grand, reels 9:16, index des métiers, histoire et méthode sur l'accueil, appel final commun, devis en une question par écran.
 
 **Key Characteristics:**
-- Page #231E1A, sections profondes #1A1613, aplats en creux #1D1916 ; texte crème atténué #EAE0D3, jamais de blanc pur.
-- Bronze #AE8A56 pour l'action devis (libellé nuit) et les rappels de la porte.
+- Les fonds alternent sombre et clair : espresso #231E1A, nuit #1A1613, crème #F4EDE3, beige #E8DCCA, blanc. Texte crème #EAE0D3 sur le sombre, espresso sur le clair.
+- Or CTA #8E6A2C, libellé blanc (4,9:1), pour toutes les actions ; or #AE8A56 pour la porte et les rappels ; or clair #D9BC8C (texte sur sombre), or profond #7A5C2E (texte sur clair).
 - Prata pour les titres (une seule graisse, phrase avec point final), Albert Sans pour tout le reste.
 - Commandes en pilule, photos et cartes 24 px, grands cadres 32 px.
 - Verre seulement où quelque chose passe derrière : nav, barre du bas, carte du hero, étiquettes sur photo.
 
 ## Colors
 
-Les noms des jetons disent le rôle : `paper` = fond de page, `ink` = texte, `stone` = creux, `card` = surélevé, `night` = profond.
+Source unique : `src/styles/tokens.css`. La palette nommée (`--sw-*` : nuit, espresso, cacao, terre, sable, crème, beige, ivoire, blanc, or, or clair, or profond, or CTA) ne sert qu'à brancher les rôles ; aucun composant ne porte de valeur de couleur. Les noms des rôles disent leur usage : `paper` = fond, `ink` = texte, `stone` = creux, `card` = surélevé, `night` = profond, `bronze*` = or, `cta` = action.
+
+### Tons de section (`<Section tone>`)
+| Ton | Fond | Usage |
+|---|---|---|
+| `paper` | espresso | page par défaut, en-têtes |
+| `stone` | cacao | creux sombre |
+| `ink` | nuit (`on-dark`) | méthode, appel final |
+| `cream` | crème (`on-light`) | réalisations, contenus à lire |
+| `beige` | beige (`on-light on-beige`) | histoire, questions |
+| `white` | blanc (`on-light on-white`) | vision, autres métiers |
+
+Accueil : porte (sombre) · crème · espresso · beige · nuit · blanc · appel final nuit. Deux sections voisines n'ont jamais le même fond.
 
 ### Named Rules
-- **Bascules de rôle.** `on-dark` (sections profondes, superpositions sur photo) : `bg-ink` devient la nuit, `text-paper` le crème. `on-light` (encarts crème, rangée bronze) : papier crème, encre foncée, bronze #6E532C.
-- **Une couleur d'action.** Le bronze plein ne sert qu'au devis.
+- **Bascules de rôle.** `on-dark` : `bg-ink` devient la nuit, `text-paper` le crème. `on-light` : papier crème, encre espresso, cartes ivoire, or profond pour le texte doré ; `on-beige` / `on-white` changent le fond. Un composant s'écrit en rôles et vaut sur tous les tons.
+- **Une couleur d'action.** L'or CTA (`.cta`, libellé blanc, reflet haut, ourlet bas) pour devis, appels principaux et dock mobile ; rien d'autre n'est rempli d'or.
 
 ## Typography
 
@@ -199,13 +216,15 @@ Les noms des jetons disent le rôle : `paper` = fond de page, `ink` = texte, `st
 ## Elevation & Depth
 
 - **soft** : boutons et cartes au repos. **lift** : survol, panneaux ouverts.
-- **glass-dark** : sur photo ou section profonde (blanc 13 % → 4 %, bord blanc 15 %). **glass** : surfaces de la page (carte 86 % → page 66 %). Les deux portent le reflet du pointeur (`usePointerGlow`, variables `--mx`, `--my`, `--glow`) et deviennent presque opaques sans `backdrop-filter`.
+- **Liquid glass** (`glass-dark` sur photo ou section profonde, `glass` sur les surfaces) : remplissage presque transparent en trois arrêts, `backdrop-filter: blur(22px) saturate(190%) brightness(1.06)`, reflet spéculaire inset en haut, contre-reflet en bas, halo intérieur, bord d'un pixel en dégradé (anneau masqué, lumineux en haut à gauche) ; le bord s'allume en or sous le pointeur (`usePointerGlow`, `--mx`, `--my`, `--glow`). Presque opaque sans `backdrop-filter`. Pas de filtre SVG (Safari).
 
 ## Components
 
 - **Hero (porte)** : monogramme CR sur la nuit, porte bronze, titre « Du premier plan à la dernière clé. » mot à mot, barre de verre (devis, appel, WhatsApp) ; au défilement la porte s'ouvre sur la photo puis une carte de verre porte l'offre. Web Animations sur `ViewTimeline`, rien à l'arrêt.
 - **Navigation** : îlot de verre en pilule, reflet au pointeur, pastille active animée ; menu plein panneau sous 1024 px.
-- **Barre mobile** : verre en pilule, devis bronze, appel, WhatsApp ; cachée en haut de page et quand un appel à l'action de la page est visible.
+- **Barre mobile** : verre en pilule, devis or CTA, appel Matteo, WhatsApp ; cachée en haut de page et quand un appel à l'action de la page (ou le pied de page) est visible.
+- **Réseaux** : icônes officielles en couleur (Instagram, TikTok, Facebook) ; bande « Suivez nos chantiers » (cartes icône, nom, pseudo, « Suivre ») sous les reels et sur /realisations ; icônes dans le menu mobile, la fenêtre de contact, /liens et le pied de page.
+- **Pied de page** : une ligne (logotype, © et TVA, mentions, liens, réseaux) ; deux sur mobile.
 - **Reels, index des métiers, méthode, appel final, devis** : voir `docs/AUDIT-REFONTE.md` ; mêmes composants, habillés par les jetons.
 - **En-tête de page** : lueur bronze ; sans photo, la porte bronze entrouverte à droite.
 - **Carte de Belgique** : provinces bronze 16 %, allumées depuis Bruxelles.
@@ -214,16 +233,17 @@ Les noms des jetons disent le rôle : `paper` = fond de page, `ink` = texte, `st
 
 - Courbe `cubic-bezier(0.22, 1, 0.36, 1)`, jamais d'ease-in ; 180 / 280 / 520 ms.
 - Apparitions `Reveal` : montée 28 px + fondu 0,9 s, volet sur les photos, filets qui se tracent, mots qui s'allument.
-- Parallaxe sur `view()` (photo de l'histoire), View Transitions entre pages.
+- View Transitions entre pages. Pas de parallaxe ni de décalage dans les grilles d'images : reels en 4 colonnes alignées, histoire en deux photos 3:4 côte à côte.
 - Motion (bibliothèque) seulement pour menus, dialogue et pastille de nav. Mouvement réduit : tout visible, rien ne bouge.
 
 ## Do's and Don'ts
 
 ### Do:
 - De vraies photos de chantier ; une photo d'illustration n'est jamais légendée comme un chantier (`stock: true`).
-- Le bronze plein pour le devis seulement.
+- L'or CTA, libellé blanc, pour les actions seulement.
+- Alterner les tons de section ; l'or en accent (actions, filets, puces, carte).
 
 ### Don't:
 - Pas de grilles de cartes identiques ni de boîte dans une boîte.
 - Pas de chiffre, avis, délai ou prix non validé (`docs/VERIFICATION.md`).
-- Pas de blanc pur, pas de gras sur Prata, pas de violet.
+- Pas de gras sur Prata, pas de violet ; pas de texte or clair sur fond clair.

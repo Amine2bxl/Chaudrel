@@ -1,11 +1,12 @@
 # STATE
 
 ## Objectif
-Livrer le site Chaudrel refait de A à Z (structure de la refonte, DA d'origine : sombre, bronze, Prata, verre, porte animée ; devis instantané, reels de chantier) ; kit de marque dans `marque/`, modèle réutilisable dans `studio/`.
+Livrer le site Chaudrel refait de A à Z (structure de la refonte, DA d'origine enrichie : sombre et clair alternés, or, Prata, verre liquide, porte animée ; devis instantané, reels de chantier, réseaux) ; kit de marque dans `marque/`, modèle réutilisable dans `studio/`.
 
 ## État actuel
 - 2026-12-08 : refonte complète sur la branche `claude/nifty-cori-luil5q` (PR draft vers `main`). Audit et solutions : `docs/AUDIT-REFONTE.md` ; système : `DESIGN.md` + `.impeccable/design.json`.
 - 2026-12-08 (D-020) : habillage d'origine remis (palette, polices, verre + reflet, hero porte, animations).
+- 2026-12-08 (D-021) : Matteo seul contact (Alberto retiré du site) ; palette `--sw-*` + tons crème/beige/blanc ; actions or #8E6A2C libellé blanc ; bande « Suivez nos chantiers » + icônes réseaux couleur ; pied de page d'une ligne ; liquid glass.
 - Accueil : hero porte, reels 9:16 (photos en attendant les vidéos, `src/data/reels.js`), index des métiers, histoire, méthode, vision + carte de Belgique, appel final `ProjectStart` (commun à toutes les pages).
 - Devis `/devis` : 7 écrans, tuiles photo, code postal → province, récapitulatif vivant, brouillon local, repli WhatsApp/appel/e-mail. `?projet=slug` présélectionne.
 - Vérifié : build (21 pages), test `quote.test.mjs`, parcours devis complet, captures 1440/1024/768/390/320 sans débordement ni erreur console.
@@ -23,15 +24,17 @@ Livrer le site Chaudrel refait de A à Z (structure de la refonte, DA d'origine 
 - D-020 : DA d'origine (sombre #231E1A, bronze, Prata + Albert Sans, verre, porte) sur cette structure.
 - D-018 : photos Unsplash marquées `stock: true`, jamais légendées chantier (hero porte : photo d'ambiance, D-007).
 - D-019 : devis 7 étapes, une question par écran, description facultative.
+- D-021 : Matteo seul contact ; sections alternées sombre/clair ; or CTA libellé blanc ; réseaux visibles ; pied de page fin.
 
 ## Prochaines étapes
 1. Relire la PR de refonte avec le client, puis fusionner dans `main` ; vérifier la production.
-2. Recevoir du client : vidéos de chantier 9:16 (MP4 H.264 720×1280, muettes, < 4 Mo) → `public/videos/` + champ `video` de `reels.js` ; photos intérieures réelles ; portrait des fondateurs (TODO dans `About.jsx`) ; vraies paires avant/après → `beforeAfter` de `projects.js`.
+2. Recevoir du client : vidéos de chantier 9:16 (MP4 H.264 720×1280, muettes, < 4 Mo) → `public/videos/` + champ `video` de `reels.js` ; photos intérieures réelles ; portrait de Matteo (TODO dans `About.jsx`) ; vraies paires avant/après → `beforeAfter` de `projects.js`.
 3. Remplacer les photos `stock: true` (chantier-interieur, interieur-cuisine, piscine-jardin).
 4. `QUOTE_FALLBACK_EMAIL` (Quote.jsx) : adresse provisoire, passer à info@chaudrelrenovation.be quand la boîte existe.
 5. Domaine chaudrelrenovation.be : relier à Vercel, créer info@ AVANT la mise en production.
 6. Carte de visite : scanner le QR doré avec plusieurs téléphones avant impression ; PDF avec fonds perdus.
 7. Renseigner `avisGoogle` (`marque/marque.json`) quand la fiche Google existe.
+8. Confirmer que le +32 493 97 25 17 porte WhatsApp ; décider du sort du kit `marque/` d'Alberto et de l'avis client qui le cite (`testimonials.js`).
 
 ## Questions ouvertes
 - Fichier vectoriel natif du logo chez le graphiste ?

@@ -51,7 +51,7 @@ export default function Service() {
       </PageHero>
 
       {service.groups?.length > 0 && (
-        <Section tone="stone">
+        <Section tone="cream">
           <Container>
             <h2 className="t-h2">Ce que nous faisons.</h2>
             <div className="mt-block grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -83,7 +83,7 @@ export default function Service() {
       )}
 
       {service.faqs?.length > 0 && (
-        <Section tone={related.length > 0 ? 'stone' : 'paper'}>
+        <Section tone="beige">
           <Container className="grid gap-10 lg:grid-cols-12">
             <h2 className="t-h2 lg:col-span-4">Vos questions.</h2>
             <FaqAccordion items={service.faqs} className="lg:col-span-8" />
@@ -91,7 +91,7 @@ export default function Service() {
         </Section>
       )}
 
-      <Section>
+      <Section tone="white">
         <Container>
           <h2 className="t-h3">Nos autres métiers</h2>
           <ul className="mt-6 flex flex-wrap gap-2.5">

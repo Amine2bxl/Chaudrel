@@ -23,12 +23,12 @@ export const BRAND = {
     country: 'BE',
     geo: { lat: 50.868, lng: 4.3806 },
   },
-  phones: [
-    { name: 'Alberto', number: '+32 477 27 31 18', tel: '+32477273118' },
-    { name: 'Matteo', number: '+32 493 97 25 17', tel: '+32493972517' },
-  ],
-  // TODO_VALIDATION : confirmer le numéro utilisé pour WhatsApp Business.
-  whatsapp: '32477273118',
+  // Matteo reprend seul la direction de Chaudrel (décembre 2026, D-021) : un
+  // seul numéro, un seul interlocuteur.
+  phones: [{ name: 'Matteo', number: '+32 493 97 25 17', tel: '+32493972517' }],
+  // TODO_VALIDATION : WhatsApp passé sur le numéro de Matteo ; confirmer
+  // qu'il est bien relié à WhatsApp (Business) avant la mise en ligne.
+  whatsapp: '32493972517',
   /**
    * ⚠️ TODO_VALIDATION - horaires provisoires, posés pour que la fenêtre de
    * contact soit complète. À remplacer par les horaires réels avant mise en
@@ -88,10 +88,7 @@ export const BRAND = {
     facebook: 'https://www.facebook.com/profile.php?id=61574019493337',
     tiktok: 'https://www.tiktok.com/@chaudrel_renovation',
   },
-  founders: [
-    { name: 'Alberto', role: "Maître d'œuvre" },
-    { name: 'Matteo', role: 'Design & relation client' },
-  ],
+  founders: [{ name: 'Matteo', role: 'Fondateur' }],
 };
 
 export const whatsappUrl = (
