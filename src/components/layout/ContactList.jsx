@@ -27,8 +27,8 @@ export function Chip({ icon: Icon, primary = false, compact = false, accent = fa
   );
 }
 
-/** Une rangée : pastille, libellé, description, chevron. Sans `to` ni `href`,
-    la rangée est une simple ligne d'information (ni lien, ni chevron).
+/** Une rangée : pastille, libellé, description. Sans `to` ni `href`,
+    la rangée est une simple ligne d'information, sans survol.
     `compact` la resserre pour les fenêtres. */
 export function Row({ to, href, icon, label, hint, onClick, primary = false, compact = false, className }) {
   const linked = Boolean(to || href);
@@ -42,24 +42,6 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
           <span className={cn('mt-0.5 block t-small [overflow-wrap:anywhere]', primary ? 'text-white' : 'text-ink/70')}>{hint}</span>
         )}
       </span>
-
-      {linked && (
-        <svg
-          width="13"
-          height="13"
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          className={cn(
-            'flex-none transition-transform duration-fast ease-soft group-hover:translate-x-0.5',
-            primary ? 'text-white/80' : 'text-ink/60'
-          )}
-        >
-          <path d="m6 2 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      )}
     </>
   );
 

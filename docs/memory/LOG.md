@@ -63,3 +63,10 @@
 - Icônes Instagram : identifiant de dégradé via `useId()` (un `id` en double dans un menu masqué casse le dégradé).
 - Bug : commentaire JSX sans `}` après remplacement scripté → « Unterminated regular expression » au build.
 - Vérifié : build 21 pages, `quote.test.mjs` ok, accueil et 11 pages à 1440/1024/390/320 sans débordement (hors pot de miel du devis) ni erreur console ; porte animée à 4 positions ; menu mobile, fenêtre de contact, nav sur fond clair.
+
+## 2026-12-09 — Base D-021 éclaircie, vrai verre, CTA rectangles (D-022)
+- Essai racine claire refusé par le client : sauvegardé en `git stash` (« D-022 draft: light root + Plus Jakarta »), jamais réappliqué.
+- Faux défaut : panneau métiers vide sur une capture pleine page ; image en `loading="lazy"` pas encore chargée. Vérifié par capture ciblée (image chargée, 720 px).
+- Bug : suppression scriptée du chevron de `Row` coupée trop tôt (motif `      )}` trouvé dans un `cn(...)` plus profond) ; reprise à la main, build OK.
+- Piège : `shoot2.cjs` / `ui.cjs` écrivent en chemin relatif ; lancés depuis le dépôt, les captures atterrissent dans le dépôt. Toujours `cd` dans le scratchpad.
+- Vérifié : build 21 pages, `quote.test.mjs` ok ; accueil, /services, /methode, /a-propos, /realisations, /faq, /devis, /liens à 1440/1024/390/320 sans débordement (hors pot de miel du devis) ni erreur console ; porte animée à 4 positions (1440, 390) ; menu mobile, fenêtre de contact, nav sur fond crème.

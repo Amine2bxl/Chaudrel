@@ -3,7 +3,7 @@ import PageHero from '@/components/sections/PageHero';
 import ProjectGrid from '@/components/sections/ProjectGrid';
 import FaqAccordion from '@/components/sections/FaqAccordion';
 import ProjectStart from '@/components/sections/ProjectStart';
-import { ArrowIcon, Button, Container, Section, SectionHead } from '@/components/ui';
+import { Button, Container, Section, SectionHead } from '@/components/ui';
 import { EVENTS, track } from '@/lib/analytics';
 import { SERVICES, getService } from '@/data/services';
 import { projectsForTags } from '@/data/projects';
@@ -43,7 +43,6 @@ export default function Service() {
         <Button
           to={`/devis?projet=${service.slug}`}
           size="lg"
-          arrow
           onClick={() => track(EVENTS.QUOTE_CTA, { source: `service_${service.slug}_hero` })}
         >
           Estimer ce projet
@@ -99,10 +98,9 @@ export default function Service() {
               <li key={s.slug}>
                 <Link
                   to={`/services/${s.slug}`}
-                  className="group inline-flex h-12 items-center gap-3 rounded-md border border-ink/15 px-4 text-[15px] font-semibold transition-[border-color,background-color,transform] duration-200 ease-soft hover:-translate-y-px hover:border-ink/40 hover:bg-ink/[0.03] active:scale-[0.97]"
+                  className="inline-flex h-12 items-center rounded-sm border border-ink/15 px-5 text-[15px] font-semibold transition-[border-color,background-color,transform] duration-200 ease-soft hover:-translate-y-px hover:border-ink/40 hover:bg-ink/[0.03] active:scale-[0.97]"
                 >
                   {s.title}
-                  <ArrowIcon size={12} className="transition-transform duration-300 ease-soft group-hover:translate-x-0.5" />
                 </Link>
               </li>
             ))}

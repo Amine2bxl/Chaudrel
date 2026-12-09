@@ -1,32 +1,19 @@
-import Reveal from '@/lib/reveal';
 import { METHOD } from '@/data/method';
 import { cn } from '@/lib/utils';
 
 /**
- * Les quatre étapes, côte à côte sur grand écran : un filet bronze qui se
- * dessine de gauche à droite, un repère par étape, le grand numéro au-dessus.
- * Empilées sur mobile, le filet devient vertical.
+ * Les quatre étapes en cartes de verre, posées sur une photo (`PhotoSection`) :
+ * le numéro en or, le titre, une phrase, alignés d'une carte à l'autre. Quatre colonnes sur grand écran,
+ * deux puis une en dessous.
  */
 export default function MethodSteps({ className }) {
   return (
-    <ol className={cn('relative grid gap-10 md:grid-cols-2 md:gap-x-8 lg:grid-cols-4 lg:gap-x-10', className)}>
-      <Reveal
-        as="span"
-        from="line"
-        aria-hidden="true"
-        className="absolute left-0 right-0 top-[5.5rem] hidden h-px origin-left bg-bronze/70 lg:block"
-      />
+    <ol className={cn('grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4', className)}>
       {METHOD.map((step) => (
-        <li key={step.n} className="relative">
-          <span className="block font-display text-[4rem] leading-[1.1] text-paper/15 lg:text-[4.5rem]">
-            {step.n}
-          </span>
-          <span
-            aria-hidden="true"
-            className="mt-3 block h-3 w-3 rounded-full bg-bronze ring-4 ring-ink lg:mt-2.5"
-          />
-          <h3 className="t-h3 mt-6">{step.title}</h3>
-          <p className="mt-3 max-w-[30ch] text-[15px] leading-relaxed text-paper/70">{step.text}</p>
+        <li key={step.n} className="glass-dark flex flex-col rounded-lg p-6 lg:min-h-[18rem] lg:p-7">
+          <span className="font-display text-[2.25rem] leading-none text-bronze-light">{step.n}</span>
+          <h3 className="t-h3 mt-10 lg:mt-20">{step.title}</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-paper/75">{step.text}</p>
         </li>
       ))}
     </ol>

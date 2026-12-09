@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import FileUpload from '@/components/quote/FileUpload';
-import { ArrowIcon, Button, Container } from '@/components/ui';
+import { Button, Container } from '@/components/ui';
 import { CheckIcon, PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
 import { ApartmentIcon, DotsIcon, HouseIcon, PlusIcon, ShopIcon } from '@/components/ui/Icons';
 import { BRAND, whatsappUrl } from '@/data/site';
@@ -309,7 +309,6 @@ export default function Quote() {
                     onClick={() => go(step - 1, 'back')}
                     className="group mt-1 inline-flex h-11 flex-none items-center gap-2 rounded-md px-3 text-[15px] font-semibold text-ink/70 transition-colors hover:bg-ink/[0.05] hover:text-ink"
                   >
-                    <ArrowIcon size={13} className="rotate-180 transition-transform duration-300 ease-soft group-hover:-translate-x-0.5" />
                     Retour
                   </button>
                 )}
@@ -467,7 +466,7 @@ export default function Quote() {
                   mais gardent « Continuer » quand on y revient avec une réponse. */}
               {(step >= 6 || (data[current.key] && step < 6)) && (
                 <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Button type="submit" size="lg" arrow disabled={status === 'loading'}>
+                  <Button type="submit" size="lg" disabled={status === 'loading'}>
                     {step === LAST ? (status === 'loading' ? 'Envoi en cours…' : 'Envoyer ma demande') : 'Continuer'}
                   </Button>
                   {step === LAST && <span className="text-[14px] text-ink/60">Gratuit et sans engagement.</span>}

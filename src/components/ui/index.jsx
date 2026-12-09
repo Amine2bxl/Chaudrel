@@ -35,6 +35,28 @@ export function Section({ id, tone = 'paper', className, children, ...rest }) {
 }
 
 /**
+ * Bande sombre posée sur une photo d'ambiance (`alt` vide : décor). C'est là
+ * que le verre a quelque chose à montrer.
+ */
+export function PhotoSection({ id, src, className, children }) {
+  return (
+    <section id={id} className={cn('on-dark relative isolate overflow-hidden bg-night py-section text-paper', className)}>
+      <img
+        {...imageAttrs(src, IMG_SIZES.full)}
+        alt=""
+        width="1920"
+        height="1280"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-night/85 via-night/55 to-night/85" />
+      {children}
+    </section>
+  );
+}
+
+/**
  * Tête de section : le titre (Prata, point final), une phrase
  * facultative dessous, une action facultative en regard. Jamais de sur-titre.
  */
@@ -51,10 +73,10 @@ export function SectionHead({ title, lead, children, className, as: Tag = 'h2', 
 }
 
 /* ---------- Boutons ----------
-   Une recette : pilule, libellé Albert Sans 600. L'or CTA (`.cta`, libellé
-   blanc 4,9:1) est réservé aux actions ; `dark` est la surface surélevée de
-   la page. Survol : un pixel plus haut, or plus profond, flèche qui avance ;
-   pression : 0,97. */
+   Une recette : rectangle aux coins adoucis (10 px), libellé Albert Sans
+   600. L'or CTA (`.cta`, libellé blanc 4,9:1) est réservé aux actions ;
+   `dark` est la surface surélevée de la page. Survol : un pixel plus haut,
+   or plus profond ; pression : 0,97. */
 
 const VARIANTS = {
   primary: 'cta',
@@ -70,29 +92,11 @@ const SIZES = {
   lg: 'h-14 px-6 text-[15px] gap-3',
 };
 
-export function ArrowIcon({ className, size = 14 }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 14 14"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      className={className}
-    >
-      <path d="M1.5 7h11M8 2.5 12.5 7 8 11.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export function Button({
   to,
   href,
   variant = 'primary',
   size = 'md',
-  arrow = false,
   icon: Icon,
   block = false,
   className,
@@ -101,7 +105,7 @@ export function Button({
   ...rest
 }) {
   const classes = cn(
-    'group/btn inline-flex select-none items-center justify-center whitespace-nowrap rounded-full font-semibold tracking-[-0.005em]',
+    'group/btn inline-flex select-none items-center justify-center whitespace-nowrap rounded-sm font-semibold tracking-[-0.005em]',
     'transition-[background-color,box-shadow,transform,border-color,color] duration-200 ease-soft',
     'hover:-translate-y-px active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50',
     VARIANTS[variant],
@@ -114,9 +118,6 @@ export function Button({
     <>
       {Icon && <Icon width={18} height={18} aria-hidden="true" className="-ml-0.5 flex-none" />}
       {children}
-      {arrow && (
-        <ArrowIcon className="-mr-0.5 flex-none transition-transform duration-300 ease-soft group-hover/btn:translate-x-0.5" />
-      )}
     </>
   );
 
@@ -142,7 +143,7 @@ export function Button({
   );
 }
 
-/** Lien texte : soulignement qui se dessine, flèche qui avance. */
+/** Lien texte : un soulignement qui se dessine au survol. */
 export function TextLink({ to, href, className, children, ...rest }) {
   const classes = cn(
     'group tap inline-flex items-center gap-2 text-[15px] font-semibold',
@@ -151,7 +152,6 @@ export function TextLink({ to, href, className, children, ...rest }) {
   const inner = (
     <>
       <span className="link-line pb-0.5">{children}</span>
-      <ArrowIcon size={13} className="flex-none transition-transform duration-300 ease-soft group-hover:translate-x-0.5" />
     </>
   );
   if (to) {

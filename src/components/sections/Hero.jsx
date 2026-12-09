@@ -1,11 +1,10 @@
 import { useEffect, useId, useRef } from 'react';
 import { Button } from '@/components/ui';
 import { BronzeGradient, DOOR_POINTS, LETTERS_PATH, MONO_VIEWBOX } from '@/components/ui/Logo';
-import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
-import { BRAND, whatsappUrl } from '@/data/site';
+import { PhoneIcon } from '@/components/ui/BrandIcons';
+import { BRAND } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
 import { imageAttrs, SIZES } from '@/lib/image';
-import usePointerGlow from '@/lib/usePointerGlow';
 
 /* Repère du monogramme : viewBox « x y largeur hauteur » du tracé d'origine. */
 const [VX, VY, VW, VH] = MONO_VIEWBOX.split(' ').map(Number);
@@ -68,7 +67,6 @@ export default function Hero() {
   const sectionRef = useRef(null);
   const refs = useRef({});
   const gid = useId().replace(/:/g, '');
-  const glow = usePointerGlow();
   const bind = (name) => (el) => {
     refs.current[name] = el;
   };
@@ -192,39 +190,21 @@ export default function Hero() {
             ))}
           </h1>
 
-          <div
-            data-page-cta
-            {...glow}
-            className="door-bar glass-dark mt-8 flex w-full max-w-[22rem] items-center gap-1.5 rounded-full p-1.5 sm:w-auto sm:max-w-none"
-          >
-            <Button
-              to="/devis"
-              size="lg"
-              className="flex-1 sm:flex-none"
-              onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero' })}
-            >
+          <div data-page-cta className="door-bar mt-9 flex flex-wrap items-center justify-center gap-2.5">
+            <Button to="/devis" size="lg" onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero' })}>
               Devis gratuit
             </Button>
-            <a
+            <Button
               href={`tel:${BRAND.phones[0].tel}`}
+              variant="ghostLight"
+              size="lg"
+              icon={PhoneIcon}
+              className="tabular-nums"
               onClick={() => track(EVENTS.PHONE_CLICK, { source: 'hero' })}
               aria-label={`Appeler ${BRAND.phones[0].name} au ${BRAND.phones[0].number}`}
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[15px] font-medium text-paper transition-[background-color,transform] duration-200 hover:bg-paper/10 active:scale-[0.97]"
             >
-              <PhoneIcon width={16} height={16} aria-hidden="true" />
-              <span className="hidden tabular-nums sm:inline">{BRAND.phones[0].number}</span>
-            </a>
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'hero' })}
-              aria-label="Écrire sur WhatsApp"
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[15px] font-medium text-paper transition-[background-color,transform] duration-200 hover:bg-paper/10 active:scale-[0.97]"
-            >
-              <WhatsappIcon width={17} height={17} />
-              <span className="hidden sm:inline">WhatsApp</span>
-            </a>
+              {BRAND.phones[0].number}
+            </Button>
           </div>
         </div>
 
@@ -253,25 +233,18 @@ export default function Hero() {
         <div
           ref={bind('final')}
           data-page-cta
-          {...glow}
-          className="door-final glass-dark absolute inset-x-4 bottom-4 z-[4] rounded-[28px] p-6 sm:inset-x-auto sm:bottom-10 sm:left-8 sm:w-[34rem] sm:p-9 lg:bottom-14 lg:left-12"
+          className="door-final glass-dark absolute inset-x-3 bottom-3 z-[4] rounded-lg p-6 sm:inset-x-auto sm:bottom-8 sm:left-8 sm:w-[30rem] sm:p-8 lg:bottom-12 lg:left-12"
         >
           <h2 className="t-h2">Bienvenue chez vous.</h2>
-          <p className="t-lead mt-4 text-paper/85">
-            Façades, toitures, châssis et rénovations complètes. {BRAND.founders[0].name} suit chaque chantier en personne, du
-            devis à la remise des clés.
-          </p>
-          <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
-            <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}>
-              Demander un devis gratuit
+          <p className="t-body mt-3 text-paper/80">Façades, toitures, châssis et rénovations complètes.</p>
+          <div className="mt-7 flex flex-wrap gap-2.5">
+            <Button to="/devis" size="lg" onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}>
+              Demander un devis
             </Button>
             <Button to="/realisations" variant="ghostLight" size="lg">
               Nos réalisations
             </Button>
           </div>
-          <p className="t-small mt-5 text-paper/70">
-            {BRAND.promises.quote} · {BRAND.promises.responseTime}
-          </p>
         </div>
       </div>
     </section>

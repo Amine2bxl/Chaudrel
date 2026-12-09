@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { categoryLabel } from '@/data/projects';
 import { imageAttrs } from '@/lib/image';
 import { cn } from '@/lib/utils';
-import { ArrowIcon } from '@/components/ui';
 
 /**
  * Grille de réalisations : la photo de couverture, le titre posé dessus en
@@ -32,16 +31,9 @@ export default function ProjectGrid({ projects, className }) {
               className="h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.03]"
             />
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/75 to-transparent" />
-            <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4 text-paper">
-              <span>
-                <span className="block text-[13px] font-semibold text-paper/80">{categoryLabel(p.categories[0])}</span>
-                <span className="mt-1 block font-display text-[1.375rem] leading-[1.1]">
-                  {p.title}
-                </span>
-              </span>
-              <span className="glass-dark grid h-10 w-10 flex-none place-items-center rounded-sm transition-transform duration-300 ease-soft group-hover:translate-x-0.5">
-                <ArrowIcon size={13} />
-              </span>
+            <span className="absolute inset-x-5 bottom-5 text-paper">
+              <span className="block text-[13px] font-semibold text-paper/75">{categoryLabel(p.categories[0])}</span>
+              <span className="mt-1 block font-display text-[1.5rem] leading-[1.1]">{p.title}</span>
             </span>
           </Link>
         </li>

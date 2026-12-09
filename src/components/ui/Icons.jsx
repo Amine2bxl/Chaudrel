@@ -143,7 +143,6 @@ export const PersonIcon = make(
 export const PlusIcon = make(<path d="M12 5v14M5 12h14" />);
 
 /** Direction - aller vers. */
-export const ArrowIcon = make(<path d="M4 12h16M14 6l6 6-6 6" />);
 
 /** Lien sortant. */
 export const ArrowUpRightIcon = make(<path d="M7 17 17 7M9 7h8v8" />);

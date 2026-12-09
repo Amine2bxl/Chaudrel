@@ -10,7 +10,6 @@ import { useContactDialog } from '@/lib/contactDialog';
 import { EASE, SPRING } from '@/lib/motion';
 import { Button } from '@/components/ui';
 import { Logo } from '@/components/ui/Logo';
-import usePointerGlow from '@/lib/usePointerGlow';
 
 /** Deux traits qui deviennent une croix. */
 function MenuIcon({ open }) {
@@ -34,7 +33,6 @@ export default function Navbar() {
   const [hovered, setHovered] = useState(null);
   const { openDialog } = useContactDialog();
   const { pathname } = useLocation();
-  const glow = usePointerGlow();
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -64,8 +62,7 @@ export default function Navbar() {
         </a>
 
         <div
-          {...glow}
-          className="glass mx-auto mt-2.5 flex h-16 w-[calc(100%-1.25rem)] max-w-[1296px] items-center justify-between gap-4 rounded-full pl-4 pr-2 sm:mt-3 sm:pl-5"
+          className="glass mx-auto mt-2.5 flex h-[60px] w-[calc(100%-1.25rem)] max-w-[1296px] items-center justify-between gap-4 rounded-md bg-night/60 pl-4 pr-2 sm:mt-3 sm:pl-5"
         >
           <Link to="/" aria-label="Chaudrel Rénovation - accueil" className="tap flex-none rounded-sm">
             <Logo tone="ink" />
@@ -143,6 +140,19 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            key="scrim"
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-30 bg-night/55 backdrop-blur-sm lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.16, ease: EASE } }}
+            transition={{ duration: 0.28, ease: EASE }}
+          />
+        )}
+        {open && (
+          <motion.div
+            key="menu"
             id="mobile-menu"
             className="fixed inset-x-2.5 bottom-2.5 top-[82px] z-40 overflow-y-auto rounded-lg bg-paper shadow-lift ring-1 ring-ink/[0.06] lg:hidden"
             initial={{ opacity: 0, y: -10 }}
@@ -195,7 +205,7 @@ export default function Navbar() {
               </motion.ul>
 
               <div className="mt-auto grid gap-2.5 pt-10">
-                <Button to="/devis" size="lg" arrow block onClick={() => track(EVENTS.QUOTE_CTA, { source: 'menu' })}>
+                <Button to="/devis" size="lg" block onClick={() => track(EVENTS.QUOTE_CTA, { source: 'menu' })}>
                   Estimer mon projet
                 </Button>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -220,10 +230,7 @@ export default function Navbar() {
                     WhatsApp
                   </Button>
                 </div>
-                <div className="mt-2 flex items-center justify-between border-t border-ink/10 pt-3">
-                  <span className="text-[14px] text-ink/70">Suivez nos chantiers</span>
-                  <SocialLinks source="menu" className="-mr-2.5" />
-                </div>
+                <SocialLinks source="menu" className="mt-2 gap-x-6 border-t border-ink/10 pt-2" />
               </div>
             </nav>
           </motion.div>

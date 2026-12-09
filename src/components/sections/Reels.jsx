@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { getProject } from '@/data/projects';
 import { imageAttrs } from '@/lib/image';
 import { cn } from '@/lib/utils';
-import { ArrowIcon } from '@/components/ui';
 
 /**
  * Une vidéo ne joue que lorsqu'elle est à moitié visible, muette, en boucle,
@@ -66,11 +65,8 @@ function ReelCard({ reel, className }) {
         />
       )}
       <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink/80 to-transparent" />
-      <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 text-paper">
-        <span className="glass-dark rounded-full px-3 py-1.5 text-[13px] font-semibold">{reel.label}</span>
-        <span className="glass-dark grid h-9 w-9 flex-none place-items-center rounded-full transition-transform duration-300 ease-soft group-hover:translate-x-0.5">
-          <ArrowIcon size={13} />
-        </span>
+      <span className="glass-dark absolute bottom-3 left-3 rounded-sm px-3 py-1.5 text-[13px] font-semibold text-paper">
+        {reel.label}
       </span>
     </Link>
   );

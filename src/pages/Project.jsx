@@ -2,7 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import PageHero from '@/components/sections/PageHero';
 import BeforeAfter from '@/components/sections/BeforeAfter';
 import ProjectStart from '@/components/sections/ProjectStart';
-import { ArrowIcon, Button, Container, Photo, Section } from '@/components/ui';
+import { Button, Container, Photo, Section } from '@/components/ui';
 import { LEGACY_SLUGS, categoryLabel, getProject, projectSiblings } from '@/data/projects';
 import { quoteSlugForCategories } from '@/data/quote';
 import { EVENTS, track } from '@/lib/analytics';
@@ -35,7 +35,6 @@ export default function Project() {
         <Button
           to={quoteSlug ? `/devis?projet=${quoteSlug}` : '/devis'}
           size="lg"
-          arrow
           onClick={() => track(EVENTS.QUOTE_CTA, { source: `project_${project.slug}` })}
         >
           Un projet similaire
@@ -122,14 +121,12 @@ export default function Project() {
                 p.dir === 'next' && 'justify-end text-right sm:col-start-2'
               )}
             >
-              {p.dir === 'prev' && <ArrowIcon size={16} className="rotate-180 transition-transform duration-300 ease-soft group-hover:-translate-x-1" />}
               <span>
                 <span className="block text-[14px] font-semibold text-ink/60">{p.dir === 'prev' ? 'Précédente' : 'Suivante'}</span>
                 <span className="mt-1 block font-display text-[1.25rem] leading-[1.1] sm:text-[1.5rem]">
                   {p.title}
                 </span>
               </span>
-              {p.dir === 'next' && <ArrowIcon size={16} className="transition-transform duration-300 ease-soft group-hover:translate-x-1" />}
             </Link>
           ))}
         </Container>

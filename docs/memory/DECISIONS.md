@@ -135,3 +135,17 @@
   - Images : reels alignés, histoire en deux photos côte à côte, plus de parallaxe.
 - Alternatives écartées : or #AE8A56 avec libellé blanc (3,2:1, illisible) ; site entièrement clair (perd la DA sombre demandée en D-020) ; filtre SVG de réfraction pour le verre (non supporté par Safari).
 - Conséquences : l'avis client qui cite Alberto (`testimonials.js`, non publié) reste à revoir avec le client ; le kit `marque/` (carte, signature, papier à en-tête d'Alberto) n'est pas touché ; `docs/VERIFICATION.md` : téléphone et WhatsApp de Matteo à confirmer.
+
+## D-022 — Base D-021 éclaircie, vrai verre, CTA rectangles, zéro flèche
+- Date : 2026-12-09 · Statut : acceptée (demande client) ; remplace en partie D-020 (boutons en pilule, verre au pointeur) et D-021 (icônes réseaux partout, bande en cartes)
+- Contexte : un essai « racine claire + Plus Jakarta » a été refusé : le client préfère la navbar et le site sombres d'avant, mêmes polices et couleurs, « un peu moins sombre ». Il veut des CTA rectangulaires à coins arrondis (pas d'ovale), aucun signe « fait par IA » (flèches, icônes de fil, texte en trop), un vrai glassmorphisme, et des composants de bibliothèques premium (21st.dev).
+- Décision :
+  - Sombres relevés d'un cran : nuit #211C19, espresso #2E2823 (page), cacao #27221E, terre #3A332D ; reste de la palette D-021 inchangé ; Prata + Albert Sans gardées.
+  - Boutons en rectangle arrondi 10 px (`rounded-sm`) ; nav et barre mobile en îlots 14 px ; plus aucune pilule de commande.
+  - Vrai verre : flou 20 px, saturation 170 %, reflet haut, bord dégradé ; lueur au pointeur supprimée (`usePointerGlow` retiré).
+  - Zéro flèche ni chevron (boutons, liens, rangées de contact) ; réseaux en liens texte (icônes couleur seulement dans la fenêtre de contact et /liens).
+  - Métiers : `TradesPanels`, panneaux photo extensibles inspirés de « Hover Expand » (21st.dev, smoothui), réécrits en CSS (`flex-grow` seul) ; `TradesIndex` retiré.
+  - Méthode de l'accueil et de /methode : `PhotoSection` (photo assombrie) + étapes en cartes de verre alignées.
+  - Textes coupés : une phrase par bloc ; la devise devient le titre de la section vision.
+- Alternatives écartées : racine claire + Plus Jakarta (refusée, gardée en `git stash`) ; copier le code 21st.dev tel quel (quota gratuit épuisé, et le style du projet prime) ; filtre SVG de réfraction (Safari).
+- Conséquences : DESIGN.md et `.impeccable/design.json` mis à jour ; menu mobile avec voile sombre flouté ; aucune photo répétée sur l'accueil.

@@ -10,7 +10,7 @@ const serviceFaqs = SERVICES.flatMap((s) => (s.faqs?.[0] ? [s.faqs[0]] : []));
 export default function Faq() {
   return (
     <>
-      <PageHero title="Vos questions." lead="Les réponses aux questions qu’on nous pose le plus souvent. Une autre question ? Appelez-nous." />
+      <PageHero title="Vos questions." lead="Les questions qu’on nous pose le plus souvent." />
 
       <Section tone="cream">
         <Container className="grid gap-x-12 gap-y-16 lg:grid-cols-12">

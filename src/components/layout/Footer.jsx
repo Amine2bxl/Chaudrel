@@ -19,7 +19,7 @@ export default function Footer() {
         <Link to="/" aria-label="Chaudrel Rénovation - accueil" className="py-1.5 text-paper">
           <Logo tone="cream" />
         </Link>
-        <SocialLinks source="footer" className="order-2 -mr-2.5 ml-auto lg:order-3" />
+        <SocialLinks source="footer" className="order-2 ml-auto lg:order-3" />
         <div className="order-3 flex w-full flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-paper/60 lg:order-2 lg:w-auto">
           <span>
             © {year} {BRAND.legalName} · TVA {BRAND.vat}

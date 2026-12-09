@@ -14,7 +14,7 @@ export default function About() {
     <>
       <PageHero
         title="Notre histoire."
-        lead={`Une entreprise de rénovation fondée à ${BRAND.address.city} en ${BRAND.founded}, dirigée aujourd’hui par ${BRAND.founders[0].name}.`}
+        lead={`Fondée à ${BRAND.address.city} en ${BRAND.founded}, dirigée aujourd’hui par ${BRAND.founders[0].name}.`}
         image="/photos/pf-1.webp"
         imageAlt="Façade de brique sur deux niveaux, châssis anthracite neufs"
       />
@@ -25,16 +25,10 @@ export default function About() {
             {STORY.quote}
           </p>
           <div className="t-body space-y-6 text-ink/80 lg:col-span-5 lg:col-start-8">
+            <p>{STORY.text}</p>
             <p>
-              {STORY.text} C’est ce qui permet de tenir la qualité sans multiplier les intermédiaires.
-            </p>
-            <p>
-              Nous travaillons pour des particuliers et des commerces, partout en Belgique. Un studio à rafraîchir ou une
-              maison à reprendre entièrement : la méthode ne change pas, seule la durée du chantier bouge.
-            </p>
-            <p>
-              L’entreprise est enregistrée sous le numéro de TVA {BRAND.vat}, à {BRAND.address.city}, et couverte par une
-              assurance responsabilité civile professionnelle.
+              Particuliers et commerces, partout en Belgique. TVA {BRAND.vat}, assurance responsabilité civile
+              professionnelle.
             </p>
           </div>
         </Container>
@@ -48,10 +42,7 @@ export default function About() {
             <p className="mt-3 text-[15px] font-semibold text-ink/70">
               {lead.role} · depuis {BRAND.founded}
             </p>
-            <p className="t-body mt-6 max-w-[40ch] text-ink/80">
-              Le dessin, les matériaux, le chantier et la relation avec vous : une seule personne, du premier rendez-vous
-              à la remise des clés.
-            </p>
+            <p className="t-body mt-6 max-w-[36ch] text-ink/70">Une seule personne, du premier rendez-vous aux clés.</p>
             <Button
               href={`tel:${phone.tel}`}
               size="lg"
@@ -66,7 +57,7 @@ export default function About() {
           <Photo
             src="/photos/ba-terrasse-apres.webp"
             alt="Extension de plain-pied, baies vitrées aluminium d'angle"
-            className="aspect-[4/3] rounded-xl lg:col-span-7"
+            className="aspect-[4/3] rounded-lg lg:col-span-7"
             sizes="(min-width: 1024px) 58vw, 100vw"
             reveal
           />

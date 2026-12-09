@@ -61,7 +61,7 @@ export default function ProjectStart({ source = 'page', title = 'Votre projet en
             </ul>
 
             <div className="mt-10 flex flex-col gap-3 border-t border-paper/15 pt-8 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button to="/devis" size="lg" arrow onClick={go('cta')}>
+              <Button to="/devis" size="lg" onClick={go('cta')}>
                 Estimer mon projet
               </Button>
               <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">

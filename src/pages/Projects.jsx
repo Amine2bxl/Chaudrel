@@ -15,7 +15,7 @@ export default function Projects() {
 
   return (
     <>
-      <PageHero title="Nos réalisations." lead="Des chantiers livrés, photographiés sur place. Les vidéos de chantier sont sur nos réseaux." />
+      <PageHero title="Nos réalisations." lead="Des chantiers livrés, photographiés sur place." />
 
       <Section tone="cream">
         <Container>

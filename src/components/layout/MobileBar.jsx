@@ -71,12 +71,12 @@ export default function MobileBar() {
       )}
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.625rem)' }}
     >
-      <div className="glass mx-auto flex max-w-md items-center gap-1 rounded-full p-1.5">
+      <div className="glass mx-auto flex max-w-md items-center gap-1 rounded-md bg-night/60 p-1.5">
         <Link
           to="/devis"
           tabIndex={tab}
           onClick={() => track(EVENTS.QUOTE_CTA, { source: 'mobile_bar' })}
-          className="flex h-[52px] flex-1 items-center justify-center cta rounded-full text-[15px] font-semibold transition-[transform,background-color] duration-200 active:scale-[0.97]"
+          className="flex h-[52px] flex-1 items-center justify-center cta rounded-sm text-[15px] font-semibold transition-[transform,background-color] duration-200 active:scale-[0.97]"
         >
           Estimer mon projet
         </Link>

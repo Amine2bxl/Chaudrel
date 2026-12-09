@@ -19,22 +19,21 @@ export const NETWORKS = [
   .filter((n) => n.url)
   .map((n) => ({ ...n, handle: n.id === 'facebook' ? BRAND.legalName : handle(n.url) }));
 
-/** Les icônes seules, en couleurs officielles, cible de 44 px. */
+/** Les comptes en toutes lettres, soulignés au survol, cible de 44 px. */
 export default function SocialLinks({ source = 'footer', className }) {
   return (
-    <ul className={cn('flex items-center gap-1', className)}>
-      {NETWORKS.map(({ id, label, url, Icon }) => (
+    <ul className={cn('flex flex-wrap items-center gap-x-5', className)}>
+      {NETWORKS.map(({ id, label, url }) => (
         <li key={id}>
           <a
             href={url}
             aria-label={`${label} : suivre Chaudrel`}
-            title={label}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track(EVENTS.SOCIAL_CLICK, { network: id, source })}
-            className="grid h-11 w-11 place-items-center rounded-full transition-[transform,background-color] duration-fast ease-soft hover:-translate-y-px hover:bg-white/10 active:scale-[0.94]"
+            className="inline-flex h-11 items-center text-[14px] font-medium"
           >
-            <Icon width={26} height={26} />
+            <span className="link-line">{label}</span>
           </a>
         </li>
       ))}

@@ -2,11 +2,11 @@
 name: Chaudrel Rénovation
 description: Façades, toitures, châssis et rénovations complètes, depuis Schaerbeek dans toute la Belgique.
 colors:
-  page: "#231E1A"
-  stone: "#1D1916"
-  card: "#2C2621"
+  page: "#2E2823"
+  stone: "#27221E"
+  card: "#3A332D"
   text: "#EAE0D3"
-  night: "#1A1613"
+  night: "#211C19"
   cream: "#F4EDE3"
   beige: "#E8DCCA"
   ivory: "#FBF8F3"
@@ -17,7 +17,7 @@ colors:
   gold-deep: "#7A5C2E"
   cta: "#8E6A2C"
   cta-hover: "#80612C"
-  light-ink: "#231E1A"
+  light-ink: "#2E2823"
   green: "#7FB08D"
   error: "#E8917A"
   glass-edge: "rgb(255 255 255 / 0.15)"
@@ -129,8 +129,8 @@ typography:
 rounded:
   sm: "10px"
   md: "14px"
-  lg: "24px"
-  xl: "32px"
+  lg: "20px"
+  xl: "28px"
   pill: "9999px"
 spacing:
   group: "clamp(1.5rem, 1rem + 1.5vw, 2.25rem)"
@@ -140,7 +140,7 @@ components:
   button-primary:
     backgroundColor: "{colors.cta}"
     textColor: "{colors.white}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.sm}"
     height: "48px"
     padding: "0 20px"
   button-primary-hover:
@@ -149,12 +149,12 @@ components:
   button-dark:
     backgroundColor: "{colors.card}"
     textColor: "{colors.text}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.sm}"
     height: "48px"
   nav:
     textColor: "{colors.text}"
-    rounded: "{rounded.pill}"
-    height: "64px"
+    rounded: "{rounded.md}"
+    height: "60px"
   field:
     backgroundColor: "{colors.card}"
     textColor: "{colors.text}"
@@ -168,14 +168,15 @@ components:
 
 **Creative North Star : « La porte entrouverte », en moins de cases**
 
-La DA d'origine, choisie par le client, sur la structure de la refonte de décembre 2026. Gardé de l'origine : fond sombre chaud, bronze de la porte du logo, Prata + Albert Sans, verre liquide (reflet qui suit le pointeur), hero de la porte qui s'ouvre au défilement, apparitions douces, porte bronze dans les en-têtes. Gardé de la refonte : moins de cartes et de compartiments, photos en grand, reels 9:16, index des métiers, histoire et méthode sur l'accueil, appel final commun, devis en une question par écran.
+La DA d'origine, choisie par le client, sur la structure de la refonte de décembre 2026. Gardé de l'origine : fond sombre chaud (éclairci d'un cran en D-022), bronze de la porte du logo, Prata + Albert Sans, vrai verre dépoli, hero de la porte qui s'ouvre au défilement, apparitions douces, porte bronze dans les en-têtes. Gardé de la refonte : moins de cartes et de compartiments, photos en grand, reels 9:16, métiers en panneaux photo extensibles, histoire et méthode sur l'accueil, appel final commun, devis en une question par écran.
 
 **Key Characteristics:**
-- Les fonds alternent sombre et clair : espresso #231E1A, nuit #1A1613, crème #F4EDE3, beige #E8DCCA, blanc. Texte crème #EAE0D3 sur le sombre, espresso sur le clair.
+- Les fonds alternent sombre et clair : espresso #2E2823, nuit #211C19, crème #F4EDE3, beige #E8DCCA, blanc. Texte crème #EAE0D3 sur le sombre, espresso sur le clair.
 - Or CTA #8E6A2C, libellé blanc (4,9:1), pour toutes les actions ; or #AE8A56 pour la porte et les rappels ; or clair #D9BC8C (texte sur sombre), or profond #7A5C2E (texte sur clair).
 - Prata pour les titres (une seule graisse, phrase avec point final), Albert Sans pour tout le reste.
-- Commandes en pilule, photos et cartes 24 px, grands cadres 32 px.
-- Verre seulement où quelque chose passe derrière : nav, barre du bas, carte du hero, étiquettes sur photo.
+- Commandes en rectangle arrondi 10 px (jamais en pilule), photos et cartes 20 px, grands cadres 28 px.
+- Zéro flèche, zéro chevron décoratif ; réseaux en liens texte (icônes couleur seulement dans la fenêtre de contact et sur /liens) ; un titre et une phrase par bloc.
+- Verre seulement où quelque chose passe derrière : nav, barre du bas, carte du hero, étapes de la méthode sur photo, étiquettes sur photo.
 
 ## Colors
 
@@ -186,12 +187,12 @@ Source unique : `src/styles/tokens.css`. La palette nommée (`--sw-*` : nuit, es
 |---|---|---|
 | `paper` | espresso | page par défaut, en-têtes |
 | `stone` | cacao | creux sombre |
-| `ink` | nuit (`on-dark`) | méthode, appel final |
+| `ink` | nuit (`on-dark`) | appel final |
 | `cream` | crème (`on-light`) | réalisations, contenus à lire |
 | `beige` | beige (`on-light on-beige`) | histoire, questions |
 | `white` | blanc (`on-light on-white`) | vision, autres métiers |
 
-Accueil : porte (sombre) · crème · espresso · beige · nuit · blanc · appel final nuit. Deux sections voisines n'ont jamais le même fond.
+Accueil : porte (sombre) · crème (réalisations) · espresso (métiers) · beige (histoire) · photo assombrie (méthode, `PhotoSection`) · blanc (vision) · appel final nuit. Deux sections voisines n'ont jamais le même fond.
 
 ### Named Rules
 - **Bascules de rôle.** `on-dark` : `bg-ink` devient la nuit, `text-paper` le crème. `on-light` : papier crème, encre espresso, cartes ivoire, or profond pour le texte doré ; `on-beige` / `on-white` changent le fond. Un composant s'écrit en rôles et vaut sur tous les tons.
@@ -199,7 +200,7 @@ Accueil : porte (sombre) · crème · espresso · beige · nuit · blanc · appe
 
 ## Typography
 
-- **Display** (`.t-display`) : une phrase par page au plus (la vision).
+- **Display** (`.t-display`) : une phrase par page au plus (la devise, titre de la section vision).
 - **Headline** (`.t-h1`) : H1 de page, titre du hero.
 - **Title** (`.t-h2`) : H2 de section.
 - **Subtitle** (`.t-h3`) : Albert Sans 600, titres d'étape, de groupe, de métier.
@@ -216,16 +217,18 @@ Accueil : porte (sombre) · crème · espresso · beige · nuit · blanc · appe
 ## Elevation & Depth
 
 - **soft** : boutons et cartes au repos. **lift** : survol, panneaux ouverts.
-- **Liquid glass** (`glass-dark` sur photo ou section profonde, `glass` sur les surfaces) : remplissage presque transparent en trois arrêts, `backdrop-filter: blur(22px) saturate(190%) brightness(1.06)`, reflet spéculaire inset en haut, contre-reflet en bas, halo intérieur, bord d'un pixel en dégradé (anneau masqué, lumineux en haut à gauche) ; le bord s'allume en or sous le pointeur (`usePointerGlow`, `--mx`, `--my`, `--glow`). Presque opaque sans `backdrop-filter`. Pas de filtre SVG (Safari).
+- **Vrai verre dépoli** (`glass-dark` sur photo, `glass` sur les surfaces sombres) : `backdrop-filter: blur(20px) saturate(170%) brightness(1.05)` sur un voile léger, reflet inset en haut, contre-reflet en bas, bord d'un pixel en dégradé (anneau masqué `::after`, lumineux en haut à gauche). Pas de lueur au pointeur (retirée en D-022). Presque opaque sans `backdrop-filter`. Pas de filtre SVG (Safari).
 
 ## Components
 
-- **Hero (porte)** : monogramme CR sur la nuit, porte bronze, titre « Du premier plan à la dernière clé. » mot à mot, barre de verre (devis, appel, WhatsApp) ; au défilement la porte s'ouvre sur la photo puis une carte de verre porte l'offre. Web Animations sur `ViewTimeline`, rien à l'arrêt.
-- **Navigation** : îlot de verre en pilule, reflet au pointeur, pastille active animée ; menu plein panneau sous 1024 px.
-- **Barre mobile** : verre en pilule, devis or CTA, appel Matteo, WhatsApp ; cachée en haut de page et quand un appel à l'action de la page (ou le pied de page) est visible.
-- **Réseaux** : icônes officielles en couleur (Instagram, TikTok, Facebook) ; bande « Suivez nos chantiers » (cartes icône, nom, pseudo, « Suivre ») sous les reels et sur /realisations ; icônes dans le menu mobile, la fenêtre de contact, /liens et le pied de page.
+- **Hero (porte)** : monogramme CR sur la nuit, porte bronze, titre « Du premier plan à la dernière clé. » mot à mot, deux boutons (devis, appel) ; au défilement la porte s'ouvre sur la photo puis une carte de verre porte « Bienvenue chez vous. », une phrase et deux boutons. Web Animations sur `ViewTimeline`, rien à l'arrêt.
+- **Navigation** : îlot de verre sombre (`bg-night/60`), coins 14 px, pastille active animée ; menu en panneau sous 1024 px, voile sombre flouté derrière.
+- **Barre mobile** : verre sombre, coins 14 px, devis or CTA, appel Matteo, WhatsApp ; cachée en haut de page et quand un appel à l'action de la page (ou le pied de page) est visible.
+- **Réseaux** : liens texte (nom + pseudo) dans la ligne « Suivez nos chantiers » sous les reels et sur /realisations, dans le menu mobile et le pied de page ; icônes officielles en couleur seulement dans la fenêtre de contact et sur /liens.
 - **Pied de page** : une ligne (logotype, © et TVA, mentions, liens, réseaux) ; deux sur mobile.
-- **Reels, index des métiers, méthode, appel final, devis** : voir `docs/AUDIT-REFONTE.md` ; mêmes composants, habillés par les jetons.
+- **Métiers** (`TradesPanels`) : six panneaux photo ; un ouvert (titre Prata + une phrase), les autres en bandes étroites au nom vertical ; survol ou focus ouvre, clic entre ; au toucher, premier appui ouvre, second entre. Seul `flex-grow` s'anime. Inspiré de « Hover Expand » (21st.dev).
+- **Section photo** (`PhotoSection`) : photo plein cadre assombrie, contenu en verre dessus (méthode).
+- **Reels, appel final, devis** : voir `docs/AUDIT-REFONTE.md` ; mêmes composants, habillés par les jetons.
 - **En-tête de page** : lueur bronze ; sans photo, la porte bronze entrouverte à droite.
 - **Carte de Belgique** : provinces bronze 16 %, allumées depuis Bruxelles.
 
@@ -244,6 +247,7 @@ Accueil : porte (sombre) · crème · espresso · beige · nuit · blanc · appe
 - Alterner les tons de section ; l'or en accent (actions, filets, puces, carte).
 
 ### Don't:
+- Pas de flèche ni de chevron décoratif, pas de pilule, pas de sur-titre en capitales devant un titre.
 - Pas de grilles de cartes identiques ni de boîte dans une boîte.
 - Pas de chiffre, avis, délai ou prix non validé (`docs/VERIFICATION.md`).
 - Pas de gras sur Prata, pas de violet ; pas de texte or clair sur fond clair.

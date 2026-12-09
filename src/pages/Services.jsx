@@ -1,5 +1,5 @@
 import PageHero from '@/components/sections/PageHero';
-import TradesIndex from '@/components/sections/TradesIndex';
+import TradesPanels from '@/components/sections/TradesPanels';
 import ProjectStart from '@/components/sections/ProjectStart';
 import { Container, Section } from '@/components/ui';
 
@@ -8,11 +8,11 @@ export default function Services() {
     <>
       <PageHero
         title="Nos métiers."
-        lead="Six métiers, un seul interlocuteur. Une rénovation complète, ou un seul poste : nous coordonnons tous les corps de métier."
+        lead="Une rénovation complète, ou un seul poste. Un seul interlocuteur."
       />
       <Section tone="cream">
         <Container>
-          <TradesIndex />
+          <TradesPanels />
         </Container>
       </Section>
       <ProjectStart source="services" />

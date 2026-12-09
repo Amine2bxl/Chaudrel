@@ -1,23 +1,23 @@
 import Hero from '@/components/sections/Hero';
 import Reels from '@/components/sections/Reels';
-import TradesIndex from '@/components/sections/TradesIndex';
+import TradesPanels from '@/components/sections/TradesPanels';
 import MethodSteps from '@/components/sections/MethodSteps';
 import BelgiumCoverage from '@/components/sections/BelgiumCoverage';
 import ProjectStart from '@/components/sections/ProjectStart';
-import { Container, Photo, Section, SectionHead, TextLink } from '@/components/ui';
+import { Container, Photo, PhotoSection, Section, SectionHead, TextLink } from '@/components/ui';
 import { PhoneIcon } from '@/components/ui/BrandIcons';
 import FollowBand from '@/components/sections/FollowBand';
 import Reveal from '@/lib/reveal';
 import { EVENTS, track } from '@/lib/analytics';
 import { BRAND } from '@/data/site';
 import { HOME_REELS } from '@/data/reels';
-import { STORY, VISION } from '@/data/home';
+import { STORY } from '@/data/home';
 
 /**
- * L'accueil, en chapitres : la promesse, les preuves (reels) et les réseaux,
- * les métiers, l'histoire, la méthode, la vision et la zone, puis le devis en
- * un clic. Les fonds alternent clair et sombre, tous pris à la palette :
- * porte (espresso), crème, espresso, beige, nuit, blanc, appel final.
+ * L'accueil, en chapitres courts : la porte, les chantiers (reels) et les
+ * réseaux, les métiers en panneaux, l'histoire, la méthode en verre sur une
+ * photo, la vision et la zone, puis le devis en un clic. Les fonds alternent
+ * clair et sombre : porte, crème, brun, beige, photo, blanc, appel final.
  */
 export default function Home() {
   return (
@@ -26,33 +26,33 @@ export default function Home() {
 
       <Section tone="cream" id="realisations">
         <Container>
-          <SectionHead title="Nos réalisations." lead="Des chantiers livrés, photographiés sur place.">
+          <SectionHead title="Nos réalisations.">
             <TextLink to="/realisations">Toutes les réalisations</TextLink>
           </SectionHead>
           <Reels reels={HOME_REELS} className="mt-block" />
-          <FollowBand source="home_reels" className="mt-block border-t border-ink/10 pt-block" />
+          <FollowBand source="home_reels" className="mt-block border-t border-ink/10 pt-8" />
         </Container>
       </Section>
 
       <Section id="metiers">
         <Container>
-          <SectionHead title="Nos métiers." lead="Une rénovation complète, ou un seul poste.">
+          <SectionHead title="Nos métiers.">
             <TextLink to="/services">Tous les métiers</TextLink>
           </SectionHead>
-          <TradesIndex className="mt-block" />
+          <TradesPanels className="mt-block" />
         </Container>
       </Section>
 
       <Story />
 
-      <Section tone="ink" id="methode">
+      <PhotoSection id="methode" src="/photos/ba-terrasse-avant.webp">
         <Container>
-          <SectionHead title="Notre méthode." lead="Quatre étapes, et un seul interlocuteur du début à la fin." dark>
+          <SectionHead title="Notre méthode." dark>
             <TextLink to="/methode">La méthode en détail</TextLink>
           </SectionHead>
           <MethodSteps className="mt-block" />
         </Container>
-      </Section>
+      </PhotoSection>
 
       <Vision />
 
@@ -72,14 +72,14 @@ function Story() {
           <Photo
             src="/photos/ba-allee-apres.webp"
             alt="Rangée de garages en brique, portes sectionnelles blanches"
-            className="aspect-[3/4] rounded-xl"
+            className="aspect-[3/4] rounded-lg"
             sizes="(min-width: 1024px) 24vw, 46vw"
             reveal
           />
           <Photo
             src="/photos/svc-cuisine.webp"
             alt="Porte d'entrée taupe, fentes vitrées et poignée droite"
-            className="aspect-[3/4] rounded-xl"
+            className="aspect-[3/4] rounded-lg"
             sizes="(min-width: 1024px) 24vw, 46vw"
             reveal
             delay={120}
@@ -88,15 +88,15 @@ function Story() {
 
         <div className="lg:col-span-6">
           <h2 className="t-h2">Notre histoire.</h2>
-          <p className="mt-8 font-display text-[1.375rem] leading-[1.25] sm:text-[1.625rem]">« {STORY.quote} »</p>
-          <p className="t-body mt-6 max-w-[54ch] text-ink/75">
+          <p className="mt-8 font-display text-[1.5rem] leading-[1.25] sm:text-[1.875rem]">{STORY.quote}</p>
+          <p className="t-body mt-6 max-w-[48ch] text-ink/70">
             Depuis {BRAND.founded}, à Schaerbeek. {STORY.text}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-ink/15 py-4">
             <span>
-              <span className="block font-display text-[1.25rem] leading-[1.1]">{lead.name}</span>
-              <span className="mt-1 block text-[15px] text-ink/70">{lead.role}</span>
+              <span className="block text-[16px] font-semibold">{lead.name}</span>
+              <span className="block text-[14px] text-ink/60">{lead.role}</span>
             </span>
             <a
               href={`tel:${phone.tel}`}
@@ -119,13 +119,12 @@ function Story() {
 
 const TAGLINE = BRAND.tagline.split(' ');
 
-/** Notre vision : la devise qui s'allume mot à mot, puis la zone d'intervention. */
+/** La devise, titre de la section, qui s'allume mot à mot, puis la zone d'intervention. */
 function Vision() {
   return (
     <Section tone="white" id="vision">
       <Container>
-        <h2 className="t-h2">Notre vision.</h2>
-        <Reveal as="p" from="words" className="t-display mt-10 max-w-[15ch] text-[clamp(1.75rem,8.6vw,6rem)] lg:mt-14">
+        <Reveal as="h2" from="words" className="t-display max-w-[15ch] text-[clamp(2.25rem,8.6vw,6rem)]">
           {TAGLINE.map((w, i) => (
             <span key={`${w}-${i}`} style={{ '--w': i }}>
               {w}{' '}
@@ -134,10 +133,7 @@ function Vision() {
         </Reveal>
 
         <div className="mt-block grid gap-10 border-t border-ink/15 pt-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <p className="t-lead text-ink/80">{VISION.text}</p>
-            <p className="t-body mt-5 text-ink/70">{BRAND.zoneSentence}</p>
-          </div>
+          <p className="t-lead text-ink/70 lg:col-span-4">{BRAND.zoneSentence}</p>
           <BelgiumCoverage className="lg:col-span-8" />
         </div>
       </Container>
