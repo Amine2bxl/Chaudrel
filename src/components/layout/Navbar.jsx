@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
+import Drawer from '@mui/material/Drawer';
+import IconButton from '@mui/material/IconButton';
 import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
 import { BRAND, NAV, whatsappUrl } from '@/data/site';
 import SocialLinks from '@/components/layout/SocialLinks';
@@ -26,7 +28,8 @@ function MenuIcon({ open }) {
  * Îlot de navigation : une barre de verre papier qui flotte au-dessus de tout,
  * la même sur chaque page. Le logo, cinq liens, et une seule action forte :
  * le devis. Le téléphone ouvre la fenêtre qui porte tous les canaux.
- * Sous 1024 px : logo, devis, menu plein écran.
+ * Sous 1024 px : logo, devis, menu en panneau (Material UI `Drawer` : voile,
+ * défilement figé, Échap, focus gardé dans le panneau).
  */
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -35,18 +38,6 @@ export default function Navbar() {
   const { pathname } = useLocation();
 
   useEffect(() => setOpen(false), [pathname]);
-
-  // Menu ouvert : la page derrière ne défile plus ; Échap le ferme.
-  useEffect(() => {
-    if (!open) return undefined;
-    document.body.style.overflow = 'hidden';
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = '';
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
 
   const isActive = (to) => pathname.startsWith(to);
   const pill = hovered ?? NAV.find((n) => isActive(n.to))?.to;
@@ -61,9 +52,7 @@ export default function Navbar() {
           Aller au contenu
         </a>
 
-        <div
-          className="glass mx-auto mt-2.5 flex h-[60px] w-[calc(100%-1.25rem)] max-w-[1296px] items-center justify-between gap-4 rounded-md bg-night/60 pl-4 pr-2 sm:mt-3 sm:pl-5"
-        >
+        <div className="glass mx-auto mt-2.5 flex h-[60px] w-[calc(100%-1.25rem)] max-w-[1296px] items-center justify-between gap-4 rounded-md bg-night/60 pl-4 pr-2 sm:mt-3 sm:pl-5">
           <Link to="/" aria-label="Chaudrel Rénovation - accueil" className="tap flex-none rounded-sm">
             <Logo tone="ink" />
           </Link>
@@ -104,138 +93,128 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-1.5">
-            <button
-              type="button"
+            <IconButton
               onClick={() => openDialog('navbar')}
               aria-label="Nous joindre"
               title="Nous joindre"
-              className="hidden h-11 w-11 place-items-center rounded-md text-ink/75 transition-[background-color,color,transform] duration-200 hover:bg-ink/[0.06] hover:text-ink active:scale-[0.94] sm:grid"
+              sx={{ display: { xs: 'none', sm: 'inline-flex' }, color: 'rgb(var(--c-ink-rgb) / 0.75)' }}
             >
               <PhoneIcon width={18} height={18} aria-hidden="true" />
-            </button>
+            </IconButton>
             <Button
               to="/devis"
               size="sm"
-              className="px-3.5 sm:px-4"
+              sx={{ px: { xs: 1.75, sm: 2 } }}
               onClick={() => track(EVENTS.QUOTE_CTA, { source: 'navbar' })}
             >
               <span>
                 Devis<span className="hidden sm:inline"> gratuit</span>
               </span>
             </Button>
-            <button
-              type="button"
+            <IconButton
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-              className="grid h-11 w-11 place-items-center rounded-md transition-[background-color,transform] duration-200 hover:bg-ink/[0.06] active:scale-[0.94] lg:hidden"
+              sx={{ display: { lg: 'none' } }}
             >
               <MenuIcon open={open} />
-            </button>
+            </IconButton>
           </div>
         </div>
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="scrim"
-            aria-hidden="true"
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 z-30 bg-night/55 backdrop-blur-sm lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.16, ease: EASE } }}
-            transition={{ duration: 0.28, ease: EASE }}
-          />
-        )}
-        {open && (
-          <motion.div
-            key="menu"
-            id="mobile-menu"
-            className="fixed inset-x-2.5 bottom-2.5 top-[82px] z-40 overflow-y-auto rounded-lg bg-paper shadow-lift ring-1 ring-ink/[0.06] lg:hidden"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{
-              opacity: 0,
-              y: -6,
-              transition: { duration: 0.16, ease: EASE },
+      {/* Sous la barre (z 50), au-dessus de la page : le panneau descend de
+          derrière l'îlot. */}
+      <Drawer
+        anchor="top"
+        open={open}
+        onClose={() => setOpen(false)}
+        sx={{ zIndex: 40, display: { lg: 'none' } }}
+        slotProps={{
+          paper: {
+            id: 'mobile-menu',
+            sx: {
+              top: 82,
+              left: 10,
+              right: 10,
+              bottom: 10,
+              borderRadius: 'var(--r-lg)',
+              boxShadow: 'var(--shadow-lift), inset 0 0 0 1px rgb(var(--c-ink-rgb) / 0.06)',
+            },
+          },
+        }}
+      >
+        <nav aria-label="Navigation mobile" className="flex min-h-full flex-col p-5 sm:p-7">
+          <motion.ul
+            initial="hidden"
+            animate="show"
+            variants={{
+              show: {
+                transition: { staggerChildren: 0.04, delayChildren: 0.04 },
+              },
             }}
-            transition={{ duration: 0.28, ease: EASE }}
           >
-            <nav aria-label="Navigation mobile" className="flex min-h-full flex-col p-5 sm:p-7">
-              <motion.ul
-                initial="hidden"
-                animate="show"
+            {NAV.map((item) => (
+              <motion.li
+                key={item.to}
+                className="border-b border-ink/10"
                 variants={{
-                  show: {
-                    transition: { staggerChildren: 0.04, delayChildren: 0.04 },
-                  },
+                  hidden: { opacity: 0, y: 10 },
+                  show: { opacity: 1, y: 0 },
                 }}
+                transition={{ duration: 0.3, ease: EASE }}
               >
-                {NAV.map((item) => (
-                  <motion.li
-                    key={item.to}
-                    className="border-b border-ink/10"
-                    variants={{
-                      hidden: { opacity: 0, y: 10 },
-                      show: { opacity: 1, y: 0 },
-                    }}
-                    transition={{ duration: 0.3, ease: EASE }}
-                  >
-                    <NavLink
-                      to={item.to}
-                      className={({ isActive: active }) =>
-                        cn(
-                          'flex items-center justify-between gap-4 py-4 font-display text-[1.625rem] leading-[1.1]',
-                          active ? 'text-ink' : 'text-ink/70',
-                        )
-                      }
-                    >
-                      {({ isActive: active }) => (
-                        <>
-                          {item.label}
-                          {active && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-bronze" />}
-                        </>
-                      )}
-                    </NavLink>
-                  </motion.li>
-                ))}
-              </motion.ul>
+                <NavLink
+                  to={item.to}
+                  className={({ isActive: active }) =>
+                    cn(
+                      'flex items-center justify-between gap-4 py-4 font-display text-[1.625rem] leading-[1.1]',
+                      active ? 'text-ink' : 'text-ink/70',
+                    )
+                  }
+                >
+                  {({ isActive: active }) => (
+                    <>
+                      {item.label}
+                      {active && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-bronze" />}
+                    </>
+                  )}
+                </NavLink>
+              </motion.li>
+            ))}
+          </motion.ul>
 
-              <div className="mt-auto grid gap-2.5 pt-10">
-                <Button to="/devis" size="lg" block onClick={() => track(EVENTS.QUOTE_CTA, { source: 'menu' })}>
-                  Estimer mon projet
-                </Button>
-                <div className="grid grid-cols-2 gap-2.5">
-                  <Button
-                    href={`tel:${BRAND.phones[0].tel}`}
-                    variant="ghost"
-                    size="lg"
-                    icon={PhoneIcon}
-                    onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
-                  >
-                    {BRAND.phones[0].name}
-                  </Button>
-                  <Button
-                    href={whatsappUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="ghost"
-                    size="lg"
-                    icon={WhatsappIcon}
-                    onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'menu' })}
-                  >
-                    WhatsApp
-                  </Button>
-                </div>
-                <SocialLinks source="menu" className="mt-2 gap-x-6 border-t border-ink/10 pt-2" />
-              </div>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <div className="mt-auto grid gap-2.5 pt-10">
+            <Button to="/devis" size="lg" block onClick={() => track(EVENTS.QUOTE_CTA, { source: 'menu' })}>
+              Estimer mon projet
+            </Button>
+            <div className="grid grid-cols-2 gap-2.5">
+              <Button
+                href={`tel:${BRAND.phones[0].tel}`}
+                variant="ghost"
+                size="lg"
+                icon={PhoneIcon}
+                onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
+              >
+                {BRAND.phones[0].name}
+              </Button>
+              <Button
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="ghost"
+                size="lg"
+                icon={WhatsappIcon}
+                onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'menu' })}
+              >
+                WhatsApp
+              </Button>
+            </div>
+            <SocialLinks source="menu" className="mt-2 gap-x-6 border-t border-ink/10 pt-2" />
+          </div>
+        </nav>
+      </Drawer>
     </>
   );
 }

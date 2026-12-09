@@ -47,7 +47,8 @@ export default function About() {
               href={`tel:${phone.tel}`}
               size="lg"
               icon={PhoneIcon}
-              className="mt-9 tabular-nums"
+              className="tabular-nums"
+              sx={{ mt: 4.5 }}
               onClick={() => track(EVENTS.PHONE_CLICK, { source: 'about' })}
             >
               {phone.number}

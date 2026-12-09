@@ -190,7 +190,8 @@
       "Prata titles + Albert Sans",
       "10px rounded-rectangle controls, 20px photos and cards",
       "Real frosted glass: 20px blur, specular top edge, gradient rim, no pointer glow",
-      "One-line footer, text social links; colour icons only in the contact dialog and /liens"
+      "One-line footer, text social links; colour icons only in the contact dialog and /liens",
+      "Material UI components (buttons, fields, toggles, drawer, dialog, accordion) themed on the role tokens: no ripple, no Material look"
     ]
   }
 }

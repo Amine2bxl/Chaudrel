@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
+import { MuiProvider, createEmotionCache } from '@/lib/mui';
 import '@fontsource/prata/latin-400.css';
 import '@fontsource-variable/albert-sans';
 import './index.css';
@@ -11,9 +12,11 @@ const rootEl = document.getElementById('root');
 
 const tree = (
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <MuiProvider cache={createEmotionCache()}>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </MuiProvider>
   </StrictMode>
 );
 

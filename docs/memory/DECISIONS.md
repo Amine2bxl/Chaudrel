@@ -149,3 +149,17 @@
   - Textes coupés : une phrase par bloc ; la devise devient le titre de la section vision.
 - Alternatives écartées : racine claire + Plus Jakarta (refusée, gardée en `git stash`) ; copier le code 21st.dev tel quel (quota gratuit épuisé, et le style du projet prime) ; filtre SVG de réfraction (Safari).
 - Conséquences : DESIGN.md et `.impeccable/design.json` mis à jour ; menu mobile avec voile sombre flouté ; aucune photo répétée sur l'accueil.
+
+## D-023 — Material UI sur tout le site, habillé par les jetons Chaudrel
+- Date : 2026-12-09 · Statut : acceptée (demande client : « installe ce skill et utilise-le », portée « tout le site »)
+- Contexte : le client demande d'installer les skills de github.com/mui/material-ui (material-ui-nextjs, -styling, -tailwind, -theming) et d'utiliser Material UI partout. Le site est en React 18 + Vite + Tailwind 3, pré-rendu statique sans hydratation.
+- Décision :
+  - `@mui/material` 9 + Emotion 11 ; `react-is` épinglé en 18.3.1 par `overrides` (doc d'installation MUI pour React ≤ 18).
+  - Thème unique `src/lib/mui.jsx` : palette sombre sur les valeurs D-022, points de rupture = Tailwind, rayon 10 px, Albert Sans, courbe `cubic-bezier(0.22,1,0.36,1)` partout, ondulation (ripple) coupée, anneau de focus rendu. Les couleurs des composants pointent vers les rôles CSS (`rgb(var(--c-ink-rgb))`…), donc suivent `.on-dark` / `.on-light`.
+  - Variantes de bouton propres : `cta` (or, libellé blanc), `dark`, `ghost`, `ghostLight`, `light` ; `Button` de `@/components/ui` garde son API et rend `MuiButton`.
+  - Composants passés à MUI : boutons, barre mobile (`Button`, `IconButton`), menu mobile (`Drawer`), fenêtre de contact (`Dialog`), FAQ (`Accordion`), champs du devis (`FormControl`, `FormLabel`, `OutlinedInput`, `FormHelperText`, `Checkbox`), choix du devis et filtres des réalisations (`ToggleButton`).
+  - Restent sur mesure : tuiles photo et tuiles de bien du devis, panneaux métiers, porte du hero, cartes (mise en page Tailwind, ButtonBase n'apporterait rien).
+  - Pré-rendu : un cache Emotion par page, CSS critique extraite (`@emotion/server`) et injectée après la feuille Tailwind.
+  - Découpage : MUI + Emotion dans un morceau `mui` à part (mis en cache indépendamment du code du site).
+- Alternatives écartées : recette d'interop Tailwind v3 du skill (preflight coupé, `important: '#root'`, `injectFirst`) : elle change la cascade de tout le site et casserait les styles des portails ; MUI « look Material » par défaut (contraire à la DA) ; `ToggleButtonGroup` (style de groupe collé, sélection unique déjà gérée).
+- Conséquences : +65 Ko gzip au premier chargement (JS total 138 → 203 Ko gzip ; le code du site reste à 92 Ko) ; espacement et affichage des composants MUI via `sx`, pas via classes Tailwind (les styles Emotion passent après) ; la classe `.field` est supprimée, `.cta` reste pour les rangées de contact ; le plugin des skills MUI n'est installé que dans ce conteneur.

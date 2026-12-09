@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import MuiButton from '@mui/material/Button';
 import { cn } from '@/lib/utils';
 import { imageAttrs, SIZES as IMG_SIZES } from '@/lib/image';
 import Reveal from '@/lib/reveal';
@@ -40,7 +41,10 @@ export function Section({ id, tone = 'paper', className, children, ...rest }) {
  */
 export function PhotoSection({ id, src, className, children }) {
   return (
-    <section id={id} className={cn('on-dark relative isolate overflow-hidden bg-night py-section text-paper', className)}>
+    <section
+      id={id}
+      className={cn('on-dark relative isolate overflow-hidden bg-night py-section text-paper', className)}
+    >
       <img
         {...imageAttrs(src, IMG_SIZES.full)}
         alt=""
@@ -50,7 +54,10 @@ export function PhotoSection({ id, src, className, children }) {
         decoding="async"
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-night/85 via-night/55 to-night/85" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-night/85 via-night/55 to-night/85"
+      />
       {children}
     </section>
   );
@@ -73,24 +80,13 @@ export function SectionHead({ title, lead, children, className, as: Tag = 'h2', 
 }
 
 /* ---------- Boutons ----------
-   Une recette : rectangle aux coins adoucis (10 px), libellé Albert Sans
-   600. L'or CTA (`.cta`, libellé blanc 4,9:1) est réservé aux actions ;
-   `dark` est la surface surélevée de la page. Survol : un pixel plus haut,
-   or plus profond ; pression : 0,97. */
+   Material UI `Button`, habillé par le thème (`src/lib/mui.jsx`) :
+   rectangle 10 px, libellé Albert Sans 600, variantes du site (cta, dark,
+   ghost, light, ghostLight). Survol : un pixel plus haut ; pression : 0,97.
+   `to` rend un lien du routeur, `href` un lien simple. */
 
-const VARIANTS = {
-  primary: 'cta',
-  dark: 'bg-card text-ink shadow-soft ring-1 ring-inset ring-ink/10 hover:ring-ink/25 hover:shadow-lift',
-  ghost: 'border border-ink/20 text-ink hover:border-ink/50 hover:bg-ink/[0.04]',
-  light: 'bg-paper text-ink shadow-soft hover:bg-white',
-  ghostLight: 'border border-paper/25 text-paper hover:border-paper/60 hover:bg-paper/[0.07]',
-};
-
-const SIZES = {
-  sm: 'h-11 px-4 text-[14px] gap-2',
-  md: 'h-12 px-5 text-[15px] gap-2.5',
-  lg: 'h-14 px-6 text-[15px] gap-3',
-};
+const MUI_SIZE = { sm: 'small', md: 'medium', lg: 'large' };
+const MUI_VARIANT = { primary: 'cta' };
 
 export function Button({
   to,
@@ -99,56 +95,28 @@ export function Button({
   size = 'md',
   icon: Icon,
   block = false,
-  className,
   children,
   type = 'button',
   ...rest
 }) {
-  const classes = cn(
-    'group/btn inline-flex select-none items-center justify-center whitespace-nowrap rounded-sm font-semibold tracking-[-0.005em]',
-    'transition-[background-color,box-shadow,transform,border-color,color] duration-200 ease-soft',
-    'hover:-translate-y-px active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50',
-    VARIANTS[variant],
-    SIZES[size],
-    block && 'w-full',
-    className
-  );
-
-  const content = (
-    <>
-      {Icon && <Icon width={18} height={18} aria-hidden="true" className="-ml-0.5 flex-none" />}
-      {children}
-    </>
-  );
-
-  if (to) {
-    return (
-      <Link to={to} className={classes} {...rest}>
-        {content}
-      </Link>
-    );
-  }
-  if (href) {
-    return (
-      <a href={href} className={classes} {...rest}>
-        {content}
-      </a>
-    );
-  }
+  const link = to ? { component: Link, to } : href ? { href } : { type };
   return (
-    // eslint-disable-next-line react/button-has-type
-    <button type={type} className={classes} {...rest}>
-      {content}
-    </button>
+    <MuiButton
+      {...link}
+      variant={MUI_VARIANT[variant] || variant}
+      size={MUI_SIZE[size]}
+      fullWidth={block}
+      startIcon={Icon ? <Icon width={18} height={18} aria-hidden="true" /> : undefined}
+      {...rest}
+    >
+      {children}
+    </MuiButton>
   );
 }
 
 /** Lien texte : un soulignement qui se dessine au survol. */
 export function TextLink({ to, href, className, children, ...rest }) {
-  const classes = cn(
-    'group tap inline-flex items-center gap-2 text-[15px] font-semibold',
-    className
-  );
+  const classes = cn('group tap inline-flex items-center gap-2 text-[15px] font-semibold', className);
   const inner = (
     <>
       <span className="link-line pb-0.5">{children}</span>
@@ -200,7 +168,7 @@ export function Photo({
       className={cn(
         'h-full w-full object-cover',
         zoom && 'transition-transform duration-700 ease-soft group-hover:scale-[1.03]',
-        imgClassName
+        imgClassName,
       )}
     />
   );

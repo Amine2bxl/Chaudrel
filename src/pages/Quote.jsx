@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import Checkbox from '@mui/material/Checkbox';
+import FormControl from '@mui/material/FormControl';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormHelperText from '@mui/material/FormHelperText';
+import FormLabel from '@mui/material/FormLabel';
+import OutlinedInput from '@mui/material/OutlinedInput';
+import ToggleButton from '@mui/material/ToggleButton';
 import FileUpload from '@/components/quote/FileUpload';
 import { Button, Container } from '@/components/ui';
 import { CheckIcon, PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
@@ -207,7 +214,9 @@ export default function Quote() {
       // Sans JSON, la réponse ne vient pas de l'endpoint (serveur de dev
       // local, par exemple) : un échec avoué vaut mieux qu'un faux succès.
       if (!(res.headers.get('content-type') || '').includes('application/json')) {
-        throw new Error("Le serveur de devis n'est pas joignable ici. Envoyez la demande par WhatsApp ou par e-mail ci-dessous.");
+        throw new Error(
+          "Le serveur de devis n'est pas joignable ici. Envoyez la demande par WhatsApp ou par e-mail ci-dessous.",
+        );
       }
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -222,7 +231,9 @@ export default function Quote() {
       setStatus('error');
       setServerError(err.message);
       track(EVENTS.QUOTE_ERROR, { message: err.message });
-      requestAnimationFrame(() => document.getElementById('quote-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+      requestAnimationFrame(() =>
+        document.getElementById('quote-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+      );
     }
     return undefined;
   };
@@ -230,7 +241,7 @@ export default function Quote() {
   const summary = useMemo(() => quoteSummary({ ...data, province }), [data, province]);
   const fullSummary = `${summary}\n\n${data.firstName} ${data.lastName} · ${data.phone} · ${data.email}`;
   const mailtoHref = `mailto:${QUOTE_FALLBACK_EMAIL}?subject=${encodeURIComponent(
-    `Demande de devis - ${data.projectType || 'rénovation'}`
+    `Demande de devis - ${data.projectType || 'rénovation'}`,
   )}&body=${encodeURIComponent(fullSummary)}`;
 
   if (status === 'success') {
@@ -248,7 +259,8 @@ export default function Quote() {
           {/* En-tête : titre, retour, progression. */}
           <div className="flex items-center justify-between gap-4">
             <h1 className="text-[15px] font-semibold">
-              Devis gratuit <span className="font-normal text-ink/60">· {BRAND.promises.responseTime.toLowerCase()}</span>
+              Devis gratuit{' '}
+              <span className="font-normal text-ink/60">· {BRAND.promises.responseTime.toLowerCase()}</span>
             </h1>
             <span className="text-[14px] tabular-nums text-ink/60" aria-live="polite">
               Étape {step} sur {LAST}
@@ -274,7 +286,10 @@ export default function Quote() {
 
           {/* Récap mobile : les réponses données, touchables pour modifier. */}
           {step > 1 && (
-            <ul className="rail -mx-5 mt-4 flex gap-2 scroll-px-5 px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:hidden" aria-label="Vos réponses">
+            <ul
+              className="rail -mx-5 mt-4 flex gap-2 scroll-px-5 px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:hidden"
+              aria-label="Vos réponses"
+            >
               {answers
                 .filter((a) => a.value && a.n < step)
                 .map((a) => (
@@ -295,7 +310,13 @@ export default function Quote() {
           <form onSubmit={submit} noValidate className="mt-8 lg:mt-12">
             <div className="absolute left-[-9999px]" aria-hidden="true">
               <label htmlFor="company">Ne pas remplir</label>
-              <input id="company" tabIndex={-1} autoComplete="off" value={data.company} onChange={(e) => set('company', e.target.value)} />
+              <input
+                id="company"
+                tabIndex={-1}
+                autoComplete="off"
+                value={data.company}
+                onChange={(e) => set('company', e.target.value)}
+              />
             </div>
 
             <div key={step} className="step-in" data-dir={dir}>
@@ -316,17 +337,29 @@ export default function Quote() {
 
               <div className="mt-8">
                 {step === 1 && (
-                  <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4" role="group" aria-label={current.title}>
+                  <ul
+                    className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4"
+                    role="group"
+                    aria-label={current.title}
+                  >
                     {PROJECT_TYPES.map((t) => (
                       <li key={t.slug}>
-                        <PhotoTile type={t} selected={data.projectType === t.label} onSelect={() => pick('projectType', t.label)} />
+                        <PhotoTile
+                          type={t}
+                          selected={data.projectType === t.label}
+                          onSelect={() => pick('projectType', t.label)}
+                        />
                       </li>
                     ))}
                   </ul>
                 )}
 
                 {step === 2 && (
-                  <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4" role="group" aria-label={current.title}>
+                  <ul
+                    className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4"
+                    role="group"
+                    aria-label={current.title}
+                  >
                     {PROPERTY_TYPES.map((p) => {
                       const Icon = PROPERTY_ICONS[p];
                       const on = data.propertyType === p;
@@ -338,13 +371,13 @@ export default function Quote() {
                             onClick={() => pick('propertyType', p)}
                             className={cn(
                               'flex aspect-[5/4] w-full flex-col items-start justify-between rounded-lg border p-4 text-left transition-[border-color,background-color,transform,box-shadow] duration-200 ease-soft active:scale-[0.97] sm:p-5',
-                              on ? 'border-ink bg-ink text-paper shadow-lift' : 'border-ink/15 bg-card hover:-translate-y-0.5 hover:border-ink/40 hover:shadow-soft'
+                              on
+                                ? 'border-ink bg-ink text-paper shadow-lift'
+                                : 'border-ink/15 bg-card hover:-translate-y-0.5 hover:border-ink/40 hover:shadow-soft',
                             )}
                           >
                             <Icon size={34} className={on ? 'text-bronze-light' : 'text-bronze-deep'} />
-                            <span className="font-display text-[1.125rem] leading-[1.1] sm:text-[1.25rem]">
-                              {p}
-                            </span>
+                            <span className="font-display text-[1.125rem] leading-[1.1] sm:text-[1.25rem]">{p}</span>
                           </button>
                         </li>
                       );
@@ -374,7 +407,14 @@ export default function Quote() {
                         inputMode="numeric"
                         autoComplete="postal-code"
                         placeholder="1030"
-                        className="max-w-[12rem] text-[1.25rem] tabular-nums tracking-[0.08em]"
+                        sx={{
+                          maxWidth: '12rem',
+                          '& input': {
+                            fontSize: '1.25rem',
+                            fontVariantNumeric: 'tabular-nums',
+                            letterSpacing: '0.08em',
+                          },
+                        }}
                       />
                       {province && (
                         <p className="mt-3 flex items-center gap-2 text-[15px] text-green" aria-live="polite">
@@ -394,19 +434,16 @@ export default function Quote() {
                       autoComplete="address-level2"
                       placeholder="Schaerbeek"
                     />
-                    <div>
-                      <label htmlFor="q-description" className="block text-[15px] font-semibold">
-                        Le projet en quelques mots <span className="font-normal text-ink/60">(facultatif)</span>
-                      </label>
-                      <textarea
-                        id="q-description"
-                        rows={4}
-                        value={data.description}
-                        onChange={(e) => set('description', e.target.value)}
-                        placeholder="Ex. : maison 3 façades, châssis à remplacer et façade à enduire."
-                        className="field mt-2"
-                      />
-                    </div>
+                    <Field
+                      id="q-description"
+                      label="Le projet en quelques mots"
+                      optional
+                      multiline
+                      minRows={4}
+                      value={data.description}
+                      onChange={(v) => set('description', v)}
+                      placeholder="Ex. : maison 3 façades, châssis à remplacer et façade à enduire."
+                    />
                     <FileUpload files={data.files} onChange={(f) => set('files', f)} />
                   </div>
                 )}
@@ -414,48 +451,77 @@ export default function Quote() {
                 {step === 7 && (
                   <div className="grid max-w-[40rem] gap-5">
                     <div className="grid gap-5 sm:grid-cols-2">
-                      <Field id="q-firstName" label="Prénom" value={data.firstName} onChange={(v) => set('firstName', v)} error={errors.firstName} autoComplete="given-name" />
-                      <Field id="q-lastName" label="Nom" value={data.lastName} onChange={(v) => set('lastName', v)} error={errors.lastName} autoComplete="family-name" />
+                      <Field
+                        id="q-firstName"
+                        label="Prénom"
+                        value={data.firstName}
+                        onChange={(v) => set('firstName', v)}
+                        error={errors.firstName}
+                        autoComplete="given-name"
+                      />
+                      <Field
+                        id="q-lastName"
+                        label="Nom"
+                        value={data.lastName}
+                        onChange={(v) => set('lastName', v)}
+                        error={errors.lastName}
+                        autoComplete="family-name"
+                      />
                     </div>
-                    <Field id="q-phone" label="Téléphone" type="tel" value={data.phone} onChange={(v) => set('phone', v)} error={errors.phone} autoComplete="tel" inputMode="tel" />
-                    <Field id="q-email" label="E-mail" type="email" value={data.email} onChange={(v) => set('email', v)} error={errors.email} autoComplete="email" inputMode="email" />
+                    <Field
+                      id="q-phone"
+                      label="Téléphone"
+                      type="tel"
+                      value={data.phone}
+                      onChange={(v) => set('phone', v)}
+                      error={errors.phone}
+                      autoComplete="tel"
+                      inputMode="tel"
+                    />
+                    <Field
+                      id="q-email"
+                      label="E-mail"
+                      type="email"
+                      value={data.email}
+                      onChange={(v) => set('email', v)}
+                      error={errors.email}
+                      autoComplete="email"
+                      inputMode="email"
+                    />
                     <fieldset>
                       <legend className="text-[15px] font-semibold">
                         Vous préférez <span className="font-normal text-ink/60">(facultatif)</span>
                       </legend>
                       <div className="mt-2 flex flex-wrap gap-2">
-                        {CONTACT_PREFS.map((c) => {
-                          const on = data.contactPref === c;
-                          return (
-                            <button
-                              key={c}
-                              type="button"
-                              aria-pressed={on}
-                              onClick={() => set('contactPref', on ? '' : c)}
-                              className={cn(
-                                'h-11 rounded-md border px-4 text-[15px] font-semibold transition-[background-color,border-color,color,transform] duration-200 ease-soft active:scale-[0.97]',
-                                on ? 'border-ink bg-ink text-paper' : 'border-ink/15 bg-card hover:border-ink/40'
-                              )}
-                            >
-                              {c}
-                            </button>
-                          );
-                        })}
+                        {CONTACT_PREFS.map((c) => (
+                          <ToggleButton
+                            key={c}
+                            value={c}
+                            selected={data.contactPref === c}
+                            onChange={() => set('contactPref', data.contactPref === c ? '' : c)}
+                          >
+                            {c}
+                          </ToggleButton>
+                        ))}
                       </div>
                     </fieldset>
                     <div>
-                      <label htmlFor="q-consent" className="flex cursor-pointer items-start gap-3 text-[15px] leading-snug text-ink/80">
-                        <input
-                          id="q-consent"
-                          type="checkbox"
-                          checked={data.consent}
-                          onChange={(e) => set('consent', e.target.checked)}
-                          aria-invalid={Boolean(errors.consent)}
-                          aria-describedby={errors.consent ? 'q-consent-error' : undefined}
-                          className="mt-0.5 h-5 w-5 flex-none rounded-sm"
-                        />
-                        J’accepte que Chaudrel utilise ces informations pour me recontacter au sujet de ce projet.
-                      </label>
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            id="q-consent"
+                            checked={data.consent}
+                            onChange={(e) => set('consent', e.target.checked)}
+                            slotProps={{
+                              input: {
+                                'aria-invalid': Boolean(errors.consent),
+                                'aria-describedby': errors.consent ? 'q-consent-error' : undefined,
+                              },
+                            }}
+                          />
+                        }
+                        label="J’accepte que Chaudrel utilise ces informations pour me recontacter au sujet de ce projet."
+                      />
                       {errors.consent && <FieldError id="q-consent-error">{errors.consent}</FieldError>}
                     </div>
                   </div>
@@ -475,10 +541,16 @@ export default function Quote() {
             </div>
 
             {status === 'error' && (
-              <div id="quote-error" role="alert" className="mt-8 max-w-[40rem] rounded-lg border border-error/30 bg-error/[0.05] p-5 sm:p-6">
+              <div
+                id="quote-error"
+                role="alert"
+                className="mt-8 max-w-[40rem] rounded-lg border border-error/30 bg-error/[0.05] p-5 sm:p-6"
+              >
                 <p className="text-[15px] font-semibold text-error">{serverError}</p>
                 <p className="mt-2 text-[15px] text-ink/75">
-                  {unconfigured ? 'Votre demande est prête : envoyez-la en un geste.' : 'Rien n’est perdu : vos réponses sont gardées.'}
+                  {unconfigured
+                    ? 'Votre demande est prête : envoyez-la en un geste.'
+                    : 'Rien n’est perdu : vos réponses sont gardées.'}
                 </p>
                 <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                   <Button
@@ -490,10 +562,19 @@ export default function Quote() {
                   >
                     Envoyer par WhatsApp
                   </Button>
-                  <Button href={`tel:${BRAND.phones[0].tel}`} variant="ghost" icon={PhoneIcon} onClick={() => track(EVENTS.PHONE_CLICK, { source: 'quote_error' })}>
+                  <Button
+                    href={`tel:${BRAND.phones[0].tel}`}
+                    variant="ghost"
+                    icon={PhoneIcon}
+                    onClick={() => track(EVENTS.PHONE_CLICK, { source: 'quote_error' })}
+                  >
                     Appeler {BRAND.phones[0].name}
                   </Button>
-                  <Button href={mailtoHref} variant="ghost" onClick={() => track(EVENTS.EMAIL_CLICK, { source: 'quote_error' })}>
+                  <Button
+                    href={mailtoHref}
+                    variant="ghost"
+                    onClick={() => track(EVENTS.EMAIL_CLICK, { source: 'quote_error' })}
+                  >
                     Par e-mail
                   </Button>
                 </div>
@@ -522,12 +603,13 @@ export default function Quote() {
               )}
             </div>
             <div className="p-6">
-              <p className="font-display text-[1.25rem] leading-[1.1]">
-                {data.projectType || 'Votre projet'}
-              </p>
+              <p className="font-display text-[1.25rem] leading-[1.1]">{data.projectType || 'Votre projet'}</p>
               <dl className="mt-5 border-t border-ink/15">
                 {answers.slice(1).map((a) => (
-                  <div key={a.key} className="flex items-center justify-between gap-3 border-b border-ink/15 py-2.5 text-[14px]">
+                  <div
+                    key={a.key}
+                    className="flex items-center justify-between gap-3 border-b border-ink/15 py-2.5 text-[14px]"
+                  >
                     <dt className="text-ink/60">{a.short}</dt>
                     <dd className="flex items-center gap-2 text-right font-semibold">
                       {a.value || <span className="font-normal text-ink/40">-</span>}
@@ -547,7 +629,11 @@ export default function Quote() {
               </dl>
               <p className="mt-5 text-[14px] text-ink/70">
                 Une question ?{' '}
-                <a href={`tel:${BRAND.phones[0].tel}`} className="link-line font-semibold text-ink" onClick={() => track(EVENTS.PHONE_CLICK, { source: 'quote_aside' })}>
+                <a
+                  href={`tel:${BRAND.phones[0].tel}`}
+                  className="link-line font-semibold text-ink"
+                  onClick={() => track(EVENTS.PHONE_CLICK, { source: 'quote_aside' })}
+                >
                   {BRAND.phones[0].name}, {BRAND.phones[0].number}
                 </a>
               </p>
@@ -569,7 +655,9 @@ function PhotoTile({ type, selected, onSelect }) {
       onClick={onSelect}
       className={cn(
         'group relative block aspect-[4/5] w-full overflow-hidden rounded-lg bg-stone text-left transition-[transform,box-shadow] duration-200 ease-soft active:scale-[0.97] sm:aspect-[3/4]',
-        selected ? 'shadow-lift ring-[3px] ring-bronze ring-offset-2 ring-offset-paper' : 'hover:-translate-y-0.5 hover:shadow-soft'
+        selected
+          ? 'shadow-lift ring-[3px] ring-bronze ring-offset-2 ring-offset-paper'
+          : 'hover:-translate-y-0.5 hover:shadow-soft',
       )}
     >
       {type.image ? (
@@ -583,7 +671,10 @@ function PhotoTile({ type, selected, onSelect }) {
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.03]"
           />
-          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/85 to-transparent" />
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/85 to-transparent"
+          />
         </>
       ) : (
         <span aria-hidden="true" className="absolute inset-0 grid place-items-center text-ink/40">
@@ -593,7 +684,7 @@ function PhotoTile({ type, selected, onSelect }) {
       <span
         className={cn(
           'absolute inset-x-2.5 bottom-2.5 font-display text-[1rem] leading-[1.15] sm:inset-x-3 sm:bottom-3 sm:text-[1.1875rem]',
-          'text-ink'
+          'text-ink',
         )}
       >
         {type.label}
@@ -609,55 +700,61 @@ function PhotoTile({ type, selected, onSelect }) {
 
 function OptionRow({ label, selected, onSelect }) {
   return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      onClick={onSelect}
-      className={cn(
-        'group flex min-h-[3.75rem] w-full items-center justify-between gap-4 rounded-md border px-5 text-left text-[1.0625rem] font-semibold transition-[background-color,border-color,color,transform] duration-200 ease-soft active:scale-[0.985]',
-        selected ? 'border-ink bg-ink text-paper' : 'border-ink/15 bg-card hover:border-ink/40'
-      )}
+    <ToggleButton
+      value={label}
+      selected={selected}
+      onChange={onSelect}
+      fullWidth
+      sx={{
+        minHeight: '3.75rem',
+        px: 2.5,
+        justifyContent: 'space-between',
+        gap: 2,
+        fontSize: '1.0625rem',
+        textAlign: 'left',
+      }}
     >
       {label}
       <span
         aria-hidden="true"
         className={cn(
           'grid h-6 w-6 flex-none place-items-center rounded-full border transition-colors duration-200',
-          selected ? 'border-bronze bg-bronze text-night' : 'border-ink/25 group-hover:border-ink/50'
+          selected ? 'border-bronze bg-bronze text-night' : 'border-ink/25',
         )}
       >
         {selected && <CheckIcon width={13} height={13} />}
       </span>
-    </button>
+    </ToggleButton>
   );
 }
 
 function FieldError({ id, children }) {
   return (
-    <p id={id} className="mt-2 text-[14px] font-medium text-error">
+    <FormHelperText id={id} error>
       {children}
-    </p>
+    </FormHelperText>
   );
 }
 
-function Field({ id, label, value, onChange, error, optional, type = 'text', className, ...rest }) {
+/** Champ Material UI : libellé au-dessus, contour fin, message d'erreur dessous. */
+function Field({ id, label, value, onChange, error, optional, type = 'text', inputMode, sx, ...rest }) {
   return (
-    <div>
-      <label htmlFor={id} className="block text-[15px] font-semibold">
+    <FormControl fullWidth error={Boolean(error)}>
+      <FormLabel htmlFor={id}>
         {label} {optional && <span className="font-normal text-ink/60">(facultatif)</span>}
-      </label>
-      <input
+      </FormLabel>
+      <OutlinedInput
         id={id}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        aria-invalid={Boolean(error)}
+        inputProps={inputMode ? { inputMode } : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={cn('field mt-2', className)}
+        sx={sx}
         {...rest}
       />
       {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
-    </div>
+    </FormControl>
   );
 }
 
@@ -710,7 +807,13 @@ function Success({ data, summary, projectType }) {
         <div className="lg:col-span-5">
           <div className="overflow-hidden rounded-xl bg-stone">
             {projectType?.image && (
-              <img {...imageAttrs(projectType.image, '40vw')} alt="" width="800" height="500" className="aspect-[16/10] w-full object-cover" />
+              <img
+                {...imageAttrs(projectType.image, '40vw')}
+                alt=""
+                width="800"
+                height="500"
+                className="aspect-[16/10] w-full object-cover"
+              />
             )}
             <pre className="whitespace-pre-wrap p-6 font-sans text-[15px] leading-relaxed text-ink/80">{summary}</pre>
           </div>

@@ -248,35 +248,6 @@
     background-color: rgb(var(--c-cta-hover-rgb));
   }
 
-  /* ---------- Champs ---------- */
-  .field {
-    width: 100%;
-    min-height: 3.5rem;
-    border-radius: var(--r-md);
-    border: 1px solid rgb(var(--c-ink-rgb) / 0.14);
-    background: rgb(var(--c-card-rgb));
-    padding: 0.875rem 1.125rem;
-    font-size: 1rem;
-    color: rgb(var(--c-ink-rgb));
-    transition:
-      border-color var(--dur-fast) var(--ease-soft),
-      box-shadow var(--dur-fast) var(--ease-soft);
-  }
-  .field::placeholder {
-    color: rgb(var(--c-ink-rgb) / 0.45);
-  }
-  .field:hover {
-    border-color: rgb(var(--c-ink-rgb) / 0.3);
-  }
-  .field:focus {
-    outline: none;
-    border-color: rgb(var(--c-bronze-deep-rgb));
-    box-shadow: 0 0 0 4px rgb(var(--c-bronze-rgb) / 0.2);
-  }
-  .field[aria-invalid='true'] {
-    border-color: rgb(var(--c-error-rgb));
-  }
-
   /* Soulignement qui se dessine depuis la gauche. */
   .link-line {
     background-image: linear-gradient(currentColor, currentColor);
@@ -604,17 +575,6 @@
     opacity: 0;
     transform: translate3d(0, 12px, 0);
   }
-}
-
-/* Réponse de FAQ : la réponse glisse sous la question. */
-@keyframes faq-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-details[open] .faq-a {
-  animation: faq-in 0.36s var(--ease-soft);
 }
 
 /* Étape du devis : la question suivante entre par la droite (ou la gauche

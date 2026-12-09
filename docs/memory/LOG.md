@@ -70,3 +70,12 @@
 - Bug : suppression scriptée du chevron de `Row` coupée trop tôt (motif `      )}` trouvé dans un `cn(...)` plus profond) ; reprise à la main, build OK.
 - Piège : `shoot2.cjs` / `ui.cjs` écrivent en chemin relatif ; lancés depuis le dépôt, les captures atterrissent dans le dépôt. Toujours `cd` dans le scratchpad.
 - Vérifié : build 21 pages, `quote.test.mjs` ok ; accueil, /services, /methode, /a-propos, /realisations, /faq, /devis, /liens à 1440/1024/390/320 sans débordement (hors pot de miel du devis) ni erreur console ; porte animée à 4 positions (1440, 390) ; menu mobile, fenêtre de contact, nav sur fond crème.
+
+## 2026-12-09 — Material UI sur tout le site (D-023)
+- Skills MUI lus dans le dépôt officiel (`skills/*/AGENTS.md`), plugin installé : `claude plugin marketplace add mui/material-ui` puis `claude plugin install material-ui@material-ui` (à refaire par session cloud, ou à mettre dans le script d'environnement).
+- Piège : `react-is@19` restait imbriqué sous `@mui/material` et `@mui/utils` malgré `overrides` ; entrées retirées du lock puis `npm install`. `npm ls react-is` : 18.3.1 seul.
+- Piège : chaîne d'entrée SSR écrite en gabarit dans `scripts/prerender.js` ; `\/`, `\b` et `\3c` doivent être doublés.
+- Piège : sur un composant MUI, `className="mt-9"` ou `px-*` perd contre les styles Emotion (injectés après Tailwind) ; passer par `sx`.
+- Bug corrigé : la croix de la FAQ tournait avec son cadre carré (losange) ; seule l'icône tourne désormais.
+- Poids : react 45,6 Ko gz, mui 64,6 Ko gz, code du site 92,5 Ko gz (avant : 45 + 93).
+- Vérifié : build 21 pages, `quote.test.mjs` ok ; 9 pages à 1440/1024/390/320 sans débordement (hors pot de miel) ni erreur console ; menu mobile (ouverture, fermeture par la croix d'en-tête et Échap, focus rendu au bouton, lien qui navigue et ferme) ; fenêtre de contact (Échap, focus rendu) ; FAQ ; filtres (2 sur 6) ; parcours devis complet à 1440 et 390 (erreurs reliées par `aria-describedby`, brouillon restauré) ; anneau de focus clavier, aucune ondulation.

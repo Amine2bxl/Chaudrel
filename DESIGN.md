@@ -196,7 +196,8 @@ Accueil : porte (sombre) · crème (réalisations) · espresso (métiers) · bei
 
 ### Named Rules
 - **Bascules de rôle.** `on-dark` : `bg-ink` devient la nuit, `text-paper` le crème. `on-light` : papier crème, encre espresso, cartes ivoire, or profond pour le texte doré ; `on-beige` / `on-white` changent le fond. Un composant s'écrit en rôles et vaut sur tous les tons.
-- **Une couleur d'action.** L'or CTA (`.cta`, libellé blanc, reflet haut, ourlet bas) pour devis, appels principaux et dock mobile ; rien d'autre n'est rempli d'or.
+- **Une couleur d'action.** L'or CTA (`Button` variante `cta`, libellé blanc, reflet haut ; `.cta` pour les rangées de contact) pour devis, appels principaux et dock mobile ; rien d'autre n'est rempli d'or.
+- **Material UI habillé, jamais « Material ».** Boutons, champs, choix, menu mobile, fenêtre et FAQ sont des composants MUI (D-023) réglés dans `src/lib/mui.jsx` sur les rôles CSS : pas d'ondulation, rayon 10 px, courbe douce, anneau de focus or. Espacement d'un composant MUI par `sx`, mise en page autour en Tailwind.
 
 ## Typography
 

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import IconButton from '@mui/material/IconButton';
 import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
+import { Button } from '@/components/ui';
 import { BRAND, whatsappUrl } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
@@ -37,7 +39,7 @@ export default function MobileBar() {
               }
               sync();
             },
-            { rootMargin: '0px 0px -96px 0px', threshold: 0.2 }
+            { rootMargin: '0px 0px -96px 0px', threshold: 0.2 },
           );
 
     // Le DOM de la route vient d'être remplacé : on attend la peinture.
@@ -58,8 +60,7 @@ export default function MobileBar() {
 
   const [main] = BRAND.phones;
   const tab = hidden ? -1 : undefined;
-  const side =
-    'grid h-[52px] w-[52px] flex-none place-items-center rounded-md text-ink transition-[transform,background-color] duration-200 hover:bg-ink/[0.06] active:scale-[0.94]';
+  const side = { width: 52, height: 52, flex: 'none' };
 
   return (
     <div
@@ -67,39 +68,39 @@ export default function MobileBar() {
       className={cn(
         'fixed inset-x-0 bottom-0 z-40 px-2.5 lg:hidden',
         'transition-[transform,opacity] duration-slow ease-soft motion-reduce:transition-none',
-        hidden ? 'pointer-events-none translate-y-6 opacity-0' : 'translate-y-0 opacity-100'
+        hidden ? 'pointer-events-none translate-y-6 opacity-0' : 'translate-y-0 opacity-100',
       )}
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.625rem)' }}
     >
       <div className="glass mx-auto flex max-w-md items-center gap-1 rounded-md bg-night/60 p-1.5">
-        <Link
+        <Button
           to="/devis"
           tabIndex={tab}
           onClick={() => track(EVENTS.QUOTE_CTA, { source: 'mobile_bar' })}
-          className="flex h-[52px] flex-1 items-center justify-center cta rounded-sm text-[15px] font-semibold transition-[transform,background-color] duration-200 active:scale-[0.97]"
+          sx={{ flex: 1, height: 52 }}
         >
           Estimer mon projet
-        </Link>
-        <a
+        </Button>
+        <IconButton
           href={`tel:${main.tel}`}
           tabIndex={tab}
           aria-label={`Appeler ${main.name}`}
           onClick={() => track(EVENTS.PHONE_CLICK, { source: 'mobile_bar' })}
-          className={side}
+          sx={side}
         >
           <PhoneIcon width={20} height={20} aria-hidden="true" />
-        </a>
-        <a
+        </IconButton>
+        <IconButton
           href={whatsappUrl()}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={tab}
           aria-label="WhatsApp"
           onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'mobile_bar' })}
-          className={side}
+          sx={side}
         >
           <WhatsappIcon width={20} height={20} aria-hidden="true" />
-        </a>
+        </IconButton>
       </div>
     </div>
   );
