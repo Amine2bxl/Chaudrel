@@ -84,13 +84,13 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
   }, []);
 
   return (
-    <figure className={cn('on-dark', className)}>
+    <figure className={className}>
       <div
         ref={frameRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         className={cn(
-          'relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[28px] bg-bark',
+          'on-dark relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-xl bg-stone',
           ratio
         )}
       >
@@ -117,10 +117,10 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
           className="absolute inset-0 h-full w-full object-cover"
         />
 
-        <span className="t-label glass-dark absolute left-4 top-4 rounded-full bg-bark/50 px-3.5 py-2 text-cream">
+        <span className="t-label glass-dark absolute left-4 top-4 rounded-sm px-3 py-1.5 text-paper">
           Avant
         </span>
-        <span className="t-label glass-dark absolute right-4 top-4 rounded-full bg-bark/50 px-3.5 py-2 text-cream">
+        <span className="t-label glass-dark absolute right-4 top-4 rounded-sm px-3 py-1.5 text-paper">
           Après
         </span>
 
@@ -130,7 +130,7 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
           className="pointer-events-none absolute inset-0"
           style={{ transform: `translateX(${start}%)` }}
         >
-          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 -translate-x-1/2 bg-cream/90 shadow-lift" />
+          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 -translate-x-1/2 bg-paper/90 shadow-lift" />
           <button
             ref={knobRef}
             type="button"
@@ -140,17 +140,17 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
             aria-valuemax={100}
             aria-valuenow={start}
             onKeyDown={onKeyDown}
-            className="pointer-events-auto absolute left-0 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-bark/60 shadow-lift ring-1 ring-cream/30 backdrop-blur-md transition-transform duration-200 hover:scale-105 active:scale-95"
+            className="pointer-events-auto absolute left-0 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-ink/60 shadow-lift ring-1 ring-paper/30 backdrop-blur-md transition-transform duration-200 hover:scale-105 active:scale-95"
           >
             <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true">
-              <path d="M17 13 L23 10 L23 30 L17 28 Z" fill="var(--bronze-grain)" className="fill-gold" />
-              <path d="M11 17 8 20l3 3M29 17l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-cream" />
+              <path d="M17 13 L23 10 L23 30 L17 28 Z" className="fill-bronze" />
+              <path d="M11 17 8 20l3 3M29 17l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-paper" />
             </svg>
           </button>
         </div>
       </div>
 
-      {label && <figcaption className="t-small mt-4 text-cream/70">{label}</figcaption>}
+      {label && <figcaption className="t-small mt-4 text-ink/70">{label}</figcaption>}
     </figure>
   );
 }

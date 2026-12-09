@@ -5,8 +5,8 @@ import { BRAND, EMAIL_DISPLAY } from '@/data/site';
 function Block({ title, children }) {
   return (
     <section className="border-t border-ink/10 py-10 first:border-t-0 first:pt-0">
-      <h2 className="font-display text-2xl text-ink">{title}</h2>
-      <div className="mt-4 space-y-4 text-[15px] font-light leading-[1.85] text-ink/70">{children}</div>
+      <h2 className="t-h3">{title}</h2>
+      <div className="mt-4 space-y-4 t-body text-ink/75">{children}</div>
     </section>
   );
 }
@@ -16,7 +16,7 @@ function List({ items }) {
     <ul className="space-y-2">
       {items.map((it, i) => (
         <li key={i} className="flex gap-3">
-          <span className="text-gold-deep" aria-hidden="true">
+          <span className="text-bronze-deep" aria-hidden="true">
             -
           </span>
           <span>{it}</span>
@@ -34,10 +34,11 @@ function List({ items }) {
 export default function Legal() {
   return (
     <>
-      <PageHero title="Mentions légales & confidentialité" />
+      <PageHero title="Mentions légales." lead="Qui édite ce site, comment il est hébergé, et ce que nous faisons de vos données." />
 
       <Section tone="cream">
-        <Container className="max-w-3xl">
+        <Container>
+          <div className="max-w-3xl">
           <Block title="1. Éditeur du site">
             <List
               items={[
@@ -59,15 +60,15 @@ export default function Legal() {
                 </>,
                 <>
                   <strong>E-mail :</strong>{' '}
-                  <a href={`mailto:${BRAND.email}`} className="link-line tap text-gold-deep">
+                  <a href={`mailto:${BRAND.email}`} className="link-line tap text-bronze-deep">
                     {EMAIL_DISPLAY}
                   </a>
                 </>,
                 <>
-                  <strong>Téléphone :</strong> {BRAND.phones[1].number}
+                  <strong>Téléphone :</strong> {BRAND.phones[0].number}
                 </>,
                 <>
-                  <strong>Directeur de la publication :</strong> {BRAND.founders[1].name}, en qualité de fondateur
+                  <strong>Directeur de la publication :</strong> {BRAND.founders[0].name}, en qualité de fondateur
                 </>,
               ]}
             />
@@ -76,7 +77,7 @@ export default function Legal() {
           <Block title="2. Hébergeur">
             <p>
               Le site est hébergé par <strong>Vercel Inc.</strong>, 340 S Lemon Ave #4133, Walnut, CA 91789, USA -{' '}
-              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="link-line tap text-gold-deep">
+              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="link-line tap text-bronze-deep">
                 vercel.com
               </a>
               .
@@ -129,7 +130,7 @@ export default function Legal() {
           <Block title="7. Responsable du traitement des données">
             <p>
               Chaudrel Rénovation SRL, {BRAND.address.street}, {BRAND.address.postalCode} {BRAND.address.city} -{' '}
-              <a href={`mailto:${BRAND.email}`} className="link-line tap text-gold-deep">
+              <a href={`mailto:${BRAND.email}`} className="link-line tap text-bronze-deep">
                 {EMAIL_DISPLAY}
               </a>
               .
@@ -181,7 +182,7 @@ export default function Legal() {
             <p>
               Vous disposez d’un droit d’accès, de rectification, d’effacement, de portabilité, de limitation et
               d’opposition au traitement de vos données. Pour les exercer, écrivez-nous à{' '}
-              <a href={`mailto:${BRAND.email}`} className="link-line tap text-gold-deep">
+              <a href={`mailto:${BRAND.email}`} className="link-line tap text-bronze-deep">
                 {EMAIL_DISPLAY}
               </a>{' '}
               - nous répondons dans un délai d’un mois.
@@ -193,7 +194,7 @@ export default function Legal() {
                 href="https://www.autoriteprotectiondonnees.be"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-line tap text-gold-deep"
+                className="link-line tap text-bronze-deep"
               >
                 autoriteprotectiondonnees.be
               </a>
@@ -225,6 +226,7 @@ export default function Legal() {
               ]}
             />
           </Block>
+          </div>
         </Container>
       </Section>
     </>

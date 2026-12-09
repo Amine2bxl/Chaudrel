@@ -1,17 +1,13 @@
 import { useMemo, useState } from 'react';
+import ToggleButton from '@mui/material/ToggleButton';
 import PageHero from '@/components/sections/PageHero';
-import ProjectCarousel from '@/components/sections/ProjectCarousel';
-import CTASection from '@/components/sections/CTASection';
+import ProjectGrid from '@/components/sections/ProjectGrid';
+import ProjectStart from '@/components/sections/ProjectStart';
+import FollowBand from '@/components/sections/FollowBand';
 import { Container, Section } from '@/components/ui';
-import { PROJECTS, activeCategories, categoryLabel, projectsByCategory } from '@/data/projects';
-import { cn } from '@/lib/utils';
+import { PROJECTS, activeCategories, projectsByCategory } from '@/data/projects';
 
-/**
- * /realisations - le portfolio, un chantier à la fois, en grand.
- *
- * Le même carrousel que l'accueil, nourri par le filtre : la une est la même
- * expérience immersive, et les filtres recentrent la sélection.
- */
+/** /realisations : le portfolio, filtrable par nature de travaux. */
 export default function Projects() {
   const [filter, setFilter] = useState('all');
   const categories = useMemo(() => activeCategories(), []);
@@ -19,68 +15,39 @@ export default function Projects() {
 
   return (
     <>
-      <PageHero title="Des chantiers réels, pas des images d’archives." />
+      <PageHero title="Nos réalisations." lead="Des chantiers livrés, photographiés sur place." />
 
-      <Section tone="cream" className="pb-0 pt-10 md:pb-0 lg:pb-0 lg:pt-14">
+      <Section tone="cream">
         <Container>
           <div
-            className="flex flex-wrap items-center gap-x-7 gap-y-3 border-b border-ink/[0.09] pb-6"
             role="group"
             aria-label="Filtrer les réalisations"
+            className="rail -mx-5 flex gap-2 scroll-px-5 px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
           >
             {[{ id: 'all', label: 'Tout' }, ...categories].map((c) => {
               const on = filter === c.id;
               return (
-                <button
+                <ToggleButton
                   key={c.id}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setFilter(c.id)}
-                  className={cn(
-                    'relative tap t-label pb-1 transition-colors duration-fast',
-                    on ? 'text-ink' : 'text-ink/65 hover:text-ink'
-                  )}
+                  value={c.id}
+                  selected={on}
+                  onChange={() => setFilter(c.id)}
+                  sx={{ flex: 'none', whiteSpace: 'nowrap' }}
                 >
                   {c.label}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      'absolute inset-x-0 -bottom-0.5 mx-auto h-1 w-1 rounded-full bg-gold transition-opacity duration-fast',
-                      on ? 'opacity-100' : 'opacity-0'
-                    )}
-                  />
-                </button>
+                </ToggleButton>
               );
             })}
-            <span className="t-label ml-auto tabular-nums text-ink/70">
-              {String(items.length).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
-            </span>
           </div>
+          <p className="mt-4 text-[14px] tabular-nums text-ink/60" aria-live="polite">
+            {items.length} sur {PROJECTS.length} réalisations
+          </p>
+          <ProjectGrid projects={items} className="mt-8" />
+          <FollowBand source="projects" className="mt-block border-t border-ink/10 pt-block" />
         </Container>
       </Section>
 
-      {items.length > 0 ? (
-        <ProjectCarousel
-          projects={items}
-          sectionLabel="Nos chantiers"
-          title={filter === 'all' ? '' : `${categoryLabel(filter)}, en détail.`}
-        />
-      ) : (
-        <Section tone="cream" className="pt-block">
-          <Container>
-            <p className="t-lead text-ink/70">Aucun chantier publié dans cette catégorie pour le moment.</p>
-            <button
-              type="button"
-              onClick={() => setFilter('all')}
-              className="link-line tap t-label mt-5 inline-flex items-center gap-1.5 pb-1 text-ink"
-            >
-              Voir tous les chantiers
-            </button>
-          </Container>
-        </Section>
-      )}
-
-      <CTASection source="projects" />
+      <ProjectStart source="projects" />
     </>
   );
 }

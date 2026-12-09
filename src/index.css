@@ -6,25 +6,24 @@
 
 /* ============================================================
    CHAUDREL - DESIGN SYSTEM
-   Crème, nuit, bronze : les trois matières du logo.
-   Prata pour les titres, Albert Sans pour le reste.
-   Le verre est réservé aux surfaces qui laissent voir derrière elles.
-   Les animations passent par Motion (src/lib/motion.js) ; ce fichier ne
-   garde que les transitions d'état (survol, focus, repli).
+   DA d'origine (sombre adouci, bronze de la porte, Prata + Albert Sans,
+   verre animé) sur la structure de la refonte : moins de cases, photos
+   en grand, reels, devis en une question par écran.
    ============================================================ */
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-    /* `clip`, pas `hidden` : `hidden` ferait de la page un conteneur de
-       défilement et casserait les éléments `sticky` (hero, barre de frères). */
     overflow-x: clip;
+    caret-color: rgb(var(--c-bronze-deep-rgb));
+    accent-color: rgb(var(--c-bronze-rgb));
+    scrollbar-color: rgb(var(--c-ink-rgb) / 0.35) rgb(var(--c-paper-rgb));
   }
 
   body {
     font-family: var(--font-ui);
-    background-color: var(--c-cream);
+    background-color: var(--c-paper);
     color: var(--c-ink);
     font-size: 16px;
     line-height: 1.6;
@@ -47,22 +46,19 @@
     height: auto;
   }
 
-  /* Les surfaces que le navigateur dessine à notre place appartiennent
-     quand même à la charte : sélection, curseur, anneau de focus. */
   ::selection {
-    background: var(--c-gold);
-    color: var(--c-bark);
-  }
-
-  html {
-    caret-color: var(--c-gold);
-    accent-color: var(--c-gold);
+    background: rgb(var(--c-bronze-rgb));
+    color: rgb(var(--c-night-rgb));
   }
 
   :focus-visible {
-    outline: 2px solid var(--c-gold);
+    outline: 2px solid rgb(var(--c-focus, var(--c-bronze-deep-rgb)));
     outline-offset: 3px;
-    border-radius: var(--r-xs);
+    border-radius: var(--r-sm);
+  }
+
+  .on-dark {
+    --c-focus: var(--c-bronze-light-rgb);
   }
 
   @supports (-webkit-touch-callout: none) {
@@ -149,86 +145,70 @@
     max-width: 66ch;
   }
 
-  .rule {
-    border: 0;
-    border-top: 1px solid rgb(var(--c-ink-rgb) / 0.14);
-  }
-
-  .rule-light {
-    border: 0;
-    border-top: 1px solid rgb(var(--c-cream-rgb) / 0.14);
-  }
-
-  /* Texte clair sur fond sombre : un peu plus d'air entre les lettres et les
-     lignes, sinon les contreformes se referment. */
-  .on-dark .t-body,
-  .on-dark .t-lead,
-  .on-dark .t-small {
+  /* Texte clair sur fond sombre : un peu plus d'air, sinon les contreformes
+     se referment. */
+  .t-body,
+  .t-lead,
+  .t-small {
     letter-spacing: 0.004em;
   }
-  .on-dark .t-body {
+  .t-body {
     line-height: 1.75;
+  }
+  .on-light .t-body,
+  .on-light .t-lead,
+  .on-light .t-small {
+    letter-spacing: normal;
+  }
+  .on-light .t-body {
+    line-height: 1.7;
   }
 
   /* ---------- Verre ----------
-     Deux versions : sur la nuit ou une photo (`glass-dark`), sur le crème
-     (`glass-light`). Le reflet suit le pointeur quand `usePointerGlow` est
-     posé sur l'élément (variables --mx, --my, --glow). */
+     Deux versions : sur une photo ou une bande sombre (`glass-dark`), sur la
+     page (`glass`). Le vrai verre : presque transparent, ce qui passe
+     derrière est flouté, saturé et un peu éclairci ; un reflet net en haut,
+     un bord d'un pixel qui capte la lumière en dégradé (::after). */
   .glass-dark,
-  .glass-light {
+  .glass {
     position: relative;
     isolation: isolate;
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
-    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%) brightness(1.05);
+    backdrop-filter: blur(var(--glass-blur)) saturate(170%) brightness(1.05);
   }
 
   .glass-dark {
     background: var(--glass-dark-bg);
-    border: 1px solid var(--glass-dark-edge);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.2),
-      0 30px 60px -32px rgb(0 0 0 / 0.6);
+      inset 0 1px 0 rgb(255 255 255 / 0.32),
+      inset 0 -1px 0 rgb(255 255 255 / 0.06),
+      0 1px 2px rgb(var(--c-shadow-rgb) / 0.2),
+      0 20px 40px -24px rgb(var(--c-shadow-rgb) / 0.6);
   }
 
-  .glass-light {
+  .glass {
     background: var(--glass-light-bg);
-    border: 1px solid var(--glass-light-edge);
     box-shadow:
       inset 0 1px 0 var(--glass-light-hi),
-      0 26px 54px -30px rgb(var(--c-shadow-rgb) / 0.6);
-  }
-
-  /* Reflet : une lueur douce sous le pointeur, et le bord qui s'allume en
-     bronze au même endroit. Les deux restent éteints sans pointeur. */
-  .glass-dark::before,
-  .glass-light::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(
-      380px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(255 255 255 / 0.12),
-      transparent 65%
-    );
-    opacity: var(--glow, 0);
-    transition: opacity var(--dur-slow) var(--ease-soft);
+      inset 0 -1px 0 rgb(255 255 255 / 0.04),
+      0 1px 2px rgb(var(--c-shadow-rgb) / 0.16),
+      0 20px 40px -26px rgb(var(--c-shadow-rgb) / 0.5);
   }
 
   .glass-dark::after,
-  .glass-light::after {
+  .glass::after {
     content: '';
     position: absolute;
-    inset: -1px;
+    inset: 0;
     border-radius: inherit;
     padding: 1px;
     pointer-events: none;
-    background: radial-gradient(
-      240px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(var(--c-gold-light-rgb) / 0.75),
-      transparent 70%
+    background: linear-gradient(
+      160deg,
+      rgb(255 255 255 / 0.42),
+      rgb(255 255 255 / 0.1) 30%,
+      rgb(255 255 255 / 0.03) 60%,
+      rgb(255 255 255 / 0.2)
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -237,88 +217,38 @@
     mask:
       linear-gradient(#000 0 0) content-box exclude,
       linear-gradient(#000 0 0);
-    opacity: var(--glow, 0);
-    transition: opacity var(--dur-slow) var(--ease-soft);
+  }
+  .on-light .glass::after,
+  .on-light.glass::after {
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.95), rgb(var(--c-ink-rgb) / 0.08) 45%, rgb(var(--c-ink-rgb) / 0.12));
   }
 
   /* Sans flou d'arrière-plan, le verre devient une surface presque opaque :
      le texte reste lisible quoi qu'il y ait derrière. */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .glass-dark {
-      background: rgb(var(--c-bark-rgb) / 0.94);
+      background: rgb(var(--c-night-rgb) / 0.94);
     }
-    .glass-light {
-      background: rgb(var(--c-shell-rgb) / 0.96);
+    .glass {
+      background: rgb(var(--c-card-rgb) / 0.96);
     }
   }
 
-  /* ---------- Champs de saisie ---------- */
-  .field {
-    width: 100%;
-    border-radius: var(--r-md);
-    border: 1px solid rgb(var(--c-ink-rgb) / 0.12);
-    background-color: var(--c-shell);
-    padding: 0.875rem 1.125rem;
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--c-ink);
-    transition:
-      border-color var(--dur) ease,
-      box-shadow var(--dur) ease,
-      background-color var(--dur) ease;
+  /* ---------- Bouton d'action ----------
+     L'or CTA, libellé blanc (4,9:1). Un seul reflet d'un pixel en haut, rien
+     d'autre. Survol : l'or descend d'un ton (5,7:1). */
+  .cta {
+    color: #fff;
+    background-color: rgb(var(--c-cta-rgb));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 1px 2px rgb(var(--c-shadow-rgb) / 0.2);
+  }
+  .cta:hover {
+    background-color: rgb(var(--c-cta-hover-rgb));
   }
 
-  .field::placeholder {
-    color: rgb(var(--c-ink-rgb) / 0.5);
-  }
-
-  .field:hover {
-    border-color: rgb(var(--c-ink-rgb) / 0.22);
-  }
-
-  .field:focus {
-    outline: none;
-    border-color: var(--c-gold);
-    box-shadow: 0 0 0 3px rgb(var(--c-gold-rgb) / 0.18);
-  }
-
-  .field-error {
-    border-color: var(--c-error);
-  }
-
-  .field-error:focus {
-    border-color: var(--c-error);
-    box-shadow: 0 0 0 3px rgb(var(--c-error-rgb) / 0.16);
-  }
-
-  .field-dark {
-    background-color: rgb(var(--c-cream-rgb) / 0.06);
-    border-color: rgb(var(--c-cream-rgb) / 0.18);
-    color: var(--c-cream);
-  }
-
-  .field-dark::placeholder {
-    color: rgb(var(--c-cream-rgb) / 0.5);
-  }
-
-  .field-dark:hover {
-    border-color: rgb(var(--c-cream-rgb) / 0.3);
-  }
-
-  .field-dark:focus {
-    border-color: var(--c-gold-light);
-    box-shadow: 0 0 0 3px rgb(var(--c-gold-light-rgb) / 0.2);
-  }
-
-  .field-dark.field-error {
-    border-color: var(--c-error-light);
-  }
-
-  .field-dark.field-error:focus {
-    box-shadow: 0 0 0 3px rgb(var(--c-error-light-rgb) / 0.2);
-  }
-
-  /* Soulignement qui se déploie depuis la gauche. */
+  /* Soulignement qui se dessine depuis la gauche. */
   .link-line {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
@@ -326,18 +256,15 @@
     background-repeat: no-repeat;
     transition: background-size 0.45s var(--ease-soft);
   }
-
   .link-line:hover,
   .link-line:focus-visible {
     background-size: 100% 1px;
   }
 
-  /* Zone tactile de 44 px sans déplacer un pixel. Réservé aux contrôles
-     alignés horizontalement. */
+  /* Cible tactile de 44 px sans déplacer la mise en page. */
   .tap {
     position: relative;
   }
-
   .tap::after {
     content: '';
     position: absolute;
@@ -345,38 +272,77 @@
     height: 2.75rem;
     transform: translateY(-50%);
   }
+
+  /* Rail horizontal (reels, tuiles) : défilement natif, accroché, sans barre. */
+  .rail {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail > * {
+    scroll-snap-align: start;
+  }
 }
 
 /* ---------- Barre de défilement ---------- */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--c-bark);
+  background: rgb(var(--c-paper-rgb));
 }
 ::-webkit-scrollbar-thumb {
-  background: rgb(var(--c-gold-rgb) / 0.55);
+  background: rgb(var(--c-ink-rgb) / 0.28);
   border-radius: 999px;
-  border: 2px solid var(--c-bark);
+  border: 3px solid rgb(var(--c-paper-rgb));
 }
-html {
-  scrollbar-color: rgb(var(--c-gold-rgb) / 0.6) var(--c-bark);
+
+/* ============================================================
+   ENTRÉE DU HÉROS (une fois, au chargement)
+   Chaque élément `.enter` monte de 16 px en fondu, décalé par --i.
+   La photo se découvre par un clip-path et se pose (échelle 1,06 → 1)
+   sans fondu, pour ne pas retarder le plus grand affichage.
+   ============================================================ */
+.enter {
+  animation: enter-up 0.9s var(--ease-soft) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
 }
-@media (max-width: 1023px) {
-  ::-webkit-scrollbar {
-    display: none;
+.enter-frame {
+  animation: enter-frame 1.1s var(--ease-soft) both;
+}
+.enter-frame > img {
+  animation: enter-photo 1.5s var(--ease-soft) both;
+}
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
   }
-  html,
-  body {
-    scrollbar-width: none;
+}
+@keyframes enter-frame {
+  from {
+    clip-path: inset(5% 4% 5% 4% round var(--r-xl));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--r-xl));
+  }
+}
+@keyframes enter-photo {
+  from {
+    transform: scale(1.06);
   }
 }
 
 /* ============================================================
    APPARITIONS AU DÉFILEMENT (<Reveal>)
-   Transform et opacity uniquement : la carte graphique les anime seule,
-   sans recalcul de page. Une seule fois par élément, puis plus rien.
+   Transform et opacity uniquement : la carte graphique les anime seule.
+   Une seule fois par élément, puis plus rien.
    ============================================================ */
 .rv {
   opacity: 0;
@@ -400,7 +366,6 @@ html {
   opacity: 1;
   transform: none;
 }
-
 .rv-line,
 .rv-line-y {
   transition: transform 1.1s var(--ease-soft) var(--rv-delay, 0ms);
@@ -417,14 +382,12 @@ html {
 .rv-line-y.is-in {
   transform: none;
 }
-
-/* Photo découverte par un volet : un aplat qui glisse vers le haut, la photo
-   qui se pose (léger recul d'échelle). Tout en transform. */
 .rv-veil {
   position: relative;
   overflow: hidden;
 }
-.rv-veil > * {
+.rv-veil > img,
+.rv-veil > video {
   transform: scale(1.08);
   transition: transform 1.6s var(--ease-soft) var(--rv-delay, 0ms);
 }
@@ -432,15 +395,31 @@ html {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(var(--c-sand-rgb));
+  background: rgb(var(--c-stone-rgb));
   transition: transform 1.1s var(--ease-soft) var(--rv-delay, 0ms);
   pointer-events: none;
 }
-.rv-veil.is-in > * {
+.rv-veil.is-in > img,
+.rv-veil.is-in > video {
   transform: none;
 }
 .rv-veil.is-in::after {
   transform: translate3d(0, -101%, 0);
+}
+
+/* Phrase qui s'allume mot à mot, une fois, à l'apparition (accueil, vision). */
+.rv-words > span {
+  color: rgb(var(--c-ink-rgb) / 0.14);
+  transition: color 0.7s var(--ease-soft) calc(var(--w, 0) * 110ms + 100ms);
+}
+.rv-words.is-in > span {
+  color: rgb(var(--c-ink-rgb));
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-words > span {
+    color: rgb(var(--c-ink-rgb));
+    transition: none;
+  }
 }
 
 /* ============================================================
@@ -495,9 +474,9 @@ html {
   .door-hero {
     height: auto;
   }
-  .door-mono,
-  .door-glow,
-  .door-fade {
+  .door-hero .door-mono,
+  .door-hero .door-glow,
+  .door-hero .door-fade {
     display: none;
   }
   .door-intro {
@@ -550,57 +529,41 @@ html {
 }
 
 /* ============================================================
-   CARTE DE BELGIQUE (BelgiumCoverage)
-   Les provinces s'allument une à une depuis Bruxelles (--d = rang × 110 ms),
-   une seule fois à l'apparition ; le survol du tableau allume la province.
+   CARTE DE BELGIQUE : les provinces s'allument depuis Bruxelles, une fois.
    ============================================================ */
 .be-map path {
-  fill: rgb(var(--c-gold-rgb) / 0.16);
+  fill: rgb(var(--c-bronze-rgb) / 0.16);
   stroke: rgb(var(--c-ink-rgb) / 0.22);
-  transition: fill var(--dur-fast) var(--ease-soft);
+  transition: fill 0.6s var(--ease-soft) var(--d, 0ms);
 }
-.be-map path.is-on {
-  fill: var(--c-gold);
+.be-map.is-in path {
+  fill: rgb(var(--c-bronze-light-rgb) / 0.55);
 }
-.be-pin {
-  fill: var(--c-gold-light);
-  stroke: rgb(var(--c-gold-light-rgb) / 0.5);
-  transform-box: fill-box;
-  transform-origin: center;
+.be-map.is-in path.is-home {
+  fill: rgb(var(--c-bronze-rgb));
 }
-@media (prefers-reduced-motion: no-preference) {
-  .is-in > .be-map path {
-    animation: be-light 0.9s var(--ease-soft) var(--d, 0ms) backwards;
-  }
-  .is-in > .be-map .be-pin {
-    animation: be-pin 0.6s var(--ease-soft) 1.2s backwards;
-  }
+.be-map.is-in path.is-on {
+  fill: rgb(var(--c-bronze-deep-rgb));
+  transition-delay: 0ms;
 }
-@keyframes be-light {
-  from {
-    fill: rgb(var(--c-ink-rgb) / 0.04);
-  }
-  40% {
-    fill: rgb(var(--c-gold-rgb) / 0.6);
-  }
+.be-map .be-pin {
+  fill: rgb(var(--c-ink-rgb));
+  stroke: rgb(var(--c-ink-rgb));
 }
-@keyframes be-pin {
-  from {
-    opacity: 0;
-    transform: scale(0.5);
+@media (prefers-reduced-motion: reduce) {
+  .be-map path {
+    transition: none;
   }
 }
 
 /* ============================================================
-   TRANSITIONS ENTRE PAGES (View Transitions, natif)
-   Le navigateur fige l'ancienne page et fond la nouvelle par-dessus, sur la
-   carte graphique. La barre de navigation ne bouge pas.
+   TRANSITIONS ENTRE PAGES (View Transitions natives)
    ============================================================ */
 ::view-transition-old(root) {
-  animation: vt-out 220ms var(--ease-soft) both;
+  animation: vt-out 200ms var(--ease-soft) both;
 }
 ::view-transition-new(root) {
-  animation: vt-in 380ms var(--ease-soft) both;
+  animation: vt-in 340ms var(--ease-soft) both;
 }
 @keyframes vt-out {
   to {
@@ -610,23 +573,29 @@ html {
 @keyframes vt-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 12px, 0);
   }
 }
 
-/* Réponse de la FAQ : native `details`, la réponse glisse sous la question. */
-@keyframes faq-in {
+/* Étape du devis : la question suivante entre par la droite (ou la gauche
+   en revenant). */
+.step-in {
+  animation: step-in 0.26s var(--ease-soft) both;
+}
+.step-in[data-dir='back'] {
+  animation-name: step-back;
+}
+@keyframes step-in {
   from {
     opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    transform: translate3d(16px, 0, 0);
   }
 }
-details[open] .faq-a {
-  animation: faq-in 0.4s var(--ease-soft);
+@keyframes step-back {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -635,13 +604,15 @@ details[open] .faq-a {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
   .rv,
   .rv-line,
   .rv-line-y,
-  .rv-veil > * {
+  .rv-veil > img,
+  .rv-veil > video {
     opacity: 1 !important;
     transform: none !important;
   }

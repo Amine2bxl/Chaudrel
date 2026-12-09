@@ -7,10 +7,8 @@ const rgb = (name) => `rgb(var(--c-${name}-rgb) / <alpha-value>)`;
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
-  /* Sur un écran tactile, un `:hover` reste collé après le tap : la carte
-     touchée garde son état de survol jusqu'au tap suivant, ailleurs. Ce drapeau
-     enferme toutes les variantes `hover:` dans `@media (hover: hover)`, donc
-     l'effet n'existe que là où un curseur existe. */
+  /* Un `:hover` resterait collé après un toucher : les variantes `hover:`
+     n'existent que là où un curseur existe. */
   future: {
     hoverOnlyWhenSupported: true,
   },
@@ -18,39 +16,34 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Albert Sans pour l'interface et le texte, Prata pour les titres.
         sans: ['var(--font-ui)'],
         display: ['var(--font-display)'],
       },
       colors: {
-        cream: rgb('cream'),
-        shell: rgb('shell'),
-        sand: rgb('sand'),
+        paper: rgb('paper'),
+        stone: rgb('stone'),
+        card: rgb('card'),
         ink: rgb('ink'),
-        bark: rgb('bark'),
-        gold: {
-          DEFAULT: rgb('gold'),
-          deep: rgb('gold-deep'),
-          hover: rgb('gold-hover'),
-          light: rgb('gold-light'),
+        night: rgb('night'),
+        bronze: {
+          DEFAULT: rgb('bronze'),
+          hover: rgb('bronze-hover'),
+          deep: rgb('bronze-deep'),
+          light: rgb('bronze-light'),
         },
-        green: {
-          DEFAULT: rgb('green'),
-          light: rgb('green-light'),
+        cta: {
+          DEFAULT: rgb('cta'),
+          hover: rgb('cta-hover'),
         },
-        error: {
-          DEFAULT: rgb('error'),
-          light: rgb('error-light'),
-        },
+        green: rgb('green'),
+        error: rgb('error'),
       },
       borderRadius: {
-        xs: 'var(--r-xs)',
         sm: 'var(--r-sm)',
         DEFAULT: 'var(--r-md)',
         md: 'var(--r-md)',
         lg: 'var(--r-lg)',
         xl: 'var(--r-xl)',
-        logo: 'var(--r-logo)',
       },
       boxShadow: {
         soft: 'var(--shadow-soft)',
@@ -63,10 +56,11 @@ export default {
       },
       maxWidth: {
         page: '1320px',
-        prose: '68ch',
+        prose: '62ch',
       },
       transitionTimingFunction: {
         soft: 'var(--ease-soft)',
+        drawer: 'var(--ease-drawer)',
       },
       transitionDuration: {
         fast: 'var(--dur-fast)',

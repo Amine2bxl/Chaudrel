@@ -78,5 +78,30 @@
   "/photos/svc-toiture.webp": [
     480,
     800
+  ],
+  "/photos/interieur-cuisine.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/interieur-sdb.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/chantier-interieur.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/piscine-jardin.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/interieur-salon.webp": [
+    480,
+    800,
+    1200
   ]
 }

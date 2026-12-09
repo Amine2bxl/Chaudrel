@@ -1,24 +1,17 @@
 import PageHero from '@/components/sections/PageHero';
-import { Button, Container, Section } from '@/components/ui';
+import { Button } from '@/components/ui';
 
 export default function NotFound() {
   return (
-    <>
-      <PageHero title="Cette page n’existe pas" />
-      <Section tone="cream">
-        {/* Deux issues, pas trois. La troisième - « Devis gratuit » - est déjà
-            dans la barre de navigation et dans la barre d'action mobile : la
-            répéter ici mettait trois portes de même taille devant quelqu'un qui
-            cherchait autre chose. */}
-        <Container className="flex flex-wrap gap-3">
-          <Button to="/" variant="solid">
-            Retour à l’accueil
-          </Button>
-          <Button to="/realisations" variant="outline">
-            Voir les réalisations
-          </Button>
-        </Container>
-      </Section>
-    </>
+    <div className="min-h-[70svh]">
+      <PageHero title="Page introuvable." lead="Cette adresse n’existe pas, ou plus. Les réalisations et le devis sont à un clic.">
+        <Button to="/" variant="dark" size="lg">
+          Retour à l’accueil
+        </Button>
+        <Button to="/realisations" variant="ghost" size="lg">
+          Voir les réalisations
+        </Button>
+      </PageHero>
+    </div>
   );
 }

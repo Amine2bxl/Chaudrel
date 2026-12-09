@@ -1,20 +1,21 @@
 import PageHero from '@/components/sections/PageHero';
-import ServicesBoard from '@/components/sections/ServicesBoard';
-import CTASection from '@/components/sections/CTASection';
+import TradesPanels from '@/components/sections/TradesPanels';
+import ProjectStart from '@/components/sections/ProjectStart';
 import { Container, Section } from '@/components/ui';
 
 export default function Services() {
   return (
     <>
-      <PageHero title="Six métiers, un seul interlocuteur." />
-
-      <Section tone="cream" className="pt-block">
+      <PageHero
+        title="Nos métiers."
+        lead="Une rénovation complète, ou un seul poste. Un seul interlocuteur."
+      />
+      <Section tone="cream">
         <Container>
-          <ServicesBoard />
+          <TradesPanels />
         </Container>
       </Section>
-
-      <CTASection source="services" />
+      <ProjectStart source="services" />
     </>
   );
 }

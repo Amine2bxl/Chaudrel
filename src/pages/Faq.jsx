@@ -1,36 +1,31 @@
 import PageHero from '@/components/sections/PageHero';
 import FaqAccordion from '@/components/sections/FaqAccordion';
-import CTASection from '@/components/sections/CTASection';
-import { Container, Section, SectionHeading } from '@/components/ui';
+import ProjectStart from '@/components/sections/ProjectStart';
+import { Container, Section } from '@/components/ui';
 import { FAQS } from '@/data/faqs';
 import { SERVICES } from '@/data/services';
-import { SERVICE_ICONS } from '@/components/ui/Icons';
 
-const serviceFaqs = SERVICES.flatMap((s) =>
-  s.faqs?.[0] ? [{ ...s.faqs[0], icon: SERVICE_ICONS[s.slug] }] : []
-);
+const serviceFaqs = SERVICES.flatMap((s) => (s.faqs?.[0] ? [s.faqs[0]] : []));
 
 export default function Faq() {
   return (
     <>
-      <PageHero title="Les questions qu’on nous pose." />
+      <PageHero title="Vos questions." lead="Les questions qu’on nous pose le plus souvent." />
 
-      <Section tone="cream" className="pt-block">
-        <Container>
-          <div className="mx-auto max-w-3xl">
-            <FaqAccordion items={FAQS} />
-
-            {serviceFaqs.length > 0 && (
-              <div className="mt-block">
-                <SectionHeading title="Par métier." />
-                <FaqAccordion className="mt-10" items={serviceFaqs} />
-              </div>
-            )}
-          </div>
+      <Section tone="cream">
+        <Container className="grid gap-x-12 gap-y-16 lg:grid-cols-12">
+          <h2 className="t-h3 lg:col-span-4">Avant de commencer</h2>
+          <FaqAccordion items={FAQS} className="lg:col-span-8" />
+          {serviceFaqs.length > 0 && (
+            <>
+              <h2 className="t-h3 lg:col-span-4">Par métier</h2>
+              <FaqAccordion items={serviceFaqs} className="lg:col-span-8" />
+            </>
+          )}
         </Container>
       </Section>
 
-      <CTASection source="faq" />
+      <ProjectStart source="faq" />
     </>
   );
 }

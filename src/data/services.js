@@ -28,7 +28,9 @@ export const SERVICES = [
   {
     slug: 'renovation-complete',
     title: 'Rénovation complète',
-    image: '/photos/pf-1.webp',
+    image: '/photos/chantier-interieur.webp',
+    // Photo d'illustration (Unsplash), jamais légendée comme un chantier Chaudrel.
+    stock: true,
     excerpt: 'Tout le chantier, un seul interlocuteur.',
     intro:
       "Nous prenons en charge la rénovation entière d'un appartement, d'une maison ou d'un commerce : gros œuvre, techniques, finitions, livraison. Vous parlez à une seule personne, du premier rendez-vous aux clés en main.",
@@ -62,7 +64,8 @@ export const SERVICES = [
   {
     slug: 'finitions-interieures',
     title: 'Finitions intérieures',
-    image: '/photos/svc-cuisine.webp',
+    image: '/photos/interieur-cuisine.webp',
+    stock: true,
     excerpt: 'Le parachèvement, du sol au plafond.',
     intro:
       "C'est le métier d'origine de Chaudrel : tout ce qui vient après le gros œuvre et qui décide de l'allure finale d'une pièce. Sols, cloisons, plafonnage, peinture.",
@@ -138,7 +141,7 @@ export const SERVICES = [
   {
     slug: 'toiture',
     title: 'Toiture',
-    image: '/photos/svc-toiture.webp',
+    image: '/photos/pf-4.webp',
     excerpt: 'Charpente, couverture, étanchéité, zinguerie.',
     intro:
       "Toitures inclinées et plates, en rénovation comme en construction. Nous reprenons la charpente, la couverture, l'isolation et l'évacuation des eaux.",
@@ -173,7 +176,7 @@ export const SERVICES = [
   {
     slug: 'facade',
     title: 'Façade',
-    image: '/photos/pf-2.webp',
+    image: '/photos/facade-garages.webp',
     excerpt: 'Création, ravalement, isolation par l’extérieur.',
     intro:
       "La façade protège le bâtiment autant qu'elle le montre. Nous la créons, la ravalons, l'isolons et reprenons les joints.",
@@ -198,7 +201,8 @@ export const SERVICES = [
   {
     slug: 'piscine',
     title: 'Piscine',
-    image: '/photos/svc-piscine.webp',
+    image: '/photos/piscine-jardin.webp',
+    stock: true,
     excerpt: 'Le gros œuvre, du terrassement aux finitions.',
     intro:
       "Nous réalisons la partie construction d'une piscine : creuser, maçonner, étanchéifier, finir les contours. Une piscine tient d'abord à son gros œuvre.",

@@ -33,14 +33,24 @@ function renderAll() {
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
+import createEmotionServer from '@emotion/server/create-instance';
 import App from ${JSON.stringify(resolve(root, 'src/App.jsx'))};
 import { allRoutes, metaFor } from ${JSON.stringify(resolve(root, 'src/lib/seo.js'))};
+import { MuiProvider, createEmotionCache } from ${JSON.stringify(resolve(root, 'src/lib/mui.jsx'))};
 
-const out = allRoutes().map((path) => ({
-  path,
-  meta: metaFor(path),
-  html: renderToString(React.createElement(StaticRouter, { location: path }, React.createElement(App))),
-}));
+// Material UI : un cache Emotion neuf par page, CSS critique extrait.
+// https://mui.com/material-ui/guides/server-rendering/
+const out = allRoutes().map((path) => {
+  const cache = createEmotionCache();
+  const { extractCriticalToChunks, constructStyleTagsFromChunks } = createEmotionServer(cache);
+  const html = renderToString(
+    React.createElement(MuiProvider, { cache }, React.createElement(StaticRouter, { location: path }, React.createElement(App)))
+  );
+  const chunks = extractCriticalToChunks(html);
+  // Un </style> dans une valeur CSS fermerait la balise : on l'échappe (recette de la doc).
+  chunks.styles = chunks.styles.map((st) => ({ ...st, css: st.css.replace(/<(?=\\/?style\\b)/gi, '\\\\3c ') }));
+  return { path, meta: metaFor(path), html, css: constructStyleTagsFromChunks(chunks) };
+});
 process.stdout.write('___SSR_OUT_START___' + JSON.stringify(out) + '___SSR_OUT_END___');
 `;
 
@@ -148,7 +158,8 @@ function main() {
   const pages = renderAll();
 
   for (const page of pages) {
-    const html = applyMeta(template, page.meta, page.html);
+    // CSS Emotion en fin de <head>, après la feuille Tailwind : même ordre qu'au client.
+    const html = applyMeta(template, page.meta, page.html).replace('</head>', () => `    ${page.css}\n  </head>`);
     const outPath =
       page.path === '/' ? indexPath : resolve(distDir, `${page.path.replace(/^\//, '')}/index.html`);
     mkdirSync(dirname(outPath), { recursive: true });

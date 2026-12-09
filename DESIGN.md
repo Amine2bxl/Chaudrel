@@ -2,19 +2,25 @@
 name: Chaudrel Rénovation
 description: Façades, toitures, châssis et rénovations complètes, depuis Schaerbeek dans toute la Belgique.
 colors:
-  page: "#231E1A"
-  raised: "#2C2621"
-  inset: "#1D1916"
-  deep: "#1A1613"
+  page: "#2E2823"
+  stone: "#27221E"
+  card: "#3A332D"
   text: "#EAE0D3"
+  night: "#211C19"
+  cream: "#F4EDE3"
+  beige: "#E8DCCA"
+  ivory: "#FBF8F3"
+  white: "#FFFFFF"
   bronze: "#AE8A56"
-  bronze-light: "#CDAE7E"
   bronze-hover: "#BE9A64"
-  insert-cream: "#EAE0D3"
-  insert-ink: "#24221E"
-  insert-bronze: "#6E532C"
+  bronze-light: "#D9BC8C"
+  gold-deep: "#7A5C2E"
+  cta: "#8E6A2C"
+  cta-hover: "#80612C"
+  light-ink: "#2E2823"
   green: "#7FB08D"
   error: "#E8917A"
+  glass-edge: "rgb(255 255 255 / 0.15)"
 typography:
   display:
     fontFamily: "Prata, Georgia, serif"
@@ -35,223 +41,214 @@ typography:
     lineHeight: 1.08
     letterSpacing: "-0.016em"
   subtitle:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
     fontSize: "clamp(1.1875rem, 1.6vw, 1.375rem)"
     fontWeight: 600
     lineHeight: 1.3
-    letterSpacing: "-0.012em"
+  lead:
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
+    fontSize: "clamp(1.0625rem, 1.45vw, 1.25rem)"
+    fontWeight: 400
+    lineHeight: 1.6
   body:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.7
-  numeral:
-    fontFamily: "Prata, Georgia, serif"
-    fontSize: "3.25rem"
-    fontWeight: 400
-    lineHeight: 1
-  menu:
-    fontFamily: "Prata, Georgia, serif"
-    fontSize: "2rem"
-    fontWeight: 400
-    lineHeight: 1.1
-  name:
-    fontFamily: "Prata, Georgia, serif"
-    fontSize: "1.75rem"
-    fontWeight: 400
-    lineHeight: 1.1
-  name-sm:
-    fontFamily: "Prata, Georgia, serif"
-    fontSize: "1.25rem"
-    fontWeight: 400
-    lineHeight: 1.1
-  control:
+    lineHeight: 1.75
+  small:
     fontFamily: "Albert Sans Variable, system-ui, sans-serif"
-    fontSize: "15px"
-    fontWeight: 500
-    lineHeight: 1
-  nav:
-    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
-    fontSize: "14px"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1
+    lineHeight: 1.6
   label:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
     fontSize: "0.6875rem"
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0.24em"
+  ui-13:
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
+    fontSize: "13px"
+  ui-14:
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
+    fontSize: "14px"
+  ui-15:
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
+    fontSize: "15px"
+  ui-16:
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
+    fontSize: "16px"
+  ui-18:
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
+    fontSize: "18px"
+  step-1:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "1rem"
+  step-2:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "1.0625rem"
+  step-3:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "1.125rem"
+  step-4:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "1.25rem"
+  step-5:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "1.375rem"
+  step-6:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "1.5rem"
+  step-7:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "1.625rem"
+  step-8:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "1.75rem"
+  step-9:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "2.125rem"
+  step-10:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "2.25rem"
+  step-11:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "2.5rem"
+  step-12:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "2.75rem"
+  step-13:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "3.25rem"
+  step-14:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "4rem"
+  step-15:
+    fontFamily: "Prata, Georgia, serif"
+    fontSize: "4.5rem"
 rounded:
-  xs: "10px"
-  sm: "14px"
-  md: "18px"
-  lg: "24px"
-  xl: "32px"
+  sm: "10px"
+  md: "14px"
+  lg: "20px"
+  xl: "28px"
   pill: "9999px"
 spacing:
-  group: "clamp(1.75rem, 2.5vw, 2.5rem)"
-  block: "clamp(2.5rem, 4.5vw, 4.5rem)"
-  section: "clamp(3rem, 5vw, 5rem)"
+  group: "clamp(1.5rem, 1rem + 1.5vw, 2.25rem)"
+  block: "clamp(2rem, 1.5rem + 2.5vw, 3.5rem)"
+  section: "clamp(4rem, 2.5rem + 5vw, 7.5rem)"
 components:
   button-primary:
-    backgroundColor: "{colors.bronze}"
-    textColor: "{colors.deep}"
-    rounded: "{rounded.pill}"
-    height: "56px"
-    padding: "0 28px"
+    backgroundColor: "{colors.cta}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.sm}"
+    height: "48px"
+    padding: "0 20px"
   button-primary-hover:
-    backgroundColor: "{colors.bronze-hover}"
-    textColor: "{colors.deep}"
-  button-outline-light:
+    backgroundColor: "{colors.cta-hover}"
+    textColor: "{colors.white}"
+  button-dark:
+    backgroundColor: "{colors.card}"
     textColor: "{colors.text}"
-    rounded: "{rounded.pill}"
-    height: "56px"
-    padding: "0 28px"
+    rounded: "{rounded.sm}"
+    height: "48px"
   nav:
-    backgroundColor: "{colors.deep}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.pill}"
-  field:
-    backgroundColor: "{colors.raised}"
     textColor: "{colors.text}"
     rounded: "{rounded.md}"
-    padding: "14px 18px"
+    height: "60px"
+  field:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.md}"
+    padding: "14px 16px"
 ---
 
 # Design System: Chaudrel Rénovation
 
 ## Overview
 
-**Creative North Star: "La porte entrouverte"**
+**Creative North Star : « La porte entrouverte », en moins de cases**
 
-The whole system comes from the client's logo: a high-contrast CR monogram whose R stands on a bronze door, CHAUDREL in calm wide capitals and RÉNOVATION tracked out between two bronze rules. The site is that logo turned into architecture, at evening: a warm, softened dark (never near-black against bright white, which tired the eyes), attenuated cream text, and the bronze door as the only accent. It always means "come in": the quote, the active page, a rule, a marker. Cream survives only as inserts (the contact dialog).
-
-Glass is the house's one material. Over a photo or the scrolling page (navigation, hero card, contact dialog) it is frosted; in the body of every page it is the glass card of the links page, the same card in every section, with a one-pixel light edge and a top highlight; under the pointer a soft glow and a bronze edge follow the cursor. Motion is one authored moment per page and costs nothing at rest: the door opening on the home page, the provinces lighting up from Brussels on the map, CSS entrances elsewhere.
+La DA d'origine, choisie par le client, sur la structure de la refonte de décembre 2026. Gardé de l'origine : fond sombre chaud (éclairci d'un cran en D-022), bronze de la porte du logo, Prata + Albert Sans, vrai verre dépoli, hero de la porte qui s'ouvre au défilement, apparitions douces, porte bronze dans les en-têtes. Gardé de la refonte : moins de cartes et de compartiments, photos en grand, reels 9:16, métiers en panneaux photo extensibles, histoire et méthode sur l'accueil, appel final commun, devis en une question par écran.
 
 **Key Characteristics:**
-- Softened warm dark, one metal (bronze), cream only for inserts.
-- Prata for every title, Albert Sans for everything else; tracked caps only for small markers.
-- Glass over content, never glass over nothing.
-- Native scroll, compositor-only animation, zero work when idle.
-- Real job photos, never captioned beyond what they show. The home hero photo is an ambience image and is never presented as a Chaudrel job.
+- Les fonds alternent sombre et clair : espresso #2E2823, nuit #211C19, crème #F4EDE3, beige #E8DCCA, blanc. Texte crème #EAE0D3 sur le sombre, espresso sur le clair.
+- Or CTA #8E6A2C, libellé blanc (4,9:1), pour toutes les actions ; or #AE8A56 pour la porte et les rappels ; or clair #D9BC8C (texte sur sombre), or profond #7A5C2E (texte sur clair).
+- Prata pour les titres (une seule graisse, phrase avec point final), Albert Sans pour tout le reste.
+- Commandes en rectangle arrondi 10 px (jamais en pilule), photos et cartes 20 px, grands cadres 28 px.
+- Zéro flèche, zéro chevron décoratif ; réseaux en liens texte (icônes couleur seulement dans la fenêtre de contact et sur /liens) ; un titre et une phrase par bloc.
+- Verre seulement où quelque chose passe derrière : nav, barre du bas, carte du hero, étapes de la méthode sur photo, étiquettes sur photo.
 
 ## Colors
 
-A softened warm dark with a single brushed-bronze accent. Tailwind names keep their original roles (`bg-cream` page, `text-ink` text); at the root the page is dark, and `.on-dark` / `.on-light` scopes restore the light-text-on-deep and dark-text-on-cream pairs.
+Source unique : `src/styles/tokens.css`. La palette nommée (`--sw-*` : nuit, espresso, cacao, terre, sable, crème, beige, ivoire, blanc, or, or clair, or profond, or CTA) ne sert qu'à brancher les rôles ; aucun composant ne porte de valeur de couleur. Les noms des rôles disent leur usage : `paper` = fond, `ink` = texte, `stone` = creux, `card` = surélevé, `night` = profond, `bronze*` = or, `cta` = action.
 
-### Primary
-- **Door Bronze** (#AE8A56): the logo's door. Primary button fill with a deep label (`text-bark`, 5.6:1), rules, door marks, active-page dot, focus ring, selection. 5.2:1 on the page.
-- **Light Bronze** (#CDAE7E): bronze text on dark (7.8:1 on the page).
-- **Insert Bronze** (#6E532C): bronze text on cream inserts (5.5:1).
+### Tons de section (`<Section tone>`)
+| Ton | Fond | Usage |
+|---|---|---|
+| `paper` | espresso | page par défaut, en-têtes |
+| `stone` | cacao | creux sombre |
+| `ink` | nuit (`on-dark`) | appel final |
+| `cream` | crème (`on-light`) | réalisations, contenus à lire |
+| `beige` | beige (`on-light on-beige`) | histoire, questions |
+| `white` | blanc (`on-light on-white`) | vision, autres métiers |
 
-### Neutral
-- **Page** (#231E1A): page ground (`bg-cream` at the root).
-- **Raised** (#2C2621): cards, fields, alternate sections (`bg-shell`).
-- **Inset** (#1D1916): image placeholders (`bg-sand`).
-- **Deep** (#1A1613): hero, method, footer, navigation tint (`bg-bark`).
-- **Text** (#EAE0D3): body and titles, 12.7:1 on the page; secondary at 70% (6.9:1), never below 55%.
+Accueil : porte (sombre) · crème (réalisations) · espresso (métiers) · beige (histoire) · photo assombrie (méthode, `PhotoSection`) · blanc (vision) · appel final nuit. Deux sections voisines n'ont jamais le même fond.
 
 ### Named Rules
-**The One Metal Rule.** Bronze is the only accent. Green means "done and verified", red means error; neither is decorative.
-
-**The Soft Night Rule.** No pure white and no near-black: text is #EAE0D3, the darkest field is #1A1613.
+- **Bascules de rôle.** `on-dark` : `bg-ink` devient la nuit, `text-paper` le crème. `on-light` : papier crème, encre espresso, cartes ivoire, or profond pour le texte doré ; `on-beige` / `on-white` changent le fond. Un composant s'écrit en rôles et vaut sur tous les tons.
+- **Une couleur d'action.** L'or CTA (`Button` variante `cta`, libellé blanc, reflet haut ; `.cta` pour les rangées de contact) pour devis, appels principaux et dock mobile ; rien d'autre n'est rempli d'or.
+- **Material UI habillé, jamais « Material ».** Boutons, champs, choix, menu mobile, fenêtre et FAQ sont des composants MUI (D-023) réglés dans `src/lib/mui.jsx` sur les rôles CSS : pas d'ondulation, rayon 10 px, courbe douce, anneau de focus or. Espacement d'un composant MUI par `sx`, mise en page autour en Tailwind.
 
 ## Typography
 
-**Display Font:** Prata (with Georgia, serif)
-**Body Font:** Albert Sans (with system-ui, sans-serif)
-
-**Character:** Prata carries the monogram's high contrast and wedge terminals into every title; Albert Sans echoes the calm wide capitals of CHAUDREL and stays legible at small sizes.
-
-### Hierarchy
-- **Display** (400, clamp(2.75rem, 7.4vw, 6rem), 1.0): rare, reserved for a single statement.
-- **Headline** (400, clamp(2.375rem, 5.2vw, 4.25rem), 1.04): page H1, home headline, closing call.
-- **Title** (400, clamp(1.875rem, 3.7vw, 3.125rem), 1.08): section H2.
-- **Subtitle** (Albert Sans 600, clamp(1.1875rem, 1.6vw, 1.375rem), 1.3): H3 under serif titles.
-- **Lead / Body** (400, 1.0625–1.25rem / 1.0625rem, 1.6 / 1.7): max 66ch.
-- **Numeral** (Prata 400, 3.25rem, ink/cream at 20%): step numbers on the stairs; numbers only where the sequence matters.
-- **Menu / Name** (Prata 400, 2rem / 1.75rem / 1.25rem): mobile menu links, project, step, founder and service names.
-- **Control** (Albert Sans 500, 15px): button and action labels, sentence case. **Nav** 14px.
-- **Label** (500, 0.6875rem, 0.24em, uppercase): breadcrumbs, meta, card markers. Never above a heading.
-
-### Named Rules
-**The Two Voices Rule.** Serif titles, sans everything else; hierarchy comes from the contrast between the two, never from bold serif (Prata has one weight).
+- **Display** (`.t-display`) : une phrase par page au plus (la devise, titre de la section vision).
+- **Headline** (`.t-h1`) : H1 de page, titre du hero.
+- **Title** (`.t-h2`) : H2 de section.
+- **Subtitle** (`.t-h3`) : Albert Sans 600, titres d'étape, de groupe, de métier.
+- **Lead / Body / Small** : Albert Sans, interlignage aéré sur fond sombre.
+- **Label** (`.t-label`) : capitales espacées comme RÉNOVATION ; repères seulement, jamais en sur-titre.
+- Tailles ponctuelles en interface : 13 à 18 px ; en Prata : step-1 à step-15 (listes, numéros, citations).
 
 ## Layout
 
-One page container (max 1320px, 20/32/48px gutters). Three vertical intervals only: `section`, `block`, `group`. Every body section sits on the same page ground and is built the same way: a Prata title alone (no sentence under it, no eyebrow, no breadcrumb), then the glass card. Photos stay outside the card, large. Inner pages open on a compact deep hero carrying the title only, and every page ends on the same glass call-to-action band. Mobile: one column, a glass action bar fixed at the bottom (quote + contact), hidden while a page call-to-action is on screen. The navigation is always visible.
+- Conteneur 1320 px, marges 20 / 32 / 48 px. Rythme `section` / `block` / `group`.
+- Hero de la porte : 200svh épinglé (un écran de défilement), état final direct en mouvement réduit.
+- Rails horizontaux sur mobile avec `scroll-px` égal à la marge.
 
 ## Elevation & Depth
 
-Hybrid: tinted soft shadows on cream, glass on night and photos.
-
-### Shadow Vocabulary
-- **Soft** (`0 1px 2px rgb(8 6 4 / .2), 0 12px 30px -16px rgb(8 6 4 / .55)`): buttons, resting cards.
-- **Lift** (`0 2px 4px rgb(8 6 4 / .25), 0 30px 60px -28px rgb(8 6 4 / .7)`): hover, open panels, project cards.
-- **Glass dark** (`inset 0 1px 0 rgb(255 255 255 / .2), 0 30px 60px -32px rgb(0 0 0 / .6)` + `backdrop-filter: blur(16px) saturate(160%)`): navigation, hero card, call-to-action card, mobile bar.
-- **Glass light** (`inset 0 1px 0 rgb(255 255 255 / .06), 0 26px 54px -30px rgb(8 6 4 / .6)` at the dark root): the glass card (`Panel`) in every section, the links page, the contact dialog. In-page cards drop `backdrop-filter`: only a soft gradient sits behind them, so blur would cost scrolling for nothing.
-
-### Named Rules
-**The Window Rule.** Real blur only where something shows through (navigation, hero card, dialog). Without `backdrop-filter` support it falls back to a near-opaque surface.
-
-## Shapes
-
-Controls are pills; images and panels 24px; glass cards and windows 28–32px; fields 18px. The door trapezoid (from the logo, `M0 38 L67 0 L67 165 L0 142`) is the only ornamental shape: fact markers, the page-hero door, the logo.
+- **soft** : boutons et cartes au repos. **lift** : survol, panneaux ouverts.
+- **Vrai verre dépoli** (`glass-dark` sur photo, `glass` sur les surfaces sombres) : `backdrop-filter: blur(20px) saturate(170%) brightness(1.05)` sur un voile léger, reflet inset en haut, contre-reflet en bas, bord d'un pixel en dégradé (anneau masqué `::after`, lumineux en haut à gauche). Pas de lueur au pointeur (retirée en D-022). Presque opaque sans `backdrop-filter`. Pas de filtre SVG (Safari).
 
 ## Components
 
-### Buttons
-- **Shape:** pill, heights 40 / 48 / 56px.
-- **Primary:** Door Bronze fill, Warm Ink label 15px medium, sentence case, optional arrow chip.
-- **Hover / Active:** Bronze Hover + Lift shadow; press scales to 0.97.
-- **Outline light / dark:** 1px cream or ink border at 25/20%, fill at 8/4% on hover.
+- **Hero (porte)** : monogramme CR sur la nuit, porte bronze, titre « Du premier plan à la dernière clé. » mot à mot, deux boutons (devis, appel) ; au défilement la porte s'ouvre sur la photo puis une carte de verre porte « Bienvenue chez vous. », une phrase et deux boutons. Web Animations sur `ViewTimeline`, rien à l'arrêt.
+- **Navigation** : îlot de verre sombre (`bg-night/60`), coins 14 px, pastille active animée ; menu en panneau sous 1024 px, voile sombre flouté derrière.
+- **Barre mobile** : verre sombre, coins 14 px, devis or CTA, appel Matteo, WhatsApp ; cachée en haut de page et quand un appel à l'action de la page (ou le pied de page) est visible.
+- **Réseaux** : liens texte (nom + pseudo) dans la ligne « Suivez nos chantiers » sous les reels et sur /realisations, dans le menu mobile et le pied de page ; icônes officielles en couleur seulement dans la fenêtre de contact et sur /liens.
+- **Pied de page** : une ligne (logotype, © et TVA, mentions, liens, réseaux) ; deux sur mobile.
+- **Métiers** (`TradesPanels`) : six panneaux photo ; un ouvert (titre Prata + une phrase), les autres en bandes étroites au nom vertical ; survol ou focus ouvre, clic entre ; au toucher, premier appui ouvre, second entre. Seul `flex-grow` s'anime. Inspiré de « Hover Expand » (21st.dev).
+- **Section photo** (`PhotoSection`) : photo plein cadre assombrie, contenu en verre dessus (méthode).
+- **Reels, appel final, devis** : voir `docs/AUDIT-REFONTE.md` ; mêmes composants, habillés par les jetons.
+- **En-tête de page** : lueur bronze ; sans photo, la porte bronze entrouverte à droite.
+- **Carte de Belgique** : provinces bronze 16 %, allumées depuis Bruxelles.
 
-### Navigation
-Deep-tinted glass pill fixed at the top and always visible: logo (monogram + CHAUDREL) left, links centred, contact icon + primary button right. A glass pill slides between links (`layoutId`), a bronze dot marks the current page. Mobile: full-height glass sheet, Prata links, staggered entrance. Page changes cross-fade with native View Transitions; the navigation is excluded and stays still.
+## Motion
 
-### Glass card and rows (the site's one block)
-`Panel` (`src/components/ui`): the links-page card, 28px radius, light edge, top highlight, pointer-following glow and bronze edge. Inside it, `Row` (`src/components/layout/ContactList.jsx`): icon in a round chip, label 15px medium, optional one-line hint, chevron when it links; the primary row is bronze. `GroupLabel` splits a card into groups. Services, steps, map table, founders, method, FAQ, service and project details, the contact dialog and the links page all use these three pieces, nothing else.
-
-### Door hero (signature)
-The cream monogram on deep with its bronze door. One screen of scroll: a deep mask pierced by the door scales up by `transform` around the door, the bronze panel fades to reveal the photo through it, the mask fades out and a glass card brings the offer. Web Animations driven by the native `ViewTimeline` (no JS per frame); passive-scroll fallback. Reduced motion shows the final state directly.
-
-### Project grid
-Editorial grid on two unequal columns (7/5, then 5/7, offset by 6rem), large photos with 24px radius, type label and Prata title underneath, round arrow button. The photo is revealed once by a sliding veil and scales to 1.04 on hover; nothing moves on scroll. A last project alone on its row spans the full width.
-
-### Facts
-The four verified facts on one glass card: monogram, then one bronze chip per fact. The response delay comes from `BRAND.promises.responseTime`, never typed in a component.
-
-### Stairs (four steps)
-Four glass cards rising like a staircase (14 → 23rem), bronze nosing on top, bronze chip and a large faint numeral; the last step tinted bronze and carrying the key. Steps rise one after the other on entry; on phones they stack with an increasing indent.
-
-### Map
-Belgium on the glass card, provinces grouped by region as rows beside it. On entry the provinces light up one by one from Brussels (CSS, once), then the head-office pin appears; hovering or focusing a province row lights it on the map.
-
-### Call-to-action band (end of every page)
-One glass card: "Parlons de votre projet." on the left, "Demander un devis gratuit" (bronze) and "Nous appeler" (opens the contact dialog) on the right, a soft bronze glow behind. Same title and actions on every page.
-
-### Icons
-Chaudrel's own set (`src/components/ui/Icons.jsx`, plus `BrandIcons.jsx`): 24px grid, 1.6 stroke, round caps; the logo's door trapezoid is the door of every building. No icon library.
-
-### Before / after
-Two photos of the same viewpoint; the after image is clipped from the left at the handle, a cream rule with a bronze door knob. Drag (pointer capture), arrow keys, Home/End; one hint nudge on first view. Shown only for a real pair.
-
-### Fields
-Shell background, 1px ink 12% border, 18px radius; focus: bronze border + 3px bronze ring at 18%.
+- Courbe `cubic-bezier(0.22, 1, 0.36, 1)`, jamais d'ease-in ; 180 / 280 / 520 ms.
+- Apparitions `Reveal` : montée 28 px + fondu 0,9 s, volet sur les photos, filets qui se tracent, mots qui s'allument.
+- View Transitions entre pages. Pas de parallaxe ni de décalage dans les grilles d'images : reels en 4 colonnes alignées, histoire en deux photos 3:4 côte à côte.
+- Motion (bibliothèque) seulement pour menus, dialogue et pastille de nav. Mouvement réduit : tout visible, rien ne bouge.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Door Bronze for the quote action on every page, label in Warm Ink.
-- **Do** keep secondary text at ink 70% or cream 60% minimum.
-- **Do** enter content with a 28px rise and fade, ease `cubic-bezier(0.22, 1, 0.36, 1)`, 0.9s, transform and opacity only.
-- **Do** drive scroll effects with CSS `animation-timeline` or WAAPI on a `ViewTimeline`; nothing may run while the page is idle.
-- **Do** honour `prefers-reduced-motion` (Motion `reducedMotion="user"`, CSS fallbacks show final states).
+- De vraies photos de chantier ; une photo d'illustration n'est jamais légendée comme un chantier (`stock: true`).
+- L'or CTA, libellé blanc, pour les actions seulement.
+- Alterner les tons de section ; l'or en accent (actions, filets, puces, carte).
 
 ### Don't:
-- **Don't** put a label or eyebrow above a heading.
-- **Don't** use glass over a flat area with nothing behind it.
-- **Don't** add smooth-scroll libraries, infinite animations, or animated `filter: blur` on large areas.
-- **Don't** use an icon library; draw new icons in `Icons.jsx` on the same grid and stroke.
-- **Don't** add a second accent colour, gradient text, or a colored side border on cards.
-- **Don't** caption the ambience hero photo as a Chaudrel job, or show any number, review or delay Chaudrel has not validated.
+- Pas de flèche ni de chevron décoratif, pas de pilule, pas de sur-titre en capitales devant un titre.
+- Pas de grilles de cartes identiques ni de boîte dans une boîte.
+- Pas de chiffre, avis, délai ou prix non validé (`docs/VERIFICATION.md`).
+- Pas de gras sur Prata, pas de violet ; pas de texte or clair sur fond clair.

@@ -2,20 +2,16 @@ import { Link } from 'react-router-dom';
 import { BRAND, EMAIL_DISPLAY, whatsappUrl } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
 import Reveal from '@/lib/reveal';
-import { Panel } from '@/components/ui';
 import { GroupLabel, Row } from '@/components/layout/ContactList';
 import {
-  FacebookIcon,
   GalleryIcon,
-  InstagramIcon,
   MailIcon,
   PhoneIcon,
   PinIcon,
   QuoteIcon,
-  TiktokIcon,
   WhatsappIcon,
-  YoutubeIcon,
 } from '@/components/ui/BrandIcons';
+import { NETWORKS } from '@/components/layout/SocialLinks';
 
 /**
  * Page de liens - la destination des bios Instagram, TikTok et Facebook.
@@ -25,32 +21,12 @@ import {
  * (réalisations, métiers), enfin les réseaux.
  */
 
-/* Les réseaux, dans l'ordre où Chaudrel les alimente. Une clé absente de
-   BRAND.socials disparaît de la barre au lieu d'y laisser un trou. */
-const SOCIALS = [
-  { key: 'instagram', label: 'Instagram', icon: InstagramIcon },
-  { key: 'tiktok', label: 'TikTok', icon: TiktokIcon },
-  { key: 'facebook', label: 'Facebook', icon: FacebookIcon },
-  { key: 'youtube', label: 'YouTube', icon: YoutubeIcon },
-];
 
 export default function Links() {
   const t = (event, extra) => () => track(event, { source: 'links', ...extra });
 
   return (
-    <div className="relative isolate overflow-hidden bg-cream">
-      {/* Halo derrière l'en-tête : sans lui, une colonne de cartes blanches sur
-          un aplat crème n'a aucun point de départ - le regard entre par le
-          milieu. Un seul dégradé, très bas en opacité ; il ne se voit pas, il
-          se sent. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[26rem]"
-        style={{
-          background:
-            'radial-gradient(60% 100% at 50% 0%, rgb(var(--c-gold-rgb) / 0.10) 0%, rgb(var(--c-gold-rgb) / 0) 70%)',
-        }}
-      />
+    <div className="bg-paper">
       {/* pt = hauteur de la barre flottante ; pb = barre d'action mobile. */}
       <div className="mx-auto w-full max-w-lg px-5 pb-[calc(66px+3rem)] pt-28 sm:px-6 lg:pb-24 lg:pt-36">
         <Reveal className="text-center">
@@ -66,7 +42,7 @@ export default function Links() {
           {/* La colonne de liens vit dans une carte : c'est la lecture « link
               tree » attendue d'une bio - une seule carte, un geste par ligne,
               pas de page derrière. */}
-          <Panel>
+          <div className="rounded-xl bg-stone p-5 sm:p-6">
             <GroupLabel>Votre projet</GroupLabel>
           <div className="space-y-2.5">
             <Row
@@ -84,13 +60,16 @@ export default function Links() {
               hint="Écrivez-nous, photos bienvenues"
               onClick={t(EVENTS.WHATSAPP_CLICK)}
             />
-            <Row
-              href={`tel:${BRAND.phones[0].tel}`}
-              icon={PhoneIcon}
-              label={`Appeler ${BRAND.phones[0].name}`}
-              hint={BRAND.phones[0].number}
-              onClick={t(EVENTS.PHONE_CLICK)}
-            />
+            {BRAND.phones.map((p) => (
+              <Row
+                key={p.tel}
+                href={`tel:${p.tel}`}
+                icon={PhoneIcon}
+                label={`Appeler ${p.name}`}
+                hint={p.number}
+                onClick={t(EVENTS.PHONE_CLICK)}
+              />
+            ))}
             <Row
               href={`mailto:${BRAND.email}`}
               icon={MailIcon}
@@ -107,29 +86,24 @@ export default function Links() {
           </div>
 
           <GroupLabel>Nous suivre</GroupLabel>
-          {/* Une barre d'icônes, pas quatre rangées. Une rangée pleine largeur
-              promet une phrase ; « Instagram » n'en est pas une, et quatre
-              d'affilée diluaient les six lignes qui, elles, amènent un
-              chantier. Le nom reste dans le libellé accessible. */}
-          <ul className="flex flex-wrap justify-center gap-2.5">
-            {SOCIALS.map(({ key, label, icon: Icon }) =>
-              BRAND.socials[key] ? (
-                <li key={key}>
-                  <a
-                    href={BRAND.socials[key]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    onClick={t(EVENTS.SOCIAL_CLICK, { network: key })}
-                    className="grid h-[3.25rem] w-[3.25rem] place-items-center rounded-md border border-ink/[0.09] bg-shell text-ink/70 transition-all duration-fast ease-soft hover:border-ink/20 hover:text-ink hover:shadow-soft active:translate-y-px"
-                  >
-                    <Icon width="19" height="19" />
-                  </a>
-                </li>
-              ) : null
-            )}
+<ul className="grid grid-cols-3 gap-2.5">
+            {NETWORKS.map(({ id, label, url, Icon }) => (
+              <li key={id}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Suivre Chaudrel sur ${label}`}
+                  onClick={t(EVENTS.SOCIAL_CLICK, { network: id })}
+                  className="flex flex-col items-center gap-2 rounded-md border border-ink/[0.09] bg-card py-3.5 text-[13px] font-medium text-ink transition-[transform,box-shadow,border-color] duration-fast ease-soft hover:-translate-y-px hover:border-ink/20 hover:shadow-soft active:scale-[0.97]"
+                >
+                  <Icon width={32} height={32} />
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
-          </Panel>
+          </div>
         </Reveal>
 
         <Reveal delay={200} className="mt-10 text-center">
@@ -143,7 +117,7 @@ export default function Links() {
               rate. Le trait reste collé au mot, la zone déborde autour. */}
           <Link
             to="/"
-            className="link-line t-label mt-3 inline-flex min-h-[44px] items-center px-2 text-ink"
+            className="link-line mt-3 inline-flex text-[15px] font-semibold min-h-[44px] items-center px-2 text-ink"
           >
             Voir le site
           </Link>

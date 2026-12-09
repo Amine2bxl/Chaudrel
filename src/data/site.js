@@ -23,12 +23,12 @@ export const BRAND = {
     country: 'BE',
     geo: { lat: 50.868, lng: 4.3806 },
   },
-  phones: [
-    { name: 'Alberto', number: '+32 477 27 31 18', tel: '+32477273118' },
-    { name: 'Matteo', number: '+32 493 97 25 17', tel: '+32493972517' },
-  ],
-  // TODO_VALIDATION : confirmer le numéro utilisé pour WhatsApp Business.
-  whatsapp: '32477273118',
+  // Matteo reprend seul la direction de Chaudrel (décembre 2026, D-021) : un
+  // seul numéro, un seul interlocuteur.
+  phones: [{ name: 'Matteo', number: '+32 493 97 25 17', tel: '+32493972517' }],
+  // TODO_VALIDATION : WhatsApp passé sur le numéro de Matteo ; confirmer
+  // qu'il est bien relié à WhatsApp (Business) avant la mise en ligne.
+  whatsapp: '32493972517',
   /**
    * ⚠️ TODO_VALIDATION - horaires provisoires, posés pour que la fenêtre de
    * contact soit complète. À remplacer par les horaires réels avant mise en
@@ -88,10 +88,7 @@ export const BRAND = {
     facebook: 'https://www.facebook.com/profile.php?id=61574019493337',
     tiktok: 'https://www.tiktok.com/@chaudrel_renovation',
   },
-  founders: [
-    { name: 'Alberto', role: "Maître d'œuvre" },
-    { name: 'Matteo', role: 'Design & relation client' },
-  ],
+  founders: [{ name: 'Matteo', role: 'Fondateur' }],
 };
 
 export const whatsappUrl = (
@@ -99,24 +96,15 @@ export const whatsappUrl = (
 ) => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(message)}`;
 
 /**
- * Quatre entrées, pas une de plus.
- * Un visiteur vient voir le travail, comprendre ce que Chaudrel prend en
- * charge, savoir comment ça se passe, puis appeler. « À propos » et « FAQ »
- * restent accessibles depuis l'accueil et le pied de page : ce sont des pages
- * qu'on consulte, pas des étapes du parcours.
+ * Navigation : les preuves d'abord (réalisations), puis ce que l'on fait,
+ * comment, et qui. Le devis est un bouton à part, toujours visible.
  */
 export const NAV = [
-  { label: 'Accueil', to: '/' },
-  { label: 'Services', to: '/services' },
   { label: 'Réalisations', to: '/realisations' },
-  { label: 'À propos', to: '/a-propos' },
+  { label: 'Métiers', to: '/services' },
+  { label: 'Méthode', to: '/methode' },
+  { label: 'Notre histoire', to: '/a-propos' },
   { label: 'FAQ', to: '/faq' },
-];
-
-export const MOBILE_NAV = [
-  { label: 'Accueil', to: '/' },
-  { label: 'Réalisations', to: '/realisations' },
-  { label: 'Devis', to: '/devis' },
 ];
 
 /**

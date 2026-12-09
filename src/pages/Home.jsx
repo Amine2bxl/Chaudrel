@@ -1,119 +1,140 @@
 import Hero from '@/components/sections/Hero';
-import FactsBand from '@/components/sections/FactsBand';
-import ProjectCarousel from '@/components/sections/ProjectCarousel';
-import ServicesBoard from '@/components/sections/ServicesBoard';
-import ProcessStairs from '@/components/sections/ProcessStairs';
+import Reels from '@/components/sections/Reels';
+import TradesPanels from '@/components/sections/TradesPanels';
+import MethodSteps from '@/components/sections/MethodSteps';
 import BelgiumCoverage from '@/components/sections/BelgiumCoverage';
-import BeforeAfter from '@/components/sections/BeforeAfter';
-import CTASection from '@/components/sections/CTASection';
-import { Container, Panel, Section, SectionHeading, TextLink } from '@/components/ui';
-import { FounderRows, Row } from '@/components/layout/ContactList';
-import { HouseIcon } from '@/components/ui/Icons';
+import ProjectStart from '@/components/sections/ProjectStart';
+import { Container, Photo, PhotoSection, Section, SectionHead, TextLink } from '@/components/ui';
+import { PhoneIcon } from '@/components/ui/BrandIcons';
+import FollowBand from '@/components/sections/FollowBand';
 import Reveal from '@/lib/reveal';
-import { imageAttrs, SIZES } from '@/lib/image';
-import { PROJECTS } from '@/data/projects';
-
-const featured = PROJECTS.filter((p) => p.featured);
-/* Une comparaison n'apparaît que pour une vraie paire, prise du même point de vue. */
-const compared = PROJECTS.find((p) => p.beforeAfter);
+import { EVENTS, track } from '@/lib/analytics';
+import { BRAND } from '@/data/site';
+import { HOME_REELS } from '@/data/reels';
+import { STORY } from '@/data/home';
 
 /**
- * L'accueil répond à quatre questions, dans cet ordre, puis demande le devis :
- *   1. qui sont-ils, que font-ils ?   → la porte, la promesse, quatre faits
- *   2. est-ce que c'est bien fait ?   → les chantiers (et l'avant / après)
- *   3. est-ce qu'ils font mon poste ? → les métiers
- *   4. comment ça se passe ?          → les étapes, la zone, les fondateurs
- *   → le devis.
- *
- * Une seule matière pour tout le corps : la carte de verre de la page de
- * liens (faits, métiers, étapes, zone, fondateurs, appel final). Un titre par
- * section, sans phrase dessous ; les photos restent nues, en grand.
+ * L'accueil, en chapitres courts : la porte, les chantiers (reels) et les
+ * réseaux, les métiers en panneaux, l'histoire, la méthode en verre sur une
+ * photo, la vision et la zone, puis le devis en un clic. Les fonds alternent
+ * clair et sombre : porte, crème, brun, beige, photo, blanc, appel final.
  */
 export default function Home() {
   return (
     <>
       <Hero />
-      <FactsBand />
 
-      <ProjectCarousel
-        projects={featured}
-        title="Des chantiers, pas des promesses."
-        link={{ label: 'Toutes les réalisations', to: '/realisations' }}
-      />
-
-      {compared && (
-        <Section>
-          <Container>
-            <SectionHeading title="Glissez la porte : avant, après." />
-            <BeforeAfter
-              className="mt-block"
-              before={compared.beforeAfter.before}
-              after={compared.beforeAfter.after}
-              label={compared.title}
-            />
-          </Container>
-        </Section>
-      )}
-
-      <Section>
+      <Section tone="cream" id="realisations">
         <Container>
-          <SectionHeading title="Une rénovation complète, ou un seul poste." />
-          <ServicesBoard visual className="mt-block" />
+          <SectionHead title="Nos réalisations.">
+            <TextLink to="/realisations">Toutes les réalisations</TextLink>
+          </SectionHead>
+          <Reels reels={HOME_REELS} className="mt-block" />
+          <FollowBand source="home_reels" className="mt-block border-t border-ink/10 pt-8" />
         </Container>
       </Section>
 
-      <Section>
+      <Section id="metiers">
         <Container>
-          <SectionHeading title="Quatre étapes, zéro surprise.">
-            <TextLink to="/methode" className="flex-none">
-              Notre méthode
-            </TextLink>
-          </SectionHeading>
-          <ProcessStairs className="mt-block" />
+          <SectionHead title="Nos métiers.">
+            <TextLink to="/services">Tous les métiers</TextLink>
+          </SectionHead>
+          <TradesPanels className="mt-block" />
         </Container>
       </Section>
 
-      <Section>
+      <Story />
+
+      <PhotoSection id="methode" src="/photos/ba-terrasse-avant.webp">
         <Container>
-          <SectionHeading title="De Schaerbeek à toute la Belgique." />
-          <BelgiumCoverage className="mt-block" />
+          <SectionHead title="Notre méthode." dark>
+            <TextLink to="/methode">La méthode en détail</TextLink>
+          </SectionHead>
+          <MethodSteps className="mt-block" />
         </Container>
-      </Section>
+      </PhotoSection>
 
-      <Founders />
+      <Vision />
 
-      <CTASection source="home" />
+      <ProjectStart source="home" />
     </>
   );
 }
 
-/** Les deux fondateurs : un chantier livré à gauche, leurs lignes directes à droite. */
-function Founders() {
+/** Notre histoire : deux vrais chantiers côte à côte, la devise, la ligne directe de Matteo. */
+function Story() {
+  const [lead] = BRAND.founders;
+  const [phone] = BRAND.phones;
   return (
-    <Section>
+    <Section tone="beige" id="histoire">
       <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <Reveal from="veil" className="aspect-[4/5] overflow-hidden rounded-[28px] bg-sand lg:col-span-5">
-          <div className="h-full w-full overflow-hidden">
-            <img
-              {...imageAttrs('/photos/maison-brique.webp', SIZES.half)}
-              alt="Grande maison en brique, allée neuve en asphalte et garages"
-              width="1000"
-              height="1333"
-              loading="lazy"
-              decoding="async"
-              className="parallax h-full w-full object-cover"
-            />
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6">
+          <Photo
+            src="/photos/ba-allee-apres.webp"
+            alt="Rangée de garages en brique, portes sectionnelles blanches"
+            className="aspect-[3/4] rounded-lg"
+            sizes="(min-width: 1024px) 24vw, 46vw"
+            reveal
+          />
+          <Photo
+            src="/photos/svc-cuisine.webp"
+            alt="Porte d'entrée taupe, fentes vitrées et poignée droite"
+            className="aspect-[3/4] rounded-lg"
+            sizes="(min-width: 1024px) 24vw, 46vw"
+            reveal
+            delay={120}
+          />
+        </div>
+
+        <div className="lg:col-span-6">
+          <h2 className="t-h2">Notre histoire.</h2>
+          <p className="mt-8 font-display text-[1.5rem] leading-[1.25] sm:text-[1.875rem]">{STORY.quote}</p>
+          <p className="t-body mt-6 max-w-[48ch] text-ink/70">
+            Depuis {BRAND.founded}, à Schaerbeek. {STORY.text}
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-ink/15 py-4">
+            <span>
+              <span className="block text-[16px] font-semibold">{lead.name}</span>
+              <span className="block text-[14px] text-ink/60">{lead.role}</span>
+            </span>
+            <a
+              href={`tel:${phone.tel}`}
+              onClick={() => track(EVENTS.PHONE_CLICK, { source: 'home_story' })}
+              className="inline-flex h-11 items-center gap-2.5 rounded-md px-1 text-[15px] font-semibold tabular-nums"
+            >
+              <PhoneIcon width={16} height={16} aria-hidden="true" className="text-bronze-deep" />
+              <span className="link-line">{phone.number}</span>
+            </a>
           </div>
+
+          <TextLink to="/a-propos" className="mt-8">
+            Qui sommes-nous
+          </TextLink>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+const TAGLINE = BRAND.tagline.split(' ');
+
+/** La devise, titre de la section, qui s'allume mot à mot, puis la zone d'intervention. */
+function Vision() {
+  return (
+    <Section tone="white" id="vision">
+      <Container>
+        <Reveal as="h2" from="words" className="t-display max-w-[15ch] text-[clamp(2.25rem,8.6vw,6rem)]">
+          {TAGLINE.map((w, i) => (
+            <span key={`${w}-${i}`} style={{ '--w': i }}>
+              {w}{' '}
+            </span>
+          ))}
         </Reveal>
 
-        <div className="lg:col-span-7">
-          <SectionHeading title="Deux fondateurs. Un seul interlocuteur." />
-          <Reveal delay={100} className="mt-block">
-            <Panel>
-              <FounderRows source="home_founders" />
-              <Row to="/a-propos" icon={HouseIcon} label="Qui sommes-nous" className="mt-2.5" />
-            </Panel>
-          </Reveal>
+        <div className="mt-block grid gap-10 border-t border-ink/15 pt-10 lg:grid-cols-12 lg:gap-12">
+          <p className="t-lead text-ink/70 lg:col-span-4">{BRAND.zoneSentence}</p>
+          <BelgiumCoverage className="lg:col-span-8" />
         </div>
       </Container>
     </Section>

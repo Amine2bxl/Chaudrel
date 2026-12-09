@@ -15,8 +15,10 @@ export default defineConfig({
     minify: 'esbuild',
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ['react', 'react-dom'],
+        // MUI + Emotion in their own chunk: they change less often than the site, so they stay cached.
+        manualChunks(id) {
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react';
+          if (/node_modules\/(@mui|@emotion|@popperjs|stylis|react-transition-group)\//.test(id)) return 'mui';
         },
       },
     },

@@ -126,6 +126,7 @@ export default async function handler(req, res) {
     timeline: clean(body.timeline, MAX_LEN.small),
     budget: clean(body.budget, MAX_LEN.small),
     ownerStatus: clean(body.ownerStatus, 40),
+    contactPref: clean(body.contactPref, MAX_LEN.small),
     // `name` reste accepté pour ne pas casser une demande envoyée depuis une
     // page encore en cache pendant le déploiement.
     name: [firstName, lastName].filter(Boolean).join(' ') || clean(body.name, MAX_LEN.name),
@@ -138,7 +139,6 @@ export default async function handler(req, res) {
 
   const errors = [];
   if (!lead.projectType) errors.push('type de projet');
-  if (lead.description.length < 10) errors.push('description');
   if (lead.name.length < 2) errors.push('nom');
   if (lead.phone.length < 8) errors.push('téléphone');
   if (!EMAIL_RE.test(lead.email)) errors.push('e-mail');
@@ -243,13 +243,14 @@ export default async function handler(req, res) {
         `Surface approximative : ${lead.surface || 'non précisée'}`,
         `Échéance souhaitée : ${lead.timeline || 'non précisée'}`,
         `Budget prévisionnel : ${lead.budget || 'non précisé'}`,
-        `Situation : ${lead.ownerStatus || 'non précisée'}`,
-        `Le logement sera occupé pendant les travaux : ${lead.occupied ? `oui - ${lead.occupied}` : 'non précisé'}`,
+        `Préfère être recontacté par : ${lead.contactPref || 'non précisé'}`,
+        lead.ownerStatus ? `Situation : ${lead.ownerStatus}` : '',
+        lead.occupied ? `Logement occupé pendant les travaux : ${lead.occupied}` : '',
         '',
         'Lieu du chantier :',
         where,
         'Description :',
-        lead.description,
+        lead.description || '(aucune description : à préciser au téléphone)',
         '',
         `Pièces jointes : ${attachments.length ? `${attachments.length} fichier(s) joints` : 'aucune'}`,
         '',
@@ -296,7 +297,7 @@ export default async function handler(req, res) {
       '2. Vous recevez un devis détaillé, poste par poste.',
       '3. Nous planifions le chantier ensemble, dates à l’appui.',
       '',
-      'Besoin de nous joindre avant ? Appelez le +32 477 27 31 18 ou écrivez-nous sur WhatsApp.',
+      'Besoin de nous joindre avant ? Appelez Matteo au +32 493 97 25 17 ou écrivez-nous sur WhatsApp.',
       '',
       'À bientôt,',
       'L’équipe Chaudrel',

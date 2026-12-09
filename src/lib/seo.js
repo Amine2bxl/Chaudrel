@@ -145,7 +145,7 @@ const STATIC = {
   '/a-propos': {
     title: 'À propos - Chaudrel, entreprise de rénovation belge',
     description:
-      "Fondée en 2009 à Bruxelles par Alberto et Matteo, Chaudrel rénove appartements, maisons et commerces partout en Belgique.",
+      "Fondée en 2009 à Bruxelles et dirigée par Matteo, Chaudrel rénove appartements, maisons et commerces partout en Belgique.",
     ld: () => [
       localBusinessLd(),
       breadcrumbLd([
