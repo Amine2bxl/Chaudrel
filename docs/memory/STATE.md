@@ -40,5 +40,6 @@ Refonte complète du site Chaudrel (nouvelle DA tirée du nouveau logo, verre an
 3. Remplacer `public/photos/hero.webp` par une vraie photo de chantier.
 
 ## Questions ouvertes
+- Migrer react-router v6 → v7.18.5 ? Seule voie pour 4 avis npm (dont 1 high) ; coût mesuré faible (LOG 2026-12-09).
 - Fichier vectoriel natif du logo disponible chez le graphiste ?
 - Horaires réels, avis Google, chiffres validés (voir docs/VERIFICATION.md).
