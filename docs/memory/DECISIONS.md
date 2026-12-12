@@ -133,3 +133,10 @@
 - Date : 2026-12-12 · Statut : acceptée (brief client épinglé, `docs/PROMPT-REFONTE.md`)
 - Décision : page claire (ivoire #F4EFE8, cartes #FBF8F3, lin #EAE2D6, filets greige #CFC6BB) ; texte noir chaud #1F1A17, secondaire #6B5F55 ; bronze #AE8A56 seul accent (#7D6035 pour les petits textes, #C9A876 sur sombre) ; moments sombres charbon #2B2623 (méthode, pied de page). Prata pour les titres, Albert Sans pour le reste, petites capitales espacées pour lieux et catégories. Cartes 12 px, cadre d'ouverture 20 px, champs 10 px, pastilles. Signature unique : le bord bas du cadre d'ouverture suit une courbe d'enduit, avec l'encart du « premier plan » posé dessus. Mouvement : entrées fondu + 12 px en 240 ms, appui scale(.97), survol 180 ms, rien en boucle.
 - Conséquences : remplace D-009 (sombre dominant) et le verre généralisé de D-013 ; `DESIGN.md` réécrit à la fin de la refonte.
+
+## D-038 — Menu et feuille Contact en `<dialog>` natif, sans Motion
+- Date : 2026-12-12 · Statut : acceptée (lot 1)
+- Contexte : l'ancienne fenêtre de contact et le menu mobile reposaient sur Motion (AnimatePresence) et un piège de focus écrit à la main.
+- Décision : `MenuScreen` (dans `Navbar.jsx`) et `ContactSheet.jsx` sont des `<dialog>` ouverts par `showModal()` ; le navigateur gère le focus, Échap, l'inertie du fond et le retour du focus ; l'ouverture et la fermeture sont en CSS (`@starting-style`, `allow-discrete`). Un toucher sur le voile ferme la feuille. Le défilement est figé par `html:has(dialog[open])`.
+- Alternatives écartées : garder Motion (JavaScript à chaque image, plus de code) ; Popover API (pas de modalité ni d'inertie du fond).
+- Conséquences : sans `@starting-style` (navigateurs anciens), les fenêtres apparaissent sans animation, sans perte de fonction. `useContactDialog` reste l'unique point d'entrée (`openDialog(source)`).

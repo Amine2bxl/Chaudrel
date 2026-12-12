@@ -11,7 +11,7 @@ export default function NotFound() {
             répéter ici mettait trois portes de même taille devant quelqu'un qui
             cherchait autre chose. */}
         <Container className="flex flex-wrap gap-3">
-          <Button to="/" variant="solid">
+          <Button to="/">
             Retour à l’accueil
           </Button>
           <Button to="/realisations" variant="outline">

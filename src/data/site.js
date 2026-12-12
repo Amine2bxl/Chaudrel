@@ -88,9 +88,10 @@ export const BRAND = {
     facebook: 'https://www.facebook.com/profile.php?id=61574019493337',
     tiktok: 'https://www.tiktok.com/@chaudrel_renovation',
   },
+  // Rôles confirmés par le client (décembre 2026).
   founders: [
-    { name: 'Alberto', role: "Maître d'œuvre" },
-    { name: 'Matteo', role: 'Design & relation client' },
+    { name: 'Alberto', role: 'Chantier et technique', tel: '+32477273118', number: '+32 477 27 31 18' },
+    { name: 'Matteo', role: 'Dessin, matériaux et relation client', tel: '+32493972517', number: '+32 493 97 25 17' },
   ],
 };
 
@@ -99,25 +100,34 @@ export const whatsappUrl = (
 ) => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(message)}`;
 
 /**
- * Quatre entrées, pas une de plus.
- * Un visiteur vient voir le travail, comprendre ce que Chaudrel prend en
- * charge, savoir comment ça se passe, puis appeler. « À propos » et « FAQ »
- * restent accessibles depuis l'accueil et le pied de page : ce sont des pages
- * qu'on consulte, pas des étapes du parcours.
+ * Navigation (D-032).
+ * Ordinateur : quatre entrées, la page Méthode reste accessible depuis
+ * l'accueil, Savoir-faire, /devis, le menu mobile et le pied de page.
+ * Téléphone : le menu plein écran liste toutes les pages ; la barre
+ * d'onglets garde les trois destinations du parcours, plus Contact.
  */
 export const NAV = [
-  { label: 'Accueil', to: '/' },
-  { label: 'Services', to: '/services' },
   { label: 'Réalisations', to: '/realisations' },
-  { label: 'À propos', to: '/a-propos' },
+  { label: 'Savoir-faire', to: '/services' },
+  { label: 'Matériaux', to: '/materiaux' },
+  { label: 'Notre histoire', to: '/a-propos' },
+];
+
+export const MENU = [
+  { label: 'Réalisations', to: '/realisations' },
+  { label: 'Savoir-faire', to: '/services' },
+  { label: 'Matériaux', to: '/materiaux' },
+  { label: 'Méthode', to: '/methode' },
+  { label: 'Notre histoire', to: '/a-propos' },
   { label: 'FAQ', to: '/faq' },
 ];
 
-export const MOBILE_NAV = [
-  { label: 'Accueil', to: '/' },
-  { label: 'Réalisations', to: '/realisations' },
-  { label: 'Devis', to: '/devis' },
-];
+/** L'appel principal, le même partout. */
+export const CTA = {
+  label: 'Parler de votre projet',
+  to: '/devis',
+  note: 'Devis gratuit · réponse sous 48 h',
+};
 
 /**
  * L'adresse telle qu'on l'affiche : en minuscules.

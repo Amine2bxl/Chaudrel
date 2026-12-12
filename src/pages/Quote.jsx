@@ -311,7 +311,7 @@ export default function Quote() {
             </ol>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button to="/realisations" variant="solid">
+              <Button to="/realisations">
                 Voir les réalisations
               </Button>
               <Button
@@ -561,11 +561,11 @@ export default function Quote() {
               )}
 
               {step < STEPS.length ? (
-                <Button variant="solid" onClick={next}>
+                <Button onClick={next}>
                   Continuer
                 </Button>
               ) : (
-                <Button type="submit" variant="solid" size="lg" disabled={status === 'loading'}>
+                <Button type="submit" size="lg" disabled={status === 'loading'}>
                   {status === 'loading' ? 'Envoi en cours…' : 'Envoyer ma demande'}
                 </Button>
               )}
@@ -604,7 +604,7 @@ export default function Quote() {
                 <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
                   <Button
                     href={mailtoHref}
-                    variant="solid"
+                   
                     onClick={() => track(EVENTS.EMAIL_CLICK, { source: 'quote_fallback' })}
                   >
                     Envoyer par e-mail

@@ -45,3 +45,10 @@
 - Vérifié en ligne : `chaudrel-2026xxyfts.vercel.app` → 307 vers `chaudrelrenovation.vercel.app` ; `chaudrelrenovation.be` → 301 vers www, qui sert l'ancien site (canonical vers lui-même). Le canonical du nouveau site pointe vers ce domaine : Google voit une copie de l'ancien site. Correctif : relier le domaine au projet Vercel.
 - Title 63 caractères, description 171 ; la description et le JSON-LD citent encore cuisine, salle de bain, électricité (anciens services). Saut h1→h3 sur /realisations. Pages détail : images sans `loading="lazy"`.
 - Contrôle rapide utile : extraire title, description, canonical et liste des h1–h6 du HTML pré-rendu avec un script Python (urllib + regex), route par route.
+
+## 2026-12-12 — Refonte, lots 0 et 1
+- Lot 0 : `scripts/responsive-images.mjs` dépendait de `sips`/`cwebp` (macOS) → repli ImageMagick (`identify`, `convert`) ; variantes régénérées.
+- Contraste mesuré : bronze #AE8A56 sur ivoire = 2,79:1 (échoue même pour un grand titre) → `bronze-deep` #9C7B4A (3,43:1) pour le mot d'accent et les indicateurs, `bronze-ink` #7D6035 (5,1:1) pour les petits textes.
+- Lot 1 : `Button` reçoit `arrow` (une prop inconnue passée au DOM déclenchait un avertissement React) ; variante `solid` retirée (Quote, NotFound passés à `primary`).
+- `impeccable detect` lit `DESIGN.md` : l'ancien système faisait remonter chaque taille et couleur comme « hors système » → DESIGN.md réécrit dès le lot 1. Le dégradé de masque `#000` remplacé par l'encre (le masque ne lit que l'alpha).
+- Contrôle Playwright utile : `node <scratchpad>/lot1.cjs` (captures 1440 / 390, Échap, clic sur le voile, barre masquée au focus d'un champ, erreurs console).

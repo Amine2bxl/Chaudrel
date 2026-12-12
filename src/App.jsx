@@ -3,9 +3,9 @@ import { flushSync } from 'react-dom';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import Navbar from '@/components/layout/Navbar';
-import MobileBar from '@/components/layout/MobileBar';
+import MobileTabBar from '@/components/layout/MobileTabBar';
 import Footer from '@/components/layout/Footer';
-import ContactDialog from '@/components/layout/ContactDialog';
+import ContactSheet from '@/components/layout/ContactSheet';
 import { ContactDialogProvider } from '@/lib/contactDialog';
 import Seo from '@/lib/SeoHead';
 import Home from '@/pages/Home';
@@ -52,10 +52,10 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ContactDialogProvider>
-        <div className="min-h-screen bg-cream">
+        <div className="flex min-h-screen flex-col">
           <Seo />
           <Navbar />
-          <main id="main">
+          <main id="main" className="flex-1">
             <Routes location={location}>
               <Route path="/" element={<Home />} />
               <Route path="/realisations" element={<Projects />} />
@@ -81,8 +81,8 @@ export default function App() {
             </Routes>
           </main>
           <Footer />
-          <MobileBar />
-          <ContactDialog />
+          <MobileTabBar />
+          <ContactSheet />
         </div>
       </ContactDialogProvider>
     </MotionConfig>
