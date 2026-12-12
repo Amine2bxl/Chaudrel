@@ -2,6 +2,7 @@
 
 Ce document produit les images d'ambiance du site : intérieurs, matières, ambiances de chantier.
 Chaque emplacement est déclaré dans `src/data/visuals.js` (champ `prompt` = l'identifiant ci-dessous).
+Bibliothèque plus large (matières, mises en scène, intérieurs, chantier, plans en gris, fonds) : `docs/PROMPTS-VISUELS.md`.
 
 ## 1. La règle (décision D-020)
 
