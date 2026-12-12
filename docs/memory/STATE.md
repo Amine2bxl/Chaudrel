@@ -1,9 +1,11 @@
 # STATE
 
 ## Objectif
-Refonte complète du site Chaudrel (nouvelle DA tirée du nouveau logo, verre animé, animations Motion + Lenis), puis kit de marque dans `brand/` (carte de visite, t-shirts, fiche Google Business, documents).
+2026-12-12 : refonte en deux temps, sur la base de `main`. D'abord la structure (`docs/ARCHITECTURE-SITE.md`, à valider), ensuite la DA (D-031 : noir, gris foncé, brun, beige, doré ; bords très légèrement arrondis ; références client « intérieur beige, planche de matériaux, mur d'enduit, appli Azure & Oak »).
 
 ## État actuel
+- 2026-12-12 : audit externe vérifié. Bloquant SEO : chaudrelrenovation.be sert encore l'ANCIEN site, et le canonical du nouveau site pointe vers lui. Il faut relier le domaine à Vercel, pas changer le canonical. Les 91 photos `chaudrel-*` ne sont pas dans le dépôt (le client va les fournir).
+- PR ouvertes en parallèle (#7, #8, #9, #11 : directions concurrentes, numérotation des décisions jusqu'à D-030). Le client repart de `main`.
 - 2026-11-21 : PR #3 puis PR #4 fusionnées dans `main` (refonte + passe 2 + kit de marque) — `main` = nouveau site.
 - Ancien `main` figé : branche `archive/site-v2-avant-refonte` (78795e9) et PR #5 (draft) qui restaure l'ancien site ; ne la fusionner que pour revenir en arrière. Tag impossible (proxy Git refuse les tags).
 - Logo client vectorisé : `marque/logo/*.svg`, monogramme dans `src/components/ui/Logo.jsx`.
@@ -29,8 +31,10 @@ Refonte complète du site Chaudrel (nouvelle DA tirée du nouveau logo, verre an
 - D-014 : `marque/` (client) + `studio/` (modèle générique, piloté par `marque.json`) ; site à la racine (Vercel inchangé).
 - D-015 : page de remerciement privée = statique chiffrée, clé dans le fragment du QR ; rien de personnel dans le dépôt public.
 - D-016 : domaine principal = chaudrelrenovation.be (choix client) ; chaudrel.be et www redirigent vers lui.
+- D-031 : DA beige / brun / gris foncé / noir + doré, bords très légèrement arrondis ; structure repensée avant le visuel (choix client 12/12).
 
 ## Prochaines étapes
+0. Faire valider `docs/ARCHITECTURE-SITE.md` (3 questions : métiers, conception, données des chantiers), puis coder la structure sur `main`, puis la DA D-031 avec les photos du client.
 1. Vérifier le site en production après le déploiement de `main`.
 1b. Recevoir de vraies paires avant/après (même point de vue) → `beforeAfter` dans projects.js.
 2. Carte de visite : copie Canva enregistrée (mise en page d'origine, logo CR, QR doré vers chaudrelrenovation.be/devis) ; PDF dans `marque/carte-de-visite/` sans fonds perdus (à ajouter à l'export Canva « PDF impression »). Scanner le QR doré avec plusieurs téléphones avant impression.

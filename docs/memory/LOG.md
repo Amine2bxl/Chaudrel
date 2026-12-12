@@ -40,3 +40,8 @@
 - Bug production : CSP `font-src https://fonts.gstatic.com` bloquait Prata / Albert Sans auto-hébergées depuis la passe 2 → `font-src 'self'` (vérifié en local avec la CSP appliquée).
 - Canva MCP : pas de vignette pour une transaction non enregistrée ; les formes insérées passent devant (faire `layer_element back`) ; `update_fill` recadre en mode couvrir (corriger avec `crop_media`). Pas de choix de police par l'API.
 - Coffret testé : bonne clé → page ; mauvaise clé / id inconnu → message d'erreur ; relancer garde le même QR.
+
+## 2026-12-12 — Audit externe vérifié, architecture proposée
+- Vérifié en ligne : `chaudrel-2026xxyfts.vercel.app` → 307 vers `chaudrelrenovation.vercel.app` ; `chaudrelrenovation.be` → 301 vers www, qui sert l'ancien site (canonical vers lui-même). Le canonical du nouveau site pointe vers ce domaine : Google voit une copie de l'ancien site. Correctif : relier le domaine au projet Vercel.
+- Title 63 caractères, description 171 ; la description et le JSON-LD citent encore cuisine, salle de bain, électricité (anciens services). Saut h1→h3 sur /realisations. Pages détail : images sans `loading="lazy"`.
+- Contrôle rapide utile : extraire title, description, canonical et liste des h1–h6 du HTML pré-rendu avec un script Python (urllib + regex), route par route.
