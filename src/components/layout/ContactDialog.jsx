@@ -104,7 +104,7 @@ export default function ContactDialog() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6, transition: { duration: 0.18, ease: EASE } }}
             transition={{ duration: 0.38, ease: EASE }}
-            className="glass-light relative max-h-[calc(100svh-2rem)] w-full max-w-sm overflow-y-auto rounded-[28px] outline-none"
+            className="glass-light relative max-h-[calc(100svh-2rem)] w-full max-w-sm overflow-y-auto rounded outline-none"
           >
             {/* En-tête : un titre, une croix. Rien d'autre. */}
             <div className="flex items-center justify-between gap-4 px-5 pb-2 pt-5">
@@ -115,7 +115,7 @@ export default function ContactDialog() {
                 type="button"
                 onClick={closeDialog}
                 aria-label="Fermer"
-                className="-mr-1 grid h-10 w-10 flex-none place-items-center rounded-full text-ink/70 transition-colors duration-fast hover:bg-ink/5 hover:text-ink"
+                className="-mr-1 grid h-10 w-10 flex-none place-items-center rounded text-ink/70 transition-colors duration-fast hover:bg-ink/5 hover:text-ink"
               >
                 <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M1 1l12 12M13 1L1 13" strokeLinecap="round" />

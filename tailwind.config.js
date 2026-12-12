@@ -18,7 +18,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Albert Sans pour l'interface et le texte, Prata pour les titres.
+        // Satoshi pour l'interface et le texte, Prata pour les titres.
         sans: ['var(--font-ui)'],
         display: ['var(--font-display)'],
       },
@@ -44,12 +44,13 @@ export default {
         },
       },
       borderRadius: {
-        xs: 'var(--r-xs)',
-        sm: 'var(--r-sm)',
-        DEFAULT: 'var(--r-md)',
-        md: 'var(--r-md)',
-        lg: 'var(--r-lg)',
-        xl: 'var(--r-xl)',
+        // Un seul rayon, 2 px : les anciens noms (xs → xl) y mènent tous.
+        xs: 'var(--r)',
+        sm: 'var(--r)',
+        DEFAULT: 'var(--r)',
+        md: 'var(--r)',
+        lg: 'var(--r)',
+        xl: 'var(--r)',
         logo: 'var(--r-logo)',
       },
       boxShadow: {

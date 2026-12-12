@@ -92,7 +92,7 @@ function Founders() {
   return (
     <Section>
       <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <Reveal from="veil" className="aspect-[4/5] overflow-hidden rounded-[28px] bg-sand lg:col-span-5">
+        <Reveal from="veil" className="aspect-[4/5] overflow-hidden rounded bg-sand lg:col-span-5">
           <div className="h-full w-full overflow-hidden">
             <img
               {...imageAttrs('/photos/maison-brique.webp', SIZES.half)}

@@ -60,7 +60,7 @@ export default function ProjectCarousel({
                   onClick={() => track(EVENTS.PROJECT_VIEW, { project: p.slug, source: 'grid' })}
                   className="group block"
                 >
-                  <Reveal from="veil" className={cn('overflow-hidden rounded-[24px] bg-sand', l.ratio)}>
+                  <Reveal from="veil" className={cn('overflow-hidden rounded bg-sand', l.ratio)}>
                     {/* Le volet anime ce bloc ; le survol anime la photo : deux transform séparés. */}
                     <div className="h-full w-full">
                       <img
@@ -82,7 +82,7 @@ export default function ProjectCarousel({
                     </div>
                     <span
                       aria-hidden="true"
-                      className="mt-1 grid h-11 w-11 flex-none place-items-center rounded-full border border-ink/15 text-ink/70 transition-[border-color,color,transform] duration-200 ease-soft group-hover:border-gold group-hover:text-gold-deep group-active:scale-95"
+                      className="mt-1 grid h-11 w-11 flex-none place-items-center rounded border border-ink/15 text-ink/70 transition-[border-color,color,transform] duration-200 ease-soft group-hover:border-gold group-hover:text-gold-deep group-active:scale-95"
                     >
                       <ArrowIcon
                         size={18}

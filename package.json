@@ -4,8 +4,8 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && node scripts/prerender.js",
+    "dev": "node scripts/fonts.mjs && vite",
+    "build": "node scripts/fonts.mjs && vite build && node scripts/prerender.js",
     "preview": "vite preview"
   },
   "dependencies": {

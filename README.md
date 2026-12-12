@@ -92,8 +92,9 @@ Les images vont dans `public/photos/` (WebP, largeur ≥ 1600 px pour les visuel
 
 Tiré du logo Chaudrel (monogramme CR, porte bronze) : voir `DESIGN.md`.
 Sombre dominant adouci (page `#231E1A`, texte `#EAE0D3`), un seul métal (bronze
-`#AE8A56`), le crème réservé aux encarts. Prata pour les titres, Albert Sans pour le
-reste, polices hébergées sur le site (`@fontsource`). Jetons dans
+`#AE8A56`), le crème réservé aux encarts. Prata pour les titres (`@fontsource`),
+Satoshi pour le reste (téléchargée au build par `scripts/fonts.mjs`, jamais commitée :
+licence ITF FFL). Rayon unique 2 px, pas de pilule. Jetons dans
 `src/styles/tokens.css`, verre (`.glass-dark`, `.glass-light`) dans `src/index.css`.
 
 Animations, sans rien qui tourne à l'arrêt :

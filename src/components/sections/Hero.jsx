@@ -192,7 +192,7 @@ export default function Hero() {
           <div
             data-page-cta
             {...glow}
-            className="door-bar glass-dark mt-8 flex w-full max-w-[22rem] items-center gap-1.5 rounded-full p-1.5 sm:w-auto sm:max-w-none"
+            className="door-bar glass-dark mt-8 flex w-full max-w-[22rem] items-center gap-1.5 rounded p-1.5 sm:w-auto sm:max-w-none"
           >
             <Button
               to="/devis"
@@ -206,7 +206,7 @@ export default function Hero() {
               href={`tel:${BRAND.phones[0].tel}`}
               onClick={() => track(EVENTS.PHONE_CLICK, { source: 'hero' })}
               aria-label={`Appeler ${BRAND.phones[0].name} au ${BRAND.phones[0].number}`}
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]"
+              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]"
             >
               <PhoneIcon width={16} height={16} aria-hidden="true" />
               <span className="hidden tabular-nums sm:inline">{BRAND.phones[0].number}</span>
@@ -217,7 +217,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'hero' })}
               aria-label="Écrire sur WhatsApp"
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]"
+              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]"
             >
               <WhatsappIcon width={17} height={17} />
               <span className="hidden sm:inline">WhatsApp</span>
@@ -251,7 +251,7 @@ export default function Hero() {
           ref={bind('final')}
           data-page-cta
           {...glow}
-          className="door-final glass-dark absolute inset-x-4 bottom-4 z-[4] rounded-[28px] p-6 sm:inset-x-auto sm:bottom-10 sm:left-8 sm:w-[34rem] sm:p-9 lg:bottom-14 lg:left-12"
+          className="door-final glass-dark absolute inset-x-4 bottom-4 z-[4] rounded p-6 sm:inset-x-auto sm:bottom-10 sm:left-8 sm:w-[34rem] sm:p-9 lg:bottom-14 lg:left-12"
         >
           <h2 className="t-h2">Bienvenue chez vous.</h2>
           <p className="t-lead mt-4 text-cream/85">

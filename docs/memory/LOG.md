@@ -40,3 +40,9 @@
 - Bug production : CSP `font-src https://fonts.gstatic.com` bloquait Prata / Albert Sans auto-hébergées depuis la passe 2 → `font-src 'self'` (vérifié en local avec la CSP appliquée).
 - Canva MCP : pas de vignette pour une transaction non enregistrée ; les formes insérées passent devant (faire `layer_element back`) ; `update_fill` recadre en mode couvrir (corriger avec `crop_media`). Pas de choix de police par l'API.
 - Coffret testé : bonne clé → page ; mauvaise clé / id inconnu → message d'erreur ; relancer garde le même QR.
+
+## 2026-12-12 — Finitions UI (point 9 du brief)
+- Satoshi auto-hébergée via `scripts/fonts.mjs` (voir D-017) ; testé : téléchargement à froid (fichier identique à celui du kit officiel, 42 588 o) et repli hors ligne (avertissement, sortie 0).
+- Bug corrigé pendant la passe : le flou du voile de navigation ne voyait pas la page. Cause : `view-transition-name` sur `<header>` en fait une « backdrop root ». Solution : le nom de transition est posé sur la rangée intérieure.
+- Leçon : retirer les boîtes des rangées impose de revoir les conteneurs qui les empilaient (FAQ, provinces) sinon on garde des cadres dans la carte.
+- Vérifié : `npm run build` OK (21 pages) ; détecteur impeccable 0 point bloquant ; captures 1440 et 390 (nav, voile, menu, dialogue, devis, FAQ, carte, hero) ; aucune erreur console.

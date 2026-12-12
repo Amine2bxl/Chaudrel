@@ -75,12 +75,12 @@ export default function MobileBar() {
       )}
       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}
     >
-      <div className="glass-dark flex gap-1.5 rounded-full bg-bark/70 p-1.5">
+      <div className="glass-dark flex gap-1.5 rounded bg-bark/70 p-1.5">
         <Link
           to="/devis"
           tabIndex={hidden ? -1 : undefined}
           onClick={() => track(EVENTS.QUOTE_CTA, { source: 'mobile_bar' })}
-          className="flex min-h-[50px] flex-1 items-center justify-center rounded-full bg-gold text-[15px] font-medium text-bark transition-transform duration-200 active:scale-[0.97]"
+          className="flex min-h-[50px] flex-1 items-center justify-center rounded bg-gold text-[15px] font-medium text-bark transition-transform duration-200 active:scale-[0.97]"
         >
           Devis gratuit
         </Link>
@@ -88,7 +88,7 @@ export default function MobileBar() {
           type="button"
           tabIndex={hidden ? -1 : undefined}
           onClick={() => openDialog('mobile_bar')}
-          className="flex min-h-[50px] flex-1 items-center justify-center rounded-full text-[15px] font-medium text-cream transition-[transform,background-color] duration-200 hover:bg-cream/10 active:scale-[0.97]"
+          className="flex min-h-[50px] flex-1 items-center justify-center rounded text-[15px] font-medium text-cream transition-[transform,background-color] duration-200 hover:bg-cream/10 active:scale-[0.97]"
         >
           Nous joindre
         </button>

@@ -90,7 +90,7 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         className={cn(
-          'relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[28px] bg-bark',
+          'relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded bg-bark',
           ratio
         )}
       >
@@ -117,10 +117,10 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
           className="absolute inset-0 h-full w-full object-cover"
         />
 
-        <span className="t-label glass-dark absolute left-4 top-4 rounded-full bg-bark/50 px-3.5 py-2 text-cream">
+        <span className="t-label glass-dark absolute left-4 top-4 rounded bg-bark/50 px-3.5 py-2 text-cream">
           Avant
         </span>
-        <span className="t-label glass-dark absolute right-4 top-4 rounded-full bg-bark/50 px-3.5 py-2 text-cream">
+        <span className="t-label glass-dark absolute right-4 top-4 rounded bg-bark/50 px-3.5 py-2 text-cream">
           Après
         </span>
 

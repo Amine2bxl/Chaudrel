@@ -1,5 +1,14 @@
 @import './styles/tokens.css';
 
+/* Satoshi variable (300-900), servie par le site : voir scripts/fonts.mjs. */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi-variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,7 +16,7 @@
 /* ============================================================
    CHAUDREL - DESIGN SYSTEM
    Crème, nuit, bronze : les trois matières du logo.
-   Prata pour les titres, Albert Sans pour le reste.
+   Prata pour les titres, Satoshi pour le reste.
    Le verre est réservé aux surfaces qui laissent voir derrière elles.
    Les animations passent par Motion (src/lib/motion.js) ; ce fichier ne
    garde que les transitions d'état (survol, focus, repli).
@@ -62,7 +71,7 @@
   :focus-visible {
     outline: 2px solid var(--c-gold);
     outline-offset: 3px;
-    border-radius: var(--r-xs);
+    border-radius: var(--r);
   }
 
   @supports (-webkit-touch-callout: none) {
@@ -182,24 +191,22 @@
     backdrop-filter: blur(var(--glass-blur)) saturate(160%);
   }
 
+  /* Un seul contour - le filet d'un pixel - et une ombre courte, seulement
+     parce que ces surfaces flottent au-dessus de la page. */
   .glass-dark {
     background: var(--glass-dark-bg);
     border: 1px solid var(--glass-dark-edge);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.2),
-      0 30px 60px -32px rgb(0 0 0 / 0.6);
+    box-shadow: 0 18px 36px -24px rgb(0 0 0 / 0.55);
   }
 
   .glass-light {
     background: var(--glass-light-bg);
     border: 1px solid var(--glass-light-edge);
-    box-shadow:
-      inset 0 1px 0 var(--glass-light-hi),
-      0 26px 54px -30px rgb(var(--c-shadow-rgb) / 0.6);
+    box-shadow: 0 18px 36px -24px rgb(var(--c-shadow-rgb) / 0.55);
   }
 
-  /* Reflet : une lueur douce sous le pointeur, et le bord qui s'allume en
-     bronze au même endroit. Les deux restent éteints sans pointeur. */
+  /* Reflet : une lueur très douce sous le pointeur, éteinte sans pointeur.
+     Pas de bord qui s'allume : un seul contour par surface. */
   .glass-dark::before,
   .glass-light::before {
     content: '';
@@ -209,34 +216,10 @@
     border-radius: inherit;
     pointer-events: none;
     background: radial-gradient(
-      380px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(255 255 255 / 0.12),
-      transparent 65%
-    );
-    opacity: var(--glow, 0);
-    transition: opacity var(--dur-slow) var(--ease-soft);
-  }
-
-  .glass-dark::after,
-  .glass-light::after {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    pointer-events: none;
-    background: radial-gradient(
-      240px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(var(--c-gold-light-rgb) / 0.75),
+      420px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(255 255 255 / 0.05),
       transparent 70%
     );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
     opacity: var(--glow, 0);
     transition: opacity var(--dur-slow) var(--ease-soft);
   }
@@ -252,10 +235,51 @@
     }
   }
 
+  /* ---------- Navigation ----------
+     Transparente sur le haut de page (hero, en-tête sombre), voilée dès les
+     premiers 96 px de défilement : fond nuit, flou, filet bas. L'opacité suit
+     le défilement via `animation-timeline` - aucun script, rien à l'arrêt.
+     Sans cette API (Firefox), le voile est simplement toujours là. */
+  .nav-veil,
+  .nav-sheet {
+    background: rgb(var(--c-bark-rgb) / 0.82);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .nav-veil {
+    border-bottom: 1px solid rgb(var(--c-cream-rgb) / 0.08);
+  }
+
+  .nav-sheet {
+    background: rgb(var(--c-bark-rgb) / 0.96);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .nav-veil {
+      animation: nav-veil linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 96px;
+    }
+  }
+
+  @keyframes nav-veil {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Menu mobile ouvert : la barre fait corps avec le panneau. */
+  header[data-open] .nav-veil {
+    animation: none;
+    opacity: 1;
+    background: rgb(var(--c-bark-rgb) / 0.96);
+  }
+
   /* ---------- Champs de saisie ---------- */
   .field {
     width: 100%;
-    border-radius: var(--r-md);
+    border-radius: var(--r);
     border: 1px solid rgb(var(--c-ink-rgb) / 0.12);
     background-color: var(--c-shell);
     padding: 0.875rem 1.125rem;
@@ -357,7 +381,7 @@
 }
 ::-webkit-scrollbar-thumb {
   background: rgb(var(--c-gold-rgb) / 0.55);
-  border-radius: 999px;
+  border-radius: var(--r);
   border: 2px solid var(--c-bark);
 }
 html {

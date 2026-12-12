@@ -94,3 +94,17 @@
 - Décision : site, e-mail (info@chaudrelrenovation.be), QR, certificats, documents et vêtements passent sur chaudrelrenovation.be ; `vercel.json` redirige chaudrel.be et les www vers lui.
 - Contexte : aucun des deux domaines n'est encore relié au projet Vercel (production sur *.vercel.app).
 - Conséquences : avant la mise en production, relier le domaine à Vercel et créer la boîte e-mail, sinon les e-mails du site rebondissent.
+
+## D-017 — Satoshi pour tout le texte, téléchargée au build
+- Date : 2026-12-12 · Statut : acceptée (choix client : « Satoshi partout »)
+- Contexte : point 9 du brief (finitions UI) demande Satoshi Medium pour la nav et les boutons. Trois polices sur un site = trop.
+- Décision : Satoshi (Fontshare, variable 300-900) remplace Albert Sans pour tout le texte du site ; Prata reste pour les titres. La licence ITF FFL autorise l'auto-hébergement mais interdit la publication dans un dépôt public (§ 02) : `scripts/fonts.mjs` télécharge le woff2 officiel au `dev`/`build` dans `public/fonts/` (ignoré par Git), avec contrôle de signature `wOF2`.
+- Alternatives écartées : commiter le fichier (violation de licence, dépôt public) ; API Fontshare en direct (requête tierce, CSP à ouvrir, IP des visiteurs envoyées hors UE).
+- Conséquences : si Fontshare ne répond pas au build, le site part avec system-ui (avertissement dans les logs Vercel) → relancer le déploiement. Le kit de marque (`marque/`, `studio/`) reste en Albert Sans (hors périmètre) ; la dépendance `@fontsource-variable/albert-sans` reste pour `studio/coffret.cjs`.
+
+## D-018 — Précision architecturale : rayon 2 px, filets, presque pas d'ombre
+- Date : 2026-12-12 · Statut : acceptée (brief client, point 9)
+- Décision : un seul rayon `--r: 2px` (boutons, champs, cartes, fenêtres, photos) ; plus de pilules ; seuls les points-repères, la radio et la poignée de l'avant/après restent ronds. Pas de boîte dans une boîte : rangées, FAQ et provinces deviennent des lignes séparées par des filets dans la carte. Ombres retirées des boutons et des cartes de page ; ombre courte seulement sur ce qui flotte (dialogue, carte du hero, barre mobile). Bord bronze qui suivait le pointeur retiré.
+- Navigation : barre pleine largeur sur la grille de la page, liens centrés (grille 1fr/auto/1fr), transparente en haut puis voilée au défilement (CSS `animation-timeline`), CTA « Demander un devis » en filet bronze (ne concurrence pas le hero).
+- Remplace : la partie « Controls are pills / 24-32 px » de D-006 et du DESIGN.md d'avant.
+- Hero : seulement les rayons modifiés ; la photo de référence (intérieur contemporain sombre) et les points 1 à 8 du brief restent à recevoir.

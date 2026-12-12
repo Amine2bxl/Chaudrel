@@ -57,22 +57,19 @@
   /* ---------- Verre ----------
      Le verre est la matière des fenêtres de la marque : il ne se pose que là
      où il laisse voir quelque chose derrière lui (photo, champ sombre, page
-     qui défile sous la navigation). Bord crème d'un pixel, reflet en haut,
-     ombre teintée. Sans `backdrop-filter`, le fond devient presque opaque. */
+     qui défile sous la navigation). Un filet d'un pixel, peu contrasté,
+     une ombre courte. Sans `backdrop-filter`, le fond devient presque opaque. */
   --glass-blur: 16px;
   --glass-dark-bg: linear-gradient(140deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04) 60%);
   --glass-dark-edge: rgb(255 255 255 / 0.15);
   --glass-light-bg: linear-gradient(140deg, rgb(var(--c-shell-rgb) / 0.86), rgb(var(--c-cream-rgb) / 0.66));
   --glass-light-edge: rgb(var(--c-ink-rgb) / 0.1);
-  --glass-light-hi: rgb(255 255 255 / 0.06);
 
   /* ---------- Rayons ----------
-     Commandes en pilule, surfaces en 24 px, fenêtres en 32 px. */
-  --r-xs: 0.625rem;
-  --r-sm: 0.875rem;
-  --r-md: 1.125rem;
-  --r-lg: 1.5rem;
-  --r-xl: 2rem;
+     Précision architecturale (brief client, décembre 2026) : 2 px au plus,
+     pour les boutons, les champs, les cartes et les photos. Pas de pilule.
+     Seuls les points (repères, puces) restent ronds. */
+  --r: 2px;
   --r-logo: 0.8125rem;
 
   /* ---------- Rythme vertical ----------
@@ -97,11 +94,10 @@
   --dur-slow: 520ms;
 
   /* ---------- Typographie ----------
-     Deux voix, prises au logo. Prata - contraste fort, empattements en coin,
-     la famille du monogramme CR - porte les titres. Albert Sans - capitales
-     larges et calmes, proches du mot CHAUDREL - porte tout le reste ; espacée
-     en capitales, elle rappelle RÉNOVATION. */
-  --font-ui: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif;
+     Deux voix. Prata - contraste fort, empattements en coin, la famille du
+     monogramme CR - porte les titres. Satoshi - grotesque nette et calme -
+     porte tout le reste : texte, navigation, boutons (Medium, 500). */
+  --font-ui: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Prata', Georgia, 'Times New Roman', serif;
 }
 
@@ -119,5 +115,4 @@
   --c-error-rgb: 154 59 35;
   --glass-light-bg: linear-gradient(140deg, rgb(255 255 255 / 0.7), rgb(var(--c-cream-rgb) / 0.62));
   --glass-light-edge: rgb(var(--c-ink-rgb) / 0.08);
-  --glass-light-hi: rgb(255 255 255 / 0.8);
 }

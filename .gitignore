@@ -44,3 +44,7 @@ coverage/
 
 # Fiches et photos des clients (coffret) : jamais dans le dépôt public.
 marque/coffret/chantiers/
+
+# Satoshi (licence ITF FFL : pas de redistribution dans un dépôt public) :
+# téléchargée au build par scripts/fonts.mjs.
+public/fonts/satoshi-variable.woff2
