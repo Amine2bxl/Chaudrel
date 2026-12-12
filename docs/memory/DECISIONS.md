@@ -146,3 +146,10 @@
 - Décision : les images des métiers Façade, Toiture, Châssis et portes, Aménagement extérieur sont de vraies photos de chantier (facade-garages, pf-4, pf-3, maison-brique). Les images IA restent pour l'intérieur, la piscine, les trois domaines, la méthode et les gros plans de matériaux, faute de vraie photo.
 - Alternatives écartées : tout en IA pour l'homogénéité visuelle (moins crédible : « le but n'est pas d'être joli, c'est d'être cru »).
 - Conséquences : `docs/PHOTOS.md` tient les emplacements ; chaque vraie photo reçue remplace l'image IA correspondante.
+
+## D-040 — Chaque chantier nomme ses métiers ; le filtre des réalisations vit dans l'adresse
+- Date : 2026-12-12 · Statut : acceptée (lot 3)
+- Contexte : la fiche chantier doit lister les « métiers mobilisés » et préremplir l'appel (`/devis?metier=`). Déduire les métiers des `projectTags` de services.js rattachait « Rénovation complète » à tout chantier de façade.
+- Décision : `projects.js` porte `services` (slugs de services.js), établi à partir des postes déjà listés dans `works` ; le premier sert à l'appel prérempli. Le filtre de /realisations s'écrit en `?domaine=` par `history.replaceState` (état du routeur conservé), pas par le routeur : `useTransitionedLocation` remonte la page à chaque changement d'adresse.
+- Alternatives écartées : correspondance automatique par catégories (imprécise) ; filtre en état local seul (pas de lien partageable, pas de retour sur la sélection).
+- Conséquences : un nouveau chantier doit renseigner `services`. `/devis` doit lire `?metier=` (lot 5). Les domaines sans chantier publié (Intérieur aujourd'hui) n'ont pas de filtre.

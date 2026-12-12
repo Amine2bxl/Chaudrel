@@ -12,6 +12,8 @@
  *   domain      Intérieur, Enveloppe ou Extérieur (DOMAINS de services.js),
  *               pour les filtres de /realisations
  *   categories  ids de CATEGORIES, pour les projets liés
+ *   services    slugs des métiers mobilisés (services.js), le premier sert
+ *               d'appel pré-rempli « Un projet similaire ? » (/devis?metier=)
  *   location    commune réelle - null tant que non confirmée (non affichée)
  *   year        année de livraison - null tant que Chaudrel ne l'a pas confirmée
  *               (TODO_VALIDATION). Affichée uniquement si renseignée.
@@ -57,6 +59,7 @@ export const PROJECTS = [
     type: 'Aménagement extérieur',
     domain: 'exterieur',
     categories: ['exterieur'],
+    services: ['amenagement-exterieur', 'chassis-et-portes'],
     location: null,
     year: null,
     featured: true,
@@ -77,6 +80,7 @@ export const PROJECTS = [
     type: 'Châssis et portes',
     domain: 'enveloppe',
     categories: ['menuiseries', 'facade'],
+    services: ['chassis-et-portes'],
     location: null,
     year: null,
     featured: true,
@@ -112,6 +116,7 @@ export const PROJECTS = [
     type: 'Châssis et portes',
     domain: 'enveloppe',
     categories: ['menuiseries'],
+    services: ['chassis-et-portes'],
     location: null,
     year: null,
     featured: true,
@@ -133,12 +138,13 @@ export const PROJECTS = [
     type: 'Façade',
     domain: 'enveloppe',
     categories: ['facade', 'exterieur'],
+    services: ['facade', 'chassis-et-portes'],
     location: null,
     year: null,
     featured: true,
     summary: 'Volumes enduits gris clair contre la brique, menuiseries anthracite et portes de garage sectionnelles.',
     description:
-      "Deux façades. Sur la première, un volume enduit gris clair abrite deux portes de garage sectionnelles, entre une façade de brique sombre et une colonne vitrée. Sur la seconde, toute la façade est enduite : châssis anthracite, porte d'entrée vitrée et porte de garage la complètent, photographiés pendant les derniers travaux.",
+      "Deux façades. Sur la première, un volume enduit gris clair abrite deux portes de garage, entre une brique sombre et une colonne vitrée. La seconde, entièrement enduite, est photographiée pendant les derniers travaux.",
     works: ['Enduit de façade', 'Portes de garage sectionnelles', "Châssis et porte d'entrée"],
     materials: [],
     cover: img(
@@ -168,6 +174,7 @@ export const PROJECTS = [
     type: 'Toiture',
     domain: 'enveloppe',
     categories: ['toiture', 'gros-oeuvre'],
+    services: ['toiture', 'facade'],
     location: null,
     year: null,
     featured: true,
@@ -198,6 +205,7 @@ export const PROJECTS = [
     type: 'Gros œuvre',
     domain: 'enveloppe',
     categories: ['gros-oeuvre'],
+    services: ['renovation-complete', 'chassis-et-portes', 'facade'],
     location: null,
     year: null,
     featured: false,
@@ -251,6 +259,17 @@ export const activeCategories = () =>
 
 export const projectsForTags = (tags = [], limit = 3) =>
   PROJECTS.filter((p) => p.categories.some((c) => tags.includes(c))).slice(0, limit);
+
+/** La couverture est-elle en hauteur ? Elle prend alors les grands cadres. */
+export const isPortrait = (project) => project.cover.h > project.cover.w;
+
+/**
+ * Une photo en largeur du chantier, pour les cadres en paysage : la
+ * couverture si elle l'est déjà, sinon la première vue en largeur de la
+ * galerie, sinon la couverture quand même.
+ */
+export const landscapeOf = (project) =>
+  [project.cover, ...(project.images ?? [])].find((im) => im.w > im.h) ?? project.cover;
 
 /** Nom lisible d'une catégorie. */
 export const categoryLabel = (id) => CATEGORIES.find((c) => c.id === id)?.label ?? id;

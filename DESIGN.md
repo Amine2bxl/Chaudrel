@@ -270,7 +270,7 @@ Photo in a 12px frame, Prata name, LIEU · MÉTIER in caps, an arrow in a 36px o
 « Pourquoi Chaudrel » in caps on the left, four validated facts on the right (Prata name, one muted line), between two greige rules. No numbers-as-heroes, no cards.
 
 ### Featured jobs
-One large card (square on desktop) and two cards stacked beside it that fill the same height. Real job photos only.
+One large card (square on desktop) and two cards stacked beside it that fill the same height. Real job photos only. Same grammar as the jobs grid.
 
 ### Domains
 Three rows (Intérieur, Enveloppe, Extérieur) in Prata at title size, each with its trades as links. On desktop one large image on the left follows the hovered or focused row (opacity crossfade, 240ms); inactive names at ink 55%. On phones each row carries its own image.
@@ -284,8 +284,17 @@ Linen board, swatches as 12px tiles with the soft shadow, a colour pastille and 
 ### Founders
 Two card-stock cards: initial in a linen circle (until real portraits exist), name, role, direct line as an outline pill.
 
+### Filter pills
+44px outline pills on card stock at 60%, greige border; the active one fills ink with ivory text. Each carries its count in muted tabular figures. Only domains that hold at least one published job are offered. The choice is written to the address (`?domaine=`) without moving the page, and a polite live line repeats the count.
+
+### Jobs grid (Réalisations)
+« One large, two small », repeated, the large side alternating left and right. The large frame goes to a job whose cover is portrait (square on desktop, 4:5 on phones); the small ones take landscape views of their job and fill the large frame's height. Two left over share the row. Real job photos only.
+
+### Job sheet
+Back link, Prata title, a caps fact line in bronze-ink (commune and year only once confirmed), then « Le lieu » and « Notre intervention » (caps labels, a ruled list with bronze dots). The cover sits in a 20px frame beside the text on desktop, never faded in. Gallery: one wide view, then two side by side, captions in muted 14px. Before/after only for a true pair. A ruled band closes the sheet: trades involved as outline pills, the next job as a thumbnail row with the arrow circle.
+
 ### Final call
-On linen, the same on every page: « Parlons de votre projet. » at headline size, the primary button, a call link that opens the contact sheet, and the note.
+On linen, the same on every page: « Parlons de votre projet. » at headline size, the primary button, a call link that opens the contact sheet, and the note. On a job sheet: « Un projet similaire ? Parlons-en. », the button prefilled with the job's first trade (`/devis?metier=`).
 
 ### Icons
 Chaudrel's own set (`src/components/ui/Icons.jsx`, `BrandIcons.jsx`): 24px grid, 1.5 stroke, round caps and joins; tab icons have outline and filled forms. No icon library.

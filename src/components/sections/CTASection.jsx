@@ -9,9 +9,10 @@ import { PhoneIcon } from '@/components/ui/BrandIcons';
  * Appel final, le même en bas de chaque page : un titre, le bouton
  * principal et sa promesse, et la feuille Contact pour qui préfère appeler.
  * Sur lin, pour que le pied de page charbon reste le seul moment sombre
- * qui le suit.
+ * qui le suit. `to` : la demande pré-remplie (`/devis?metier=…`) quand la
+ * page parle d'un métier.
  */
-export default function CTASection({ source = 'cta', title = 'Parlons de votre projet.' }) {
+export default function CTASection({ source = 'cta', title = 'Parlons de votre projet.', to = CTA.to }) {
   const { openDialog } = useContactDialog();
 
   return (
@@ -21,7 +22,7 @@ export default function CTASection({ source = 'cta', title = 'Parlons de votre p
           <h2 className="t-h1 max-w-[12ch] lg:col-span-7">{title}</h2>
           <div className="lg:col-span-5 lg:justify-self-end">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Button to={CTA.to} size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source })}>
+              <Button to={to} size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source })}>
                 {CTA.label}
               </Button>
               <button

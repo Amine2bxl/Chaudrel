@@ -57,3 +57,9 @@
 - Hauteur mesurée par Playwright (`scrollHeight / hauteur d'écran`) : 7,6 puis 7,0 écrans à 1440 (cadre d'ouverture 2,35:1, grande carte carrée, `--space-section` max 7,5rem) ; 11,7 puis 11,0 à 390 (faits et pied de page sur deux colonnes).
 - Image à côté d'une liste : `lg:aspect-auto` sur l'élément de grille, l'image prend la hauteur de la liste au lieu d'un ratio fixe qui dépasse.
 - Limites connues : images IA en 1344 px et recadrages de matériaux de 255 à 695 px, un peu doux sur écran haute densité ; à remplacer par les vraies photos.
+
+## 2026-12-12 — Lot 3 (réalisations et fiches)
+- `aspect-ratio` + `max-height` : la limite de hauteur se reporte sur la largeur, le cadre rétrécit et laisse un vide dans sa colonne. Correctif : `lg:aspect-auto` + hauteur explicite (`lg:h-[min(78svh,56rem)]`).
+- Image d'ouverture d'une fiche sortie de `Reveal` : le pré-rendu est vidé au démarrage et `.rv` reste invisible jusqu'au JavaScript ; l'élément le plus grand de la page ne doit pas attendre l'observateur. À traiter au lot 6 pour les titres des en-têtes (`PageHeader`).
+- Description « Façades enduites » ramenée de 52 à 33 mots (règle des 40 mots), sans fait nouveau. `SiblingBar` supprimé (remplacé par « Chantier suivant »), `BeforeAfter` repassé aux nouvelles couleurs (aucune vraie paire aujourd'hui).
+- Contrôle : `node <scratchpad>/lot3.cjs` (captures, filtres, lien `?domaine=`, ancienne adresse redirigée, erreurs console).

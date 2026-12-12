@@ -7,6 +7,7 @@
 - Lot 0 fait (b0f057b) : plan, inventaire `docs/PHOTOS.md`, 17 images IA d'ambiance + 11 recadrages matériaux en WebP (variantes 480/800/1200), décisions D-033 → D-037, contrat de direction `.impeccable/surfaces/src-pages-home-jsx.md`.
 - Lot 1 fait : jetons (`src/styles/tokens.css`, `tailwind.config.js`), typographie et formes (`src/index.css`), grain d'enduit statique, primitives (`src/components/ui/index.jsx`), logo avec « SCHAERBEEK · BELGIQUE », icônes 1,5 + icônes d'onglets ; `Navbar` (menu plein écran en `<dialog>`), `MobileTabBar`, `ContactSheet`, `Footer` charbon ; `DESIGN.md` réécrit pour le nouveau système. `MobileBar` et `ContactDialog` supprimés (historique git).
 - Lot 2 fait : accueil réécrit (`HomeHero` cadre à bord d'enduit + encart plan, faits, 3 chantiers, 3 domaines, méthode sombre, planche de matériaux, fondateurs, appel final `CTASection` partagé). Données : `services.js` (9 métiers, `domain`, `DOMAINS`), `projects.js` (`domain`), `method.js` (étape « Plans et devis », `receive`, images), nouveau `materials.js`. Accueil : 7,0 écrans à 1440, 11,0 à 390.
+- Lot 3 fait : /realisations (filtres en pastilles par domaine, écrits en `?domaine=`, grille « un grand, deux petits »), fiche chantier (photo d'ouverture, faits, « Le lieu », « Notre intervention », galerie légendée, métiers mobilisés, chantier suivant, appel « Un projet similaire ? » vers `/devis?metier=`). `projects.js` : `services` par chantier (D-040). `SiblingBar` supprimé.
 - Les autres pages gardent leur ancien contenu jusqu'à leur lot : visuel provisoire. Les pages /services/cuisines, /salles-de-bain, /chassis-et-portes existent déjà (ancien gabarit) ; /materiaux est lié mais n'existe qu'au lot 4.
 - Bloquant SEO hors code : chaudrelrenovation.be sert encore l'ANCIEN site et le canonical pointe vers lui → relier le domaine au projet Vercel.
 - Ancien `main` figé : branche `archive/site-v2-avant-refonte` et PR #5 (draft). PR concurrentes #7, #8, #9, #11 ; PR #12 (architecture + prompt) reprise ici par cherry-pick.
@@ -27,13 +28,13 @@
 - D-037 : ivoire / noir chaud / bronze, cadre à bord d'enduit, mouvement 240 ms.
 - D-038 : menu et feuille Contact en `<dialog>` natif + CSS ; Motion hors de la navigation.
 - D-039 : une vraie photo de chantier passe avant une image IA dès qu'elle montre le métier.
+- D-040 : chaque chantier nomme ses métiers (`services`) ; filtre des réalisations dans l'adresse, hors routeur.
 
 ## Prochaines étapes
-1. Lot 3 : réalisations (filtres pastilles par domaine) et fiches chantier.
-2. Lot 4 : savoir-faire, 9 pages métier (`services.js` + `domain`), `/materiaux` (route, pré-rendu, sitemap, seo.js).
-3. Lot 5 : méthode, notre histoire, FAQ en 3 thèmes, /devis en 4 étapes (garder champs et API).
-4. Lot 6 : SEO (titres ≤ 60, descriptions 120–155, JSON-LD depuis services.js), Lighthouse mobile ≥ 90, a11y, `impeccable detect`, revue finale, retrait des équivalents temporaires (`Panel`, `Media`, `Label`) et des sections mortes.
-5. Hors code : relier le domaine à Vercel ; vraies photos (avant/après de même point de vue) ; carte de visite ; fiche Google.
+1. Lot 4 : savoir-faire, 9 pages métier (`services.js` + `domain`), `/materiaux` (route, pré-rendu, sitemap, seo.js).
+2. Lot 5 : méthode, notre histoire, FAQ en 3 thèmes, /devis en 4 étapes (garder champs et API, lire `?metier=`).
+3. Lot 6 : SEO (titres ≤ 60, descriptions 120–155, JSON-LD depuis services.js), Lighthouse mobile ≥ 90, a11y, `impeccable detect`, revue finale, retrait des équivalents temporaires (`Panel`, `Media`, `Label`) et des sections mortes ; titres d'en-tête visibles sans attendre le JavaScript (LCP).
+4. Hors code : relier le domaine à Vercel ; vraies photos (avant/après de même point de vue) ; carte de visite ; fiche Google.
 
 ## Questions ouvertes
 - Communes, années et accord des clients pour chaque chantier publié.
