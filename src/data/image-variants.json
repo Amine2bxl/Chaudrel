@@ -1,4 +1,8 @@
 {
+  "/photos/abri-de-jardin.webp": [
+    480,
+    800
+  ],
   "/photos/ba-allee-apres.webp": [
     480,
     800
@@ -23,10 +27,33 @@
     480,
     800
   ],
+  "/photos/carport-bois.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/chambre-enduit.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/charpente-bois.webp": [
+    480,
+    800
+  ],
+  "/photos/cuisine-noyer.webp": [
+    480,
+    800,
+    1200
+  ],
   "/photos/facade-garages.webp": [
     480,
     800,
     1200
+  ],
+  "/photos/gouttiere-zinc.webp": [
+    480,
+    800
   ],
   "/photos/hero.webp": [
     480,
@@ -34,6 +61,19 @@
     1200
   ],
   "/photos/maison-brique.webp": [
+    480,
+    800
+  ],
+  "/photos/mat-brique.webp": [
+    480
+  ],
+  "/photos/mat-charpente.webp": [
+    480
+  ],
+  "/photos/mat-zinc.webp": [
+    480
+  ],
+  "/photos/mur-en-couches.webp": [
     480,
     800
   ],
@@ -51,6 +91,36 @@
     800
   ],
   "/photos/pf-4.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/piscine-crepuscule.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/piscine-jardin.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/plans-table.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/salle-a-manger-portes.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/salle-de-bain-pierre.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/salon-moulures.webp": [
     480,
     800,
     1200
@@ -76,6 +146,25 @@
     800
   ],
   "/photos/svc-toiture.webp": [
+    480,
+    800
+  ],
+  "/photos/terrasse-pergola.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/toit-ardoise-lucarne.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/toit-terrasse.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/wc-zellige.webp": [
     480,
     800
   ]

@@ -107,3 +107,29 @@
 - Date : 2026-12-12 · Statut : acceptée (demande client)
 - Décision : desktop épuré, comme la maquette beige (logo, Réalisations · Savoir-faire · Matériaux · Notre histoire, pastille contour « Parler de votre projet », aucune barre visible en haut de page). Mobile comme l'appli « Azure & Oak » : barre d'onglets flottante Accueil · Réalisations · Savoir-faire · Contact (feuille montante) et menu plein écran. Page /materiaux, puisque le client fournit photos et textes de matériaux.
 - Conséquences : remplace la MobileBar actuelle et la barre d'action proposée dans ARCHITECTURE-SITE.md ; prompt de refonte complet dans `docs/PROMPT-REFONTE.md`.
+
+## D-033 — Images IA : utilisables partout, sans mention, jamais comme chantier
+- Date : 2026-12-12 · Statut : acceptée (choix client)
+- Contexte : le client fournit 17 images générées (Grok / Gemini) à partir des consignes de `docs/VISUELS-IA.md` ; aucune vraie photo nouvelle n'est encore arrivée.
+- Décision : les images IA servent d'ambiance sur tout le site (ouverture, domaines, métiers, méthode, matériaux), sans ligne « générée par IA » à l'écran (demande explicite du client). Elles restent hors de Réalisations et des fiches chantier, ne sont jamais légendées comme un chantier ni présentées en avant / après. Provenance tenue dans `docs/PHOTOS.md`.
+- Alternatives écartées : mention en pied de page (refusée par le client) ; images IA dans Réalisations (contraire à la règle « seuls les vrais chantiers »).
+- Conséquences : remplacer chaque image IA par une vraie photo dès qu'elle existe ; aucune légende ne cite de commune, d'année ni de client sur une image IA.
+
+## D-034 — Ouverture de l'accueil : image d'ambiance IA (remplace D-007)
+- Date : 2026-12-12 · Statut : acceptée (choix client)
+- Décision : le grand cadre d'ouverture montre `salon-moulures.webp` (IA), sans légende de chantier. La preuve réelle suit immédiatement (bande de faits, puis Réalisations). L'ancienne photo de banque `hero.webp` n'est plus utilisée.
+- Conséquences : à remplacer par une vraie photo de chantier fini dès que possible.
+
+## D-035 — Neuf métiers : cuisines, salles de bain, châssis et portes ajoutés
+- Date : 2026-12-12 · Statut : acceptée (confirmation client) ; détail des postes à valider
+- Décision : Intérieur (Rénovation complète, Finitions intérieures, Cuisines, Salles de bain), Enveloppe (Façade, Toiture, Châssis et portes), Extérieur (Aménagement extérieur, Piscine). Les postes des nouveaux métiers ne reprennent que des postes déjà cités dans `services.js`.
+- Conséquences : nouvelles pages `/services/cuisines`, `/services/salles-de-bain`, `/services/chassis-et-portes` (pré-rendues, sitemap) ; JSON-LD réécrit depuis `services.js`.
+
+## D-036 — Plans et croquis dessinés par Matteo
+- Date : 2026-12-12 · Statut : acceptée (confirmation client)
+- Décision : l'étape 2 de la méthode devient « Plans et devis » : Matteo dessine les plans et croquis, puis le devis poste par poste suit. Jamais « architecte » ni « plan d'architecte » (titre protégé). Aucune mention de maquette 3D.
+
+## D-037 — Monde visuel de la refonte : ivoire, noir chaud, bronze ; cadre à bord d'enduit
+- Date : 2026-12-12 · Statut : acceptée (brief client épinglé, `docs/PROMPT-REFONTE.md`)
+- Décision : page claire (ivoire #F4EFE8, cartes #FBF8F3, lin #EAE2D6, filets greige #CFC6BB) ; texte noir chaud #1F1A17, secondaire #6B5F55 ; bronze #AE8A56 seul accent (#7D6035 pour les petits textes, #C9A876 sur sombre) ; moments sombres charbon #2B2623 (méthode, pied de page). Prata pour les titres, Albert Sans pour le reste, petites capitales espacées pour lieux et catégories. Cartes 12 px, cadre d'ouverture 20 px, champs 10 px, pastilles. Signature unique : le bord bas du cadre d'ouverture suit une courbe d'enduit, avec l'encart du « premier plan » posé dessus. Mouvement : entrées fondu + 12 px en 240 ms, appui scale(.97), survol 180 ms, rien en boucle.
+- Conséquences : remplace D-009 (sombre dominant) et le verre généralisé de D-013 ; `DESIGN.md` réécrit à la fin de la refonte.
