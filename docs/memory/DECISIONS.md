@@ -94,3 +94,16 @@
 - Décision : site, e-mail (info@chaudrelrenovation.be), QR, certificats, documents et vêtements passent sur chaudrelrenovation.be ; `vercel.json` redirige chaudrel.be et les www vers lui.
 - Contexte : aucun des deux domaines n'est encore relié au projet Vercel (production sur *.vercel.app).
 - Conséquences : avant la mise en production, relier le domaine à Vercel et créer la boîte e-mail, sinon les e-mails du site rebondissent.
+
+## D-031 — Repartir de main : structure d'abord, puis DA beige, brun, noir, doré
+- Date : 2026-12-12 · Statut : acceptée (choix client) ; structure détaillée en attente de validation
+- Numérotation : reprise après D-030 (PR #8) pour éviter les collisions entre branches ouvertes.
+- Contexte : audit externe (« Dans la maison », noir/or) et quatre refontes ouvertes en parallèle (#7, #8, #9, #11). Le client envoie 4 références (intérieur beige avec encart de plan, planche de matériaux, mur d'enduit, appli Azure & Oak) et demande de repenser toute la structure avant le visuel.
+- Décision : partir de `main`. 1) structure : `docs/ARCHITECTURE-SITE.md` (6 métiers en 3 domaines, un seul appel « Parler de votre projet », accueil en 7 écrans maximum) ; 2) DA : noir, gris foncé, brun, beige, doré, bords très légèrement arrondis.
+- Alternatives écartées : la palette de l'audit (#0A0A0A, Playfair/Inter, jamais de texte sur fond clair) ; repartir de la PR #11.
+- Conséquences : remplace D-009 (sombre dominant) et le verre généralisé de D-013 lors de la passe visuelle ; zéro invention inchangé (D-002) ; « plan d'architecte » banni (titre protégé), à formuler « Plans et conception » si Chaudrel dessine en interne.
+
+## D-032 — Navigation épurée, barre d'onglets mobile, page Matériaux
+- Date : 2026-12-12 · Statut : acceptée (demande client)
+- Décision : desktop épuré, comme la maquette beige (logo, Réalisations · Savoir-faire · Matériaux · Notre histoire, pastille contour « Parler de votre projet », aucune barre visible en haut de page). Mobile comme l'appli « Azure & Oak » : barre d'onglets flottante Accueil · Réalisations · Savoir-faire · Contact (feuille montante) et menu plein écran. Page /materiaux, puisque le client fournit photos et textes de matériaux.
+- Conséquences : remplace la MobileBar actuelle et la barre d'action proposée dans ARCHITECTURE-SITE.md ; prompt de refonte complet dans `docs/PROMPT-REFONTE.md`.
