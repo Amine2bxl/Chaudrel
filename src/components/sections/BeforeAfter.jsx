@@ -117,10 +117,10 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
           className="absolute inset-0 h-full w-full object-cover"
         />
 
-        <span className="t-caps absolute left-4 top-4 rounded-full bg-ink/60 px-3.5 py-2 text-ivory backdrop-blur-sm">
+        <span className="t-caps absolute left-4 top-4 rounded-full bg-charcoal/65 px-3.5 py-2 text-ink backdrop-blur-sm">
           Avant
         </span>
-        <span className="t-caps absolute right-4 top-4 rounded-full bg-ink/60 px-3.5 py-2 text-ivory backdrop-blur-sm">
+        <span className="t-caps absolute right-4 top-4 rounded-full bg-charcoal/65 px-3.5 py-2 text-ink backdrop-blur-sm">
           Après
         </span>
 
@@ -130,7 +130,7 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
           className="pointer-events-none absolute inset-0"
           style={{ transform: `translateX(${start}%)` }}
         >
-          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 -translate-x-1/2 bg-ivory/90 shadow-raised" />
+          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 -translate-x-1/2 bg-ink/90 shadow-raised" />
           <button
             ref={knobRef}
             type="button"
@@ -140,17 +140,17 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
             aria-valuemax={100}
             aria-valuenow={start}
             onKeyDown={onKeyDown}
-            className="press pointer-events-auto absolute left-0 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-ink/60 shadow-raised ring-1 ring-ivory/30 backdrop-blur-md"
+            className="press pointer-events-auto absolute left-0 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-charcoal/60 shadow-raised ring-1 ring-ink/30 backdrop-blur-md"
           >
             <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true">
               <path d="M17 13 L23 10 L23 30 L17 28 Z" className="fill-gilt" />
-              <path d="M11 17 8 20l3 3M29 17l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-ivory" />
+              <path d="M11 17 8 20l3 3M29 17l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-ink" />
             </svg>
           </button>
         </div>
       </div>
 
-      {label && <figcaption className="mt-3 text-[14px] text-muted">{label}</figcaption>}
+      {label && <figcaption className="mt-3 text-[0.875rem] text-muted">{label}</figcaption>}
     </figure>
   );
 }

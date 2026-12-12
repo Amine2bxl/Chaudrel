@@ -16,7 +16,7 @@ function TabFace({ icon: Icon, label, active }) {
   return (
     <>
       <Icon active={active} size={24} />
-      <span className={cn('text-[11px] leading-none', active ? 'font-semibold text-ink' : 'font-medium text-muted')}>
+      <span className={cn('text-[0.6875rem] leading-none', active ? 'font-semibold text-ink' : 'font-medium text-muted')}>
         {label}
       </span>
       <span
@@ -28,7 +28,7 @@ function TabFace({ icon: Icon, label, active }) {
 }
 
 const TAB_CLASS =
-  'press flex h-full w-full flex-col items-center justify-center gap-[5px] rounded-[18px] pt-1.5 text-ink';
+  'press flex h-full w-full flex-col items-center justify-center gap-[0.3125rem] rounded-[1.125rem] pt-1.5 text-ink';
 
 /**
  * Barre d'onglets du téléphone : flottante, à 12 px des bords, au-dessus de

@@ -116,7 +116,7 @@ export default function Project() {
                       />
                     </div>
                     {/* La légende redit l'alternative : masquée aux lecteurs d'écran. */}
-                    <figcaption aria-hidden="true" className="mt-3 max-w-[60ch] text-[14px] leading-snug text-muted">
+                    <figcaption aria-hidden="true" className="mt-3 max-w-[60ch] text-[0.875rem] leading-snug text-muted">
                       {im.alt}
                     </figcaption>
                   </Reveal>
@@ -138,7 +138,7 @@ export default function Project() {
                     <li key={s.slug}>
                       <Link
                         to={`/services/${s.slug}`}
-                        className="press group inline-flex h-11 items-center gap-2.5 rounded-full border border-greige bg-card/60 px-5 text-[14px] font-medium transition-colors duration-hover ease-out hover:border-ink/40"
+                        className="press group inline-flex h-11 items-center gap-2.5 rounded-full border border-greige bg-card/60 px-5 text-[0.875rem] font-medium transition-colors duration-hover ease-out hover:border-ink/40"
                       >
                         {s.title}
                         <Arrow

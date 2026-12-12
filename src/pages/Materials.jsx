@@ -42,10 +42,10 @@ export default function Materials() {
               <li key={f.id}>
                 <a
                   href={`#${f.id}`}
-                  className="press inline-flex h-11 items-center gap-2.5 rounded-full border border-greige bg-card/60 px-5 text-[14px] font-medium transition-colors duration-hover ease-out hover:border-ink/40"
+                  className="press inline-flex h-11 items-center gap-2.5 rounded-full border border-greige bg-card/60 px-5 text-[0.875rem] font-medium transition-colors duration-hover ease-out hover:border-ink/40"
                 >
                   {f.title}
-                  <span className="text-[12px] tabular-nums text-muted">{f.items.length}</span>
+                  <span className="text-[0.75rem] tabular-nums text-muted">{f.items.length}</span>
                 </a>
               </li>
             ))}
@@ -61,7 +61,7 @@ export default function Materials() {
                 <Reveal as="h2" id={`${f.id}-title`} className="t-h3 lg:col-span-3 lg:pt-6">
                   {f.title}
                 </Reveal>
-                <Reveal delay={40} className="rounded-card border border-greige bg-linen p-4 sm:p-6 lg:col-span-9 lg:p-8">
+                <Reveal delay={40} className="lg:col-span-9">
                   <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:gap-x-6">
                     {f.items.map((m) => (
                       <MaterialSwatch
@@ -71,8 +71,8 @@ export default function Materials() {
                         ratio="aspect-[4/3]"
                         sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 46vw"
                       >
-                        <p className="mt-2 text-[14px] leading-snug text-muted sm:pl-[1.375rem]">{m.line}</p>
-                        <p className="mt-2 text-[13px] leading-6 sm:pl-[1.375rem]">
+                        <p className="mt-2 text-[0.875rem] leading-snug text-muted sm:pl-[1.375rem]">{m.line}</p>
+                        <p className="mt-2 text-[0.8125rem] leading-6 sm:pl-[1.375rem]">
                           <span className="sr-only">Métiers : </span>
                           {m.services
                             .map(getService)
@@ -96,31 +96,33 @@ export default function Materials() {
         ))}
       </div>
 
-      <Section tone="walnut" aria-labelledby="choice-title">
+      <Section tone="dusk" aria-labelledby="choice-title">
         <Container className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <Reveal className="aspect-[4/5] overflow-hidden rounded-card bg-charcoal lg:col-span-5">
+          {/* Les plans de Matteo et les échantillons sur la table : l'image
+              d'ambiance qui dit « choisir ensemble ». */}
+          <Reveal className="overflow-hidden rounded-frame lg:col-span-6">
             <img
-              {...imageAttrs('/photos/mur-en-couches.webp', '(min-width: 1024px) 38vw, 100vw')}
-              alt="Coupe d'un mur : plâtre, bloc, isolant, brique de parement et châssis"
-              width="895"
-              height="1120"
+              {...imageAttrs('/photos/plans-table.webp', '(min-width: 1024px) 46vw, 100vw')}
+              alt="Plan d’étage déroulé sur une table en chêne, échantillons de pierre, de bois et de laiton"
+              width="1344"
+              height="756"
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover"
+              className="aspect-[4/3] h-full w-full object-cover"
             />
           </Reveal>
-          <div className="lg:col-span-6 lg:col-start-7">
+          <div className="lg:col-span-5 lg:col-start-8">
             <Reveal as="h2" id="choice-title" className="t-h1 max-w-[12ch]">
               Choisis <span className="t-accent">avec vous.</span>
             </Reveal>
             <Reveal as="p" delay={40} className="t-lead mt-6 max-w-[40ch] text-mist">
-              Matteo, cofondateur, dessine les plans et vous accompagne dans le choix des matériaux.
+              Matteo dessine les plans et vous accompagne dans le choix des matériaux.
             </Reveal>
             <ul className="mt-10">
               {CHOICE.map((c, i) => (
-                <Reveal as="li" key={c.title} delay={80 + i * 40} className="border-t border-ivory/15 py-5">
+                <Reveal as="li" key={c.title} delay={80 + i * 40} className="border-t border-ink/12 py-5">
                   <h3 className="t-h4">{c.title}</h3>
-                  <p className="mt-1.5 text-[16px] leading-relaxed text-mist">{c.text}</p>
+                  <p className="mt-1.5 text-[1rem] leading-relaxed text-mist">{c.text}</p>
                 </Reveal>
               ))}
             </ul>
@@ -130,7 +132,7 @@ export default function Materials() {
                   href={`tel:${matteo.tel}`}
                   aria-label={`Appeler Matteo au ${matteo.number}`}
                   onClick={() => track(EVENTS.PHONE_CLICK, { source: 'materials_matteo' })}
-                  className="press inline-flex h-12 items-center gap-2.5 rounded-full border border-ivory/30 px-6 text-[15px] font-medium transition-colors duration-hover ease-out hover:border-ivory/70"
+                  className="press inline-flex h-12 items-center gap-2.5 rounded-full border border-ink/25 px-6 text-[0.9375rem] font-medium transition-colors duration-hover ease-out hover:border-ink/60"
                 >
                   <PhoneIcon width={16} height={16} aria-hidden="true" className="text-gilt" />
                   Appeler Matteo

@@ -23,12 +23,11 @@ export const BRAND = {
     country: 'BE',
     geo: { lat: 50.868, lng: 4.3806 },
   },
-  phones: [
-    { name: 'Alberto', number: '+32 477 27 31 18', tel: '+32477273118' },
-    { name: 'Matteo', number: '+32 493 97 25 17', tel: '+32493972517' },
-  ],
-  // TODO_VALIDATION : confirmer le numéro utilisé pour WhatsApp Business.
-  whatsapp: '32477273118',
+  /* Un seul contact : Matteo (demande client, décembre 2026, D-042). Les
+     appels, WhatsApp et la feuille Contact mènent tous à lui. */
+  phones: [{ name: 'Matteo', number: '+32 493 97 25 17', tel: '+32493972517' }],
+  // TODO_VALIDATION : confirmer que WhatsApp Business est bien sur ce numéro.
+  whatsapp: '32493972517',
   /**
    * ⚠️ TODO_VALIDATION - horaires provisoires, posés pour que la fenêtre de
    * contact soit complète. À remplacer par les horaires réels avant mise en
@@ -88,9 +87,8 @@ export const BRAND = {
     facebook: 'https://www.facebook.com/profile.php?id=61574019493337',
     tiktok: 'https://www.tiktok.com/@chaudrel_renovation',
   },
-  // Rôles confirmés par le client (décembre 2026).
+  // Le seul interlocuteur affiché (D-042) ; rôle confirmé par le client.
   founders: [
-    { name: 'Alberto', role: 'Chantier et technique', tel: '+32477273118', number: '+32 477 27 31 18' },
     { name: 'Matteo', role: 'Dessin, matériaux et relation client', tel: '+32493972517', number: '+32 493 97 25 17' },
   ],
 };
@@ -110,6 +108,7 @@ export const NAV = [
   { label: 'Réalisations', to: '/realisations' },
   { label: 'Savoir-faire', to: '/services' },
   { label: 'Matériaux', to: '/materiaux' },
+  { label: 'Méthode', to: '/methode' },
   { label: 'Notre histoire', to: '/a-propos' },
 ];
 
@@ -122,11 +121,12 @@ export const MENU = [
   { label: 'FAQ', to: '/faq' },
 ];
 
-/** L'appel principal, le même partout. */
+/** L'appel principal, le même partout : le devis gratuit, en bronze. */
 export const CTA = {
-  label: 'Parler de votre projet',
+  label: 'Demander un devis gratuit',
+  short: 'Devis gratuit',
   to: '/devis',
-  note: 'Devis gratuit · réponse sous 48 h',
+  note: 'Sans engagement · réponse sous 48 h',
 };
 
 /**

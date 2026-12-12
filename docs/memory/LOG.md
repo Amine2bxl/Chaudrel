@@ -70,3 +70,18 @@
 - Même photo deux fois sur une page métier (en-tête et carte chantier) : `landscapeOf(project, avoid)` choisit une autre vue paysage ; contrôlé sur toutes les pages (aucun `src` en double).
 - Faux positif du contrôle `.rv:not(.is-in)` sur l'accueil mobile : un bloc `hidden lg:block` (hauteur 0) n'entre jamais dans la vue ; sans effet.
 - Contrôle : `node <scratchpad>/lot4.cjs` (accueil, FAQ, réalisations, savoir-faire, matériaux, 9 métiers ; titres, débordement, ancres, FAQ, ancienne adresse `/services/cuisine`, erreurs console).
+
+## 2026-12-12 — Pivot sombre (D-042 → D-046) et lot 5 (méthode, notre histoire, FAQ, devis)
+- Jetons : noms gardés, rôles inversés. Règle de passage : `text-ivory` → `text-ink`, voiles `bg-ink/..` → `bg-charcoal/..`, libellé du bouton bronze en `text-charcoal`.
+- Échelle 87,5 % : seules les tailles en rem suivent. Les valeurs en px du JSX ont été converties en rem ; `max-w-page` passe à 85rem.
+- Spécificité : `.press` (transition `transform`) écrasait la transition du dégradé de `.btn-bronze`. Correctif : sélecteur `.press.btn-bronze`.
+- Plantage du build (`Cannot read properties of undefined (reading 'name')`) : About lisait `founders[1]` après le retrait d'Alberto. Page réécrite sur `Interlocutor`.
+- `git rm` refuse un fichier modifié : HomeHero supprimé par `rm` (historique git comme sauvegarde).
+- Prettier lancé sans options sur PageHero : guillemets doubles partout. Relancé avec `--single-quote --print-width 120 --trailing-comma es5` (pas de configuration Prettier dans le dépôt).
+- Devis : le total des pièces jointes additionnait des objets (`acc + f`) ; corrigé en `acc + f.data.length`.
+- Faux vide dans les captures pleine page (vignettes des métiers) : chargement différé plus lent que le défilement du script. Contrôle `imgall.cjs` : toutes les images chargées, aucune 4xx ; script de capture ralenti (pas de 300 px, 110 ms).
+- En-tête à photo : un aplat de couleur laissait un bord net sur le grain et le halo. Remplacé par deux masques CSS (gauche et bas) : la photo se perd dans la page.
+- En-tête sans photo : le panneau de porte seul se lisait comme un défaut d'affichage ; remplacé par le monogramme complet en filigrane.
+- Matériaux : le rendu de mur en couches (fond crème) faisait une plaque claire sur la page sombre ; remplacé par `plans-table.webp` (plans de Matteo et échantillons). « cofondateur » retiré.
+- Agrandissement IA : Real-ESRGAN x4plus en local (venv Python du scratchpad), ~130 s par image sur CPU ; le modèle général rendait la vraie photo pf-3 « plastique », d'où D-046.
+- Contrôle : `node <scratchpad>/dark.cjs "/,/methode,/a-propos,/faq,/devis,/liens,/realisations,/realisations/facades-enduites,/services,/services/toiture,/materiaux"` (captures 1440 et 390, erreurs console : aucune).

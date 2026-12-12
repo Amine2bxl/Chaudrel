@@ -27,7 +27,7 @@ export default function ServiceCard({ service, ratio = 'aspect-[4/3]', sizes, cl
       <div className="mt-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
           <Heading className="t-h3">{service.title}</Heading>
-          <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{service.excerpt}</p>
+          <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{service.excerpt}</p>
         </div>
         <ArrowCircle className="mt-0.5" />
       </div>

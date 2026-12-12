@@ -27,7 +27,7 @@
  *           catégorie d'abord et le détail ensuite, plutôt qu'une liste de
  *           trente lignes d'entrée de jeu
  *   faqs    questions propres au métier
- *   projectOf    complément du bouton « Parler de votre projet … »
+ *   projectOf    complément du bouton « Demander un devis … »
  *   Les réalisations d'un métier se lisent dans projects.js (`services`, D-040).
  *
  * ⚠️ Ne jamais ajouter une prestation que l'entreprise ne réalise pas

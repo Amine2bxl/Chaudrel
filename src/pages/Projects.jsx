@@ -76,12 +76,12 @@ export default function Projects() {
                   aria-pressed={on}
                   onClick={() => choose(f.id)}
                   className={cn(
-                    'press inline-flex h-11 items-center gap-2.5 rounded-full border px-5 text-[14px] font-medium transition-colors duration-hover ease-out',
-                    on ? 'border-ink bg-ink text-ivory' : 'border-greige bg-card/60 text-ink hover:border-ink/40'
+                    'press inline-flex h-11 items-center gap-2.5 rounded-full border px-5 text-[0.875rem] font-medium transition-colors duration-hover ease-out',
+                    on ? 'border-bronze bg-bronze text-charcoal' : 'border-greige bg-card/60 text-ink hover:border-ink/40'
                   )}
                 >
                   {f.label}
-                  <span className={cn('text-[12px] tabular-nums', on ? 'text-ivory/65' : 'text-muted')}>{f.count}</span>
+                  <span className={cn('text-[0.75rem] tabular-nums', on ? 'text-charcoal/70' : 'text-muted')}>{f.count}</span>
                 </button>
               );
             })}

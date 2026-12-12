@@ -56,7 +56,7 @@ export default {
         gutter: 'var(--gutter)',
       },
       maxWidth: {
-        page: '1360px',
+        page: '85rem',
         prose: '65ch',
       },
       transitionTimingFunction: {

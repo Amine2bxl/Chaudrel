@@ -13,18 +13,18 @@ function ContactRow({ href, to, icon: Icon, label, detail, onClick, external }) 
     <>
       <span
         aria-hidden="true"
-        className="grid h-10 w-10 flex-none place-items-center rounded-full border border-greige bg-ivory text-bronze-ink"
+        className="grid h-10 w-10 flex-none place-items-center rounded-full border border-greige bg-linen text-bronze-ink"
       >
         <Icon width={17} height={17} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-medium leading-snug text-ink">{label}</span>
-        {detail && <span className="mt-0.5 block text-[13px] leading-snug text-muted">{detail}</span>}
+        <span className="block text-[0.9375rem] font-medium leading-snug text-ink">{label}</span>
+        {detail && <span className="mt-0.5 block text-[0.8125rem] leading-snug text-muted">{detail}</span>}
       </span>
       <Arrow size={14} className="flex-none text-muted transition-transform duration-hover ease-out group-hover:translate-x-0.5" />
     </>
   );
-  const cls = 'group flex min-h-[64px] items-center gap-3.5 py-2';
+  const cls = 'group flex min-h-[4rem] items-center gap-3.5 py-2';
   if (to)
     return (
       <Link to={to} onClick={onClick} className={cls}>
@@ -88,7 +88,7 @@ export default function ContactSheet() {
             <h2 id="contact-sheet-title" className="t-h3">
               Contact
             </h2>
-            <p className="mt-1 text-[14px] text-muted">Un seul interlocuteur, du devis aux clés.</p>
+            <p className="mt-1 text-[0.875rem] text-muted">Un seul interlocuteur, du devis aux clés.</p>
           </div>
           <button
             type="button"
@@ -103,12 +103,12 @@ export default function ContactSheet() {
         <Link
           to={CTA.to}
           onClick={act(EVENTS.QUOTE_CTA)}
-          className="press mt-5 flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-ink text-[16px] font-medium text-ivory shadow-soft transition-colors duration-hover ease-out hover:bg-[#3A322D]"
+          className="press mt-5 flex h-14 w-full items-center justify-center gap-2.5 btn-bronze rounded-full text-[1rem] font-semibold text-charcoal"
         >
           {CTA.label}
           <Arrow size={15} />
         </Link>
-        <p className="mt-2.5 text-center text-[13px] text-muted">{CTA.note}</p>
+        <p className="mt-2.5 text-center text-[0.8125rem] text-muted">{CTA.note}</p>
 
         <ul className="mt-4 divide-y divide-greige border-t border-greige">
           {BRAND.founders.map((f) => (
@@ -117,7 +117,7 @@ export default function ContactSheet() {
                 href={`tel:${f.tel}`}
                 icon={PhoneIcon}
                 label={`Appeler ${f.name}`}
-                detail={`${f.number} · ${f.role}`}
+                detail={f.number}
                 onClick={act(EVENTS.PHONE_CLICK)}
               />
             </li>

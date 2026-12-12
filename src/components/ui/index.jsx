@@ -20,8 +20,10 @@ const TONES = {
   linen: 'bg-linen',
   card: 'bg-card',
   // Moment sombre : texte ivoire, accents dorés.
-  charcoal: 'on-dark bg-charcoal text-ivory',
-  walnut: 'on-dark bg-walnut text-ivory',
+  charcoal: 'on-dark bg-charcoal',
+  walnut: 'on-dark bg-walnut',
+  // Brun qui monte puis redescend : la lumière d'une lampe dans la nuit.
+  dusk: 'bg-dusk',
 };
 
 export function Section({ id, tone = 'ivory', className, children, as: Tag = 'section', ...rest }) {
@@ -61,32 +63,34 @@ export function SectionHeading({ title, accent, as: Tag = 'h2', className, title
 
 /* ---------- Boutons ----------
    Pastilles, libellé en casse normale. Un seul bouton principal par écran :
-   noir chaud plein. À l'appui, le bouton s'enfonce (scale .97). */
+   le bronze de la porte, libellé charbon. À l'appui, le bouton s'enfonce
+   (scale .97). */
 const VARIANTS = {
-  primary: 'bg-ink text-ivory shadow-soft hover:bg-[#3A322D]',
-  outline: 'border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/[0.03]',
+  // Le bronze brossé de la porte ; au survol, le reflet glisse (btn-bronze).
+  primary: 'btn-bronze text-charcoal shadow-soft',
+  outline: 'border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/[0.05]',
   quiet: 'bg-card text-ink border border-greige hover:border-ink/40',
-  light: 'bg-ivory text-ink hover:bg-card',
-  outlineLight: 'border border-ivory/30 text-ivory hover:border-ivory/70 hover:bg-ivory/[0.06]',
+  light: 'bg-ink text-charcoal hover:bg-gilt',
+  outlineLight: 'border border-ink/30 text-ink hover:border-ink/70 hover:bg-ink/[0.06]',
 };
 
 const BTN_SIZES = {
-  sm: 'h-11 px-5 text-[15px]',
-  md: 'h-12 px-6 text-[15px]',
-  lg: 'h-14 px-7 text-[16px]',
+  sm: 'h-11 px-5 text-[0.9375rem]',
+  md: 'h-12 px-6 text-[0.9375rem]',
+  lg: 'h-14 px-7 text-[1rem]',
 };
 
 /* Libellé long (« Parler de votre projet d'aménagement extérieur ») : il
    passe à la ligne au lieu de déborder, la pastille grandit en hauteur. */
 const BTN_WRAP_SIZES = {
-  sm: 'min-h-11 py-2.5 px-5 text-[15px]',
-  md: 'min-h-12 py-3 px-6 text-[15px]',
-  lg: 'min-h-14 py-3.5 px-7 text-[16px]',
+  sm: 'min-h-11 py-2.5 px-5 text-[0.9375rem]',
+  md: 'min-h-12 py-3 px-6 text-[0.9375rem]',
+  lg: 'min-h-14 py-3.5 px-7 text-[1rem]',
 };
 
 export function Button({ to, href, variant = 'primary', size = 'md', className, children, icon, arrow = false, wrap = false, ...rest }) {
   const classes = cn(
-    'press inline-flex select-none items-center gap-2.5 rounded-full font-medium',
+    'press group/btn inline-flex select-none items-center gap-3 rounded-full font-medium',
     wrap ? 'max-w-full justify-between text-left leading-snug' : 'justify-center whitespace-nowrap',
     'transition-[background-color,border-color,color,transform] duration-hover ease-out',
     VARIANTS[variant],
@@ -97,7 +101,14 @@ export function Button({ to, href, variant = 'primary', size = 'md', className, 
     <>
       {icon}
       {children}
-      {arrow && <Arrow size={15} className="flex-none" />}
+      {arrow &&
+        (variant === 'primary' ? (
+          <span className="-mr-3 grid h-8 w-8 flex-none place-items-center rounded-full bg-charcoal/90 text-gilt transition-transform duration-hover ease-out group-hover/btn:translate-x-0.5">
+            <Arrow size={14} />
+          </span>
+        ) : (
+          <Arrow size={15} className="flex-none" />
+        ))}
     </>
   );
   if (to)
@@ -147,7 +158,7 @@ export function ArrowCircle({ className, tone = 'ink' }) {
       aria-hidden="true"
       className={cn(
         'card-arrow grid h-9 w-9 flex-none place-items-center rounded-full border',
-        tone === 'ink' ? 'border-ink/25 text-ink' : 'border-ivory/40 text-ivory',
+        tone === 'ink' ? 'border-ink/25 text-ink' : 'border-ink/40 text-ink',
         className
       )}
     >
@@ -159,7 +170,7 @@ export function ArrowCircle({ className, tone = 'ink' }) {
 /** Lien texte : le trait se dessine au survol, la flèche dit qu'il mène ailleurs. */
 export function TextLink({ to, href, className, children, ...rest }) {
   const classes = cn(
-    'press tap group inline-flex items-center gap-2 text-[15px] font-medium',
+    'press tap group inline-flex items-center gap-2 text-[0.9375rem] font-medium',
     className
   );
   const content = (
@@ -220,7 +231,7 @@ export function Photo({
  */
 export function PageHeader({ title, accent, children, className }) {
   return (
-    <header className={cn('pb-block pt-[calc(88px+clamp(2.5rem,1.5rem+4vw,5.5rem))]', className)}>
+    <header className={cn('pb-block pt-[calc(5.5rem+clamp(2.5rem,1.5rem+4vw,5.5rem))]', className)}>
       <Container>
         <Reveal as="h1" className="t-h1 max-w-[18ch]">
           {title}

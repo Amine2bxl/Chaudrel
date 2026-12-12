@@ -2,7 +2,8 @@ import { useEffect, useId, useRef } from 'react';
 import { Button } from '@/components/ui';
 import { BronzeGradient, DOOR_POINTS, LETTERS_PATH, MONO_VIEWBOX } from '@/components/ui/Logo';
 import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
-import { BRAND, whatsappUrl } from '@/data/site';
+import { BRAND, CTA, whatsappUrl } from '@/data/site';
+import { SERVICES } from '@/data/services';
 import { EVENTS, track } from '@/lib/analytics';
 import { imageAttrs, SIZES } from '@/lib/image';
 import usePointerGlow from '@/lib/usePointerGlow';
@@ -19,6 +20,8 @@ const M = 2400;
 const MASK_D = `M${VX - M} ${VY - M} H${VX + VW + M} V${VY + VH + M} H${VX - M} Z ${DOOR_D}`;
 
 const HEADLINE = 'Du premier plan à la dernière clé.';
+const NUMBERS = ['Zéro', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix'];
+const SERVICE_COUNT = NUMBERS[SERVICES.length] ?? SERVICES.length;
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const range = (p, a, b) => clamp01((p - a) / (b - a));
@@ -122,26 +125,30 @@ export default function Hero() {
   const words = HEADLINE.split(' ');
 
   return (
-    <section ref={sectionRef} aria-label="Chaudrel Rénovation" className="door-hero on-dark relative bg-bark">
-      <div className="door-stage sticky top-0 flex h-[100svh] min-h-[560px] flex-col items-center justify-center overflow-hidden text-cream">
+    <section ref={sectionRef} aria-label="Chaudrel Rénovation" className="door-hero relative bg-charcoal">
+      <div className="door-stage sticky top-0 flex h-[100svh] min-h-[35rem] flex-col items-center justify-center overflow-hidden text-ink">
         {/* La maison derrière la porte. */}
         <img
           ref={bind('photo')}
-          {...imageAttrs('/photos/hero.webp', SIZES.full)}
-          alt="Maison contemporaine à façade sombre, intérieur éclairé à la tombée du jour"
-          width="1920"
-          height="1080"
+          {...imageAttrs('/photos/salon-moulures.webp', SIZES.full)}
+          alt="Salon aux murs enduits, moulures au plafond, parquet à bâtons rompus et cheminée en marbre"
+          width="2880"
+          height="1620"
           decoding="async"
           fetchpriority="low"
           className="door-photo absolute inset-0 h-full w-full object-cover"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bark/90 via-bark/20 to-bark/45" />
+        {/* Lumière de fin de journée : un voile brun posé en multiplication réchauffe
+            la photo, puis la nuit remonte du bas et descend du haut. */}
+        <div aria-hidden="true" className="absolute inset-0 bg-walnut/45 mix-blend-multiply" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/20 to-charcoal/60" />
+        <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-charcoal/70 via-transparent to-transparent sm:block" />
 
         {/* La porte : la nuit percée, le monogramme, le panneau bronze. */}
         <div
           ref={bind('door')}
           aria-hidden="true"
-          className="door-mono relative z-[1] aspect-[476/372] w-[min(72vw,360px,58svh)] sm:w-[min(50vw,460px,60svh)] lg:w-[min(38vw,540px,62vh)]"
+          className="door-mono relative z-[1] aspect-[476/372] w-[min(72vw,22.5rem,58svh)] sm:w-[min(50vw,28.75rem,60svh)] lg:w-[min(38vw,33.75rem,62vh)]"
           style={{ transformOrigin: `${ORIGIN_X}% ${ORIGIN_Y}%` }}
         >
           <svg
@@ -149,11 +156,11 @@ export default function Hero() {
             viewBox={MONO_VIEWBOX}
             className="door-mask absolute inset-0 h-full w-full overflow-visible"
           >
-            <path d={MASK_D} fillRule="evenodd" fill="rgb(var(--c-bark-rgb))" />
+            <path d={MASK_D} fillRule="evenodd" fill="rgb(var(--c-charcoal-rgb))" />
           </svg>
           <div className="door-letters-in absolute inset-0">
             <svg ref={bind('letters')} viewBox={MONO_VIEWBOX} className="door-letters absolute inset-0 h-full w-full">
-              <path d={LETTERS_PATH} fillRule="evenodd" className="fill-cream" />
+              <path d={LETTERS_PATH} fillRule="evenodd" className="fill-ink" />
             </svg>
           </div>
           <div className="door-panel-in absolute inset-0" style={{ transformOrigin: `${((600 - VX) / VW) * 100}% 50%` }}>
@@ -170,7 +177,7 @@ export default function Hero() {
         <div
           ref={bind('glow')}
           aria-hidden="true"
-          className="door-glow pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(640px_480px_at_50%_40%,rgb(var(--c-gold-rgb)/0.13),transparent_70%)]"
+          className="door-glow pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(40rem_30rem_at_50%_40%,rgb(var(--c-bronze-rgb)/0.16),transparent_70%)]"
         />
 
         {/* Promesse et actions du premier écran. */}
@@ -192,7 +199,7 @@ export default function Hero() {
           <div
             data-page-cta
             {...glow}
-            className="door-bar glass-dark mt-8 flex w-full max-w-[22rem] items-center gap-1.5 rounded-full p-1.5 sm:w-auto sm:max-w-none"
+            className="door-bar glass mt-8 flex w-full max-w-[22rem] items-center gap-1.5 rounded-full p-1.5 sm:w-auto sm:max-w-none"
           >
             <Button
               to="/devis"
@@ -200,13 +207,13 @@ export default function Hero() {
               className="flex-1 sm:flex-none"
               onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero' })}
             >
-              Devis gratuit
+              {CTA.short}
             </Button>
             <a
               href={`tel:${BRAND.phones[0].tel}`}
               onClick={() => track(EVENTS.PHONE_CLICK, { source: 'hero' })}
               aria-label={`Appeler ${BRAND.phones[0].name} au ${BRAND.phones[0].number}`}
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]"
+              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[0.9375rem] font-medium text-ink transition-[background-color,transform] duration-hover ease-out hover:bg-ink/10 active:scale-[0.97]"
             >
               <PhoneIcon width={16} height={16} aria-hidden="true" />
               <span className="hidden tabular-nums sm:inline">{BRAND.phones[0].number}</span>
@@ -217,7 +224,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'hero' })}
               aria-label="Écrire sur WhatsApp"
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]"
+              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[0.9375rem] font-medium text-ink transition-[background-color,transform] duration-hover ease-out hover:bg-ink/10 active:scale-[0.97]"
             >
               <WhatsappIcon width={17} height={17} />
               <span className="hidden sm:inline">WhatsApp</span>
@@ -228,13 +235,13 @@ export default function Hero() {
         {/* Repères de coin. */}
         <p
           ref={bind('fade')}
-          className="door-fade t-label absolute bottom-8 left-8 z-[3] hidden text-cream/70 md:block lg:left-12"
+          className="door-fade t-caps absolute bottom-8 left-8 z-[3] hidden text-ink/70 md:block lg:left-12"
         >
           Rénovation · depuis {BRAND.founded}
         </p>
         <p
           ref={bind('fade2')}
-          className="door-fade t-label absolute bottom-8 right-8 z-[3] hidden text-right leading-[1.9] text-cream/70 md:block lg:right-12"
+          className="door-fade t-caps absolute bottom-8 right-8 z-[3] hidden text-right leading-[1.9] text-ink/70 md:block lg:right-12"
         >
           Bruxelles
           <br />
@@ -243,7 +250,7 @@ export default function Hero() {
         <span
           ref={bind('fade3')}
           aria-hidden="true"
-          className="door-fade absolute bottom-0 left-1/2 z-[3] h-12 w-px -translate-x-1/2 bg-gradient-to-b from-transparent to-gold-light/70"
+          className="door-fade absolute bottom-0 left-1/2 z-[3] h-12 w-px -translate-x-1/2 bg-gradient-to-b from-transparent to-gilt/70"
         />
 
         {/* Derrière la porte : l'offre, sur une carte de verre. */}
@@ -251,22 +258,21 @@ export default function Hero() {
           ref={bind('final')}
           data-page-cta
           {...glow}
-          className="door-final glass-dark absolute inset-x-4 bottom-4 z-[4] rounded-[28px] p-6 sm:inset-x-auto sm:bottom-10 sm:left-8 sm:w-[34rem] sm:p-9 lg:bottom-14 lg:left-12"
+          className="door-final glass absolute inset-x-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[4] rounded-[1.75rem] p-6 sm:inset-x-auto sm:left-8 sm:w-[34rem] sm:p-10 lg:bottom-14 lg:left-12"
         >
           <h2 className="t-h2">Bienvenue chez vous.</h2>
-          <p className="t-lead mt-4 text-cream/85">
-            Façades, toitures, châssis et rénovations complètes. {BRAND.founders[0].name} et {BRAND.founders[1].name}{' '}
-            suivent chaque chantier en personne, du devis à la remise des clés.
+          <p className="t-lead mt-4 text-ink/85">
+            {SERVICE_COUNT} métiers, un seul interlocuteur : {BRAND.founders[0].name}, du premier plan à la remise des clés.
           </p>
           <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
             <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}>
-              Demander un devis gratuit
+              {CTA.label}
             </Button>
             <Button to="/realisations" variant="outlineLight" size="lg">
               Nos réalisations
             </Button>
           </div>
-          <p className="t-small mt-5 text-cream/70">
+          <p className="t-small mt-5 text-ink/70">
             {BRAND.promises.quote} · {BRAND.promises.responseTime}
           </p>
         </div>

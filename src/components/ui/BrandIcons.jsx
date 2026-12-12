@@ -125,7 +125,7 @@ export function CheckIcon({ draw = true, ...props }) {
         style={{
           strokeDasharray: CHECK_LEN,
           strokeDashoffset: draw ? 0 : CHECK_LEN,
-          transition: 'stroke-dashoffset 620ms var(--ease-soft)',
+          transition: 'stroke-dashoffset 620ms var(--ease-out)',
         }}
       />
     </svg>

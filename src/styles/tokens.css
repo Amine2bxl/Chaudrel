@@ -1,5 +1,5 @@
 /* ============================================================
-   CHAUDREL - JETONS DE THÈME (refonte décembre 2026, D-037)
+   CHAUDREL - JETONS DE THÈME (D-042, retour au sombre du main)
    Source unique : tailwind.config.js lit ces variables, les
    composants lisent Tailwind. Changer une valeur ici la change
    partout.
@@ -7,62 +7,82 @@
 
 :root {
   /* ---------- Couleur : une couleur, un rôle ----------
-     La page est claire. Un ou deux moments sombres seulement (méthode,
-     pied de page). Contrastes mesurés sur l'ivoire, sauf mention.
+     La page est sombre : brun presque noir, chaud, éclairé par le bronze
+     comme une pièce le soir. Les noms gardent leur rôle, pas leur teinte :
+     `ivory` est le fond de page, `ink` le texte posé dessus. Contrastes
+     mesurés sur le fond de page.
 
-     ivory    #F4EFE8  fond de page
-     card     #FBF8F3  cartes, champs, barre d'onglets
-     linen    #EAE2D6  surfaces alternées, image en attente
-     greige   #CFC6BB  filets de 1 px, pastilles - décor
-     ink      #1F1A17  texte, bouton principal - 15,1:1
-     charcoal #2B2623  sections sombres, pied de page
-     walnut   #4A3526  moments sombres chauds
-     muted    #6B5F55  texte secondaire - 5,4:1 (4,8:1 sur le lin)
-     taupe    #A89584  décor seulement, jamais du texte sur clair
-     bronze   #AE8A56  le seul accent : filets, pastilles, icône active
-     bronze-deep #9C7B4A  le même bronze, lisible en grand titre et en
-              indicateur d'état sur clair - 3,4:1 (#AE8A56 n'en fait que 2,8)
-     bronze-ink  #7D6035  petits textes bronze sur clair - 5,1:1
-     gilt     #C9A876  bronze sur fond sombre - 6,7:1 sur le charbon */
-  --c-ivory-rgb: 244 239 232;
-  --c-card-rgb: 251 248 243;
-  --c-linen-rgb: 234 226 214;
-  --c-greige-rgb: 207 198 187;
-  --c-ink-rgb: 31 26 23;
-  --c-charcoal-rgb: 43 38 35;
-  --c-walnut-rgb: 74 53 38;
-  --c-muted-rgb: 107 95 85;
-  --c-taupe-rgb: 168 149 132;
-  --c-bronze-rgb: 174 138 86;
-  --c-bronze-deep-rgb: 156 123 74;
-  --c-bronze-ink-rgb: 125 96 53;
-  --c-gilt-rgb: 201 168 118;
-  /* Texte secondaire sur le charbon : 7,0:1. */
-  --c-mist-rgb: 189 176 162;
-  --c-success-rgb: 61 107 78;
-  --c-error-rgb: 154 59 35;
+     ivory    #16110E  fond de page (espresso)
+     card     #211A15  surfaces surélevées, champs, feuille Contact
+     linen    #1C1612  aplats en creux, image en attente, bandes alternées
+     greige   #3A2F27  filets de 1 px, contours - décor
+     ink      #EEE4D7  texte, jamais de blanc pur - 15,6:1
+     charcoal #0E0B09  le plus profond : pied de page, moments de nuit
+     walnut   #2E2017  brun chaud des moments forts
+     muted    #A99B8C  texte secondaire - 7,0:1
+     taupe    #7A6B5E  décor seulement, jamais du texte
+     bronze   #B08D57  le bronze de la porte : fonds de bouton (libellé
+              charbon 6,4:1), filets, repères
+     bronze-deep #D2B27E  mot d'accent et indicateurs - 9,4:1
+     bronze-ink  #C8A673  petits textes bronze - 8,1:1
+     gilt     #E1C69A  reflet clair du bronze, dégradés */
+  --c-ivory-rgb: 22 17 14;
+  --c-card-rgb: 33 26 21;
+  --c-linen-rgb: 28 22 18;
+  --c-greige-rgb: 58 47 39;
+  --c-ink-rgb: 238 228 215;
+  --c-charcoal-rgb: 14 11 9;
+  --c-walnut-rgb: 46 32 23;
+  --c-muted-rgb: 169 155 140;
+  --c-taupe-rgb: 122 107 94;
+  --c-bronze-rgb: 176 141 87;
+  --c-bronze-deep-rgb: 210 178 126;
+  --c-bronze-ink-rgb: 200 166 115;
+  --c-gilt-rgb: 225 198 154;
+  /* Texte secondaire sur le charbon : 7,6:1. */
+  --c-mist-rgb: 184 170 154;
+  --c-success-rgb: 141 191 155;
+  --c-error-rgb: 232 145 122;
+
+  /* ---------- Dégradés ----------
+     La lumière vient d'une lampe, jamais d'un néon : bronze très dilué,
+     posé en halo, et des voiles noirs chauds sur les photos. */
+  --bronze-grain: linear-gradient(135deg, #9c7946 0%, #c9a46c 48%, #a8844f 100%);
+  --bronze-text: linear-gradient(100deg, #e6cb9c 0%, #c19a5f 55%, #dcbd8a 100%);
+  --glow-top: radial-gradient(70% 60% at 50% 0%, rgb(176 141 87 / 0.13), transparent 70%);
+  --glow-side: radial-gradient(55% 70% at 100% 50%, rgb(176 141 87 / 0.1), transparent 70%);
+  --night-fall: linear-gradient(180deg, rgb(var(--c-ivory-rgb)) 0%, rgb(var(--c-walnut-rgb)) 55%, rgb(var(--c-ivory-rgb)) 100%);
+  --veil-bottom: linear-gradient(0deg, rgb(14 11 9 / 0.92) 0%, rgb(14 11 9 / 0.55) 38%, rgb(14 11 9 / 0) 72%);
+  --veil-left: linear-gradient(90deg, rgb(14 11 9 / 0.88) 0%, rgb(14 11 9 / 0.5) 40%, rgb(14 11 9 / 0) 75%);
+
+  /* ---------- Verre ----------
+     Seulement là où il laisse voir quelque chose derrière lui : la barre
+     de navigation, la carte du hero sur la photo. */
+  --glass-blur: 16px;
+  --glass-bg: linear-gradient(140deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03) 60%);
+  --glass-edge: rgb(255 255 255 / 0.12);
 
   /* ---------- Rayons ----------
-     Cartes et images 12 px, grand cadre d'ouverture 20 px, champs 10 px,
-     barre d'onglets 22 px. Boutons et filtres en pastille. */
-  --r-field: 10px;
-  --r-card: 12px;
-  --r-frame: 20px;
+     Images et cartes 14 px, grand cadre 24 px, champs 12 px, barre
+     d'onglets 22 px. Boutons et filtres en pastille. */
+  --r-field: 12px;
+  --r-card: 14px;
+  --r-frame: 24px;
   --r-bar: 22px;
 
-  /* ---------- Ombres : très douces, chaudes ---------- */
-  --shadow-soft: 0 1px 2px rgb(31 26 23 / 0.04), 0 10px 30px rgb(31 26 23 / 0.07);
-  --shadow-raised: 0 1px 2px rgb(31 26 23 / 0.05), 0 18px 44px rgb(31 26 23 / 0.12);
+  /* ---------- Ombres : toujours dans le noir chaud ---------- */
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.25), 0 14px 34px -18px rgb(0 0 0 / 0.7);
+  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.3), 0 30px 60px -28px rgb(0 0 0 / 0.85);
 
   /* ---------- Rythme vertical ----------
      section  d'une section à l'autre
      block    d'un titre à son contenu
      group    d'un groupe apparenté au suivant */
-  --space-section: clamp(4rem, 2.8rem + 4.4vw, 7.5rem);
+  --space-section: clamp(4.5rem, 3rem + 5vw, 9rem);
   --space-block: clamp(2.25rem, 1.75rem + 2vw, 3.75rem);
   --space-group: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
   /* Marge de page : les images ne touchent jamais les bords. */
-  --gutter: clamp(1rem, 0.6rem + 1.8vw, 2.5rem);
+  --gutter: clamp(1.25rem, 0.6rem + 2.2vw, 3rem);
 
   /* ---------- Mouvement ----------
      Une seule courbe de sortie, sans rebond ; jamais d'ease-in. */

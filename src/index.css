@@ -13,9 +13,17 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-padding-top: 96px;
-    accent-color: rgb(var(--c-ink-rgb));
-    color-scheme: light;
+    scroll-padding-top: 6rem;
+    accent-color: rgb(var(--c-bronze-rgb));
+    color-scheme: dark;
+  }
+  /* Sur ordinateur, tout le site à 87,5 % : la lecture d'un écran de 13 à
+     16 pouces à 100 % de zoom (demande client, D-042). Les tailles sont en
+     rem : la base suffit. */
+  @media (min-width: 1024px) {
+    html {
+      font-size: 87.5%;
+    }
   }
 
   body {
@@ -24,8 +32,9 @@
     line-height: 1.65;
     font-feature-settings: 'kern', 'liga';
     /* Grain d'enduit très léger, image fixe de 9 Ko : rien ne se calcule. */
-    background-image: url('/textures/grain.png');
-    background-size: 128px 128px;
+    background-image: url('/textures/grain.png'), var(--glow-top);
+    background-size: 128px 128px, 100% 120svh;
+    background-repeat: repeat, no-repeat;
   }
 
   /* Une page modale ouverte : le fond ne défile plus. */
@@ -45,7 +54,7 @@
   }
 
   ::selection {
-    background: rgb(var(--c-bronze-rgb) / 0.28);
+    background: rgb(var(--c-bronze-rgb) / 0.4);
     color: rgb(var(--c-ink-rgb));
   }
 
@@ -55,10 +64,10 @@
     caret-color: rgb(var(--c-bronze-deep-rgb));
   }
 
-  /* Focus visible partout, au clavier seulement : un anneau noir chaud
-     décollé de 3 px, lisible sur l'ivoire comme sur une photo. */
+  /* Focus visible partout, au clavier seulement : un anneau doré décollé
+     de 3 px, lisible sur la nuit comme sur une photo. */
   :focus-visible {
-    outline: 2px solid rgb(var(--c-ink-rgb));
+    outline: 2px solid rgb(var(--c-gilt-rgb));
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -141,8 +150,13 @@
   .t-accent {
     color: rgb(var(--c-bronze-deep-rgb));
   }
-  .on-dark .t-accent {
-    color: rgb(var(--c-gilt-rgb));
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .t-accent {
+      background-image: var(--bronze-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
   }
 
   /* Lien souligné : le trait se dessine de gauche à droite au survol. */
@@ -182,6 +196,116 @@
     transform: translate(-50%, -50%);
   }
 
+  /* Bouton principal : le bronze brossé de la porte. Au survol, le métal
+     s'éclaire (le dégradé glisse), rien ne change de taille. */
+  .btn-bronze,
+  .press.btn-bronze {
+    background-image: linear-gradient(115deg, #9c7946 0%, #c9a46c 35%, #e1c69a 50%, #c9a46c 65%, #a8844f 100%);
+    background-size: 220% 100%;
+    background-position: 100% 0;
+    transition: background-position 300ms var(--ease-out), transform var(--dur-press) var(--ease-out),
+      box-shadow var(--dur-hover) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-bronze:hover {
+      background-position: 0 0;
+      box-shadow: 0 0 0 1px rgb(var(--c-gilt-rgb) / 0.35), 0 18px 40px -18px rgb(176 141 87 / 0.65);
+    }
+  }
+
+  /* Fonds en dégradé : la nuit chaude, jamais un aplat. */
+  .bg-dusk {
+    background-image: var(--night-fall);
+  }
+  .bg-glow {
+    background-image: var(--glow-top);
+    background-repeat: no-repeat;
+  }
+
+  /* Voiles sur photo : le texte posé sur une image reste lisible. */
+  .veil-bottom {
+    background-image: var(--veil-bottom);
+  }
+  .veil-left {
+    background-image: var(--veil-left);
+  }
+
+  /* Verre : seulement sur une photo ou sous la navigation. */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-edge);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 30px 60px -32px rgb(0 0 0 / 0.7);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  }
+  /* Reflet sous le pointeur (usePointerGlow) : une lueur douce, et le bord
+     qui s'allume en or au même endroit. Éteints sans souris. */
+  .glass::before,
+  .glass::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--glow, 0);
+    transition: opacity var(--dur-enter) var(--ease-out);
+  }
+  .glass::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.1), transparent 65%);
+  }
+  .glass::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--c-gilt-rgb) / 0.7), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: rgb(var(--c-charcoal-rgb) / 0.94);
+    }
+  }
+
+  /* Champs : creusés dans la nuit, bord bronze au focus. */
+  .field {
+    width: 100%;
+    border-radius: var(--r-field);
+    border: 1px solid rgb(var(--c-ink-rgb) / 0.14);
+    background-color: rgb(var(--c-ink-rgb) / 0.04);
+    padding: 0.875rem 1.125rem;
+    font-size: 16px;
+    line-height: 1.5;
+    color: rgb(var(--c-ink-rgb));
+    transition: border-color var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out),
+      background-color var(--dur-hover) var(--ease-out);
+  }
+  .field::placeholder {
+    color: rgb(var(--c-ink-rgb) / 0.42);
+  }
+  .field:hover {
+    border-color: rgb(var(--c-ink-rgb) / 0.28);
+  }
+  .field:focus {
+    outline: none;
+    border-color: rgb(var(--c-bronze-rgb));
+    box-shadow: 0 0 0 3px rgb(var(--c-bronze-rgb) / 0.22);
+    background-color: rgb(var(--c-ink-rgb) / 0.06);
+  }
+  .field[aria-invalid='true'] {
+    border-color: rgb(var(--c-error-rgb));
+  }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23C8A673' stroke-width='1.5'%3E%3Cpath d='M2 4.5 6 8.5 10 4.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.125rem center;
+    padding-right: 2.75rem;
+  }
+
   /* Appui : la commande s'enfonce légèrement. */
   .press {
     transition: transform var(--dur-press) var(--ease-out);
@@ -197,49 +321,11 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .card-link:hover .card-arrow {
-      background-color: rgb(var(--c-ink-rgb));
-      border-color: rgb(var(--c-ink-rgb));
-      color: rgb(var(--c-ivory-rgb));
+      background-color: rgb(var(--c-bronze-rgb));
+      border-color: rgb(var(--c-bronze-rgb));
+      color: rgb(var(--c-charcoal-rgb));
     }
   }
-}
-
-/* ============================================================
-   Navigation desktop
-   ============================================================ */
-/* En haut de page : aucune barre. Au défilement : ivoire à 88 %, flou
-   léger, filet d'un pixel. La hauteur ne change jamais. */
-.site-nav {
-  transition: background-color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
-  border-bottom: 1px solid transparent;
-}
-.site-nav[data-scrolled='true'] {
-  background-color: rgb(var(--c-ivory-rgb) / 0.88);
-  border-bottom-color: rgb(var(--c-greige-rgb) / 0.9);
-  -webkit-backdrop-filter: blur(12px) saturate(1.1);
-  backdrop-filter: blur(12px) saturate(1.1);
-}
-
-/* Lien de navigation : trait bronze sous la page courante ; au survol, le
-   trait se dessine de gauche à droite. */
-.nav-link {
-  position: relative;
-}
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -6px;
-  height: 1px;
-  background: rgb(var(--c-bronze-deep-rgb));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--dur-hover) var(--ease-out);
-}
-.nav-link:hover::after,
-.nav-link[aria-current='page']::after {
-  transform: scaleX(1);
 }
 
 /* ============================================================
@@ -268,7 +354,7 @@
   color: inherit;
 }
 .sheet::backdrop {
-  background: rgb(31 26 23 / 0.32);
+  background: rgb(8 6 4 / 0.6);
   transition: opacity var(--dur-sheet) var(--ease-out), overlay var(--dur-sheet) allow-discrete,
     display var(--dur-sheet) allow-discrete;
   opacity: 0;
@@ -379,60 +465,74 @@
 }
 
 /* ============================================================
-   Signature : le cadre d'ouverture et son bord d'enduit
-   Le bord bas suit une courbe douce, comme une passe de taloche.
-   Elle n'apparaît nulle part ailleurs.
+   Ouverture de l'accueil : la porte (Hero.jsx)
+   Un écran de défilement épinglé. Entrées au chargement en CSS
+   (transform / opacity), progression pilotée par la ViewTimeline.
+   Moment rare, vu une fois : il a droit à plus de temps qu'un survol.
    ============================================================ */
-.frame-plaster {
-  --curve: clamp(28px, 4.2vw, 64px);
-  -webkit-mask:
-    linear-gradient(rgb(var(--c-ink-rgb)) 0 0) top / 100% calc(100% - var(--curve) + 1px) no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V58C905 78 830 92 735 86C610 78 545 40 420 38C300 36 215 82 120 88C70 91 30 84 0 74Z'/%3E%3C/svg%3E")
-      bottom / 100% var(--curve) no-repeat;
-  mask:
-    linear-gradient(rgb(var(--c-ink-rgb)) 0 0) top / 100% calc(100% - var(--curve) + 1px) no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V58C905 78 830 92 735 86C610 78 545 40 420 38C300 36 215 82 120 88C70 91 30 84 0 74Z'/%3E%3C/svg%3E")
-      bottom / 100% var(--curve) no-repeat;
+.door-hero {
+  height: 200svh;
 }
-
-/* Le seul moment écrit de la page : le cadre s'ouvre depuis un léger
-   retrait, puis le plan se pose sur la photo. Une fois, au chargement. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-open {
-    animation: hero-open 900ms var(--ease-out) both;
-  }
-  .hero-settle {
-    animation: hero-settle 520ms var(--ease-out) 420ms both;
-  }
-  .hero-text > * {
-    animation: rise 420ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 60ms);
-  }
+.door-final {
+  opacity: 0;
+  transform: translateY(28px);
 }
-@keyframes hero-open {
-  from {
-    clip-path: inset(3% 2.5% 0 2.5% round var(--r-frame));
-    transform: scale(1.015);
-  }
-  to {
-    clip-path: inset(0 0 0 0 round var(--r-frame));
-    transform: none;
-  }
+.door-letters-in {
+  animation: door-letters 1.1s var(--ease-out) both;
 }
-@keyframes hero-settle {
+.door-panel-in {
+  animation: door-open 0.9s var(--ease-out) 0.45s both;
+}
+.door-word {
+  animation: door-word 0.9s var(--ease-out) both;
+}
+.door-bar {
+  animation: rise 0.8s var(--ease-out) 1s both;
+}
+@keyframes door-letters {
   from {
     opacity: 0;
-    transform: translateY(14px) rotate(-3deg);
+    transform: scale(0.94);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(-1.5deg);
+}
+@keyframes door-open {
+  from {
+    transform: scaleX(0.02);
+  }
+}
+@keyframes door-word {
+  from {
+    transform: translateY(105%);
   }
 }
 @keyframes rise {
   from {
     opacity: 0;
     transform: translateY(12px);
+  }
+}
+/* Moins de mouvement : pas d'épinglage, la photo et la carte d'emblée. Le
+   titre reste dans la page pour les lecteurs d'écran. */
+@media (prefers-reduced-motion: reduce) {
+  .door-hero {
+    height: auto;
+  }
+  .door-mono,
+  .door-glow,
+  .door-fade {
+    display: none;
+  }
+  .door-intro {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .door-final {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -462,12 +562,12 @@
    ============================================================ */
 .be-map path {
   fill: rgb(var(--c-linen-rgb));
-  stroke: rgb(var(--c-card-rgb));
+  stroke: rgb(var(--c-ivory-rgb));
   stroke-width: 1.4;
   transition: fill 420ms var(--ease-out) var(--d, 0ms);
 }
 .be-map.is-in path {
-  fill: rgb(var(--c-greige-rgb));
+  fill: rgb(var(--c-bronze-rgb) / 0.24);
 }
 .be-map path.is-home {
   fill: rgb(var(--c-bronze-rgb));

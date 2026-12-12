@@ -1,60 +1,91 @@
 import { Container } from '@/components/ui';
 import { cn } from '@/lib/utils';
-import { imageAttrs, SIZES } from '@/lib/image';
+import { imageAttrs } from '@/lib/image';
+import { DOOR_POINTS, LETTERS_PATH, MONO_VIEWBOX } from '@/components/ui/Logo';
+
+const DOOR_PATH = `M${DOOR_POINTS.map((p) => p.join(' ')).join(' L')} Z`;
 
 /**
- * En-tête de page intérieure - un champ profond, comme l'ouverture de
- * l'accueil : on change de page sans changer de maison. Le titre seul, en
- * Prata ; entrée en CSS (transform / opacity).
+ * En-tête de page intérieure, dans la nuit chaude de l'accueil.
  *
- * Sans photo, la porte bronze du logo se tient à droite, entrouverte : la
- * signature de la marque, à l'échelle d'un élément d'architecture. Avec une
- * photo (service, chantier), la photo prend le fond sous un voile.
+ * Avec une photo : le plan de cinéma. Le texte à gauche sur la nuit, la
+ * photo à droite qui se fond dans le fond de page par la gauche et par le
+ * bas, sans cadre. Sur téléphone, la photo passe au-dessus et se fond par le
+ * bas. La photo est une image d'ambiance : `alt` vide, jamais légendée comme
+ * un chantier.
+ *
+ * Sans photo : une lueur bronze et le monogramme en filigrane, à droite.
+ *
+ * Le titre s'affiche au premier rendu (pas de fondu) : c'est souvent le plus
+ * grand élément de l'écran.
  */
-export default function PageHero({ title, image }) {
+export default function PageHero({ eyebrow, title, lead, image, children, compact = false }) {
   const hasImage = Boolean(image);
 
   return (
-    <header className="on-dark relative isolate overflow-hidden bg-bark text-cream">
+    <header className="relative isolate overflow-hidden">
       {hasImage ? (
-        <>
+        <div
+          aria-hidden="true"
+          className="relative -z-10 aspect-[4/3] w-full sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[64%] lg:[-webkit-mask-image:linear-gradient(to_right,transparent,#000_55%)] lg:[mask-image:linear-gradient(to_right,transparent,#000_55%)]"
+        >
+          {/* Fondus par masque, pas par aplat : la photo se perd dans le fond
+              de page (grain et lueur compris) sans laisser de bord. */}
           <img
-            {...imageAttrs(image, SIZES.full)}
+            {...imageAttrs(image.src, '(min-width: 1024px) 64vw, 100vw')}
             alt=""
-            aria-hidden="true"
-            width="1920"
-            height="1080"
+            width={image.w}
+            height={image.h}
             fetchpriority="high"
-            decoding="async"
-            className="absolute inset-0 -z-20 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover [-webkit-mask-image:linear-gradient(to_top,transparent,#000_40%)] [mask-image:linear-gradient(to_top,transparent,#000_40%)]"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-bark via-bark/75 to-bark/55" aria-hidden="true" />
-        </>
+          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-charcoal/60 to-transparent" />
+        </div>
       ) : (
         <>
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-20 bg-[radial-gradient(900px_600px_at_75%_30%,rgb(var(--c-gold-rgb)/0.1),transparent_70%)]"
+            className="absolute inset-0 -z-20 bg-[radial-gradient(56rem_38rem_at_78%_20%,rgb(var(--c-bronze-rgb)/0.14),transparent_70%)]"
           />
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 67 165"
-            className="door-open-in absolute bottom-0 right-[7%] -z-10 hidden h-[78%] w-auto md:block"
-          >
-            <defs>
-              <linearGradient id="page-door" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#9C7946" stopOpacity="0.5" />
-                <stop offset="0.55" stopColor="#B8945F" stopOpacity="0.28" />
-                <stop offset="1" stopColor="#A27F4C" stopOpacity="0.06" />
-              </linearGradient>
-            </defs>
-            <path d="M0 38 L67 0 L67 165 L0 142 Z" fill="url(#page-door)" />
-          </svg>
+          {!compact && (
+            // Le monogramme en filigrane : les lettres à peine lisibles, la
+            // porte en bronze qui accroche la lueur.
+            <svg
+              aria-hidden="true"
+              viewBox={MONO_VIEWBOX}
+              className="absolute -right-[4%] top-1/2 -z-10 hidden w-[min(46rem,52vw)] -translate-y-[42%] md:block"
+            >
+              <defs>
+                <linearGradient id="page-door" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#d2b27e" stopOpacity="0.55" />
+                  <stop offset="0.6" stopColor="#b08d57" stopOpacity="0.22" />
+                  <stop offset="1" stopColor="#9c7946" stopOpacity="0.06" />
+                </linearGradient>
+              </defs>
+              <path d={LETTERS_PATH} fillRule="evenodd" className="fill-ink/[0.045]" />
+              <path d={DOOR_PATH} fill="url(#page-door)" />
+            </svg>
+          )}
         </>
       )}
 
-      <Container className={cn('pb-9 pt-[6.5rem] lg:pb-12 lg:pt-32', hasImage && 'lg:pb-14 lg:pt-36')}>
-        <h1 className="rise-in t-h2 max-w-[22ch] text-balance text-cream">{title}</h1>
+      <Container
+        className={cn(
+          hasImage
+            ? '-mt-16 pb-section sm:-mt-24 lg:mt-0 lg:flex lg:min-h-[min(48rem,88svh)] lg:flex-col lg:justify-end lg:pt-40'
+            : compact
+              ? 'pb-10 pt-[calc(5.5rem+clamp(2rem,1rem+3vw,4rem))]'
+              : 'pb-section pt-[calc(5.5rem+clamp(2.5rem,1rem+5vw,6rem))]'
+        )}
+      >
+        <div className="max-w-[40rem]">
+          {eyebrow && <p className="t-caps text-bronze-ink">{eyebrow}</p>}
+          <h1 className={cn(compact ? 't-h1' : 't-display', 'max-w-[13ch] text-balance', eyebrow && 'mt-5')}>
+            {title}
+          </h1>
+          {lead && <p className="t-lead mt-6 max-w-[38ch] text-ink/80">{lead}</p>}
+          {children && <div className="mt-9">{children}</div>}
+        </div>
       </Container>
     </header>
   );

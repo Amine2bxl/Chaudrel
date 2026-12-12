@@ -33,7 +33,7 @@ export function BronzeGradient({ id }) {
 }
 
 /**
- * `tone` : couleur des lettres - `ink` sur fond clair, `ivory` sur fond sombre.
+ * `tone` : couleur des lettres - `ink` (crème, par défaut) ou `ivory` (fond de page).
  * `doorRef` / `lettersRef` : poignées pour l'animation du hero.
  */
 export function Monogram({ tone = 'ink', className, doorRef, lettersRef, title }) {
@@ -63,33 +63,14 @@ export function Monogram({ tone = 'ink', className, doorRef, lettersRef, title }
 
 /**
  * Logotype de l'interface : le monogramme, puis CHAUDREL RÉNOVATION en
- * capitales espacées et, en dessous, le point d'attache en très petit.
- * `compact` retire la ligne du lieu (barre mobile, petits écrans).
+ * capitales espacées. Rien en dessous (D-042) : la marque seule.
  */
-export function Logo({ tone = 'ink', compact = false, className }) {
-  const light = tone === 'ivory';
+export function Logo({ className }) {
   return (
     <span className={cn('flex items-center gap-3', className)}>
-      <Monogram tone={tone} className="h-[30px] w-auto flex-none" />
-      <span className="flex flex-col gap-[5px] leading-none">
-        <span
-          className={cn(
-            'whitespace-nowrap text-[12.5px] font-semibold uppercase tracking-[0.2em]',
-            light ? 'text-ivory' : 'text-ink',
-          )}
-        >
-          Chaudrel Rénovation
-        </span>
-        {!compact && (
-          <span
-            className={cn(
-              'whitespace-nowrap text-[9.5px] font-medium uppercase tracking-[0.24em]',
-              light ? 'text-mist' : 'text-muted',
-            )}
-          >
-            Schaerbeek · Belgique
-          </span>
-        )}
+      <Monogram className="h-[1.875rem] w-auto flex-none" />
+      <span className="whitespace-nowrap text-[0.8125rem] font-semibold uppercase leading-none tracking-[0.22em] text-ink">
+        Chaudrel Rénovation
       </span>
     </span>
   );

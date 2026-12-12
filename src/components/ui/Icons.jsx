@@ -142,6 +142,9 @@ export const PersonIcon = make(
 /** Repli / dépli (FAQ) - une croix qui pivote en moins. */
 export const PlusIcon = make(<path d="M12 5v14M5 12h14" />);
 
+/* Coche : choix retenu. */
+export const CheckIcon = make(<path d="M5 12.5l4.5 4.5L19 7" />);
+
 /** Direction - aller vers. */
 export const ArrowIcon = make(<path d="M4 12h16M14 6l6 6-6 6" />);
 

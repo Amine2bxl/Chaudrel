@@ -1,7 +1,7 @@
 /**
  * Réglages de mouvement partagés - une seule courbe pour tout le site.
  *
- * EASE est la même courbe que `--ease-soft` en CSS : une sortie
+ * EASE est la même courbe que `--ease-out` en CSS : une sortie
  * exponentielle, rapide au départ, qui se pose sans rebond. Aucune entrée
  * n'utilise d'ease-in (elle paraît lente à démarrer).
  */

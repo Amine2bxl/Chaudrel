@@ -116,7 +116,7 @@
 - Conséquences : remplacer chaque image IA par une vraie photo dès qu'elle existe ; aucune légende ne cite de commune, d'année ni de client sur une image IA.
 
 ## D-034 — Ouverture de l'accueil : image d'ambiance IA (remplace D-007)
-- Date : 2026-12-12 · Statut : acceptée (choix client)
+- Date : 2026-12-12 · Statut : amendée par D-042 (l'image reste, derrière la porte du hero restauré ; plus de cadre à bord d'enduit)
 - Décision : le grand cadre d'ouverture montre `salon-moulures.webp` (IA), sans légende de chantier. La preuve réelle suit immédiatement (bande de faits, puis Réalisations). L'ancienne photo de banque `hero.webp` n'est plus utilisée.
 - Conséquences : à remplacer par une vraie photo de chantier fini dès que possible.
 
@@ -130,7 +130,7 @@
 - Décision : l'étape 2 de la méthode devient « Plans et devis » : Matteo dessine les plans et croquis, puis le devis poste par poste suit. Jamais « architecte » ni « plan d'architecte » (titre protégé). Aucune mention de maquette 3D.
 
 ## D-037 — Monde visuel de la refonte : ivoire, noir chaud, bronze ; cadre à bord d'enduit
-- Date : 2026-12-12 · Statut : acceptée (brief client épinglé, `docs/PROMPT-REFONTE.md`)
+- Date : 2026-12-12 · Statut : remplacée par D-042 (demande client du 2026-12-12) ; le mouvement (240 ms, 12 px, scale(.97), 180 ms) reste en vigueur
 - Décision : page claire (ivoire #F4EFE8, cartes #FBF8F3, lin #EAE2D6, filets greige #CFC6BB) ; texte noir chaud #1F1A17, secondaire #6B5F55 ; bronze #AE8A56 seul accent (#7D6035 pour les petits textes, #C9A876 sur sombre) ; moments sombres charbon #2B2623 (méthode, pied de page). Prata pour les titres, Albert Sans pour le reste, petites capitales espacées pour lieux et catégories. Cartes 12 px, cadre d'ouverture 20 px, champs 10 px, pastilles. Signature unique : le bord bas du cadre d'ouverture suit une courbe d'enduit, avec l'encart du « premier plan » posé dessus. Mouvement : entrées fondu + 12 px en 240 ms, appui scale(.97), survol 180 ms, rien en boucle.
 - Conséquences : remplace D-009 (sombre dominant) et le verre généralisé de D-013 ; `DESIGN.md` réécrit à la fin de la refonte.
 
@@ -160,3 +160,34 @@
 - Décision : une page métier montre une seule image d'en-tête (vraie photo dès qu'elle existe, D-039), puis uniquement des données : postes (`groups`), matériaux (`materials.js`, champ `services`), vrais chantiers qui citent le métier (`projects.js`, champ `services`, D-040), FAQ, métiers voisins du même domaine. Une section sans donnée n'est pas affichée. Les `projectTags` de services.js sont supprimés au profit de `projectsForService`. Le bouton d'en-tête nomme le métier (`projectOf`) et préremplit `/devis?metier=`. Les liens `/services#domaine` défilent jusqu'à l'ancre au changement de page (`scrollToHashOrTop` dans App).
 - Alternatives écartées : galerie IA par métier (trompeuse) ; correspondance chantiers / métiers par catégories (imprécise, voir D-040).
 - Conséquences : Cuisines, Salles de bain, Finitions intérieures, Rénovation complète et Piscine n'ont aujourd'hui aucun chantier publié : leur page s'arrête aux postes, matériaux, questions et voisins. Les images IA de galerie restent en réserve (`docs/PHOTOS.md`).
+
+## D-042 — Retour à la direction sombre du `main`, avec la nouvelle structure et les nouvelles images
+- Date : 2026-12-12 · Statut : acceptée (demande client écrite, remplace D-037, amende D-034)
+- Contexte : après les lots 1 à 4 en clair, le client écrit : « je préfère une DA un peu plus sombre, brun etc. », « il faut des dégradés de couleurs […] en mode sombre avec du brun, noir, doré et bronze », « reprend la DA du main juste avec les nouvelles structures et photos », « remet l'ancien hero », « reprend l'ancien footer », « en dessous de Chaudrel Rénovation enlève Schaerbeek Belgique », « améliore les CTA », « évite les blocs dans les blocs ». Référence préférée : des diapositives « épurées, cinématiques, sombres et chaudes, on se sent comme à la maison ». Le site lui paraît « trop zoomé » à 100 % sur Mac ; il le trouve juste à 85-90 %.
+- Décision : jetons redéfinis en rôles sombres sans changer leurs noms (`ivory` = fond espresso #16110E, `ink` = crème #EEE4D7, `card`/`linen`/`greige` = surfaces et filets, `charcoal` #0E0B09, `walnut` #2E2017, bronze #B08D57, `bronze-ink` #C8A673, `gilt` #E1C69A). Dégradés : halo bronze en haut de page, bande « tombée de la nuit » (`.bg-dusk`), mot d'accent en bronze brossé, voiles noirs sur photo. Bureau rendu à 87,5 % (`html{font-size:87.5%}` dès 1024 px), tailles des composants en rem. Hero de porte du `main` restauré (porte qui s'ouvre au défilement sur `salon-moulures.webp`, carte de verre « Bienvenue chez vous. »). Pied de page du `main` restauré. Navigation en capsule de verre ; logo sans sous-ligne. Bouton principal en bronze brossé, libellé « Demander un devis gratuit » / « Devis gratuit ». En-têtes de pages intérieures en plan de cinéma : la photo se fond dans la page par masques CSS, sans cadre ; sans photo, le monogramme en filigrane. Plus de planche dans une bande ni de carte autour d'une liste.
+- Alternatives écartées : garder le clair et ajouter des moments sombres (ne répond pas à la demande) ; renommer tous les jetons (diff énorme, aucun gain pour le visiteur) ; `zoom: 0.875` (inégal selon les navigateurs, casse les mesures du hero).
+- Conséquences : `DESIGN.md` réécrit (la version claire reste dans l'historique git) ; contrastes recalculés sur fond sombre ; les captures des lots 1 à 4 ne sont plus à jour.
+
+## D-043 — Matteo, seul interlocuteur affiché
+- Date : 2026-12-12 · Statut : acceptée (demande client écrite : « oublie Alberto, tout va sur Matteo maintenant »)
+- Décision : un seul fondateur dans `site.js` (`founders`, `phones`) ; menu, feuille Contact, pied de page, hero, liens, devis, mentions légales et données structurées ne citent que Matteo. Plus de « cofondateur », « entreprise familiale », « deux fondateurs ». Section `Interlocutor` partagée (accueil, notre histoire).
+- Alternatives écartées : garder Alberto en second numéro (contraire à la demande).
+- Conséquences : `testimonials.js` (masqué, non validé) cite encore Alberto ; à revoir avant toute publication d'avis. `docs/VERIFICATION.md` garde l'ancienne ligne téléphone pour mémoire. Le portrait de Matteo manque (initiale en attendant).
+
+## D-044 — FAQ en trois thèmes
+- Date : 2026-12-12 · Statut : acceptée (lot 5)
+- Décision : `faqs.js` expose `FAQ_THEMES` (Devis et budget, Chantier, Métiers et zone) et `FAQS` (liste à plat pour le JSON-LD) ; `faqsById` sert la page Méthode. La réponse « Quels travaux » est générée depuis `DOMAINS`, elle suit services.js.
+- Conséquences : une nouvelle question entre dans un thème ; aucune réponse sans source dans `src/data` ou `docs/VERIFICATION.md`.
+
+## D-045 — Devis en quatre étapes, choix du métier sur photos
+- Date : 2026-12-12 · Statut : acceptée (lot 5, demande client « remet les devis avec les visuels directement »)
+- Décision : Projet (métier sur cartes photo, bien, surface, description), Lieu et calendrier, Budget (facultatif, « Passer cette étape »), Coordonnées. `?metier=` présélectionne le métier. Récapitulatif avec l'image du métier choisi, à droite sur ordinateur, avant les boutons à la dernière étape sur téléphone. Champs, pot de miel, brouillon local, `/api/lead` et chaîne de repli inchangés ; la page de remerciement ne promet plus d'e-mail de confirmation.
+- Alternatives écartées : un long formulaire sur une page (abandon) ; budget obligatoire (frein, et la FAQ dit qu'il n'est pas exigé).
+- Conséquences : `QUOTE_FALLBACK_EMAIL` reste une adresse de test (TODO_VALIDATION).
+
+## D-046 — Images IA agrandies, vraies photos intactes
+- Date : 2026-12-12 · Statut : acceptée (demande client : « les images doivent être de la meilleure qualité »)
+- Décision : les images d'ambiance IA (1344 px à l'origine) sont agrandies localement et gratuitement par Real-ESRGAN x4plus jusqu'à 2880 px de grand côté, les gros plans de matériaux jusqu'à 1600 px ; variantes 480 / 800 / 1200 / 1600 / 2400. Les vraies photos de chantier ne passent pas au modèle : il invente des textures (essai sur pf-3, rendu « plastique »).
+- Alternatives écartées : service payant d'agrandissement (aucun achat sans accord) ; agrandir aussi les vraies photos (moins crédible).
+- Conséquences : poids des originaux plus élevé dans le dépôt ; les vraies photos restent à demander en pleine résolution au client.
+

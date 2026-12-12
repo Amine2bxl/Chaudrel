@@ -1,142 +1,97 @@
 import { Link } from 'react-router-dom';
-import { BRAND, CTA, EMAIL_DISPLAY, MENU, whatsappUrl } from '@/data/site';
-import { SERVICES } from '@/data/services';
+import { BRAND, CTA, EMAIL_DISPLAY, MENU } from '@/data/site';
 import { useContactDialog } from '@/lib/contactDialog';
 import { EVENTS, track } from '@/lib/analytics';
 import SocialLinks from '@/components/layout/SocialLinks';
-import { Logo } from '@/components/ui/Logo';
-
-function Column({ title, children, className }) {
-  return (
-    <div className={className}>
-      <h2 className="t-caps text-mist">{title}</h2>
-      <ul className="mt-3 text-[15px]">{children}</ul>
-    </div>
-  );
-}
-
-/** Lien de pied de page : 44 px de haut pour le doigt, le trait sous le texte seul. */
-function FootLink({ to, href, children, className, ...rest }) {
-  const cls = `inline-flex min-h-11 items-center text-ivory/80 transition-colors duration-hover ease-out hover:text-ivory ${className ?? ''}`;
-  const inner = <span className="link-line">{children}</span>;
-  return to ? (
-    <Link to={to} className={cls} {...rest}>
-      {inner}
-    </Link>
-  ) : (
-    <a href={href} className={cls} {...rest}>
-      {inner}
-    </a>
-  );
-}
+import { MailIcon, PhoneIcon, PinIcon } from '@/components/ui/BrandIcons';
 
 /**
- * Pied de page, l'un des deux moments sombres du site. Quatre colonnes :
- * l'entreprise, les métiers, les pages, les contacts. Les mentions en
- * dessous. Sur téléphone, le bas laisse la place à la barre d'onglets.
+ * Pied de page compact (celui de main), en trois bandes :
+ *   1. le logo et la phrase de la marque | les coordonnées en clair
+ *      (nom, adresse, téléphone : identiques à la fiche Google) ;
+ *   2. le plan du site sur une ligne | les réseaux ;
+ *   3. les mentions.
+ *
+ * Marge basse sur téléphone : la barre d'onglets flottante, sinon elle
+ * recouvre la dernière ligne.
  */
 export default function Footer() {
   const year = new Date().getFullYear();
   const { openDialog } = useContactDialog();
   const { address } = BRAND;
+  const link =
+    'inline-flex min-h-11 items-center text-ink/75 transition-colors duration-hover ease-out hover:text-ink';
 
   return (
-    <footer className="on-dark bg-charcoal text-ivory">
-      <div className="mx-auto w-full max-w-page px-gutter pb-[calc(var(--tabbar-space)+1.5rem)] pt-16 lg:pb-10 lg:pt-20">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-10">
-          <div className="col-span-2 lg:col-span-1">
-            <Link to="/" aria-label="Chaudrel Rénovation, accueil" className="inline-block rounded">
-              <Logo tone="ivory" />
+    <footer className="border-t border-ink/10 bg-charcoal text-ink">
+      <div className="mx-auto w-full max-w-page px-gutter pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-14 lg:pb-8 lg:pt-16">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+          <div className="flex items-center gap-6">
+            <Link to="/" aria-label="Chaudrel Rénovation, accueil" className="flex-none rounded">
+              <img src="/logo-cream.svg" alt="" width="1056" height="660" className="h-auto w-[8.25rem]" />
             </Link>
-            <address className="mt-6 space-y-1 text-[15px] not-italic text-ivory/80">
-              <p>{address.street}</p>
-              <p>
-                {address.postalCode} {address.city}
-              </p>
-              <p className="pt-3 tabular-nums text-mist">TVA {BRAND.vat}</p>
-            </address>
-            <p className="mt-6 max-w-[30ch] text-[15px] text-mist">Depuis {BRAND.founded}, dans toute la Belgique.</p>
+            <p className="t-small max-w-[26ch] text-ink/70">
+              Façades, toitures, châssis et rénovations complètes. Depuis Schaerbeek, dans toute la Belgique.
+            </p>
           </div>
 
-          <Column title="Savoir-faire">
-            {SERVICES.map((s) => (
-              <li key={s.slug}>
-                <FootLink to={`/services/${s.slug}`}>{s.title}</FootLink>
-              </li>
-            ))}
-          </Column>
-
-          <Column title="Explorer">
-            {MENU.map((item) => (
-              <li key={item.to}>
-                <FootLink to={item.to}>{item.label}</FootLink>
-              </li>
-            ))}
-            <li>
-              <FootLink to={CTA.to} className="!text-gilt">
-                {CTA.label}
-              </FootLink>
-            </li>
-          </Column>
-
-          <Column title="Contact" className="col-span-2 lg:col-span-1">
-            {BRAND.founders.map((f) => (
-              <li key={f.tel}>
-                <FootLink
-                  href={`tel:${f.tel}`}
-                  onClick={() => track(EVENTS.PHONE_CLICK, { source: 'footer' })}
-                  className="tabular-nums"
-                >
-                  <span className="text-mist">{f.name}</span> {f.number}
-                </FootLink>
-              </li>
-            ))}
-            <li>
-              <FootLink href={`mailto:${BRAND.email}`} onClick={() => track(EVENTS.EMAIL_CLICK, { source: 'footer' })}>
-                {EMAIL_DISPLAY}
-              </FootLink>
-            </li>
-            <li>
-              <FootLink
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'footer' })}
+          <address className="t-small grid gap-x-10 not-italic sm:grid-cols-2">
+            {BRAND.phones.map((p) => (
+              <a
+                key={p.tel}
+                href={`tel:${p.tel}`}
+                onClick={() => track(EVENTS.PHONE_CLICK, { source: 'footer' })}
+                className={`${link} w-fit gap-2.5 tabular-nums`}
               >
-                WhatsApp
-              </FootLink>
-            </li>
-            <li className="pt-4">
-              <SocialLinks tone="light" source="footer" />
-            </li>
-          </Column>
+                <PhoneIcon width={15} height={15} aria-hidden="true" className="flex-none text-gilt" />
+                <span className="text-ink/55">{p.name}</span>
+                <span className="link-line">{p.number}</span>
+              </a>
+            ))}
+            <a href={`mailto:${BRAND.email}`} className={`${link} w-fit gap-2.5`}>
+              <MailIcon width={15} height={15} aria-hidden="true" className="flex-none text-gilt" />
+              <span className="link-line">{EMAIL_DISPLAY}</span>
+            </a>
+            <span className="inline-flex min-h-11 items-center gap-2.5 text-ink/75 sm:col-span-2">
+              <PinIcon width={15} height={15} aria-hidden="true" className="flex-none text-gilt" />
+              {address.street}, {address.postalCode} {address.city}
+            </span>
+          </address>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-ivory/10 pt-4 text-[14px] text-mist sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-6 border-t border-ink/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <nav aria-label="Plan du site" className="t-small flex flex-wrap gap-x-6">
+            {MENU.map((item) => (
+              <Link key={item.to} to={item.to} className={link}>
+                <span className="link-line">{item.label}</span>
+              </Link>
+            ))}
+            <Link
+              to={CTA.to}
+              onClick={() => track(EVENTS.QUOTE_CTA, { source: 'footer' })}
+              className="inline-flex min-h-11 items-center text-gilt"
+            >
+              <span className="link-line">{CTA.short}</span>
+            </Link>
+          </nav>
+          <SocialLinks tone="light" source="footer" />
+        </div>
+
+        <div className="t-small mt-4 flex flex-col gap-2 text-ink/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {BRAND.legalName}
+            © {year} {BRAND.legalName} · TVA {BRAND.vat}
           </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            <li>
-              <button
-                type="button"
-                onClick={() => openDialog('footer')}
-                className="inline-flex min-h-11 items-center text-mist transition-colors duration-hover ease-out hover:text-ivory"
-              >
-                <span className="link-line">Nous joindre</span>
-              </button>
-            </li>
-            <li>
-              <FootLink to="/liens" className="!text-mist hover:!text-ivory">
-                Tous nos liens
-              </FootLink>
-            </li>
-            <li>
-              <FootLink to="/legal/politique-mentions" className="!text-mist hover:!text-ivory">
-                Mentions légales
-              </FootLink>
-            </li>
-          </ul>
+          <div className="flex flex-wrap gap-x-6">
+            <button type="button" onClick={() => openDialog('footer')} className={link}>
+              <span className="link-line">Nous joindre</span>
+            </button>
+            <Link to="/liens" className={link}>
+              <span className="link-line">Tous nos liens</span>
+            </Link>
+            <Link to="/legal/politique-mentions" className={link}>
+              <span className="link-line">Mentions légales</span>
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

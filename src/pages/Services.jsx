@@ -31,10 +31,10 @@ export default function Services() {
               <li key={d.id}>
                 <a
                   href={`#${d.id}`}
-                  className="press inline-flex h-11 items-center gap-2.5 rounded-full border border-greige bg-card/60 px-5 text-[14px] font-medium transition-colors duration-hover ease-out hover:border-ink/40"
+                  className="press inline-flex h-11 items-center gap-2.5 rounded-full border border-greige bg-card/60 px-5 text-[0.875rem] font-medium transition-colors duration-hover ease-out hover:border-ink/40"
                 >
                   {d.title}
-                  <span className="text-[12px] tabular-nums text-muted">{d.services.length}</span>
+                  <span className="text-[0.75rem] tabular-nums text-muted">{d.services.length}</span>
                 </a>
               </li>
             ))}
@@ -54,7 +54,7 @@ export default function Services() {
                       <Reveal as="h2" id={`${d.id}-title`} className="t-h2">
                         {d.title}
                       </Reveal>
-                      <Reveal as="p" delay={40} className="mt-4 max-w-[32ch] text-[17px] leading-relaxed text-muted">
+                      <Reveal as="p" delay={40} className="mt-4 max-w-[32ch] text-[1.0625rem] leading-relaxed text-muted">
                         {d.line}
                       </Reveal>
                       {d.jobs > 0 && (

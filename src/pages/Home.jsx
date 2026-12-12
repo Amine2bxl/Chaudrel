@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import HomeHero from '@/components/sections/HomeHero';
+import Hero from '@/components/sections/Hero';
 import CTASection from '@/components/sections/CTASection';
+import Interlocutor from '@/components/sections/Interlocutor';
 import ProjectCard from '@/components/ui/ProjectCard';
 import MaterialSwatch from '@/components/ui/MaterialSwatch';
 import { ArrowCircle, Container, Section, SectionHeading, TextLink } from '@/components/ui';
-import { PhoneIcon } from '@/components/ui/BrandIcons';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { cn } from '@/lib/utils';
-import { EVENTS, track } from '@/lib/analytics';
 import { BRAND } from '@/data/site';
 import { getProject } from '@/data/projects';
 import { DOMAINS, servicesByDomain } from '@/data/services';
@@ -26,13 +25,13 @@ import Testimonials from '@/components/sections/Testimonials';
 export default function Home() {
   return (
     <>
-      <HomeHero />
+      <Hero />
       <WhyChaudrel />
       <FeaturedProjects />
       <Domains />
       <MethodMoment />
       <MaterialBoard />
-      <Founders />
+      <Interlocutor source="home" />
       {TESTIMONIALS_VALIDATED && <Testimonials />}
       <CTASection source="home" />
     </>
@@ -42,9 +41,9 @@ export default function Home() {
 /* ---------- 2. Pourquoi Chaudrel : quatre faits validés, entre deux filets ---------- */
 
 const FACTS = [
-  { title: `Depuis ${BRAND.founded}`, text: 'Une entreprise de Schaerbeek, sur chantier dans toute la Belgique.' },
-  { title: 'Un seul interlocuteur', text: 'Deux fondateurs, du premier rendez-vous à la remise des clés.' },
-  { title: 'Devis poste par poste', text: 'Gratuit, sans engagement, fourniture et pose séparées.' },
+  { title: `Depuis ${BRAND.founded}`, text: 'Né à Schaerbeek, sur chantier dans toute la Belgique.' },
+  { title: 'Un seul interlocuteur', text: `${BRAND.founders[0].name}, du premier rendez-vous aux clés.` },
+  { title: 'Devis poste par poste', text: 'Gratuit, fourniture et pose séparées.' },
   { title: BRAND.promises.responseTime, text: 'À chaque demande de devis.' },
 ];
 
@@ -52,19 +51,17 @@ function WhyChaudrel() {
   return (
     <section aria-labelledby="why-title" className="pt-section">
       <Container>
-        <div className="grid gap-x-10 gap-y-8 border-y border-greige py-10 lg:grid-cols-12 lg:py-12">
-          <h2 id="why-title" className="t-caps text-bronze-ink lg:col-span-3 lg:pt-2">
-            Pourquoi Chaudrel
-          </h2>
-          <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8 lg:col-span-9 lg:grid-cols-4">
-            {FACTS.map((f, i) => (
-              <Reveal as="li" key={f.title} delay={i * 40}>
-                <h3 className="t-h4">{f.title}</h3>
-                <p className="mt-2 max-w-[28ch] text-[15px] leading-relaxed text-muted">{f.text}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
+        <h2 id="why-title" className="sr-only">
+          Pourquoi Chaudrel
+        </h2>
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-4">
+          {FACTS.map((f, i) => (
+            <Reveal as="li" key={f.title} delay={i * 40} className="border-l border-bronze/40 pl-5">
+              <h3 className="t-h3">{f.title}</h3>
+              <p className="mt-2 max-w-[26ch] text-[0.9375rem] leading-relaxed text-muted">{f.text}</p>
+            </Reveal>
+          ))}
+        </ul>
       </Container>
     </section>
   );
@@ -133,7 +130,7 @@ function Domains() {
         </Reveal>
 
         <div className="mt-block grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="relative hidden min-h-[420px] overflow-hidden rounded-card bg-linen lg:col-span-5 lg:block">
+          <Reveal className="relative hidden min-h-[26.25rem] overflow-hidden rounded-card bg-linen lg:col-span-5 lg:block">
             {DOMAINS.map((d) => (
               <img
                 key={d.id}
@@ -188,7 +185,7 @@ function Domains() {
                     <ArrowCircle />
                   </Link>
                 </h3>
-                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-muted">
+                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] text-muted">
                   {servicesByDomain(d.id).map((s) => (
                     <li key={s.slug}>
                       <Link
@@ -214,18 +211,18 @@ function Domains() {
 function MethodMoment() {
   const plans = METHOD[1];
   return (
-    <Section tone="charcoal">
+    <Section tone="dusk">
       <Container>
         <Reveal>
           <SectionHeading title="Quatre étapes," accent="du plan aux clés.">
-            <TextLink to="/methode" className="text-ivory">
+            <TextLink to="/methode" className="text-ink">
               Notre méthode
             </TextLink>
           </SectionHeading>
         </Reveal>
 
         <div className="mt-block grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="aspect-[4/3] overflow-hidden rounded-card bg-walnut lg:col-span-5 lg:aspect-auto">
+          <Reveal className="aspect-[4/3] overflow-hidden rounded-card bg-linen lg:col-span-5 lg:aspect-auto">
             <img
               {...imageAttrs(plans.image, '(min-width: 1024px) 40vw, 100vw')}
               alt={plans.alt}
@@ -243,14 +240,14 @@ function MethodMoment() {
                 as="li"
                 key={step.n}
                 delay={i * 40}
-                className="grid grid-cols-[3rem_1fr] gap-x-5 border-t border-ivory/15 py-7 first:border-t-0 first:pt-0 sm:grid-cols-[4.5rem_1fr]"
+                className="grid grid-cols-[3rem_1fr] gap-x-5 border-t border-ink/12 py-7 first:border-t-0 first:pt-0 sm:grid-cols-[4.5rem_1fr]"
               >
                 <span aria-hidden="true" className="font-display text-[1.75rem] leading-none text-gilt">
                   {step.n}
                 </span>
                 <div>
                   <h3 className="t-h3">{step.title}</h3>
-                  <p className="mt-2 max-w-[52ch] text-[16px] leading-relaxed text-mist">{step.text}</p>
+                  <p className="mt-2 max-w-[52ch] text-[1rem] leading-relaxed text-mist">{step.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -273,64 +270,13 @@ function MaterialBoard() {
           </SectionHeading>
         </Reveal>
 
-        <Reveal className="mt-block rounded-card border border-greige bg-linen p-4 sm:p-6 lg:p-8">
+        <Reveal className="mt-block">
           <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-6">
             {BOARD.map((m) => (
               <MaterialSwatch key={m.id} material={m} sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 46vw" />
             ))}
           </ul>
-          <p className="mt-8 border-t border-greige pt-5 text-[15px] text-muted">
-            Matteo vous accompagne dans le choix des matériaux.
-          </p>
         </Reveal>
-      </Container>
-    </Section>
-  );
-}
-
-/* ---------- 7. Fondateurs ---------- */
-
-function Founders() {
-  return (
-    <Section className="pt-0">
-      <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <Reveal className="lg:col-span-5">
-          <h2 className="t-h2 max-w-[14ch]">
-            Deux fondateurs, <span className="t-accent">un seul interlocuteur.</span>
-          </h2>
-          <TextLink to="/a-propos" className="mt-6">
-            Notre histoire
-          </TextLink>
-        </Reveal>
-
-        <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-6">
-          {BRAND.founders.map((f, i) => (
-            <Reveal
-              as="li"
-              key={f.tel}
-              delay={i * 40}
-              className="flex flex-col rounded-card border border-greige bg-card p-6 shadow-soft sm:p-7"
-            >
-              <span
-                aria-hidden="true"
-                className="t-h3 grid h-14 w-14 place-items-center rounded-full bg-linen text-bronze-ink"
-              >
-                {f.name[0]}
-              </span>
-              <h3 className="t-h3 mt-6">{f.name}</h3>
-              <p className="mt-1.5 text-[15px] text-muted">{f.role}</p>
-              <a
-                href={`tel:${f.tel}`}
-                aria-label={`Appeler ${f.name} au ${f.number}`}
-                onClick={() => track(EVENTS.PHONE_CLICK, { source: 'home_founders' })}
-                className="press mt-6 inline-flex min-h-11 w-fit items-center gap-2.5 rounded-full border border-greige px-4 text-[15px] font-medium tabular-nums transition-colors duration-hover ease-out hover:border-ink/40"
-              >
-                <PhoneIcon width={15} height={15} aria-hidden="true" className="text-bronze-ink" />
-                {f.number}
-              </a>
-            </Reveal>
-          ))}
-        </ul>
       </Container>
     </Section>
   );

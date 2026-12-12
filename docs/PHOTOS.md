@@ -1,6 +1,8 @@
 # Inventaire des photos
 
-Mis à jour le 2026-12-12. Une ligne par fichier source (les variantes `-480`, `-800`, `-1200` suivent leur source).
+Mis à jour le 2026-12-12. Une ligne par fichier source (les variantes `-480`, `-800`, `-1200`, `-1600`, `-2400` suivent leur source).
+
+Qualité (D-046) : les images IA sont agrandies en local par Real-ESRGAN x4plus (2880 px de grand côté, 1600 px pour les gros plans de matériaux). Les vraies photos de chantier ne sont jamais agrandies par un modèle : demander les originaux en pleine résolution.
 
 Provenance :
 - **Chantier** : photo d'un vrai chantier Chaudrel. Seules ces photos vont dans Réalisations et sur les fiches chantier.
@@ -15,14 +17,14 @@ Les dossiers de photos réelles annoncés (facade, toit, piscine, ouvertures, pl
 
 | Fichier | Dossier d'origine | Provenance | Chantier | Emplacement prévu | Alt |
 |---|---|---|---|---|---|
-| salon-moulures.webp | interieurs | IA | — | Ouverture de l'accueil | Salon aux murs enduits, moulures au plafond, parquet à bâtons rompus et cheminée en marbre |
-| plans-table.webp | plans | IA | — | Encart « premier plan » de l'ouverture, méthode de l'accueil, étape 2 de la méthode | Plan d'étage déroulé sur une table en chêne, échantillons de pierre, de bois et de laiton |
-| salle-a-manger-portes.webp | interieurs | IA | — | Métier Rénovation complète, étape 1 de la méthode | Salle à manger, double porte en bois ouverte sur un couloir en arc |
+| salon-moulures.webp | interieurs | IA | — | Derrière la porte du hero de l'accueil (D-042) | Salon aux murs enduits, moulures au plafond, parquet à bâtons rompus et cheminée en marbre |
+| plans-table.webp | plans | IA | — | Méthode de l'accueil, étape 2 de la méthode, page Matériaux « Choisis avec vous », récapitulatif du devis par défaut | Plan d'étage déroulé sur une table en chêne, échantillons de pierre, de bois et de laiton |
+| salle-a-manger-portes.webp | interieurs | IA | — | Métier Rénovation complète, étape 1 de la méthode, en-tête de Notre histoire | Salle à manger, double porte en bois ouverte sur un couloir en arc |
 | chambre-enduit.webp | interieurs | IA | — | Métier Finitions intérieures, étape 4 de la méthode | Chambre au mur enduit, deux appliques allumées, parquet foncé |
 | cuisine-noyer.webp | interieurs | IA | — | Domaine Intérieur, métier Cuisines | Cuisine en noyer, hotte enduite, piano de cuisson au centre |
 | salle-de-bain-pierre.webp | interieurs | IA | — | Métier Salles de bain | Salle de bain en pierre claire, baignoire îlot sous une haute fenêtre |
 | wc-zellige.webp | interieurs | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Toilettes, carrelage crème à mi-hauteur, lave-mains en pierre |
-| mur-en-couches.webp | divers | IA | — | Page Matériaux, bloc « Choisis avec vous » | Coupe d'un mur : plâtre, bloc, isolant, brique de parement et châssis |
+| mur-en-couches.webp | divers | IA | — | Réserve (fond crème : fait une plaque claire sur la page sombre, D-042) | Coupe d'un mur : plâtre, bloc, isolant, brique de parement et châssis |
 | toit-ardoise-lucarne.webp | toit | IA | — | Domaine Enveloppe (accueil) | Toiture en ardoise, lucarne habillée de zinc, toits bruxellois autour |
 | charpente-bois.webp | toit | IA | — | Étape 3 de la méthode (le métier Toiture montre une vraie photo) | Charpente en bois neuve vue d'en dessous, murs en brique |
 | gouttiere-zinc.webp | toit | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Gouttière et descente en zinc contre un mur de brique |

@@ -71,9 +71,9 @@ export default function Service() {
               wrap
               onClick={() => track(EVENTS.QUOTE_CTA, { source: `service_${service.slug}_hero` })}
             >
-              Parler de votre projet {service.projectOf}
+              Demander un devis {service.projectOf}
             </Button>
-            <p className="mt-3 text-[13px] text-muted">{CTA.note}</p>
+            <p className="mt-3 text-[0.8125rem] text-muted">{CTA.note}</p>
           </div>
         </Reveal>
       </DetailHeader>
@@ -110,7 +110,7 @@ export default function Service() {
               <h2 id="materials-title" className="t-h2">
                 Les matériaux
               </h2>
-              <p className="mt-4 max-w-[34ch] text-[17px] leading-relaxed text-muted">
+              <p className="mt-4 max-w-[34ch] text-[1.0625rem] leading-relaxed text-muted">
                 Fournis par nous ou par vous : le devis sépare toujours la fourniture de la pose.
               </p>
               <TextLink to="/materiaux" className="mt-6">
@@ -120,14 +120,14 @@ export default function Service() {
             {/* La planche prend la largeur de ses échantillons : deux
                 matières ne flottent pas dans un plateau fait pour cinq. */}
             <Reveal delay={40} className="lg:col-span-8">
-              <div className="rounded-card border border-greige bg-linen p-4 sm:w-fit sm:max-w-full sm:p-6 lg:p-8">
+              <div>
                 <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:flex sm:flex-wrap sm:gap-6">
                   {materials.map((m) => (
                     <MaterialSwatch
                       key={m.id}
                       material={m}
                       nameAs="h3"
-                      className="sm:w-40"
+                      className="sm:w-44"
                       sizes="(min-width: 640px) 160px, 46vw"
                     />
                   ))}
@@ -208,7 +208,7 @@ export default function Service() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="t-h4">{s.title}</p>
-                        <p className="mt-1 text-[14px] leading-snug text-muted">{s.excerpt}</p>
+                        <p className="mt-1 text-[0.875rem] leading-snug text-muted">{s.excerpt}</p>
                       </div>
                       <ArrowCircle />
                     </Link>

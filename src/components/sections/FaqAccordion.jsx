@@ -21,7 +21,7 @@ export default function FaqAccordion({ items = [], className }) {
     <div className={cn('border-b border-greige', className)}>
       {items.map((f, i) => (
         <details key={f.q + String(i)} className="faq-item group border-t border-greige">
-          <summary className="flex min-h-[64px] cursor-pointer items-center gap-5 py-5 text-ink">
+          <summary className="flex min-h-[4rem] cursor-pointer items-center gap-5 py-5 text-ink">
             {f.icon && (
               <span aria-hidden="true" className="grid h-10 w-10 flex-none place-items-center rounded-full bg-linen text-bronze-ink">
                 <f.icon size={20} />
@@ -35,7 +35,7 @@ export default function FaqAccordion({ items = [], className }) {
               <PlusIcon size={16} />
             </span>
           </summary>
-          <p className={cn('faq-a t-body max-w-[62ch] pb-6 text-muted', f.icon && 'sm:pl-[60px]')}>{f.a}</p>
+          <p className={cn('faq-a t-body max-w-[62ch] pb-6 text-muted', f.icon && 'sm:pl-[3.75rem]')}>{f.a}</p>
         </details>
       ))}
     </div>
