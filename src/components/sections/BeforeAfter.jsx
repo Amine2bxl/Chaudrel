@@ -84,13 +84,13 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
   }, []);
 
   return (
-    <figure className={cn('on-dark', className)}>
+    <figure className={className}>
       <div
         ref={frameRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         className={cn(
-          'relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded bg-bark',
+          'on-dark relative cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-lg bg-bark',
           ratio
         )}
       >
@@ -150,7 +150,7 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
         </div>
       </div>
 
-      {label && <figcaption className="t-small mt-4 text-cream/70">{label}</figcaption>}
+      {label && <figcaption className="t-small mt-4 text-ink/70">{label}</figcaption>}
     </figure>
   );
 }

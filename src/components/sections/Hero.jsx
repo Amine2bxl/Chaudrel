@@ -1,276 +1,107 @@
-import { useEffect, useId, useRef } from 'react';
 import { Button } from '@/components/ui';
-import { BronzeGradient, DOOR_POINTS, LETTERS_PATH, MONO_VIEWBOX } from '@/components/ui/Logo';
-import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
-import { BRAND, whatsappUrl } from '@/data/site';
+import { HouseIcon, PersonIcon, QuoteDocIcon } from '@/components/ui/Icons';
+import { PhoneIcon } from '@/components/ui/BrandIcons';
+import { BRAND } from '@/data/site';
+import { HERO } from '@/data/visuals';
 import { EVENTS, track } from '@/lib/analytics';
 import { imageAttrs, SIZES } from '@/lib/image';
-import usePointerGlow from '@/lib/usePointerGlow';
-
-/* Repère du monogramme : viewBox « x y largeur hauteur » du tracé d'origine. */
-const [VX, VY, VW, VH] = MONO_VIEWBOX.split(' ').map(Number);
-const DOOR_D = `M${DOOR_POINTS.map((p) => p.join(' ')).join(' L')} Z`;
-/* Centre de la porte, en fraction du monogramme : c'est là qu'on entre. */
-const ORIGIN_X = ((DOOR_POINTS.reduce((s, p) => s + p[0], 0) / 4 - VX) / VW) * 100;
-const ORIGIN_Y = ((DOOR_POINTS.reduce((s, p) => s + p[1], 0) / 4 - VY) / VH) * 100;
-/* La nuit autour de la porte : un grand aplat percé de la porte, assez large
-   pour couvrir l'écran à l'échelle 1 sur n'importe quelle largeur. */
-const M = 2400;
-const MASK_D = `M${VX - M} ${VY - M} H${VX + VW + M} V${VY + VH + M} H${VX - M} Z ${DOOR_D}`;
-
-const HEADLINE = 'Du premier plan à la dernière clé.';
-
-const clamp01 = (v) => Math.min(1, Math.max(0, v));
-const range = (p, a, b) => clamp01((p - a) / (b - a));
-const ZOOM = 34;
-/** Grossissement : lent au départ, puis on traverse la porte. */
-const zoom = (p) => 1 + Math.pow(range(p, 0, 0.82), 2.4) * (ZOOM - 1);
-
-/* Chaque couche en fonction de la progression p (0 → 1). Échantillonnées en
-   images clés, elles sont ensuite jouées par le navigateur seul. */
-const LAYERS = {
-  door: (p) => ({ transform: `scale(${zoom(p)})` }),
-  letters: (p) => ({ opacity: 1 - range(p, 0.08, 0.3) }),
-  panel: (p) => ({ opacity: 1 - range(p, 0.03, 0.2) }),
-  mask: (p) => ({ opacity: 1 - range(p, 0.55, 0.86) }),
-  glow: (p) => ({ opacity: 1 - range(p, 0, 0.35) }),
-  photo: (p) => ({ transform: `scale(${1.14 - 0.14 * range(p, 0.25, 0.8)})` }),
-  intro: (p) => ({ opacity: 1 - range(p, 0, 0.16), transform: `translateY(${-32 * range(p, 0, 0.16)}px)` }),
-  fade: (p) => ({ opacity: 1 - range(p, 0, 0.12) }),
-  final: (p) => ({ opacity: range(p, 0.8, 0.98), transform: `translateY(${28 * (1 - range(p, 0.8, 0.98))}px)` }),
-};
-const STOPS = 32;
-const framesFor = (fn) => Array.from({ length: STOPS + 1 }, (_, i) => ({ offset: i / STOPS, ...fn(i / STOPS) }));
 
 /**
- * Hero - la porte du logo s'ouvre sur une maison.
+ * Hero - une photo plein cadre, la promesse au centre, quatre faits en pied.
  *
- * Premier écran : le monogramme CR sur la nuit, la porte bronze, la promesse
- * et les trois issues (devis, appel, WhatsApp). Un seul écran de défilement
- * suffit à entrer : la porte s'efface et laisse voir la photo à travers son
- * contour, on avance vers elle jusqu'au plein cadre, puis une carte de verre
- * porte l'offre.
+ * Composition symétrique : titre, phrase et actions centrés ; les quatre
+ * faits vérifiés (docs/VERIFICATION.md) séparés par des filets verticaux.
+ * Le bas de la photo se fond dans le fond beige de la page (`photo-dissolve`) :
+ * pas de bord net entre l'image et la suite.
  *
- * Performance : la nuit est un aplat percé de la porte que l'on agrandit par
- * `transform` - jamais de `clip-path` ni de calcul de mise en page. Les
- * animations sont des Web Animations pilotées par la `ViewTimeline` native :
- * le navigateur les joue sur la carte graphique, sans JavaScript à chaque
- * image. Sans `ViewTimeline`, un écouteur passif ne travaille que pendant le
- * défilement. À l'arrêt, rien ne tourne.
+ * Entrée unique au chargement : la photo se pose (léger recul d'échelle), le
+ * texte monte. Rien ne bouge au défilement, rien ne tourne à l'arrêt.
  *
- * `prefers-reduced-motion` : pas d'épinglage, l'état final s'affiche
- * directement (CSS seul, aucun saut au chargement).
- *
- * La photo est une image d'ambiance : elle ne montre pas un chantier
- * Chaudrel et n'est jamais légendée comme tel.
+ * La photo est une image d'ambiance (data/visuals.js) : elle ne montre pas un
+ * chantier Chaudrel et n'est jamais légendée comme tel.
  */
 export default function Hero() {
-  const sectionRef = useRef(null);
-  const refs = useRef({});
-  const gid = useId().replace(/:/g, '');
-  const glow = usePointerGlow();
-  const bind = (name) => (el) => {
-    refs.current[name] = el;
-  };
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || !section.animate) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-
-    const native = typeof window.ViewTimeline === 'function';
-    const timeline = native ? new window.ViewTimeline({ subject: section, axis: 'block' }) : null;
-
-    const animations = [];
-    for (const [name, fn] of Object.entries(LAYERS)) {
-      const els = name === 'fade' ? [refs.current.fade, refs.current.fade2, refs.current.fade3] : [refs.current[name]];
-      const frames = framesFor(fn);
-      for (const el of els) {
-        if (!el) continue;
-        const anim = native
-          ? el.animate(frames, { timeline, rangeStart: 'contain 0%', rangeEnd: 'contain 100%', fill: 'both' })
-          : el.animate(frames, { duration: 1000, fill: 'both' });
-        if (!native) anim.pause();
-        animations.push(anim);
-      }
-    }
-
-    if (native) return () => animations.forEach((a) => a.cancel());
-
-    // Repli : on ne calcule que lorsque la page défile, une fois par image.
-    let frame = 0;
-    const sync = () => {
-      frame = 0;
-      const span = section.offsetHeight - window.innerHeight;
-      const p = span > 0 ? clamp01((window.scrollY - section.offsetTop) / span) : 1;
-      for (const a of animations) a.currentTime = p * 1000;
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(sync);
-    };
-    sync();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      animations.forEach((a) => a.cancel());
-    };
-  }, []);
-
-  const words = HEADLINE.split(' ');
+  const years = new Date().getFullYear() - BRAND.founded;
+  const facts = [
+    { icon: HouseIcon, value: `Depuis ${BRAND.founded}`, label: `${years} ans de chantiers` },
+    { icon: PersonIcon, value: 'Un interlocuteur', label: `${BRAND.founders[0].name} ou ${BRAND.founders[1].name}` },
+    { icon: QuoteDocIcon, value: 'Devis gratuit', label: 'Sans engagement' },
+    { icon: PhoneIcon, value: BRAND.promises.responseTime, label: 'Téléphone, WhatsApp, e‑mail' },
+  ];
 
   return (
-    <section ref={sectionRef} aria-label="Chaudrel Rénovation" className="door-hero on-dark relative bg-bark">
-      <div className="door-stage sticky top-0 flex h-[100svh] min-h-[560px] flex-col items-center justify-center overflow-hidden text-cream">
-        {/* La maison derrière la porte. */}
-        <img
-          ref={bind('photo')}
-          {...imageAttrs('/photos/hero.webp', SIZES.full)}
-          alt="Maison contemporaine à façade sombre, intérieur éclairé à la tombée du jour"
-          width="1920"
-          height="1080"
-          decoding="async"
-          fetchpriority="low"
-          className="door-photo absolute inset-0 h-full w-full object-cover"
-        />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bark/90 via-bark/20 to-bark/45" />
-
-        {/* La porte : la nuit percée, le monogramme, le panneau bronze. */}
-        <div
-          ref={bind('door')}
-          aria-hidden="true"
-          className="door-mono relative z-[1] aspect-[476/372] w-[min(72vw,360px,58svh)] sm:w-[min(50vw,460px,60svh)] lg:w-[min(38vw,540px,62vh)]"
-          style={{ transformOrigin: `${ORIGIN_X}% ${ORIGIN_Y}%` }}
-        >
-          <svg
-            ref={bind('mask')}
-            viewBox={MONO_VIEWBOX}
-            className="door-mask absolute inset-0 h-full w-full overflow-visible"
-          >
-            <path d={MASK_D} fillRule="evenodd" fill="rgb(var(--c-bark-rgb))" />
-          </svg>
-          <div className="door-letters-in absolute inset-0">
-            <svg ref={bind('letters')} viewBox={MONO_VIEWBOX} className="door-letters absolute inset-0 h-full w-full">
-              <path d={LETTERS_PATH} fillRule="evenodd" className="fill-cream" />
-            </svg>
-          </div>
-          <div className="door-panel-in absolute inset-0" style={{ transformOrigin: `${((600 - VX) / VW) * 100}% 50%` }}>
-            <svg ref={bind('panel')} viewBox={MONO_VIEWBOX} className="door-panel absolute inset-0 h-full w-full">
-              <defs>
-                <BronzeGradient id={gid} />
-              </defs>
-              <path d={DOOR_D} fill={`url(#${gid})`} />
-            </svg>
-          </div>
+    <section aria-label="Chaudrel Rénovation" className="relative isolate">
+      <div
+        className="on-dark relative flex h-[100svh] min-h-[620px] flex-col items-center justify-center overflow-hidden px-5 text-cream md:min-h-[680px]"
+        style={{ '--dissolve': '14vh' }}
+      >
+        <div aria-hidden="true" className="photo-dissolve absolute inset-0 -z-10">
+          <img
+            {...imageAttrs(HERO.src, SIZES.full)}
+            alt=""
+            width={HERO.w}
+            height={HERO.h}
+            fetchpriority="high"
+            decoding="async"
+            className="photo-in h-full w-full object-cover"
+          />
+          {/* Voile chaud : plus dense en haut (barre de navigation) et au
+              centre (le titre), il laisse respirer les bords de la photo. */}
+          <div className="absolute inset-0 bg-gradient-to-b from-bark/60 via-bark/25 to-bark/55" />
+          <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_45%,rgb(var(--c-bark-rgb)/0.45),transparent_75%)]" />
         </div>
 
-        {/* Lueur chaude derrière le monogramme. */}
-        <div
-          ref={bind('glow')}
-          aria-hidden="true"
-          className="door-glow pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(640px_480px_at_50%_40%,rgb(var(--c-gold-rgb)/0.13),transparent_70%)]"
-        />
-
-        {/* Promesse et actions du premier écran. */}
-        <div
-          ref={bind('intro')}
-          className="door-intro relative z-[3] mt-9 flex w-full flex-col items-center px-5 text-center"
-        >
-          <h1 className="t-h1 max-w-[16ch] text-balance sm:max-w-none" aria-label={HEADLINE}>
-            {words.map((w, i) => (
-              <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-                <span className="door-word inline-block" style={{ animationDelay: `${650 + i * 55}ms` }}>
-                  {w}
-                  {i < words.length - 1 && ' '}
-                </span>
-              </span>
-            ))}
+        <div className="flex max-w-4xl flex-col items-center text-center md:-mt-[8vh]">
+          <h1 className="rise-in t-display text-balance" style={{ animationDelay: '150ms' }}>
+            Du premier plan à la dernière clé.
           </h1>
-
+          <p className="rise-in t-lead mt-6 max-w-[42ch] text-balance text-cream/85" style={{ animationDelay: '300ms' }}>
+            Façades, toitures, châssis et rénovations complètes. {BRAND.zoneLong}.
+          </p>
           <div
             data-page-cta
-            {...glow}
-            className="door-bar glass-dark mt-8 flex w-full max-w-[22rem] items-center gap-1.5 rounded p-1.5 sm:w-auto sm:max-w-none"
+            className="rise-in mt-9 flex w-full max-w-[22rem] flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row"
+            style={{ animationDelay: '450ms' }}
           >
-            <Button
-              to="/devis"
-              size="lg"
-              className="flex-1 sm:flex-none"
-              onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero' })}
-            >
-              Devis gratuit
-            </Button>
-            <a
-              href={`tel:${BRAND.phones[0].tel}`}
-              onClick={() => track(EVENTS.PHONE_CLICK, { source: 'hero' })}
-              aria-label={`Appeler ${BRAND.phones[0].name} au ${BRAND.phones[0].number}`}
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]"
-            >
-              <PhoneIcon width={16} height={16} aria-hidden="true" />
-              <span className="hidden tabular-nums sm:inline">{BRAND.phones[0].number}</span>
-            </a>
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'hero' })}
-              aria-label="Écrire sur WhatsApp"
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded px-5 text-[15px] font-medium text-cream transition-[background-color,transform] duration-200 hover:bg-cream/10 active:scale-[0.97]"
-            >
-              <WhatsappIcon width={17} height={17} />
-              <span className="hidden sm:inline">WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Repères de coin. */}
-        <p
-          ref={bind('fade')}
-          className="door-fade t-label absolute bottom-8 left-8 z-[3] hidden text-cream/70 md:block lg:left-12"
-        >
-          Rénovation · depuis {BRAND.founded}
-        </p>
-        <p
-          ref={bind('fade2')}
-          className="door-fade t-label absolute bottom-8 right-8 z-[3] hidden text-right leading-[1.9] text-cream/70 md:block lg:right-12"
-        >
-          Bruxelles
-          <br />
-          Toute la Belgique
-        </p>
-        <span
-          ref={bind('fade3')}
-          aria-hidden="true"
-          className="door-fade absolute bottom-0 left-1/2 z-[3] h-12 w-px -translate-x-1/2 bg-gradient-to-b from-transparent to-gold-light/70"
-        />
-
-        {/* Derrière la porte : l'offre, sur une carte de verre. */}
-        <div
-          ref={bind('final')}
-          data-page-cta
-          {...glow}
-          className="door-final glass-dark absolute inset-x-4 bottom-4 z-[4] rounded p-6 sm:inset-x-auto sm:bottom-10 sm:left-8 sm:w-[34rem] sm:p-9 lg:bottom-14 lg:left-12"
-        >
-          <h2 className="t-h2">Bienvenue chez vous.</h2>
-          <p className="t-lead mt-4 text-cream/85">
-            Façades, toitures, châssis et rénovations complètes. {BRAND.founders[0].name} et {BRAND.founders[1].name}{' '}
-            suivent chaque chantier en personne, du devis à la remise des clés.
-          </p>
-          <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
-            <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}>
+            <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero' })}>
               Demander un devis gratuit
             </Button>
             <Button to="/realisations" variant="outlineLight" size="lg">
               Nos réalisations
             </Button>
           </div>
-          <p className="t-small mt-5 text-cream/70">
-            {BRAND.promises.quote} · {BRAND.promises.responseTime}
-          </p>
         </div>
+
+        {/* Les faits, en pied de photo à partir de la tablette. */}
+        <Facts facts={facts} className="absolute inset-x-0 bottom-[calc(14vh+0.5rem)] hidden md:grid" />
       </div>
+
+      {/* Sur téléphone, les faits suivent la photo, sur le beige. */}
+      <Facts facts={facts} className="-mt-[6vh] grid px-5 pb-4 md:hidden" light />
     </section>
+  );
+}
+
+function Facts({ facts, className, light = false }) {
+  return (
+    <dl
+      className={`rise-in mx-auto w-full max-w-5xl grid-cols-2 gap-y-8 md:grid-cols-4 ${className}`}
+      style={{ animationDelay: '600ms' }}
+    >
+      {facts.map((f, i) => (
+        <div
+          key={f.value}
+          className={`flex flex-col items-center px-3 text-center ${
+            i % 2 === 1 ? (light ? 'border-l border-ink/15' : 'border-l border-cream/25') : ''
+          } ${i === 2 ? (light ? '' : 'md:border-l md:border-cream/25') : ''}`}
+        >
+          <f.icon width={22} height={22} aria-hidden="true" className={light ? 'text-gold-deep' : 'text-gold-light'} />
+          <dt className={`mt-3 font-display text-[1.25rem] leading-tight lg:text-[1.5rem] ${light ? 'text-ink' : ''}`}>
+            {f.value}
+          </dt>
+          <dd className={`t-label mt-2 ${light ? 'text-ink/70' : 'text-cream/75'}`}>{f.label}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

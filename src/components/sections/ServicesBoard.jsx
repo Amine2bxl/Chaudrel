@@ -44,7 +44,7 @@ export default function ServicesBoard({ services = SERVICES, visual = false, cla
   return (
     <div className={cn('lg:grid lg:grid-cols-12 lg:items-center lg:gap-10', className)}>
       <div className="hidden lg:col-span-5 lg:block">
-        <div className="relative aspect-[4/5] overflow-hidden rounded bg-sand">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-sand">
           {services.map((s) => (
             <img
               key={s.slug}

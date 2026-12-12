@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import PageHero from '@/components/sections/PageHero';
+import { PAGE_HEROES } from '@/data/visuals';
 import { Button, Container, Section } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { BRAND, whatsappUrl } from '@/data/site';
@@ -286,7 +287,7 @@ export default function Quote() {
   if (status === 'success') {
     return (
       <>
-        <PageHero title="C’est noté. Merci." />
+        <PageHero title="C’est noté. Merci." image={PAGE_HEROES.devis.src} />
         <Section tone="cream" className="pt-block">
           <Container className="max-w-[46rem]">
             <p className="t-body measure text-ink/80">
@@ -332,7 +333,7 @@ export default function Quote() {
 
   return (
     <>
-      <PageHero title="Cinq questions, deux minutes." />
+      <PageHero title="Cinq questions, deux minutes." image={PAGE_HEROES.devis.src} />
 
       <Section tone="cream" className="pb-16 pt-block">
         <Container className="max-w-[46rem]">

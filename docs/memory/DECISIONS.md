@@ -50,6 +50,7 @@
 
 ## D-009 — Sombre dominant adouci
 - Date : 2026-11-21 · Statut : acceptée (choix client parmi 3)
+- Statut mis à jour 2026-12-12 : remplacée par D-019 (univers beige).
 - Décision : page #231E1A, texte #EAE0D3 (12,7:1), sections profondes #1A1613, crème seulement en encarts. Rôles Tailwind inchangés, inversés à la racine ; `.on-dark` / `.on-light` restaurent le sens premier.
 - Conséquences : tout `text-cream` doit vivre dans un bloc `.on-dark` ; libellés sur bronze en `text-bark`.
 
@@ -103,8 +104,23 @@
 - Conséquences : si Fontshare ne répond pas au build, le site part avec system-ui (avertissement dans les logs Vercel) → relancer le déploiement. Le kit de marque (`marque/`, `studio/`) reste en Albert Sans (hors périmètre) ; la dépendance `@fontsource-variable/albert-sans` reste pour `studio/coffret.cjs`.
 
 ## D-018 — Précision architecturale : rayon 2 px, filets, presque pas d'ombre
+- Statut mis à jour 2026-12-12 : partie « rayon 2 px » remplacée par D-019 (6 px / 14 px) ; filets et ombres rares conservés.
 - Date : 2026-12-12 · Statut : acceptée (brief client, point 9)
 - Décision : un seul rayon `--r: 2px` (boutons, champs, cartes, fenêtres, photos) ; plus de pilules ; seuls les points-repères, la radio et la poignée de l'avant/après restent ronds. Pas de boîte dans une boîte : rangées, FAQ et provinces deviennent des lignes séparées par des filets dans la carte. Ombres retirées des boutons et des cartes de page ; ombre courte seulement sur ce qui flotte (dialogue, carte du hero, barre mobile). Bord bronze qui suivait le pointeur retiré.
 - Navigation : barre pleine largeur sur la grille de la page, liens centrés (grille 1fr/auto/1fr), transparente en haut puis voilée au défilement (CSS `animation-timeline`), CTA « Demander un devis » en filet bronze (ne concurrence pas le hero).
 - Remplace : la partie « Controls are pills / 24-32 px » de D-006 et du DESIGN.md d'avant.
 - Hero : seulement les rayons modifiés ; la photo de référence (intérieur contemporain sombre) et les points 1 à 8 du brief restent à recevoir.
+
+## D-019 — Univers beige : dégradé continu, rayons doux, symétrie
+- Date : 2026-12-12 · Statut : acceptée (brief client + 3 références ; hero « photo plein cadre » choisi par le client)
+- Contexte : le client veut « full codé en beige », des nuances dorée / beige foncé / beige clair / crème « pas par bloc ou section » mais en zones dégradées, des bords arrondis, des images symétriques, plus de visuels, une DA épurée.
+- Décision : un seul fond sur toute la page (`.site-ground` : crème, sable, dune, or pâle en nappes + grain), sections transparentes ; encre #211A15, or #B08D57 seul accent ; rayons 6 px (contrôles) / 14 px (cartes, photos) ; photos fondues dans le fond (masque) ; nav crème sur photo puis encre au défilement (CSS) ; hero = photo plein cadre + rangée des 4 faits ; planche « Les matières de nos métiers » (6 matières tirées des métiers listés, traits dorés) ; grille des chantiers symétrique ; bandeaux photo en ouverture des pages intérieures.
+- Remplace : D-009 (sombre dominant), la partie rayon de D-018, l'animation de porte du hero (D-004 reste l'historique du choix).
+- Alternatives écartées : sections à fonds alternés (refusé par le brief), hero porte conservé (le client a choisi la photo plein cadre).
+- Conséquences : le pied de page n'est plus un bloc sombre ; tout texte sur photo passe par `.on-dark`. Les photos réelles (ciel gris) reçoivent un léger réchauffement dans les bandeaux de page (`.photo-warm`).
+
+## D-020 — Images IA : ambiance seulement
+- Date : 2026-12-12 · Statut : acceptée (choix client : « Ambiance seulement »)
+- Décision : les images générées (Grok, Gemini) servent d'ambiance (hero, bande d'intérieur, matières, ouvertures de pages). Jamais dans Réalisations, une page chantier ou un avant/après, jamais légendées comme un chantier Chaudrel. Emplacements dans `src/data/visuals.js`, consignes dans `docs/VISUELS-IA.md`. Une ligne « Certaines images d'ambiance sont générées par IA. » au pied de page dès la première image en ligne.
+- Alternatives écartées : présenter des chantiers générés comme des réalisations (tromperie) ; générer côté serveur via un service payant (pas d'accord pour un usage payant).
+- Conséquences : en attendant, textures Poly Haven (CC0) pour la planche et photos réelles / d'archive ailleurs ; l'intégration (recadrage, WebP, tailles) est faite par Claude à la réception.

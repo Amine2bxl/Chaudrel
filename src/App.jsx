@@ -52,9 +52,10 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ContactDialogProvider>
-        <div className="min-h-screen bg-cream">
+        <div className="site-ground min-h-screen">
           <Seo />
-          <Navbar />
+          {/* Toutes les pages ouvrent sur une photo, sauf la page de liens. */}
+          <Navbar onPhoto={location.pathname !== '/liens'} />
           <main id="main">
             <Routes location={location}>
               <Route path="/" element={<Home />} />

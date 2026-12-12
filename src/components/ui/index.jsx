@@ -13,14 +13,15 @@ export function Container({ className, children, as: Tag = 'div' }) {
   return <Tag className={cn('mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12', className)}>{children}</Tag>;
 }
 
+/* Aucune section ne pose d'aplat : toutes laissent voir le dégradé continu du
+   fond de page (`.site-ground`). Les anciens tons restent acceptés. */
 const TONES = {
-  cream: 'bg-cream text-ink',
-  white: 'bg-shell text-ink', // « white » historique : coquille, jamais blanc pur
-  shell: 'bg-shell text-ink',
-  sand: 'bg-sand text-ink',
-  // `on-dark` déclenche la compensation typographique du texte clair.
-  bark: 'bg-bark text-cream on-dark',
-  night: 'bg-bark text-cream on-dark',
+  cream: 'text-ink',
+  white: 'text-ink',
+  shell: 'text-ink',
+  sand: 'text-ink',
+  bark: 'text-ink',
+  night: 'text-ink',
 };
 
 export function Section({ id, tone = 'cream', className, children, ...rest }) {
@@ -66,7 +67,7 @@ export function SectionHeading({ title, tone = 'dark', className, children }) {
 }
 
 /* ---------- Boutons ----------
-   Rectangles nets (rayon 2 px), Satoshi Medium en casse normale, aucune
+   Rectangles aux coins adoucis (6 px), Satoshi Medium en casse normale, aucune
    ombre. Trois rangs : primaire (bronze plein : le devis), secondaire (filet
    fin), textuel (`TextLink`). Survol : la teinte change, rien ne bouge.
    Appui : le bouton s'enfonce à peine (0.98). Désactivé : 40 %, inerte.
@@ -78,8 +79,9 @@ const VARIANTS = {
   solidLight: 'bg-cream text-ink hover:bg-shell',
   outline: 'border border-ink/20 text-ink hover:border-ink/45 hover:bg-ink/[0.04]',
   outlineLight: 'border border-cream/25 text-cream hover:border-cream/55 hover:bg-cream/[0.06]',
-  // Bronze en filet : visible sans crier (navigation, au-dessus d'une photo).
-  outlineGold: 'border border-gold/60 text-cream hover:border-gold-light hover:bg-gold/[0.12]',
+  // Doré en filet, libellé dans la couleur courante : crème sur la photo,
+  // encre sur le voile. Visible sans crier (navigation).
+  outlineGold: 'border border-gold/70 hover:border-gold hover:bg-gold hover:text-bark',
 };
 
 const SIZES = {
@@ -215,7 +217,7 @@ export function Media({
     />
   );
 
-  const shell = cn('overflow-hidden rounded bg-sand', ratio, className);
+  const shell = cn('overflow-hidden rounded-lg bg-sand', ratio, className);
 
   if (!reveal) return <div className={shell}>{img}</div>;
 
@@ -233,7 +235,7 @@ export function Media({
  * classes ici). Pas de flou d'arrière-plan : derrière, il n'y a qu'un dégradé, le
  * flou ne s'y verrait pas et coûterait à chaque image du défilement.
  */
-export function Panel({ pad = 'p-5 sm:p-8', radius = 'rounded', className, children, as: Tag = 'div', ...rest }) {
+export function Panel({ pad = 'p-5 sm:p-8', radius = 'rounded-lg', className, children, as: Tag = 'div', ...rest }) {
   const glow = usePointerGlow();
   return (
     <Tag
@@ -262,7 +264,7 @@ export function Disclosure({ title, defaultOpen = false, className, children }) 
   const contentId = useId();
 
   return (
-    <div className={cn('overflow-hidden rounded border border-ink/[0.09] bg-shell', className)}>
+    <div className={cn('overflow-hidden rounded-lg border border-ink/[0.09] bg-shell/70', className)}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

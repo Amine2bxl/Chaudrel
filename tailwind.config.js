@@ -26,6 +26,7 @@ export default {
         cream: rgb('cream'),
         shell: rgb('shell'),
         sand: rgb('sand'),
+        dune: rgb('dune'),
         ink: rgb('ink'),
         bark: rgb('bark'),
         gold: {
@@ -44,13 +45,14 @@ export default {
         },
       },
       borderRadius: {
-        // Un seul rayon, 2 px : les anciens noms (xs → xl) y mènent tous.
+        // Deux rayons : `rounded` (6 px) pour ce qu'on touche, `rounded-lg`
+        // (14 px) pour les photos et les cartes.
         xs: 'var(--r)',
         sm: 'var(--r)',
         DEFAULT: 'var(--r)',
         md: 'var(--r)',
-        lg: 'var(--r)',
-        xl: 'var(--r)',
+        lg: 'var(--r-lg)',
+        xl: 'var(--r-lg)',
         logo: 'var(--r-logo)',
       },
       boxShadow: {

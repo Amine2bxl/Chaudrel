@@ -12,7 +12,7 @@ import { Logo } from '@/components/ui/Logo';
 
 /** Deux traits qui deviennent une croix. */
 function MenuIcon({ open }) {
-  const bar = 'block h-px w-5 bg-cream transition-transform duration-300 ease-soft';
+  const bar = 'block h-px w-5 bg-current transition-transform duration-300 ease-soft';
   return (
     <span aria-hidden="true" className="relative flex h-5 w-5 flex-col items-center justify-center gap-[5px]">
       <span className={cn(bar, open && 'translate-y-[3px] rotate-45')} />
@@ -24,11 +24,13 @@ function MenuIcon({ open }) {
 /**
  * Une seule barre pour tout le site, calée sur la grille de la page : logo,
  * liens au centre exact (grille 1fr / auto / 1fr), actions à droite.
- * Transparente en haut de page, elle se voile dès qu'on défile (CSS
- * `animation-timeline`, aucun script au défilement) : la photo reste maîtresse.
- * La page courante porte un trait de bronze ; le survol trace un trait clair.
+ * Sur la photo d'ouverture, elle est transparente et crème ; dès qu'on défile,
+ * un voile crème se pose et tout passe à l'encre (CSS `animation-timeline`,
+ * aucun script au défilement). Tout suit `currentColor`. `onPhoto` = la page
+ * ouvre sur une photo ; sinon voile et encre d'emblée.
+ * La page courante porte un trait doré ; le survol trace un trait fin.
  */
-export default function Navbar() {
+export default function Navbar({ onPhoto = true }) {
   const [open, setOpen] = useState(false);
   const { openDialog } = useContactDialog();
   const { pathname } = useLocation();
@@ -49,7 +51,10 @@ export default function Navbar() {
 
   return (
     <>
-      <header data-open={open || undefined} className="on-dark fixed inset-x-0 top-0 z-50 text-cream">
+      <header
+        data-open={open || undefined}
+        className={cn('site-header fixed inset-x-0 top-0 z-50', onPhoto && 'on-photo')}
+      >
         <div aria-hidden="true" className="nav-veil absolute inset-0 -z-10" />
 
         <a
@@ -67,7 +72,7 @@ export default function Navbar() {
           style={{ viewTransitionName: 'site-nav' }}
         >
           <Link to="/" aria-label="Chaudrel - accueil" className="justify-self-start">
-            <Logo tone="cream" />
+            <Logo tone="current" />
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden lg:block">
@@ -79,8 +84,8 @@ export default function Navbar() {
                     end={item.to === '/'}
                     className={({ isActive }) =>
                       cn(
-                        'group relative block py-2 text-[14px] font-medium tracking-[0.01em] transition-colors duration-200',
-                        isActive ? 'text-cream' : 'text-cream/65 hover:text-cream',
+                        'group relative block py-2 text-[14px] font-medium tracking-[0.01em] transition-opacity duration-200',
+                        isActive ? 'opacity-100' : 'opacity-70 hover:opacity-100',
                       )
                     }
                   >
@@ -91,7 +96,7 @@ export default function Navbar() {
                           aria-hidden="true"
                           className={cn(
                             'absolute inset-x-0 bottom-0 h-px origin-left transition-transform duration-300 ease-soft',
-                            isActive ? 'scale-x-100 bg-gold-light' : 'scale-x-0 bg-cream/40 group-hover:scale-x-100',
+                            isActive ? 'scale-x-100 bg-gold' : 'scale-x-0 bg-current group-hover:scale-x-100',
                           )}
                         />
                       </>
@@ -110,11 +115,11 @@ export default function Navbar() {
               onClick={() => openDialog('navbar')}
               aria-label="Nous joindre"
               title="Nous joindre"
-              className="grid h-10 w-10 place-items-center rounded text-cream/70 transition-[background-color,color,transform] duration-200 hover:bg-cream/[0.06] hover:text-cream active:scale-[0.96]"
+              className="grid h-10 w-10 place-items-center rounded opacity-75 transition-[background-color,opacity,transform] duration-200 hover:bg-gold/15 hover:opacity-100 active:scale-[0.96]"
             >
               <PhoneIcon width={16} height={16} aria-hidden="true" />
             </button>
-            <span aria-hidden="true" className="mx-4 h-5 w-px bg-cream/15" />
+            <span aria-hidden="true" className="mx-4 h-5 w-px bg-current opacity-20" />
             <Button
               to="/devis"
               variant="outlineGold"
@@ -130,7 +135,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="-mr-2 flex h-11 items-center gap-3 rounded px-2 text-[14px] font-medium tracking-[0.01em] transition-[background-color,transform] duration-200 hover:bg-cream/[0.06] active:scale-[0.96] lg:hidden"
+            className="-mr-2 flex h-11 items-center gap-3 rounded px-2 text-[14px] font-medium tracking-[0.01em] transition-[background-color,transform] duration-200 hover:bg-gold/15 active:scale-[0.96] lg:hidden"
           >
             {open ? 'Fermer' : 'Menu'}
             <MenuIcon open={open} />
@@ -142,7 +147,7 @@ export default function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="on-dark nav-sheet fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto text-cream lg:hidden"
+            className="nav-sheet fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto text-ink lg:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, transition: { duration: 0.18, ease: EASE } }}
@@ -150,7 +155,7 @@ export default function Navbar() {
           >
             <nav aria-label="Navigation mobile" className="flex min-h-full flex-col px-5 pb-8 pt-4 sm:px-8">
               <motion.ul
-                className="divide-y divide-cream/10 border-b border-cream/10"
+                className="divide-y divide-ink/10 border-b border-ink/10"
                 initial="hidden"
                 animate="show"
                 variants={{ show: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } } }}
@@ -167,14 +172,14 @@ export default function Navbar() {
                       className={({ isActive }) =>
                         cn(
                           'flex items-center justify-between gap-4 py-4 font-display text-[2rem] leading-tight tracking-[-0.015em] transition-colors duration-200',
-                          isActive ? 'text-cream' : 'text-cream/60 active:text-cream',
+                          isActive ? 'text-ink' : 'text-ink/70 active:text-ink',
                         )
                       }
                     >
                       {({ isActive }) => (
                         <>
                           {item.label}
-                          {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold-light" />}
+                          {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />}
                         </>
                       )}
                     </NavLink>
@@ -191,13 +196,13 @@ export default function Navbar() {
                 <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: 'menu' })}>
                   Demander un devis gratuit
                 </Button>
-                <Button variant="outlineLight" size="lg" onClick={() => openDialog('menu')}>
+                <Button variant="outline" size="lg" onClick={() => openDialog('menu')}>
                   Nous joindre
                 </Button>
                 <a
                   href={`tel:${BRAND.phones[0].tel}`}
                   onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
-                  className="t-small mt-3 self-center tabular-nums text-cream/70 transition-colors duration-200 hover:text-cream"
+                  className="t-small mt-3 self-center tabular-nums text-ink/70 transition-colors duration-200 hover:text-ink"
                 >
                   {BRAND.phones[0].name} · {BRAND.phones[0].number}
                 </a>

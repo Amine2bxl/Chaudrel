@@ -23,7 +23,7 @@ export default function ProcessStairs({ steps = METHOD, className }) {
         <Reveal as="li" key={s.n} delay={i * 110} className={cn('lg:!ml-0', ['ml-0', 'ml-4', 'ml-8', 'ml-12'][i])}>
           <Panel
             pad="p-6"
-            radius="rounded"
+            radius="rounded-lg"
             className={cn(
               'flex h-full flex-col justify-between gap-8 border-t-2 border-t-gold',
               i === steps.length - 1 && 'bg-gold/[0.12]',
