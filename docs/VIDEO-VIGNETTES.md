@@ -70,3 +70,30 @@ Animate this image. Keep the exact matte cream clay style, colours, round plinth
 ```
 Animate this image. Keep the exact matte cream clay style, colours, round plinth and plain cream background of the input image. The camera slowly pulls back and rises to a calm, centred three-quarter view of the whole clay townhouse, leaving more empty cream space around it. The warm light settles and every brushed gold part glows softly at the same time. Smooth, slow, premium motion. The video ends perfectly still. No text, no people, no new objects, no morphing, no camera shake.
 ```
+
+## Version en un seul prompt (visite guidée de la rue au jardin)
+
+Ordre : maison complète → façade → pièces de vie → cuisine → salle de bains → terrasse →
+piscine → maison complète. Toiture laissée de côté (question ouverte).
+Enchaînements : la porte (façade → intérieur), la goutte (cuisine → salle de bains),
+la vapeur (salle de bains → terrasse), la caméra qui monte (piscine → maison entière).
+
+```
+Create a 30-second premium brand film for Chaudrel Rénovation, a Belgian renovation company, using the clay miniature images I uploaded. It is a guided tour of one house, from the street to the garden, told only with the miniatures, light and camera movement.
+
+Style for the whole film: keep exactly the matte warm cream clay style of my images, the brushed gold details, the round cream plinths and the plain cream background (#F3ECE2), so every shot belongs to one continuous world. Soft warm studio light, slow and smooth camera moves like a high-end architectural film, gentle depth of field. 16:9. No text, no people, no logos, no new objects, no morphing of the miniatures, no camera shake.
+
+Recurring motif: a glint of warm gold light travels across the gold parts in every shot, and each transition follows a movement or passes through a soft wash of warm light into the next shot.
+
+Shot list:
+1. (0–4 s) The whole house cut open like a doll's house. The camera descends slowly onto it; a beam of warm light sweeps from the roof to the ground floor, making the gold roof, staircase and front door glint one after another.
+2. (4–8 s) The townhouse façade. The windows light up one by one from the ground floor to the top; the gold front door swings open and the camera pushes through the doorway into a soft wash of warm light.
+3. (8–12 s) The living room emerges from the light. The fireplace glows and flickers; a band of light travels across the gold herringbone floor; the camera glides sideways.
+4. (12–16 s) The kitchen. The light under the hood switches on; a single drop of water falls from the gold tap, and the camera follows the drop down.
+5. (16–20 s) The bathroom. The drop lands in the freestanding bathtub, which fills with calm glassy water; thin wisps of steam rise and drift across the frame.
+6. (20–24 s) The garden terrace appears through the steam. The pergola slats tilt open and their shadows slide across the gold paving; the camera glides forward past the terrace.
+7. (24–27 s) The pool. The water ripples gently, light reflections dance, a glint runs all around the gold coping; the camera starts to rise.
+8. (27–30 s) The camera keeps rising and pulls back to the whole house on its plinth; every gold part glows softly at the same time; the final frame is perfectly still and centred, with calm empty cream space around it.
+
+Sound: calm minimal ambient music with soft natural sounds (a door, a crackling fire, a water drop, rippling water), no voice.
+```
