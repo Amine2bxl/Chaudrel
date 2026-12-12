@@ -85,3 +85,10 @@
 - Matériaux : le rendu de mur en couches (fond crème) faisait une plaque claire sur la page sombre ; remplacé par `plans-table.webp` (plans de Matteo et échantillons). « cofondateur » retiré.
 - Agrandissement IA : Real-ESRGAN x4plus en local (venv Python du scratchpad), ~130 s par image sur CPU ; le modèle général rendait la vraie photo pf-3 « plastique », d'où D-046.
 - Contrôle : `node <scratchpad>/dark.cjs "/,/methode,/a-propos,/faq,/devis,/liens,/realisations,/realisations/facades-enduites,/services,/services/toiture,/materiaux"` (captures 1440 et 390, erreurs console : aucune).
+
+## 2026-12-12 — Images agrandies (D-046)
+- 21 images utilisées remplacées : 10 images IA à 2880 px (2301 px pour les portraits), 11 gros plans de matériaux à 1600 px au plus (x4 depuis 255–695 px). WebP qualité 82 (PIL), originaux dans l'historique git. Les 7 images de réserve (non affichées) ne sont pas agrandies.
+- `scripts/responsive-images.mjs` : paliers 480, 800, 1200, 1600, 2400 ; 80 variantes générées, 47 photos au manifeste. Une photo de 2400 px sert enfin l'en-tête de Notre histoire en Retina (`salle-a-manger-portes-2400.webp`).
+- Lighthouse mobile en local : mesuré pendant l'agrandissement (CPU partagé), l'accueil tombait à 80 (TBT 560 ms) ; machine libre : accueil 96, devis 95, notre histoire 95, accessibilité / bonnes pratiques / SEO 100. Toujours mesurer sur machine au repos.
+- Le devis perdait 4 points d'accessibilité : `role="progressbar"` sur un `<ol>` (rôle interdit, `<li>` orphelins). Corrigé : `<div role="progressbar">`, segments `aria-hidden`.
+- Script : `<scratchpad>/esr/towebp.py` (ne remplace que les images citées dans `src/`).

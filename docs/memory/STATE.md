@@ -9,7 +9,7 @@
 - Matteo seul interlocuteur (D-043) ; section `Interlocutor` partagée.
 - Lot 5 fait : Méthode (étapes en rangées, relation, couverture, 3 questions), Notre histoire (récit, interlocuteur, engagements, informations), FAQ en 3 thèmes (D-044), devis en 4 étapes avec cartes photo et `?metier=` (D-045).
 - En-têtes de pages : photo fondue par masques CSS, ou monogramme en filigrane. Plus de planche dans une bande.
-- Images IA agrandies (D-046) : voir le commit « images » ; vraies photos intactes.
+- Images IA agrandies (D-046) : 21 images utilisées (2880 px, matériaux 1600 px), variantes jusqu'à 2400 ; vraies photos intactes. Lighthouse mobile local : 95–96, a11y 100.
 - Contrôle : build 25 pages, sitemap 24 URL, aucune erreur console (11 pages, 1440 et 390).
 - Bloquant SEO hors code : chaudrelrenovation.be sert encore l'ANCIEN site, le canonical pointe vers lui → relier le domaine au projet Vercel.
 - Aperçu Vercel derrière SSO (302) : non contrôlé.

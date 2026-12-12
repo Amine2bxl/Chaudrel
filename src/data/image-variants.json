@@ -35,21 +35,28 @@
   "/photos/chambre-enduit.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400
   ],
   "/photos/charpente-bois.webp": [
     480,
-    800
+    800,
+    1200,
+    1600
   ],
   "/photos/cuisine-noyer.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400
   ],
   "/photos/facade-garages.webp": [
     480,
     800,
-    1200
+    1200,
+    1600
   ],
   "/photos/gouttiere-zinc.webp": [
     480,
@@ -58,20 +65,63 @@
   "/photos/hero.webp": [
     480,
     800,
-    1200
+    1200,
+    1600
   ],
   "/photos/maison-brique.webp": [
     480,
     800
   ],
+  "/photos/mat-ardoise.webp": [
+    480,
+    800,
+    1200
+  ],
   "/photos/mat-brique.webp": [
-    480
+    480,
+    800,
+    1200
+  ],
+  "/photos/mat-carrelage.webp": [
+    480,
+    800
   ],
   "/photos/mat-charpente.webp": [
-    480
+    480,
+    800,
+    1200
+  ],
+  "/photos/mat-dallage.webp": [
+    480,
+    800
+  ],
+  "/photos/mat-enduit.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/mat-isolation.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/mat-parquet.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/mat-paves.webp": [
+    480,
+    800
+  ],
+  "/photos/mat-terrasse-bois.webp": [
+    480,
+    800
   ],
   "/photos/mat-zinc.webp": [
-    480
+    480,
+    800,
+    1200
   ],
   "/photos/mur-en-couches.webp": [
     480,
@@ -103,27 +153,37 @@
   "/photos/piscine-jardin.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400
   ],
   "/photos/plans-table.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400
   ],
   "/photos/salle-a-manger-portes.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400
   ],
   "/photos/salle-de-bain-pierre.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400
   ],
   "/photos/salon-moulures.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400
   ],
   "/photos/svc-cuisine.webp": [
     480,
@@ -152,12 +212,16 @@
   "/photos/terrasse-pergola.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400
   ],
   "/photos/toit-ardoise-lucarne.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400
   ],
   "/photos/toit-terrasse.webp": [
     480,
