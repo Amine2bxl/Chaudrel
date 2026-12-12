@@ -1,7 +1,7 @@
 # Bibliothèque de prompts — Grok et Gemini
 
 Complète `docs/VISUELS-IA.md`, qui garde les emplacements déjà branchés (A1, A2, M1–M6, P1–P5, X1).
-Ici : 89 consignes en plus, rangées par famille, chacune avec son format et sa place possible dans le site.
+Ici : 91 consignes en plus, rangées par famille, chacune avec son format et sa place possible dans le site.
 
 ## Mode d'emploi
 
@@ -32,8 +32,9 @@ Ici : 89 consignes en plus, rangées par famille, chacune avec son format et sa 
 | Impossibles sans IA (IMP) | Bandeau de fin, 404, Méthode, page À propos | X1 prévu |
 | Fonds (FON) | Grain et textures du fond général | Non |
 
-Suggestion pour l'escalier des étapes : Contact et visite = SCN-07, Devis détaillé = PLN-08,
-Chantier = CHA-03, Livraison = SCN-09 (les clés : « jusqu'à la dernière clé »).
+Escalier des étapes : Contact et visite = PLN-07, Devis détaillé = SCN-01, Chantier = CHA-01,
+Livraison = SCN-09 (les clés : « jusqu'à la dernière clé »). Plan complet page par page :
+`docs/ARBORESCENCE.md`.
 Les photos réelles restent seules dans Réalisations et sur les pages chantier.
 
 ---
@@ -246,6 +247,16 @@ Ultra-realistic architectural interior photograph, 16:9. A kitchen with walnut c
 **INT-12** · 4:5 · Niche et lumière
 ```
 Ultra-realistic architectural photograph, 4:5 vertical. An arched niche carved in a warm lime-plastered wall, a single ceramic vase inside, a soft beam of late-afternoon light crossing the wall. Centred, minimal, calm. Ultra-realistic medium-format photograph, fine grain. No text, no logos.
+```
+
+**INT-13** · 4:5 · Toilettes
+```
+Ultra-realistic architectural interior photograph, 4:5 vertical. A small renovated guest toilet in a Brussels townhouse: wall-hung toilet centred, cream zellige tiles up to mid-height, warm lime-plastered walls above, a small travertine hand basin with a brushed brass tap, a round mirror, soft warm light from a small window. Perfectly symmetrical, straight verticals. Ultra-realistic medium-format photograph, fine grain. No people, no text, no logos.
+```
+
+**INT-14** · 16:9 · Salon
+```
+Ultra-realistic architectural interior photograph, 16:9. The living room of a renovated Brussels maison de maître in soft afternoon daylight: a restored marble fireplace centred between two tall windows, original cornices and ceiling rose, warm lime-plastered walls, oak herringbone floor, a low cream sofa facing the fireplace. Perfectly symmetrical one-point perspective, straight verticals. Ultra-realistic medium-format photograph, fine grain. No people, no text, no logos.
 ```
 
 ---
