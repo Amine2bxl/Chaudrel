@@ -58,7 +58,7 @@
      section  d'une section à l'autre
      block    d'un titre à son contenu
      group    d'un groupe apparenté au suivant */
-  --space-section: clamp(4.5rem, 3rem + 5vw, 8.5rem);
+  --space-section: clamp(4rem, 2.8rem + 4.4vw, 7.5rem);
   --space-block: clamp(2.25rem, 1.75rem + 2vw, 3.75rem);
   --space-group: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
   /* Marge de page : les images ne touchent jamais les bords. */

@@ -97,7 +97,19 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://chaudrelrenovation.be/services/amenagement-exterieur</loc>
+    <loc>https://chaudrelrenovation.be/services/cuisines</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chaudrelrenovation.be/services/salles-de-bain</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chaudrelrenovation.be/services/facade</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -109,7 +121,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://chaudrelrenovation.be/services/facade</loc>
+    <loc>https://chaudrelrenovation.be/services/chassis-et-portes</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://chaudrelrenovation.be/services/amenagement-exterieur</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

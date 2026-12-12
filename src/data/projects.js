@@ -9,7 +9,9 @@
  *   slug        identifiant d'URL (kebab-case, stable)
  *   title       nom du chantier
  *   type        nature, en clair (« Rénovation complète », « Cuisine sur mesure »)
- *   categories  ids de CATEGORIES, pour le filtre et les projets liés
+ *   domain      Intérieur, Enveloppe ou Extérieur (DOMAINS de services.js),
+ *               pour les filtres de /realisations
+ *   categories  ids de CATEGORIES, pour les projets liés
  *   location    commune réelle - null tant que non confirmée (non affichée)
  *   year        année de livraison - null tant que Chaudrel ne l'a pas confirmée
  *               (TODO_VALIDATION). Affichée uniquement si renseignée.
@@ -53,6 +55,7 @@ export const PROJECTS = [
     slug: 'abords-et-garages',
     title: 'Abords et garages',
     type: 'Aménagement extérieur',
+    domain: 'exterieur',
     categories: ['exterieur'],
     location: null,
     year: null,
@@ -72,6 +75,7 @@ export const PROJECTS = [
     slug: 'chassis-et-volets',
     title: 'Châssis et volets',
     type: 'Châssis et portes',
+    domain: 'enveloppe',
     categories: ['menuiseries', 'facade'],
     location: null,
     year: null,
@@ -106,6 +110,7 @@ export const PROJECTS = [
     slug: 'portes-d-entree',
     title: "Portes d'entrée",
     type: 'Châssis et portes',
+    domain: 'enveloppe',
     categories: ['menuiseries'],
     location: null,
     year: null,
@@ -126,6 +131,7 @@ export const PROJECTS = [
     slug: 'facades-enduites',
     title: 'Façades enduites',
     type: 'Façade',
+    domain: 'enveloppe',
     categories: ['facade', 'exterieur'],
     location: null,
     year: null,
@@ -160,6 +166,7 @@ export const PROJECTS = [
     slug: 'toitures-et-volumes',
     title: 'Toitures et volumes',
     type: 'Toiture',
+    domain: 'enveloppe',
     categories: ['toiture', 'gros-oeuvre'],
     location: null,
     year: null,
@@ -189,6 +196,7 @@ export const PROJECTS = [
     slug: 'extensions-baies-vitrees',
     title: 'Extensions et baies vitrées',
     type: 'Gros œuvre',
+    domain: 'enveloppe',
     categories: ['gros-oeuvre'],
     location: null,
     year: null,
@@ -235,6 +243,8 @@ export const getProject = (slug) => PROJECTS.find((p) => p.slug === slug);
 
 export const projectsByCategory = (id) =>
   id === 'all' ? PROJECTS : PROJECTS.filter((p) => p.categories.includes(id));
+
+export const projectsByDomain = (id) => (id === 'all' ? PROJECTS : PROJECTS.filter((p) => p.domain === id));
 
 export const activeCategories = () =>
   CATEGORIES.filter((c) => PROJECTS.some((p) => p.categories.includes(c.id)));

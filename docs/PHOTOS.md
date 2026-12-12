@@ -7,6 +7,8 @@ Provenance :
 - **IA** : image générée (Grok / Gemini) à partir des consignes de `docs/VISUELS-IA.md` (branche `claude/confident-mendel-r3jx09`). Choix client (D-033) : utilisable partout sur le site comme image d'ambiance, sans mention « générée par IA » à l'écran. Jamais dans Réalisations, jamais légendée comme un chantier, jamais présentée comme un avant / après.
 - **Banque** : photo de banque d'images.
 
+Règle de choix (lot 2) : une vraie photo de chantier passe avant une image IA dès qu'elle montre le métier (images des métiers Façade, Toiture, Châssis et portes, Aménagement extérieur).
+
 Les dossiers de photos réelles annoncés (facade, toit, piscine, ouvertures, plans, croquis, maquettes-3d, chantier, materiaux, interieurs, terrasses, jardin, vues-aeriennes, divers) ne sont pas encore arrivés : à leur arrivée, compléter ce tableau, puis remplacer les images IA là où une vraie photo existe.
 
 ## Images d'ambiance (IA)
@@ -14,21 +16,21 @@ Les dossiers de photos réelles annoncés (facade, toit, piscine, ouvertures, pl
 | Fichier | Dossier d'origine | Provenance | Chantier | Emplacement prévu | Alt |
 |---|---|---|---|---|---|
 | salon-moulures.webp | interieurs | IA | — | Ouverture de l'accueil | Salon aux murs enduits, moulures au plafond, parquet à bâtons rompus et cheminée en marbre |
-| plans-table.webp | plans | IA | — | Encart « premier plan » de l'ouverture, étape 2 de la méthode | Plan d'étage déroulé sur une table en chêne, échantillons de pierre, de bois et de laiton |
+| plans-table.webp | plans | IA | — | Encart « premier plan » de l'ouverture, méthode de l'accueil, étape 2 de la méthode | Plan d'étage déroulé sur une table en chêne, échantillons de pierre, de bois et de laiton |
 | salle-a-manger-portes.webp | interieurs | IA | — | Métier Rénovation complète, étape 1 de la méthode | Salle à manger, double porte en bois ouverte sur un couloir en arc |
 | chambre-enduit.webp | interieurs | IA | — | Métier Finitions intérieures, étape 4 de la méthode | Chambre au mur enduit, deux appliques allumées, parquet foncé |
 | cuisine-noyer.webp | interieurs | IA | — | Domaine Intérieur, métier Cuisines | Cuisine en noyer, hotte enduite, piano de cuisson au centre |
 | salle-de-bain-pierre.webp | interieurs | IA | — | Métier Salles de bain | Salle de bain en pierre claire, baignoire îlot sous une haute fenêtre |
 | wc-zellige.webp | interieurs | IA | — | Métier Salles de bain (galerie) | Toilettes, carrelage crème à mi-hauteur, lave-mains en pierre |
-| mur-en-couches.webp | divers | IA | — | Métier Façade | Coupe d'un mur : plâtre, bloc, isolant, brique de parement et châssis |
-| toit-ardoise-lucarne.webp | toit | IA | — | Domaine Enveloppe, métier Toiture | Toiture en ardoise, lucarne habillée de zinc, toits bruxellois autour |
+| mur-en-couches.webp | divers | IA | — | Réserve (le métier Façade montre une vraie photo) | Coupe d'un mur : plâtre, bloc, isolant, brique de parement et châssis |
+| toit-ardoise-lucarne.webp | toit | IA | — | Domaine Enveloppe (accueil, savoir-faire) | Toiture en ardoise, lucarne habillée de zinc, toits bruxellois autour |
 | charpente-bois.webp | toit | IA | — | Étape 3 de la méthode, métier Toiture | Charpente en bois neuve vue d'en dessous, murs en brique |
 | gouttiere-zinc.webp | toit | IA | — | Métier Toiture (zinguerie) | Gouttière et descente en zinc contre un mur de brique |
-| terrasse-pergola.webp | terrasses | IA | — | Domaine Extérieur, métier Aménagement extérieur | Terrasse en pierre sous une pergola noire, façade arrière en brique |
+| terrasse-pergola.webp | terrasses | IA | — | Domaine Extérieur (accueil, savoir-faire) | Terrasse en pierre sous une pergola noire, façade arrière en brique |
 | abri-de-jardin.webp | jardin | IA | — | Métier Aménagement extérieur (galerie) | Abri de jardin en bois à toit végétalisé, allée de dalles |
 | carport-bois.webp | jardin | IA | — | Métier Aménagement extérieur (galerie) | Carport en bois, allée en pavés et gravier |
 | toit-terrasse.webp | terrasses | IA | — | Réserve | Toit-terrasse en bois, oliviers en bacs, toits de Bruxelles au couchant |
-| piscine-jardin.webp | piscine | IA | — | Métier Piscine | Piscine rectangulaire bordée de pierre, pool house enduit |
+| piscine-jardin.webp | piscine | IA | — | Métier Piscine (image du métier) | Piscine rectangulaire bordée de pierre, pool house enduit |
 | piscine-crepuscule.webp | piscine | IA | — | Métier Piscine (galerie) | Piscine éclairée au crépuscule devant un pool house |
 
 ## Gros plans de matériaux (recadrages des images IA)
@@ -51,20 +53,20 @@ Les dossiers de photos réelles annoncés (facade, toit, piscine, ouvertures, pl
 
 | Fichier | Provenance | Chantier (projects.js) | Emplacement | Alt |
 |---|---|---|---|---|
-| facade-garages.webp | Chantier | facades-enduites | Réalisations, accueil | Volume enduit gris clair, deux portes de garage sectionnelles et colonne vitrée |
+| facade-garages.webp | Chantier | facades-enduites | Réalisations, accueil, image du métier Façade | Volume enduit gris clair, deux portes de garage sectionnelles et colonne vitrée |
 | svc-piscine.webp | Chantier | facades-enduites | Fiche chantier | Façade enduite grise, châssis anthracite, porte d'entrée vitrée et porte de garage, en fin de chantier |
-| pf-1.webp | Chantier | chassis-et-volets | Réalisations, accueil | Façade de brique sur deux niveaux, châssis anthracite neufs |
+| pf-1.webp | Chantier | chassis-et-volets | Réalisations | Façade de brique sur deux niveaux, châssis anthracite neufs |
 | pf-2.webp | Chantier | chassis-et-volets | Fiche chantier, métier Châssis et portes | Maison en brique rouge, châssis et porte anthracite, volets roulants |
 | svc-salle-de-bain.webp | Chantier | chassis-et-volets | Fiche chantier | Brique peinte en blanc, fenêtre et porte brunes avec caissons de volets roulants |
 | ba-cuisine-avant.webp | Chantier | chassis-et-volets | Fiche chantier | Porte d'entrée et fenêtre anthracite sur une façade de brique, pendant la pose |
 | ba-terrasse-avant.webp | Chantier | chassis-et-volets | Fiche chantier | Maison en pierre, châssis blancs |
 | ba-allee-avant.webp | Chantier | chassis-et-volets | Fiche chantier | Volet roulant anthracite, vue rapprochée |
-| pf-3.webp | Chantier | portes-d-entree | Réalisations, métier Châssis et portes | Porte d'entrée bleu nuit à vitrages, façade de brique et seuil en pierre |
+| pf-3.webp | Chantier | portes-d-entree | Réalisations, image du métier Châssis et portes | Porte d'entrée bleu nuit à vitrages, façade de brique et seuil en pierre |
 | svc-cuisine.webp | Chantier | portes-d-entree | Fiche chantier | Porte d'entrée taupe, fentes vitrées et poignée droite |
 | ba-cuisine-apres.webp | Chantier | portes-d-entree | Fiche chantier | Porte d'entrée anthracite à quatre jours carrés, dans la brique |
-| maison-brique.webp | Chantier | abords-et-garages | Réalisations | Grande maison en brique, allée neuve en asphalte et garages |
+| maison-brique.webp | Chantier | abords-et-garages | Réalisations, accueil (grande carte), image du métier Aménagement extérieur | Grande maison en brique, allée neuve en asphalte et garages |
 | ba-allee-apres.webp | Chantier | abords-et-garages | Fiche chantier | Rangée de garages en brique, portes sectionnelles blanches |
-| pf-4.webp | Chantier | toitures-et-volumes | Réalisations, accueil | Maison en brique rouge, toiture neuve en tuiles sombres et volume enduit au rez-de-chaussée |
+| pf-4.webp | Chantier | toitures-et-volumes | Réalisations, accueil, image du métier Toiture | Maison en brique rouge, toiture neuve en tuiles sombres et volume enduit au rez-de-chaussée |
 | svc-toiture.webp | Chantier | toitures-et-volumes | Fiche chantier | Bâtiment en brique grise sous toiture sombre, abords en chantier |
 | ba-terrasse-apres.webp | Chantier | extensions-baies-vitrees | Fiche chantier | Extension enduite à grandes baies vitrées aluminium, en cours de chantier |
 | svc-jardin.webp | Chantier | extensions-baies-vitrees | Fiche chantier | Extension de plain-pied, portes vitrées aluminium, avant enduit |

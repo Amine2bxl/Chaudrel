@@ -108,6 +108,7 @@ typography:
     letterSpacing: "0.24em"
 rounded:
   focus: "4px"
+  inset: "6px"
   field: "10px"
   card: "12px"
   sheet-row: "18px"
@@ -264,6 +265,27 @@ Large ambience photo in a 20px frame whose bottom edge follows a soft plaster cu
 
 ### Cards
 Photo in a 12px frame, Prata name, LIEU · MÉTIER in caps, an arrow in a 36px outline circle that fills ink on hover. No image zoom.
+
+### Facts band
+« Pourquoi Chaudrel » in caps on the left, four validated facts on the right (Prata name, one muted line), between two greige rules. No numbers-as-heroes, no cards.
+
+### Featured jobs
+One large card (square on desktop) and two cards stacked beside it that fill the same height. Real job photos only.
+
+### Domains
+Three rows (Intérieur, Enveloppe, Extérieur) in Prata at title size, each with its trades as links. On desktop one large image on the left follows the hovered or focused row (opacity crossfade, 240ms); inactive names at ink 55%. On phones each row carries its own image.
+
+### Method moment (dark)
+Charcoal section: the plans image on the left at the height of the list, four numbered steps on the right (numerals in gilt, because the order matters), separated by ivory 15% rules.
+
+### Material board
+Linen board, swatches as 12px tiles with the soft shadow, a colour pastille and the family in caps under each name; Matteo's line at the foot of the board.
+
+### Founders
+Two card-stock cards: initial in a linen circle (until real portraits exist), name, role, direct line as an outline pill.
+
+### Final call
+On linen, the same on every page: « Parlons de votre projet. » at headline size, the primary button, a call link that opens the contact sheet, and the note.
 
 ### Icons
 Chaudrel's own set (`src/components/ui/Icons.jsx`, `BrandIcons.jsx`): 24px grid, 1.5 stroke, round caps and joins; tab icons have outline and filled forms. No icon library.

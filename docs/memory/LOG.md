@@ -52,3 +52,8 @@
 - Lot 1 : `Button` reçoit `arrow` (une prop inconnue passée au DOM déclenchait un avertissement React) ; variante `solid` retirée (Quote, NotFound passés à `primary`).
 - `impeccable detect` lit `DESIGN.md` : l'ancien système faisait remonter chaque taille et couleur comme « hors système » → DESIGN.md réécrit dès le lot 1. Le dégradé de masque `#000` remplacé par l'encre (le masque ne lit que l'alpha).
 - Contrôle Playwright utile : `node <scratchpad>/lot1.cjs` (captures 1440 / 390, Échap, clic sur le voile, barre masquée au focus d'un champ, erreurs console).
+
+## 2026-12-12 — Lot 2 (accueil)
+- Hauteur mesurée par Playwright (`scrollHeight / hauteur d'écran`) : 7,6 puis 7,0 écrans à 1440 (cadre d'ouverture 2,35:1, grande carte carrée, `--space-section` max 7,5rem) ; 11,7 puis 11,0 à 390 (faits et pied de page sur deux colonnes).
+- Image à côté d'une liste : `lg:aspect-auto` sur l'élément de grille, l'image prend la hauteur de la liste au lieu d'un ratio fixe qui dépasse.
+- Limites connues : images IA en 1344 px et recadrages de matériaux de 255 à 695 px, un peu doux sur écran haute densité ; à remplacer par les vraies photos.

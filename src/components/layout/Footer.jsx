@@ -6,9 +6,9 @@ import { EVENTS, track } from '@/lib/analytics';
 import SocialLinks from '@/components/layout/SocialLinks';
 import { Logo } from '@/components/ui/Logo';
 
-function Column({ title, children }) {
+function Column({ title, children, className }) {
   return (
-    <div>
+    <div className={className}>
       <h2 className="t-caps text-mist">{title}</h2>
       <ul className="mt-3 text-[15px]">{children}</ul>
     </div>
@@ -43,8 +43,8 @@ export default function Footer() {
   return (
     <footer className="on-dark bg-charcoal text-ivory">
       <div className="mx-auto w-full max-w-page px-gutter pb-[calc(var(--tabbar-space)+1.5rem)] pt-16 lg:pb-10 lg:pt-20">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-10">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-10">
+          <div className="col-span-2 lg:col-span-1">
             <Link to="/" aria-label="Chaudrel Rénovation, accueil" className="inline-block rounded">
               <Logo tone="ivory" />
             </Link>
@@ -79,7 +79,7 @@ export default function Footer() {
             </li>
           </Column>
 
-          <Column title="Contact">
+          <Column title="Contact" className="col-span-2 lg:col-span-1">
             {BRAND.founders.map((f) => (
               <li key={f.tel}>
                 <FootLink

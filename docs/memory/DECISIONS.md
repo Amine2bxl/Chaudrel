@@ -140,3 +140,9 @@
 - Décision : `MenuScreen` (dans `Navbar.jsx`) et `ContactSheet.jsx` sont des `<dialog>` ouverts par `showModal()` ; le navigateur gère le focus, Échap, l'inertie du fond et le retour du focus ; l'ouverture et la fermeture sont en CSS (`@starting-style`, `allow-discrete`). Un toucher sur le voile ferme la feuille. Le défilement est figé par `html:has(dialog[open])`.
 - Alternatives écartées : garder Motion (JavaScript à chaque image, plus de code) ; Popover API (pas de modalité ni d'inertie du fond).
 - Conséquences : sans `@starting-style` (navigateurs anciens), les fenêtres apparaissent sans animation, sans perte de fonction. `useContactDialog` reste l'unique point d'entrée (`openDialog(source)`).
+
+## D-039 — Une vraie photo avant une image IA, dès qu'elle montre le métier
+- Date : 2026-12-12 · Statut : acceptée (lot 2, dans le cadre de D-033)
+- Décision : les images des métiers Façade, Toiture, Châssis et portes, Aménagement extérieur sont de vraies photos de chantier (facade-garages, pf-4, pf-3, maison-brique). Les images IA restent pour l'intérieur, la piscine, les trois domaines, la méthode et les gros plans de matériaux, faute de vraie photo.
+- Alternatives écartées : tout en IA pour l'homogénéité visuelle (moins crédible : « le but n'est pas d'être joli, c'est d'être cru »).
+- Conséquences : `docs/PHOTOS.md` tient les emplacements ; chaque vraie photo reçue remplace l'image IA correspondante.

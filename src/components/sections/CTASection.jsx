@@ -1,38 +1,40 @@
-import { Button, Container, Panel } from '@/components/ui';
+import { CTA } from '@/data/site';
+import { Button, Container } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { useContactDialog } from '@/lib/contactDialog';
 import { EVENTS, track } from '@/lib/analytics';
+import { PhoneIcon } from '@/components/ui/BrandIcons';
 
 /**
- * Fin de page, la même partout : une carte de verre, un titre, deux gestes.
- * Le devis en bronze, et « Nous appeler » qui ouvre la fenêtre de contact
- * (les deux lignes directes, WhatsApp, l'e-mail). Une lueur bronze derrière.
+ * Appel final, le même en bas de chaque page : un titre, le bouton
+ * principal et sa promesse, et la feuille Contact pour qui préfère appeler.
+ * Sur lin, pour que le pied de page charbon reste le seul moment sombre
+ * qui le suit.
  */
-export default function CTASection({ source = 'cta' }) {
+export default function CTASection({ source = 'cta', title = 'Parlons de votre projet.' }) {
   const { openDialog } = useContactDialog();
 
   return (
-    <section data-page-cta className="relative isolate py-section">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(45%_55%_at_50%_50%,rgb(var(--c-gold-rgb)/0.16),transparent)]"
-      />
+    <section className="bg-linen py-section">
       <Container>
-        <Reveal>
-          <Panel
-            pad="p-7 sm:p-10 lg:px-14 lg:py-12"
-            className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between"
-          >
-            <h2 className="t-h2 max-w-[14ch] text-balance">Parlons de votre projet.</h2>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source })}>
-                Demander un devis gratuit
+        <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <h2 className="t-h1 max-w-[12ch] lg:col-span-7">{title}</h2>
+          <div className="lg:col-span-5 lg:justify-self-end">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Button to={CTA.to} size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source })}>
+                {CTA.label}
               </Button>
-              <Button variant="outline" size="lg" onClick={() => openDialog(source)}>
-                Nous appeler
-              </Button>
+              <button
+                type="button"
+                onClick={() => openDialog(source)}
+                className="press tap group inline-flex items-center gap-2 text-[15px] font-medium"
+              >
+                <PhoneIcon width={16} height={16} aria-hidden="true" className="text-bronze-ink" />
+                <span className="link-line pb-0.5">Appeler Alberto ou Matteo</span>
+              </button>
             </div>
-          </Panel>
+            <p className="mt-3 text-[13px] text-muted">{CTA.note}</p>
+          </div>
         </Reveal>
       </Container>
     </section>

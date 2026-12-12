@@ -12,8 +12,17 @@
  * existent bien, mais comme postes à l'intérieur d'un chantier : ils sont
  * revenus dans les `works` là où ils apparaissent réellement.
  *
+ * Décembre 2026 (D-035) : Chaudrel confirme réaliser aussi cuisines, salles
+ * de bain, châssis et portes. Neuf métiers, en trois domaines (DOMAINS).
+ * Les postes de ces trois métiers ne reprennent que des postes déjà cités
+ * ailleurs dans ce fichier ou dans projects.js - TODO_VALIDATION du détail.
+ *
  * Structure d'un métier :
- *   slug, title, image, excerpt (une phrase), intro (trois lignes maximum)
+ *   slug, title, domain (id de DOMAINS)
+ *   image, imageAlt, imageW, imageH - photo de chantier quand elle existe,
+ *           sinon image d'ambiance (docs/PHOTOS.md), jamais légendée comme
+ *           un chantier
+ *   excerpt (une phrase), intro (trois lignes maximum)
  *   groups  postes réels, groupés - c'est ce qui permet d'afficher la
  *           catégorie d'abord et le détail ensuite, plutôt qu'une liste de
  *           trente lignes d'entrée de jeu
@@ -28,7 +37,11 @@ export const SERVICES = [
   {
     slug: 'renovation-complete',
     title: 'Rénovation complète',
-    image: '/photos/pf-1.webp',
+    domain: 'interieur',
+    image: '/photos/salle-a-manger-portes.webp',
+    imageAlt: 'Salle à manger, double porte en bois ouverte sur un couloir en arc',
+    imageW: 1376,
+    imageH: 768,
     excerpt: 'Tout le chantier, un seul interlocuteur.',
     intro:
       "Nous prenons en charge la rénovation entière d'un appartement, d'une maison ou d'un commerce : gros œuvre, techniques, finitions, livraison. Vous parlez à une seule personne, du premier rendez-vous aux clés en main.",
@@ -62,7 +75,11 @@ export const SERVICES = [
   {
     slug: 'finitions-interieures',
     title: 'Finitions intérieures',
-    image: '/photos/svc-cuisine.webp',
+    domain: 'interieur',
+    image: '/photos/chambre-enduit.webp',
+    imageAlt: 'Chambre au mur enduit, deux appliques allumées, parquet foncé',
+    imageW: 1344,
+    imageH: 756,
     excerpt: 'Le parachèvement, du sol au plafond.',
     intro:
       "C'est le métier d'origine de Chaudrel : tout ce qui vient après le gros œuvre et qui décide de l'allure finale d'une pièce. Sols, cloisons, plafonnage, peinture.",
@@ -100,9 +117,172 @@ export const SERVICES = [
     projectTags: [],
   },
   {
+    slug: 'cuisines',
+    title: 'Cuisines',
+    domain: 'interieur',
+    image: '/photos/cuisine-noyer.webp',
+    imageAlt: 'Cuisine en noyer, hotte enduite, piano de cuisson au centre',
+    imageW: 1344,
+    imageH: 756,
+    excerpt: 'La pièce entière, des techniques aux finitions.',
+    intro:
+      "Nous rénovons la cuisine comme une pièce entière : démolition, électricité et plomberie, murs, sols et finitions. Un seul interlocuteur, du plan aux clés.",
+    // TODO_VALIDATION : détail des postes à confirmer par Chaudrel.
+    groups: [
+      {
+        title: 'Le chantier',
+        items: ['Démolition et préparation', 'Électricité et plomberie', 'Cloisons et maçonnerie'],
+      },
+      {
+        title: 'Les finitions',
+        items: ['Carrelage', 'Plafonnage', 'Menuiserie et aménagement', 'Mise en peinture'],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Fournissez-vous les matériaux ?',
+        a: "Nous pouvons les fournir ou poser les vôtres. Le devis distingue toujours la fourniture de la pose.",
+      },
+    ],
+    projectTags: [],
+  },
+  {
+    slug: 'salles-de-bain',
+    title: 'Salles de bain',
+    domain: 'interieur',
+    image: '/photos/salle-de-bain-pierre.webp',
+    imageAlt: 'Salle de bain en pierre claire, baignoire îlot sous une haute fenêtre',
+    imageW: 1344,
+    imageH: 756,
+    excerpt: 'Démolition, plomberie, étanchéité, carrelage.',
+    intro:
+      "Nous reprenons la salle de bain du support aux joints : démolition, électricité et plomberie, étanchéité, carrelage et finitions. Un seul interlocuteur pour tout le chantier.",
+    // TODO_VALIDATION : détail des postes à confirmer par Chaudrel.
+    groups: [
+      {
+        title: 'Le chantier',
+        items: ['Démolition et préparation', 'Électricité et plomberie', 'Étanchéité'],
+      },
+      {
+        title: 'Les finitions',
+        items: ['Carrelage', 'Joints', 'Plafonnage', 'Mise en peinture'],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Peut-on habiter le logement pendant les travaux ?',
+        a: "Selon l'ampleur du chantier. Nous en parlons lors de la visite et l'indiquons dans le devis.",
+      },
+    ],
+    projectTags: [],
+  },
+  {
+    slug: 'facade',
+    title: 'Façade',
+    domain: 'enveloppe',
+    image: '/photos/facade-garages.webp',
+    imageAlt: 'Façade en brique sombre, volume enduit gris clair et deux portes de garage sectionnelles',
+    imageW: 1920,
+    imageH: 1080,
+    excerpt: 'Création, ravalement, isolation par l’extérieur.',
+    intro:
+      "La façade protège le bâtiment autant qu'elle le montre. Nous la créons, la ravalons, l'isolons et reprenons les joints.",
+    groups: [
+      {
+        title: 'Traitement',
+        items: ['Création de façade', 'Ravalement', 'Isolation'],
+      },
+      {
+        title: 'Parements et finitions',
+        items: ['Briques de parement', 'Crépi', 'Cimentage', 'Étanchéité', 'Joints et rejointoiement'],
+      },
+    ],
+    faqs: [
+      {
+        q: "L'isolation de façade change-t-elle l'aspect du bâtiment ?",
+        a: "Oui, elle modifie l'épaisseur des murs et le parement. Nous en parlons avant, avec les options possibles.",
+      },
+    ],
+    projectTags: ['facade', 'menuiseries'],
+  },
+  {
+    slug: 'toiture',
+    title: 'Toiture',
+    domain: 'enveloppe',
+    image: '/photos/pf-4.webp',
+    imageAlt: 'Maison en brique rouge, toiture neuve en tuiles sombres et volume enduit au rez-de-chaussée',
+    imageW: 1400,
+    imageH: 933,
+    excerpt: 'Charpente, couverture, étanchéité, zinguerie.',
+    intro:
+      "Toitures inclinées et plates, en rénovation comme en construction. Nous reprenons la charpente, la couverture, l'isolation et l'évacuation des eaux.",
+    groups: [
+      {
+        title: 'Charpente',
+        items: ['Charpente traditionnelle', 'Charpente préfabriquée', 'Cheminée'],
+      },
+      {
+        title: 'Couverture',
+        items: [
+          'Toiture inclinée en tuiles ou ardoises',
+          'Toiture plate en EPDM® ou Derbigum®',
+          'Pose de Velux® et fenêtres de toit',
+          'Étanchéité',
+          'Isolation',
+        ],
+      },
+      {
+        title: 'Zinguerie',
+        items: ['Gouttières', 'Corniches', 'Chéneaux', "Descentes d'eau de pluie"],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Faites-vous les réparations ponctuelles ?',
+        a: "Oui, comme les réfections complètes. Nous passons voir la toiture avant de chiffrer quoi que ce soit.",
+      },
+    ],
+    projectTags: ['toiture'],
+  },
+  {
+    slug: 'chassis-et-portes',
+    title: 'Châssis et portes',
+    domain: 'enveloppe',
+    image: '/photos/pf-3.webp',
+    imageAlt: "Porte d'entrée bleu nuit à vitrages, façade de brique et seuil en pierre",
+    imageW: 900,
+    imageH: 1125,
+    excerpt: "Châssis, portes d'entrée et baies, posés dans l'existant.",
+    intro:
+      "Châssis, portes d'entrée, baies vitrées et portes de garage, posés dans la maçonnerie existante, volets et raccords compris.",
+    // Postes relevés sur les chantiers photographiés (projects.js).
+    // TODO_VALIDATION : détail à confirmer par Chaudrel.
+    groups: [
+      {
+        title: 'Menuiseries',
+        items: ['Châssis', "Portes d'entrée", 'Baies vitrées aluminium', 'Portes de garage sectionnelles'],
+      },
+      {
+        title: 'Autour de la baie',
+        items: ['Volets roulants', 'Vitrages et impostes', 'Raccords de maçonnerie'],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Fournissez-vous les matériaux ?',
+        a: "Nous pouvons les fournir ou poser les vôtres. Le devis distingue toujours la fourniture de la pose.",
+      },
+    ],
+    projectTags: ['menuiseries'],
+  },
+  {
     slug: 'amenagement-exterieur',
     title: 'Aménagement extérieur',
-    image: '/photos/svc-jardin.webp',
+    domain: 'exterieur',
+    image: '/photos/maison-brique.webp',
+    imageAlt: 'Grande maison en brique, allée neuve en asphalte et garages',
+    imageW: 1000,
+    imageH: 1333,
     excerpt: 'Du terrassement à la terrasse finie.',
     intro:
       "Nous préparons le terrain, posons les revêtements et montons les structures : allées, terrasses, annexes. Le support est repris avant la pose, c'est ce qui fait tenir un extérieur dans le temps.",
@@ -136,69 +316,13 @@ export const SERVICES = [
     projectTags: ['exterieur'],
   },
   {
-    slug: 'toiture',
-    title: 'Toiture',
-    image: '/photos/svc-toiture.webp',
-    excerpt: 'Charpente, couverture, étanchéité, zinguerie.',
-    intro:
-      "Toitures inclinées et plates, en rénovation comme en construction. Nous reprenons la charpente, la couverture, l'isolation et l'évacuation des eaux.",
-    groups: [
-      {
-        title: 'Charpente',
-        items: ['Charpente traditionnelle', 'Charpente préfabriquée', 'Cheminée'],
-      },
-      {
-        title: 'Couverture',
-        items: [
-          'Toiture inclinée en tuiles ou ardoises',
-          'Toiture plate en EPDM® ou Derbigum®',
-          'Pose de Velux® et fenêtres de toit',
-          'Étanchéité',
-          'Isolation',
-        ],
-      },
-      {
-        title: 'Zinguerie',
-        items: ['Gouttières', 'Corniches', 'Chéneaux', "Descentes d'eau de pluie"],
-      },
-    ],
-    faqs: [
-      {
-        q: 'Faites-vous les réparations ponctuelles ?',
-        a: "Oui, comme les réfections complètes. Nous passons voir la toiture avant de chiffrer quoi que ce soit.",
-      },
-    ],
-    projectTags: ['toiture'],
-  },
-  {
-    slug: 'facade',
-    title: 'Façade',
-    image: '/photos/pf-2.webp',
-    excerpt: 'Création, ravalement, isolation par l’extérieur.',
-    intro:
-      "La façade protège le bâtiment autant qu'elle le montre. Nous la créons, la ravalons, l'isolons et reprenons les joints.",
-    groups: [
-      {
-        title: 'Traitement',
-        items: ['Création de façade', 'Ravalement', 'Isolation'],
-      },
-      {
-        title: 'Parements et finitions',
-        items: ['Briques de parement', 'Crépi', 'Cimentage', 'Étanchéité', 'Joints et rejointoiement'],
-      },
-    ],
-    faqs: [
-      {
-        q: "L'isolation de façade change-t-elle l'aspect du bâtiment ?",
-        a: "Oui, elle modifie l'épaisseur des murs et le parement. Nous en parlons avant, avec les options possibles.",
-      },
-    ],
-    projectTags: ['facade', 'menuiseries'],
-  },
-  {
     slug: 'piscine',
     title: 'Piscine',
-    image: '/photos/svc-piscine.webp',
+    domain: 'exterieur',
+    image: '/photos/piscine-jardin.webp',
+    imageAlt: 'Piscine rectangulaire bordée de pierre, pool house enduit',
+    imageW: 1344,
+    imageH: 756,
     excerpt: 'Le gros œuvre, du terrassement aux finitions.',
     intro:
       "Nous réalisons la partie construction d'une piscine : creuser, maçonner, étanchéifier, finir les contours. Une piscine tient d'abord à son gros œuvre.",
@@ -219,10 +343,45 @@ export const SERVICES = [
       },
     ],
     projectTags: [],
-  },
+  }
+
 ];
 
 export const getService = (slug) => SERVICES.find((s) => s.slug === slug);
+
+/**
+ * Trois domaines, pour lire les neuf métiers d'un coup d'œil (D-035).
+ * Les images sont des ambiances (docs/PHOTOS.md), jamais des chantiers.
+ */
+export const DOMAINS = [
+  {
+    id: 'interieur',
+    title: 'Intérieur',
+    image: '/photos/cuisine-noyer.webp',
+    alt: 'Cuisine en noyer, hotte enduite, piano de cuisson au centre',
+    w: 1344,
+    h: 756,
+  },
+  {
+    id: 'enveloppe',
+    title: 'Enveloppe',
+    image: '/photos/toit-ardoise-lucarne.webp',
+    alt: 'Toiture en ardoise, lucarne habillée de zinc, toits bruxellois autour',
+    w: 1344,
+    h: 756,
+  },
+  {
+    id: 'exterieur',
+    title: 'Extérieur',
+    image: '/photos/terrasse-pergola.webp',
+    alt: 'Terrasse en pierre sous une pergola noire, façade arrière en brique',
+    w: 1344,
+    h: 756,
+  },
+];
+
+export const servicesByDomain = (id) => SERVICES.filter((s) => s.domain === id);
+export const domainLabel = (id) => DOMAINS.find((d) => d.id === id)?.title ?? id;
 
 /** Tous les postes d'un métier, à plat - pour les listes courtes et le SEO. */
 export const serviceItems = (service) => (service.groups ?? []).flatMap((g) => g.items);
