@@ -8,7 +8,7 @@ Site Chaudrel (DA beige tirée du logo et des références client, photos et vis
 - Logo vectorisé : `marque/logo/*.svg`, monogramme dans `src/components/ui/Logo.jsx`.
 - PR #6 : `marque/` + `studio/` (modèle réutilisable), coffret (certificat PDF + page `/c/#id.clé` chiffrée ; fiches clients hors Git).
 - PR #11 (branche `claude/confident-mendel-r3jx09`, draft) : finitions UI (Satoshi partout, D-017) puis **univers beige** (D-019) : fond dégradé continu, rayons 6/14 px, hero photo plein cadre + faits, planche « Les matières de nos métiers », grille symétrique, bandeaux photo des pages intérieures.
-- Images IA : emplacements dans `src/data/visuals.js`, consignes Grok / Gemini dans `docs/VISUELS-IA.md` (D-020, ambiance seulement). Bibliothèque de 91 prompts en plus (MAT, SCN, INT, ESP, CHA, PLN en gris, IMP, FON) : `docs/PROMPTS-VISUELS.md`. Planche provisoire : textures Poly Haven CC0. `INTERIOR` vide → bande d'intérieur masquée.
+- Images IA : emplacements dans `src/data/visuals.js`, consignes Grok / Gemini dans `docs/VISUELS-IA.md` (D-020, ambiance seulement). Bibliothèque de 91 prompts en plus (MAT, SCN, INT, ESP, CHA, PLN en gris, IMP, FON) : `docs/PROMPTS-VISUELS.md`. Liste ordonnée des 57 images à générer pour l'arborescence : `docs/IMAGES-A-GENERER.md`. Planche provisoire : textures Poly Haven CC0. `INTERIOR` vide → bande d'intérieur masquée.
 - Arborescence proposée (client) : 3 univers (extérieur : terrasse, piscine, façade ; intérieur : cuisine, salle de bains et WC, pièces de vie ; complète), 2 modèles de page, images par page : `docs/ARBORESCENCE.md`. Pas encore codée.
 - Système documenté : `DESIGN.md` (univers beige), `.impeccable/design.json`, brief `.impeccable/surfaces/src-pages-home-jsx.md` (contrat de direction du 2026-12-12).
 
@@ -26,7 +26,7 @@ Site Chaudrel (DA beige tirée du logo et des références client, photos et vis
 - D-020 : images IA = ambiance seulement, jamais une réalisation ; mention IA au pied de page dès la première en ligne.
 
 ## Prochaines étapes
-1. Recevoir les images Grok / Gemini (A1, A2, M1–M6, P1–P5, X1, et codes de `PROMPTS-VISUELS.md`) → recadrer, WebP, brancher dans `visuals.js`, ajouter la mention IA au pied de page.
+1. Recevoir les images Grok / Gemini (ordre et codes : `docs/IMAGES-A-GENERER.md`) → recadrer, WebP, brancher dans `visuals.js`, ajouter la mention IA au pied de page.
 2. Faire relire la PR #11 au client, puis fusionner.
 3. Recevoir de vraies paires avant/après (même point de vue) → `beforeAfter` dans projects.js.
 4. Carte de visite : PDF impression avec fonds perdus ; scanner le QR doré avec plusieurs téléphones.
