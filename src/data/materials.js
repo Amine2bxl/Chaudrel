@@ -130,3 +130,6 @@ export const BOARD = ['parquet', 'carrelage', 'enduit', 'brique', 'ardoise', 'zi
 
 export const materialsByFamily = (id) => MATERIALS.filter((m) => m.family === id);
 export const familyLabel = (id) => MATERIAL_FAMILIES.find((f) => f.id === id)?.title ?? id;
+
+/** Matériaux d'un métier, dans l'ordre des familles. */
+export const materialsForService = (slug) => MATERIALS.filter((m) => m.services.includes(slug));

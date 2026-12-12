@@ -153,3 +153,10 @@
 - Décision : `projects.js` porte `services` (slugs de services.js), établi à partir des postes déjà listés dans `works` ; le premier sert à l'appel prérempli. Le filtre de /realisations s'écrit en `?domaine=` par `history.replaceState` (état du routeur conservé), pas par le routeur : `useTransitionedLocation` remonte la page à chaque changement d'adresse.
 - Alternatives écartées : correspondance automatique par catégories (imprécise) ; filtre en état local seul (pas de lien partageable, pas de retour sur la sélection).
 - Conséquences : un nouveau chantier doit renseigner `services`. `/devis` doit lire `?metier=` (lot 5). Les domaines sans chantier publié (Intérieur aujourd'hui) n'ont pas de filtre.
+
+## D-041 — Pages métier construites depuis les données, sans galerie IA
+- Date : 2026-12-12 · Statut : acceptée (lot 4)
+- Contexte : le plan prévoyait une galerie par métier (wc-zellige, gouttière, abri de jardin, carport, piscine au crépuscule). Sous un titre de métier, une suite d'images se lit comme « nos réalisations » ; or ce sont des images IA (D-033).
+- Décision : une page métier montre une seule image d'en-tête (vraie photo dès qu'elle existe, D-039), puis uniquement des données : postes (`groups`), matériaux (`materials.js`, champ `services`), vrais chantiers qui citent le métier (`projects.js`, champ `services`, D-040), FAQ, métiers voisins du même domaine. Une section sans donnée n'est pas affichée. Les `projectTags` de services.js sont supprimés au profit de `projectsForService`. Le bouton d'en-tête nomme le métier (`projectOf`) et préremplit `/devis?metier=`. Les liens `/services#domaine` défilent jusqu'à l'ancre au changement de page (`scrollToHashOrTop` dans App).
+- Alternatives écartées : galerie IA par métier (trompeuse) ; correspondance chantiers / métiers par catégories (imprécise, voir D-040).
+- Conséquences : Cuisines, Salles de bain, Finitions intérieures, Rénovation complète et Piscine n'ont aujourd'hui aucun chantier publié : leur page s'arrête aux postes, matériaux, questions et voisins. Les images IA de galerie restent en réserve (`docs/PHOTOS.md`).

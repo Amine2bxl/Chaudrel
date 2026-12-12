@@ -257,19 +257,24 @@ export const projectsByDomain = (id) => (id === 'all' ? PROJECTS : PROJECTS.filt
 export const activeCategories = () =>
   CATEGORIES.filter((c) => PROJECTS.some((p) => p.categories.includes(c.id)));
 
-export const projectsForTags = (tags = [], limit = 3) =>
-  PROJECTS.filter((p) => p.categories.some((c) => tags.includes(c))).slice(0, limit);
-
 /** La couverture est-elle en hauteur ? Elle prend alors les grands cadres. */
 export const isPortrait = (project) => project.cover.h > project.cover.w;
 
 /**
  * Une photo en largeur du chantier, pour les cadres en paysage : la
  * couverture si elle l'est déjà, sinon la première vue en largeur de la
- * galerie, sinon la couverture quand même.
+ * galerie, sinon la couverture quand même. `avoid` : une image déjà
+ * montrée ailleurs sur la page, à ne pas répéter si le chantier en a une
+ * autre.
  */
-export const landscapeOf = (project) =>
-  [project.cover, ...(project.images ?? [])].find((im) => im.w > im.h) ?? project.cover;
+export const landscapeOf = (project, avoid) => {
+  const views = [project.cover, ...(project.images ?? [])].filter((im) => im.w > im.h);
+  return views.find((im) => im.src !== avoid) ?? views[0] ?? project.cover;
+};
+
+/** Chantiers qui ont mobilisé un métier (D-040). */
+export const projectsForService = (slug, limit = 3) =>
+  PROJECTS.filter((p) => p.services?.includes(slug)).slice(0, limit);
 
 /** Nom lisible d'une catégorie. */
 export const categoryLabel = (id) => CATEGORIES.find((c) => c.id === id)?.label ?? id;

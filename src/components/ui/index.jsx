@@ -76,19 +76,28 @@ const BTN_SIZES = {
   lg: 'h-14 px-7 text-[16px]',
 };
 
-export function Button({ to, href, variant = 'primary', size = 'md', className, children, icon, arrow = false, ...rest }) {
+/* Libellé long (« Parler de votre projet d'aménagement extérieur ») : il
+   passe à la ligne au lieu de déborder, la pastille grandit en hauteur. */
+const BTN_WRAP_SIZES = {
+  sm: 'min-h-11 py-2.5 px-5 text-[15px]',
+  md: 'min-h-12 py-3 px-6 text-[15px]',
+  lg: 'min-h-14 py-3.5 px-7 text-[16px]',
+};
+
+export function Button({ to, href, variant = 'primary', size = 'md', className, children, icon, arrow = false, wrap = false, ...rest }) {
   const classes = cn(
-    'press inline-flex select-none items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium',
+    'press inline-flex select-none items-center gap-2.5 rounded-full font-medium',
+    wrap ? 'max-w-full justify-between text-left leading-snug' : 'justify-center whitespace-nowrap',
     'transition-[background-color,border-color,color,transform] duration-hover ease-out',
     VARIANTS[variant],
-    BTN_SIZES[size],
+    wrap ? BTN_WRAP_SIZES[size] : BTN_SIZES[size],
     className
   );
   const content = (
     <>
       {icon}
       {children}
-      {arrow && <Arrow size={15} />}
+      {arrow && <Arrow size={15} className="flex-none" />}
     </>
   );
   if (to)

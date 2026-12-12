@@ -63,3 +63,10 @@
 - Image d'ouverture d'une fiche sortie de `Reveal` : le pré-rendu est vidé au démarrage et `.rv` reste invisible jusqu'au JavaScript ; l'élément le plus grand de la page ne doit pas attendre l'observateur. À traiter au lot 6 pour les titres des en-têtes (`PageHeader`).
 - Description « Façades enduites » ramenée de 52 à 33 mots (règle des 40 mots), sans fait nouveau. `SiblingBar` supprimé (remplacé par « Chantier suivant »), `BeforeAfter` repassé aux nouvelles couleurs (aucune vraie paire aujourd'hui).
 - Contrôle : `node <scratchpad>/lot3.cjs` (captures, filtres, lien `?domaine=`, ancienne adresse redirigée, erreurs console).
+
+## 2026-12-12 — Lot 4 (savoir-faire, pages métier, matériaux)
+- Ancres : `html { scroll-padding-top: 96px }` existe déjà ; ajouter `scroll-mt-24` aux sections doublait la marge (titre à 192 px). Retiré ; mesuré à 96 px en arrivant depuis l'accueil et en lien direct.
+- `cn` ne fusionne pas les classes Tailwind : deux classes contraires passées au bouton s'annulent au hasard de l'ordre CSS. Le bouton reçoit `wrap` (libellé long sur deux lignes, flèche poussée à droite) au lieu d'une surcharge par `className`.
+- Même photo deux fois sur une page métier (en-tête et carte chantier) : `landscapeOf(project, avoid)` choisit une autre vue paysage ; contrôlé sur toutes les pages (aucun `src` en double).
+- Faux positif du contrôle `.rv:not(.is-in)` sur l'accueil mobile : un bloc `hidden lg:block` (hauteur 0) n'entre jamais dans la vue ; sans effet.
+- Contrôle : `node <scratchpad>/lot4.cjs` (accueil, FAQ, réalisations, savoir-faire, matériaux, 9 métiers ; titres, débordement, ancres, FAQ, ancienne adresse `/services/cuisine`, erreurs console).

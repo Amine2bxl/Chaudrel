@@ -13,6 +13,7 @@ import Projects from '@/pages/Projects';
 import Project from '@/pages/Project';
 import Services from '@/pages/Services';
 import Service from '@/pages/Service';
+import Materials from '@/pages/Materials';
 import Method from '@/pages/Method';
 import About from '@/pages/About';
 import Faq from '@/pages/Faq';
@@ -20,6 +21,13 @@ import Quote from '@/pages/Quote';
 import Links from '@/pages/Links';
 import Legal from '@/pages/Legal';
 import NotFound from '@/pages/NotFound';
+
+/** Une ancre dans l'adresse : on la rejoint ; sinon, haut de page. */
+function scrollToHashOrTop(hash) {
+  const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (target) target.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
 
 /**
  * Changement de page en fondu natif (View Transitions) : la page affichée
@@ -32,11 +40,18 @@ function useTransitionedLocation() {
   const location = useLocation();
   const [shown, setShown] = useState(location);
 
+  // Arrivée directe sur une ancre (/services#enveloppe) : le rendu client
+  // remplace le HTML pré-rendu, on rejoint l'ancre une fois la page posée.
+  useEffect(() => {
+    if (location.hash) scrollToHashOrTop(location.hash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (location.key === shown.key) return;
     const swap = () => {
       flushSync(() => setShown(location));
-      window.scrollTo(0, 0);
+      scrollToHashOrTop(location.hash);
     };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (document.startViewTransition && !reduce) document.startViewTransition(swap);
@@ -62,6 +77,7 @@ export default function App() {
               <Route path="/realisations/:slug" element={<Project />} />
               <Route path="/services" element={<Services />} />
               <Route path="/services/:slug" element={<Service />} />
+              <Route path="/materiaux" element={<Materials />} />
               <Route path="/methode" element={<Method />} />
               <Route path="/a-propos" element={<About />} />
               <Route path="/faq" element={<Faq />} />

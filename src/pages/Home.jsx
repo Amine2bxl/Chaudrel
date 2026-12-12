@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import HomeHero from '@/components/sections/HomeHero';
 import CTASection from '@/components/sections/CTASection';
 import ProjectCard from '@/components/ui/ProjectCard';
+import MaterialSwatch from '@/components/ui/MaterialSwatch';
 import { ArrowCircle, Container, Section, SectionHeading, TextLink } from '@/components/ui';
 import { PhoneIcon } from '@/components/ui/BrandIcons';
 import Reveal from '@/lib/reveal';
@@ -13,7 +14,7 @@ import { BRAND } from '@/data/site';
 import { getProject } from '@/data/projects';
 import { DOMAINS, servicesByDomain } from '@/data/services';
 import { METHOD } from '@/data/method';
-import { BOARD, familyLabel } from '@/data/materials';
+import { BOARD } from '@/data/materials';
 import { TESTIMONIALS_VALIDATED } from '@/data/testimonials';
 import Testimonials from '@/components/sections/Testimonials';
 
@@ -275,28 +276,7 @@ function MaterialBoard() {
         <Reveal className="mt-block rounded-card border border-greige bg-linen p-4 sm:p-6 lg:p-8">
           <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-6">
             {BOARD.map((m) => (
-              <li key={m.id}>
-                <div className="aspect-square overflow-hidden rounded-card bg-greige shadow-soft">
-                  <img
-                    {...imageAttrs(m.photo.src, '(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 46vw')}
-                    alt={m.photo.alt}
-                    width={m.photo.w}
-                    height={m.photo.h}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <p className="mt-4 flex items-center gap-2.5 text-[15px] font-medium leading-snug">
-                  <span
-                    aria-hidden="true"
-                    className="h-3 w-3 flex-none rounded-full ring-1 ring-inset ring-ink/10"
-                    style={{ backgroundColor: m.tone }}
-                  />
-                  {m.name}
-                </p>
-                <p className="t-caps mt-1.5 pl-[1.375rem] text-[11px] text-muted">{familyLabel(m.family)}</p>
-              </li>
+              <MaterialSwatch key={m.id} material={m} sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 46vw" />
             ))}
           </ul>
           <p className="mt-8 border-t border-greige pt-5 text-[15px] text-muted">

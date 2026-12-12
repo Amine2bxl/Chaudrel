@@ -131,6 +131,17 @@ const STATIC = {
       ]),
     ],
   },
+  '/materiaux': {
+    title: 'Matériaux - Bois, pierre, enduits, toiture | Chaudrel',
+    description:
+      'Parquet, carrelage, enduits, briques, ardoises, zinguerie : les matériaux que Chaudrel pose, famille par famille, choisis avec vous par Matteo.',
+    ld: () => [
+      breadcrumbLd([
+        { name: 'Accueil', path: '/' },
+        { name: 'Matériaux', path: '/materiaux' },
+      ]),
+    ],
+  },
   '/methode': {
     title: 'Notre méthode - Quatre étapes, zéro surprise | Chaudrel',
     description:

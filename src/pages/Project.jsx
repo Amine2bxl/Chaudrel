@@ -1,10 +1,11 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import BeforeAfter from '@/components/sections/BeforeAfter';
+import DetailHeader from '@/components/sections/DetailHeader';
 import CTASection from '@/components/sections/CTASection';
 import { Arrow, ArrowCircle, Container } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
-import { LEGACY_SLUGS, getProject, isPortrait, landscapeOf, projectSiblings } from '@/data/projects';
+import { LEGACY_SLUGS, getProject, landscapeOf, projectSiblings } from '@/data/projects';
 import { domainLabel, getService } from '@/data/services';
 import { cn } from '@/lib/utils';
 
@@ -38,76 +39,35 @@ export default function Project() {
   const facts = [project.location, project.type, domainLabel(project.domain), project.year].filter(Boolean);
   // La galerie ne répète pas la photo d'ouverture.
   const gallery = (project.images ?? []).filter((im) => im.src !== project.cover.src);
-  const portrait = isPortrait(project);
-  const { cover } = project;
 
   return (
     <>
-      <header className="pb-section pt-[calc(88px+clamp(1.5rem,0.5rem+3vw,3.5rem))]">
-        <Container>
-          <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
-            <div className="lg:col-span-5">
-              <Link
-                to="/realisations"
-                className="tap group inline-flex items-center gap-2 text-[14px] font-medium text-muted transition-colors duration-hover ease-out hover:text-ink"
-              >
-                <Arrow
-                  size={13}
-                  className="rotate-180 transition-transform duration-hover ease-out group-hover:-translate-x-0.5"
-                />
-                Toutes les réalisations
-              </Link>
-              <Reveal as="h1" className="t-h1 mt-8 max-w-[14ch] lg:mt-12">
-                {project.title}
-              </Reveal>
-              <Reveal as="p" delay={40} className="t-caps mt-5 text-bronze-ink">
-                {facts.join(' · ')}
-              </Reveal>
-            </div>
-
-            {/* Image d'ouverture : hors des apparitions, elle s'affiche dès le
-                premier rendu (c'est le plus grand élément de la page). Plus
-                courte que le texte, elle se cale sur le bas de la liste. */}
-            <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-end">
-              <div
-                className={cn(
-                  'relative overflow-hidden rounded-frame bg-linen',
-                  portrait ? 'aspect-[4/5] lg:aspect-auto lg:h-[min(78svh,56rem)]' : 'aspect-[4/3] lg:aspect-[5/4]'
-                )}
-              >
-                <img
-                  {...imageAttrs(cover.src, '(min-width: 1024px) 54vw, 100vw')}
-                  alt={cover.alt}
-                  width={cover.w}
-                  height={cover.h}
-                  fetchpriority="high"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="grid gap-10 sm:grid-cols-2 lg:col-span-5 lg:row-start-2 lg:grid-cols-1 lg:self-end">
-              <Reveal delay={120}>
-                <h2 className="t-caps text-muted">Le lieu</h2>
-                <p className="t-body mt-3 max-w-[46ch] text-ink/85">{project.description}</p>
-              </Reveal>
-              {project.works?.length > 0 && (
-                <Reveal delay={160}>
-                  <h2 className="t-caps text-muted">Notre intervention</h2>
-                  <ul className="mt-3 border-b border-greige">
-                    {project.works.map((w) => (
-                      <li key={w} className="t-body flex items-center gap-3 border-t border-greige py-2.5 text-ink/85">
-                        <span aria-hidden="true" className="h-1 w-1 flex-none rounded-full bg-bronze" />
-                        {w}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              )}
-            </div>
-          </div>
-        </Container>
-      </header>
+      <DetailHeader
+        back={{ to: '/realisations', label: 'Toutes les réalisations' }}
+        title={project.title}
+        facts={facts.join(' · ')}
+        image={project.cover}
+      >
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1">
+          <Reveal delay={120}>
+            <h2 className="t-caps text-muted">Le lieu</h2>
+            <p className="t-body mt-3 max-w-[46ch] text-ink/85">{project.description}</p>
+          </Reveal>
+          {project.works?.length > 0 && (
+            <Reveal delay={160}>
+              <h2 className="t-caps text-muted">Notre intervention</h2>
+              <ul className="mt-3 border-b border-greige">
+                {project.works.map((w) => (
+                  <li key={w} className="t-body flex items-center gap-3 border-t border-greige py-2.5 text-ink/85">
+                    <span aria-hidden="true" className="h-1 w-1 flex-none rounded-full bg-bronze" />
+                    {w}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+        </div>
+      </DetailHeader>
 
       {/* Avant / après : seulement pour deux photos prises du même point de
           vue (aucune paire actuelle ne l'est). */}

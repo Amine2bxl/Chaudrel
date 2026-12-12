@@ -27,7 +27,8 @@
  *           catégorie d'abord et le détail ensuite, plutôt qu'une liste de
  *           trente lignes d'entrée de jeu
  *   faqs    questions propres au métier
- *   projectTags  catégories de réalisations à rapprocher
+ *   projectOf    complément du bouton « Parler de votre projet … »
+ *   Les réalisations d'un métier se lisent dans projects.js (`services`, D-040).
  *
  * ⚠️ Ne jamais ajouter une prestation que l'entreprise ne réalise pas
  *    (voir docs/VERIFICATION.md).
@@ -37,6 +38,7 @@ export const SERVICES = [
   {
     slug: 'renovation-complete',
     title: 'Rénovation complète',
+    projectOf: 'de rénovation complète',
     domain: 'interieur',
     image: '/photos/salle-a-manger-portes.webp',
     imageAlt: 'Salle à manger, double porte en bois ouverte sur un couloir en arc',
@@ -70,11 +72,11 @@ export const SERVICES = [
         a: "Selon l'ampleur du chantier. Nous en parlons lors de la visite et l'indiquons dans le devis.",
       },
     ],
-    projectTags: ['gros-oeuvre', 'toiture', 'facade'],
   },
   {
     slug: 'finitions-interieures',
     title: 'Finitions intérieures',
+    projectOf: 'de finitions intérieures',
     domain: 'interieur',
     image: '/photos/chambre-enduit.webp',
     imageAlt: 'Chambre au mur enduit, deux appliques allumées, parquet foncé',
@@ -114,11 +116,11 @@ export const SERVICES = [
         a: "Nous pouvons les fournir ou poser les vôtres. Le devis distingue toujours la fourniture de la pose.",
       },
     ],
-    projectTags: [],
   },
   {
     slug: 'cuisines',
     title: 'Cuisines',
+    projectOf: 'de cuisine',
     domain: 'interieur',
     image: '/photos/cuisine-noyer.webp',
     imageAlt: 'Cuisine en noyer, hotte enduite, piano de cuisson au centre',
@@ -144,11 +146,11 @@ export const SERVICES = [
         a: "Nous pouvons les fournir ou poser les vôtres. Le devis distingue toujours la fourniture de la pose.",
       },
     ],
-    projectTags: [],
   },
   {
     slug: 'salles-de-bain',
     title: 'Salles de bain',
+    projectOf: 'de salle de bain',
     domain: 'interieur',
     image: '/photos/salle-de-bain-pierre.webp',
     imageAlt: 'Salle de bain en pierre claire, baignoire îlot sous une haute fenêtre',
@@ -174,11 +176,11 @@ export const SERVICES = [
         a: "Selon l'ampleur du chantier. Nous en parlons lors de la visite et l'indiquons dans le devis.",
       },
     ],
-    projectTags: [],
   },
   {
     slug: 'facade',
     title: 'Façade',
+    projectOf: 'de façade',
     domain: 'enveloppe',
     image: '/photos/facade-garages.webp',
     imageAlt: 'Façade en brique sombre, volume enduit gris clair et deux portes de garage sectionnelles',
@@ -203,11 +205,11 @@ export const SERVICES = [
         a: "Oui, elle modifie l'épaisseur des murs et le parement. Nous en parlons avant, avec les options possibles.",
       },
     ],
-    projectTags: ['facade', 'menuiseries'],
   },
   {
     slug: 'toiture',
     title: 'Toiture',
+    projectOf: 'de toiture',
     domain: 'enveloppe',
     image: '/photos/pf-4.webp',
     imageAlt: 'Maison en brique rouge, toiture neuve en tuiles sombres et volume enduit au rez-de-chaussée',
@@ -242,11 +244,11 @@ export const SERVICES = [
         a: "Oui, comme les réfections complètes. Nous passons voir la toiture avant de chiffrer quoi que ce soit.",
       },
     ],
-    projectTags: ['toiture'],
   },
   {
     slug: 'chassis-et-portes',
     title: 'Châssis et portes',
+    projectOf: 'de châssis et portes',
     domain: 'enveloppe',
     image: '/photos/pf-3.webp',
     imageAlt: "Porte d'entrée bleu nuit à vitrages, façade de brique et seuil en pierre",
@@ -273,11 +275,11 @@ export const SERVICES = [
         a: "Nous pouvons les fournir ou poser les vôtres. Le devis distingue toujours la fourniture de la pose.",
       },
     ],
-    projectTags: ['menuiseries'],
   },
   {
     slug: 'amenagement-exterieur',
     title: 'Aménagement extérieur',
+    projectOf: 'd’aménagement extérieur',
     domain: 'exterieur',
     image: '/photos/maison-brique.webp',
     imageAlt: 'Grande maison en brique, allée neuve en asphalte et garages',
@@ -313,11 +315,11 @@ export const SERVICES = [
         a: "Oui. Selon son état, nous la démolissons et reprenons le support avant de poser le nouveau revêtement.",
       },
     ],
-    projectTags: ['exterieur'],
   },
   {
     slug: 'piscine',
     title: 'Piscine',
+    projectOf: 'de piscine',
     domain: 'exterieur',
     image: '/photos/piscine-jardin.webp',
     imageAlt: 'Piscine rectangulaire bordée de pierre, pool house enduit',
@@ -342,7 +344,6 @@ export const SERVICES = [
         a: "Nous prenons en charge le gros œuvre et les finitions. Pour la filtration et le traitement de l'eau, nous travaillons avec un spécialiste.",
       },
     ],
-    projectTags: [],
   }
 
 ];
@@ -357,6 +358,7 @@ export const DOMAINS = [
   {
     id: 'interieur',
     title: 'Intérieur',
+    line: 'Tout ce qui se passe entre les murs, du gros œuvre aux finitions.',
     image: '/photos/cuisine-noyer.webp',
     alt: 'Cuisine en noyer, hotte enduite, piano de cuisson au centre',
     w: 1344,
@@ -365,6 +367,7 @@ export const DOMAINS = [
   {
     id: 'enveloppe',
     title: 'Enveloppe',
+    line: 'Ce qui protège la maison : façade, toiture, châssis et portes.',
     image: '/photos/toit-ardoise-lucarne.webp',
     alt: 'Toiture en ardoise, lucarne habillée de zinc, toits bruxellois autour',
     w: 1344,
@@ -373,6 +376,7 @@ export const DOMAINS = [
   {
     id: 'exterieur',
     title: 'Extérieur',
+    line: 'Les abords de la maison, du terrassement à la piscine.',
     image: '/photos/terrasse-pergola.webp',
     alt: 'Terrasse en pierre sous une pergola noire, façade arrière en brique',
     w: 1344,

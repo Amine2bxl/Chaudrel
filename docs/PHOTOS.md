@@ -21,17 +21,17 @@ Les dossiers de photos réelles annoncés (facade, toit, piscine, ouvertures, pl
 | chambre-enduit.webp | interieurs | IA | — | Métier Finitions intérieures, étape 4 de la méthode | Chambre au mur enduit, deux appliques allumées, parquet foncé |
 | cuisine-noyer.webp | interieurs | IA | — | Domaine Intérieur, métier Cuisines | Cuisine en noyer, hotte enduite, piano de cuisson au centre |
 | salle-de-bain-pierre.webp | interieurs | IA | — | Métier Salles de bain | Salle de bain en pierre claire, baignoire îlot sous une haute fenêtre |
-| wc-zellige.webp | interieurs | IA | — | Métier Salles de bain (galerie) | Toilettes, carrelage crème à mi-hauteur, lave-mains en pierre |
-| mur-en-couches.webp | divers | IA | — | Réserve (le métier Façade montre une vraie photo) | Coupe d'un mur : plâtre, bloc, isolant, brique de parement et châssis |
-| toit-ardoise-lucarne.webp | toit | IA | — | Domaine Enveloppe (accueil, savoir-faire) | Toiture en ardoise, lucarne habillée de zinc, toits bruxellois autour |
-| charpente-bois.webp | toit | IA | — | Étape 3 de la méthode, métier Toiture | Charpente en bois neuve vue d'en dessous, murs en brique |
-| gouttiere-zinc.webp | toit | IA | — | Métier Toiture (zinguerie) | Gouttière et descente en zinc contre un mur de brique |
-| terrasse-pergola.webp | terrasses | IA | — | Domaine Extérieur (accueil, savoir-faire) | Terrasse en pierre sous une pergola noire, façade arrière en brique |
-| abri-de-jardin.webp | jardin | IA | — | Métier Aménagement extérieur (galerie) | Abri de jardin en bois à toit végétalisé, allée de dalles |
-| carport-bois.webp | jardin | IA | — | Métier Aménagement extérieur (galerie) | Carport en bois, allée en pavés et gravier |
+| wc-zellige.webp | interieurs | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Toilettes, carrelage crème à mi-hauteur, lave-mains en pierre |
+| mur-en-couches.webp | divers | IA | — | Page Matériaux, bloc « Choisis avec vous » | Coupe d'un mur : plâtre, bloc, isolant, brique de parement et châssis |
+| toit-ardoise-lucarne.webp | toit | IA | — | Domaine Enveloppe (accueil) | Toiture en ardoise, lucarne habillée de zinc, toits bruxellois autour |
+| charpente-bois.webp | toit | IA | — | Étape 3 de la méthode (le métier Toiture montre une vraie photo) | Charpente en bois neuve vue d'en dessous, murs en brique |
+| gouttiere-zinc.webp | toit | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Gouttière et descente en zinc contre un mur de brique |
+| terrasse-pergola.webp | terrasses | IA | — | Domaine Extérieur (accueil) | Terrasse en pierre sous une pergola noire, façade arrière en brique |
+| abri-de-jardin.webp | jardin | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Abri de jardin en bois à toit végétalisé, allée de dalles |
+| carport-bois.webp | jardin | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Carport en bois, allée en pavés et gravier |
 | toit-terrasse.webp | terrasses | IA | — | Réserve | Toit-terrasse en bois, oliviers en bacs, toits de Bruxelles au couchant |
 | piscine-jardin.webp | piscine | IA | — | Métier Piscine (image du métier) | Piscine rectangulaire bordée de pierre, pool house enduit |
-| piscine-crepuscule.webp | piscine | IA | — | Métier Piscine (galerie) | Piscine éclairée au crépuscule devant un pool house |
+| piscine-crepuscule.webp | piscine | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Piscine éclairée au crépuscule devant un pool house |
 
 ## Gros plans de matériaux (recadrages des images IA)
 
@@ -71,6 +71,8 @@ Les dossiers de photos réelles annoncés (facade, toit, piscine, ouvertures, pl
 | ba-terrasse-apres.webp | Chantier | extensions-baies-vitrees | Fiche chantier | Extension enduite à grandes baies vitrées aluminium, en cours de chantier |
 | svc-jardin.webp | Chantier | extensions-baies-vitrees | Fiche chantier | Extension de plain-pied, portes vitrées aluminium, avant enduit |
 | svc-nettoyage.webp | Chantier | — | Non utilisée | Façade de brique et pierre, porte-fenêtre et fenêtre blanches |
+
+Lot 4 : chaque page métier montre aussi, sous « Sur nos chantiers », une vue paysage des chantiers qui citent ce métier (`projects.js`, champ `services`), jamais la photo déjà en tête de page.
 
 Les noms historiques (`svc-*`, `ba-*`, `pf-*`) ne décrivent plus leur contenu, mais ils sont référencés par les anciennes pages indexées et par `projects.js` : on les garde.
 

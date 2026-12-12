@@ -244,6 +244,7 @@ Cards and images 12px; the hero frame 20px with its plaster-curve bottom edge (C
 - **Primary:** ink fill, ivory label, pill, 44 / 48 / 56px, optional arrow. One per screen. Hover #3A322D; press scale(.97), 160ms.
 - **Outline:** 1px ink 25% border, ink label; hover border 60%. The header CTA.
 - **Text link:** label with an underline drawn left to right on hover (180ms) and an arrow.
+- **Wrapping primary:** when the label carries a trade (« Parler de votre projet de châssis et portes »), the button may wrap to two lines on phones: same pill, the label left-aligned, the arrow pushed to the right edge, min-height kept.
 
 ### Header (desktop)
 Logo left (CR monogram, CHAUDREL RÉNOVATION in spaced caps, SCHAERBEEK · BELGIQUE beneath), four links (Réalisations, Savoir-faire, Matériaux, Notre histoire) in 14px, outline pill « Parler de votre projet » right. Transparent at the top; after 8px of scroll: ivory 88%, blur 12px, 1px greige rule, same height. Active link: 1px bronze-deep underline; hover draws it left to right.
@@ -279,7 +280,7 @@ Three rows (Intérieur, Enveloppe, Extérieur) in Prata at title size, each with
 Charcoal section: the plans image on the left at the height of the list, four numbered steps on the right (numerals in gilt, because the order matters), separated by ivory 15% rules.
 
 ### Material board
-Linen board, swatches as 12px tiles with the soft shadow, a colour pastille and the family in caps under each name; Matteo's line at the foot of the board.
+Linen board, swatches as 12px tiles with the soft shadow, a colour pastille and the family in caps under each name; Matteo's line at the foot of the board. The same swatch serves the materials page and the trade pages; on a trade page with two or three materials the board shrinks to its swatches instead of leaving empty cells.
 
 ### Founders
 Two card-stock cards: initial in a linen circle (until real portraits exist), name, role, direct line as an outline pill.
@@ -291,7 +292,31 @@ Two card-stock cards: initial in a linen circle (until real portraits exist), na
 « One large, two small », repeated, the large side alternating left and right. The large frame goes to a job whose cover is portrait (square on desktop, 4:5 on phones); the small ones take landscape views of their job and fill the large frame's height. Two left over share the row. Real job photos only.
 
 ### Job sheet
-Back link, Prata title, a caps fact line in bronze-ink (commune and year only once confirmed), then « Le lieu » and « Notre intervention » (caps labels, a ruled list with bronze dots). The cover sits in a 20px frame beside the text on desktop, never faded in. Gallery: one wide view, then two side by side, captions in muted 14px. Before/after only for a true pair. A ruled band closes the sheet: trades involved as outline pills, the next job as a thumbnail row with the arrow circle.
+Detail header: back link, Prata title, a caps fact line in bronze-ink (commune and year only once confirmed), then « Le lieu » and « Notre intervention » (caps labels, a ruled list with bronze dots). The cover sits in a 20px frame beside the text on desktop, never faded in. Gallery: one wide view, then two side by side, captions in muted 14px. Before/after only for a true pair. A ruled band closes the sheet: trades involved as outline pills, the next job as a thumbnail row with the arrow circle.
+
+### Detail header
+Shared by the job sheet and the trade pages. Back link with a reversed arrow, Prata title at H1 (14 characters per line at most), a caps fact line in bronze-ink. On desktop the photo takes seven columns on the right and runs the height of the text block, in a 20px frame, never faded in (`fetchpriority="high"`): a portrait view stands at most 78% of the viewport, a landscape one at 5:4. The page's lead and action sit at the foot of the text column, level with the bottom of the photo. On phones: text, then the photo at 4:5 or 4:3.
+
+### Trade card
+Photo in a 12px frame (4:3, or 2:1 when it spans two columns), Prata name, one muted line from the trade's excerpt, the arrow circle. Same hover grammar as job cards.
+
+### Savoir-faire index
+Anchor pills per domain with their count, then one band per domain: on desktop the domain name, its line and « Voir les chantiers » (to `/realisations?domaine=`, only when the domain holds published jobs) stay pinned in four columns on the left while the trade cards scroll in eight on the right, two per row; an odd count makes the first card wide. Anchors land under the header through `scroll-padding-top`, never a second margin.
+
+### Trade page
+Detail header (domain as the fact, the trade's intro as lead, the wrapping primary prefilled with the trade). Then, each with its heading pinned in four columns on the left on desktop:
+- « Ce que nous prenons en charge »: the trade's groups as ruled lists, three columns on desktop.
+- « Les matériaux »: the board of the trade's materials, the supply / fitting line, a link to the materials page.
+- « Sur nos chantiers »: real jobs that name the trade, in landscape views that never repeat the header photo; a link to the domain's jobs when there are more.
+- « Vos questions »: the FAQ accordion.
+- « Dans le même domaine »: sibling trades as thumbnail rows with the arrow circle.
+A section without data is not rendered. The final call carries the trade.
+
+### Materials page
+Anchor pills per family, then each family: name on the left, a linen board of swatches on the right (three per row on desktop), each swatch with its line and the trades it serves as underlined links. A walnut section, « Choisis avec vous. », closes the list: the wall-section image, Matteo's role, three ruled promises, a direct call pill to Matteo.
+
+### FAQ accordion
+Native `<details>`: greige rules between items, the question in Prata at H4 size, a 36px outline circle with a plus that turns a quarter to a cross when open (180ms), the answer in muted body text that rises 12px into place (240ms). No height animation; reduced motion shows it at once.
 
 ### Final call
 On linen, the same on every page: « Parlons de votre projet. » at headline size, the primary button, a call link that opens the contact sheet, and the note. On a job sheet: « Un projet similaire ? Parlons-en. », the button prefilled with the job's first trade (`/devis?metier=`).
