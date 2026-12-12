@@ -34,7 +34,7 @@
 - D-031 : DA beige / brun / gris foncé / noir + doré, bords très légèrement arrondis ; structure repensée avant le visuel (choix client 12/12).
 
 ## Prochaines étapes
-0. Faire valider `docs/ARCHITECTURE-SITE.md` (3 questions : métiers, conception, données des chantiers), puis coder la structure sur `main`, puis la DA D-031 avec les photos du client.
+0. Refonte de A à Z via `docs/PROMPT-REFONTE.md` (D-031, D-032), avec les photos du client ; réponses attendues : métiers (cuisine, salle de bain, châssis), conception, données des chantiers, sens de « nos relations ».
 1. Vérifier le site en production après le déploiement de `main`.
 1b. Recevoir de vraies paires avant/après (même point de vue) → `beforeAfter` dans projects.js.
 2. Carte de visite : copie Canva enregistrée (mise en page d'origine, logo CR, QR doré vers chaudrelrenovation.be/devis) ; PDF dans `marque/carte-de-visite/` sans fonds perdus (à ajouter à l'export Canva « PDF impression »). Scanner le QR doré avec plusieurs téléphones avant impression.

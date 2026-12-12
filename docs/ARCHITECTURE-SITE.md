@@ -22,6 +22,7 @@ Mots bannis sans preuve : « d'exception », « haut de gamme », « luxe », «
 /realisations/:slug        Fiche chantier
 /services                  Savoir-faire — 3 domaines, 6 métiers
 /services/:slug            Page métier
+/materiaux                 Matériaux — par famille, matériaux réels uniquement (D-032)
 /methode                   Méthode + zone d'intervention
 /a-propos                  Notre histoire — fondateurs, engagements
 /devis                     Parler de votre projet — formulaire en 4 étapes
@@ -31,10 +32,10 @@ Mots bannis sans preuve : « d'exception », « haut de gamme », « luxe », «
 
 On garde les adresses actuelles et on change seulement les libellés : aucune redirection à créer.
 
-**Navigation** : Logo · Réalisations · Savoir-faire · Méthode · Notre histoire · [Parler de votre projet].
-Sur téléphone : logo, bouton « Projet », menu plein écran (4 liens en grand, l'appel, téléphone, WhatsApp).
+**Navigation** (D-032) : Logo · Réalisations · Savoir-faire · Matériaux · Notre histoire · [Parler de votre projet]. Méthode est accessible depuis l'accueil, Savoir-faire, /devis, le menu mobile et le pied de page.
+Sur téléphone : logo et bouton menu en haut ; le menu plein écran liste toutes les pages, l'appel, téléphone et WhatsApp.
 
-**Barre d'action sur téléphone**, fixe, visible une fois l'ouverture passée : Appeler · WhatsApp · Projet. Elle remplace la barre actuelle (Accueil · Réalisations · Devis), qui fait de la navigation au lieu de pousser à l'action.
+**Barre d'onglets flottante sur téléphone**, comme la référence « Azure & Oak » : Accueil · Réalisations · Savoir-faire · Contact. « Contact » ouvre une feuille montante : projet, appeler Alberto ou Matteo, WhatsApp, e-mail. Elle remplace la MobileBar actuelle. Détail dans `docs/PROMPT-REFONTE.md`.
 
 **Pied de page** :
 - Chaudrel : adresse, TVA.
@@ -148,7 +149,7 @@ Pour chaque photo, indiquer sa provenance : vrai chantier Chaudrel, banque d'ima
 - **« Restauration & rénovation d'exception »** : Chaudrel ne revendique pas la restauration, et « d'exception » est une promesse vide. Fautes aussi : Restauratien, esception, Belgiqua, Pièces de vio.
 - **« Conception & Plan d'Architecte »** : le titre d'architecte est protégé en Belgique (loi du 20 février 1939), qui encadre aussi l'incompatibilité avec l'activité d'entrepreneur. Formulation proposée : « Plans et conception », avec un architecte partenaire quand un permis est requis. À faire valider.
 - **« Cuisine & Salles de bains », « Chêne & Pierre bleue », travertin, laiton** : ni métiers ni matériaux validés pour l'instant.
-- **« Matières » en entrée de menu** : la page serait mince. On en fait une section (accueil et pages métier) tant que la liste et les photos ne sont pas validées.
+- **« Matières » en entrée de menu** : retenu (D-032), puisque le client fournit des photos et des textes de matériaux. Page /materiaux, uniquement avec des matériaux réels.
 
 ## 7. Questions ouvertes (bloquantes pour le contenu)
 
