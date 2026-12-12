@@ -17,9 +17,10 @@ import { resolve, join, parse } from 'node:path';
 
 const dir = resolve(process.cwd(), 'public/photos');
 
-/* Trois paliers couvrent le parc : téléphone, tablette / demi-écran, écran
-   large. Un quatrième n'apporterait que des octets à générer. */
-const WIDTHS = [480, 800, 1200];
+/* Téléphone, tablette / demi-écran, écran large, puis deux paliers pour les
+   écrans haute densité (une photo à 64 % d'un Mac de 1440 px en demande
+   1 840). Une source plus étroite qu'un palier ne le reçoit pas (D-046). */
+const WIDTHS = [480, 800, 1200, 1600, 2400];
 const VARIANT = new RegExp(`-(${WIDTHS.join('|')})$`);
 
 /** Vrai si la commande existe sur cette machine (sips et cwebp : macOS ; identify et convert : ImageMagick). */

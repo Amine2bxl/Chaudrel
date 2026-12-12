@@ -517,9 +517,10 @@
   .door-hero {
     height: auto;
   }
-  .door-mono,
-  .door-glow,
-  .door-fade {
+  /* Préfixés par .door-hero : `md:block` (utilitaire) l'emporterait sinon. */
+  .door-hero .door-mono,
+  .door-hero .door-glow,
+  .door-hero .door-fade {
     display: none;
   }
   .door-intro {

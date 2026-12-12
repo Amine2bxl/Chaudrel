@@ -604,7 +604,7 @@ function Progress({ step }) {
       <p className="t-caps text-bronze-ink">
         Étape {step} sur {STEPS.length}
       </p>
-      <ol
+      <div
         role="progressbar"
         aria-valuenow={step}
         aria-valuemin={1}
@@ -613,10 +613,11 @@ function Progress({ step }) {
         aria-label="Progression de la demande"
         className="mt-4 grid grid-cols-4 gap-2"
       >
+        {/* Les segments sont décoratifs : `aria-valuetext` dit déjà l'étape. */}
         {STEPS.map((label, i) => {
           const n = i + 1;
           return (
-            <li key={label}>
+            <div key={label} aria-hidden="true">
               <span className="block h-[3px] overflow-hidden rounded-full bg-ink/10">
                 <span
                   className={cn(
@@ -633,10 +634,10 @@ function Progress({ step }) {
               >
                 {label}
               </span>
-            </li>
+            </div>
           );
         })}
-      </ol>
+      </div>
     </div>
   );
 }

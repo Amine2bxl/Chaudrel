@@ -45,7 +45,7 @@ export default function PageHero({ eyebrow, title, lead, image, children, compac
         <>
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-20 bg-[radial-gradient(56rem_38rem_at_78%_20%,rgb(var(--c-bronze-rgb)/0.14),transparent_70%)]"
+            className="absolute inset-0 -z-20 bg-[radial-gradient(56rem_38rem_at_78%_20%,rgb(var(--c-bronze-rgb)/0.14),transparent_70%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_55%,transparent)] [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
           />
           {!compact && (
             // Le monogramme en filigrane : les lettres à peine lisibles, la
