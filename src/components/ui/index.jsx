@@ -13,14 +13,15 @@ export function Container({ className, children, as: Tag = 'div' }) {
   return <Tag className={cn('mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12', className)}>{children}</Tag>;
 }
 
+/* Aucune section ne pose d'aplat : toutes laissent voir le dégradé continu du
+   fond de page (`.site-ground`). Les anciens tons restent acceptés. */
 const TONES = {
-  cream: 'bg-cream text-ink',
-  white: 'bg-shell text-ink', // « white » historique : coquille, jamais blanc pur
-  shell: 'bg-shell text-ink',
-  sand: 'bg-sand text-ink',
-  // `on-dark` déclenche la compensation typographique du texte clair.
-  bark: 'bg-bark text-cream on-dark',
-  night: 'bg-bark text-cream on-dark',
+  cream: 'text-ink',
+  white: 'text-ink',
+  shell: 'text-ink',
+  sand: 'text-ink',
+  bark: 'text-ink',
+  night: 'text-ink',
 };
 
 export function Section({ id, tone = 'cream', className, children, ...rest }) {
@@ -66,56 +67,52 @@ export function SectionHeading({ title, tone = 'dark', className, children }) {
 }
 
 /* ---------- Boutons ----------
-   Commandes en pilule, libellé en casse normale. L'action de la marque - le
-   devis - porte le bronze de la porte du logo, libellé en noir chaud (5,0:1).
-   Au clic, le bouton s'enfonce légèrement (scale 0.97) : la pression se
-   voit sans attendre la page suivante. */
+   Rectangles aux coins adoucis (6 px), Satoshi Medium en casse normale, aucune
+   ombre. Trois rangs : primaire (bronze plein : le devis), secondaire (filet
+   fin), textuel (`TextLink`). Survol : la teinte change, rien ne bouge.
+   Appui : le bouton s'enfonce à peine (0.98). Désactivé : 40 %, inerte.
+   Le focus clavier vient de `:focus-visible` (index.css), commun à tout. */
 
 const VARIANTS = {
   // Libellé en `bark` : foncé dans tous les contextes (5,6:1 sur le bronze).
-  solid: 'bg-gold text-bark shadow-soft hover:bg-gold-hover hover:shadow-lift',
-  solidLight: 'bg-cream text-ink shadow-soft hover:bg-shell hover:shadow-lift',
+  solid: 'bg-gold text-bark hover:bg-gold-hover',
+  solidLight: 'bg-cream text-ink hover:bg-shell',
   outline: 'border border-ink/20 text-ink hover:border-ink/45 hover:bg-ink/[0.04]',
-  outlineLight: 'border border-cream/25 text-cream hover:border-cream/60 hover:bg-cream/[0.08]',
+  outlineLight: 'border border-cream/25 text-cream hover:border-cream/55 hover:bg-cream/[0.06]',
+  // Doré en filet, libellé dans la couleur courante : crème sur la photo,
+  // encre sur le voile. Visible sans crier (navigation).
+  outlineGold: 'border border-gold/70 hover:border-gold hover:bg-gold hover:text-bark',
 };
 
 const SIZES = {
-  sm: 'h-10 px-5 text-[14px]',
+  sm: 'h-10 px-4 text-[14px]',
   md: 'h-12 px-6 text-[15px]',
-  lg: 'h-14 px-7 text-[15px]',
+  lg: 'h-[52px] px-7 text-[15px]',
 };
 
-/* Pastille de flèche logée dans la pilule : elle donne la direction et
-   glisse au survol. Décorative - le libellé dit déjà où l'on va. */
-const ARROW_TONE = {
-  solid: 'bg-bark/10 text-bark',
-  solidLight: 'bg-ink/[0.08] text-ink',
-  outline: 'bg-ink/[0.07] text-ink',
-  outlineLight: 'bg-cream/15 text-cream',
-};
-
-function ArrowChip({ variant }) {
+/** Flèche fine : elle dit « on avance » et glisse de 3 px au survol. */
+function Arrow() {
   return (
-    <span
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
       aria-hidden="true"
-      className={cn(
-        '-mr-3 ml-1 grid h-8 w-8 flex-none place-items-center rounded-full',
-        'transition-transform duration-300 ease-soft group-hover/btn:translate-x-0.5',
-        ARROW_TONE[variant]
-      )}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      className="-mr-0.5 flex-none transition-transform duration-200 ease-soft group-hover/btn:translate-x-[3px]"
     >
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
+      <path d="M1 7h12M8.5 2.5 13 7l-4.5 4.5" strokeLinecap="square" />
+    </svg>
   );
 }
 
 export function Button({ to, href, variant = 'solid', size = 'md', arrow = false, className, children, ...rest }) {
   const classes = cn(
-    'group/btn inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium tracking-[-0.005em]',
-    'transition-[background-color,box-shadow,transform,border-color] duration-200 ease-soft',
-    'active:scale-[0.97]',
+    'group/btn inline-flex select-none items-center justify-center gap-3 whitespace-nowrap rounded font-medium tracking-[0.01em]',
+    'transition-[background-color,border-color,color,transform] duration-200 ease-soft active:scale-[0.98]',
+    'disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40',
     VARIANTS[variant],
     SIZES[size],
     className
@@ -124,7 +121,7 @@ export function Button({ to, href, variant = 'solid', size = 'md', arrow = false
   const content = (
     <>
       {children}
-      {arrow && <ArrowChip variant={variant} />}
+      {arrow && <Arrow />}
     </>
   );
 
@@ -154,7 +151,7 @@ export function Button({ to, href, variant = 'solid', size = 'md', arrow = false
     part, et elle se décale au survol. */
 export function TextLink({ to, href, className, children, tone = 'dark', ...rest }) {
   const classes = cn(
-    'link-line tap group t-label inline-flex items-center gap-1.5 pb-1',
+    'link-line tap group t-label inline-flex items-center gap-1.5 pb-1 transition-opacity duration-fast active:opacity-70',
     tone === 'light' ? 'text-cream' : 'text-ink',
     className
   );
@@ -238,12 +235,12 @@ export function Media({
  * classes ici). Pas de flou d'arrière-plan : derrière, il n'y a qu'un dégradé, le
  * flou ne s'y verrait pas et coûterait à chaque image du défilement.
  */
-export function Panel({ pad = 'p-5 sm:p-8', radius = 'rounded-[28px]', className, children, as: Tag = 'div', ...rest }) {
+export function Panel({ pad = 'p-5 sm:p-8', radius = 'rounded-lg', className, children, as: Tag = 'div', ...rest }) {
   const glow = usePointerGlow();
   return (
     <Tag
       {...glow}
-      className={cn('glass-light [-webkit-backdrop-filter:none] [backdrop-filter:none]', pad, radius, className)}
+      className={cn('glass-light shadow-none [-webkit-backdrop-filter:none] [backdrop-filter:none]', pad, radius, className)}
       {...rest}
     >
       {children}
@@ -267,7 +264,7 @@ export function Disclosure({ title, defaultOpen = false, className, children }) 
   const contentId = useId();
 
   return (
-    <div className={cn('overflow-hidden rounded-lg border border-ink/[0.09] bg-shell', className)}>
+    <div className={cn('overflow-hidden rounded-lg border border-ink/[0.09] bg-shell/70', className)}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

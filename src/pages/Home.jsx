@@ -1,11 +1,12 @@
 import Hero from '@/components/sections/Hero';
-import FactsBand from '@/components/sections/FactsBand';
 import ProjectCarousel from '@/components/sections/ProjectCarousel';
 import ServicesBoard from '@/components/sections/ServicesBoard';
 import ProcessStairs from '@/components/sections/ProcessStairs';
 import BelgiumCoverage from '@/components/sections/BelgiumCoverage';
 import BeforeAfter from '@/components/sections/BeforeAfter';
 import CTASection from '@/components/sections/CTASection';
+import MaterialsPlate from '@/components/sections/MaterialsPlate';
+import InteriorBand from '@/components/sections/InteriorBand';
 import { Container, Panel, Section, SectionHeading, TextLink } from '@/components/ui';
 import { FounderRows, Row } from '@/components/layout/ContactList';
 import { HouseIcon } from '@/components/ui/Icons';
@@ -19,27 +20,29 @@ const compared = PROJECTS.find((p) => p.beforeAfter);
 
 /**
  * L'accueil répond à quatre questions, dans cet ordre, puis demande le devis :
- *   1. qui sont-ils, que font-ils ?   → la porte, la promesse, quatre faits
- *   2. est-ce que c'est bien fait ?   → les chantiers (et l'avant / après)
+ *   1. qui sont-ils, que font-ils ?   → la photo, la promesse, quatre faits
+ *   2. est-ce que c'est bien fait ?   → les chantiers, les matières, l'avant / après
  *   3. est-ce qu'ils font mon poste ? → les métiers
  *   4. comment ça se passe ?          → les étapes, la zone, les fondateurs
  *   → le devis.
  *
- * Une seule matière pour tout le corps : la carte de verre de la page de
- * liens (faits, métiers, étapes, zone, fondateurs, appel final). Un titre par
- * section, sans phrase dessous ; les photos restent nues, en grand.
+ * Aucune section n'a de fond propre : toutes reposent sur le dégradé continu
+ * de la page. Une seule carte, la carte de verre (métiers, étapes, zone,
+ * fondateurs, appel final). Un titre par section, sans phrase dessous ; les
+ * photos restent nues, en grand, en cadres symétriques.
  */
 export default function Home() {
   return (
     <>
       <Hero />
-      <FactsBand />
 
       <ProjectCarousel
         projects={featured}
         title="Des chantiers, pas des promesses."
         link={{ label: 'Toutes les réalisations', to: '/realisations' }}
       />
+
+      <MaterialsPlate />
 
       {compared && (
         <Section>
@@ -61,6 +64,8 @@ export default function Home() {
           <ServicesBoard visual className="mt-block" />
         </Container>
       </Section>
+
+      <InteriorBand />
 
       <Section>
         <Container>
@@ -91,14 +96,14 @@ export default function Home() {
 function Founders() {
   return (
     <Section>
-      <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <Reveal from="veil" className="aspect-[4/5] overflow-hidden rounded-[28px] bg-sand lg:col-span-5">
+      <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <Reveal from="veil" className="aspect-[4/5] overflow-hidden rounded-lg bg-sand">
           <div className="h-full w-full overflow-hidden">
             <img
-              {...imageAttrs('/photos/maison-brique.webp', SIZES.half)}
-              alt="Grande maison en brique, allée neuve en asphalte et garages"
-              width="1000"
-              height="1333"
+              {...imageAttrs('/photos/ba-terrasse-apres.webp', SIZES.half)}
+              alt="Extension enduite à grandes baies vitrées aluminium, en cours de chantier"
+              width="1200"
+              height="800"
               loading="lazy"
               decoding="async"
               className="parallax h-full w-full object-cover"
@@ -106,7 +111,7 @@ function Founders() {
           </div>
         </Reveal>
 
-        <div className="lg:col-span-7">
+        <div>
           <SectionHeading title="Deux fondateurs. Un seul interlocuteur." />
           <Reveal delay={100} className="mt-block">
             <Panel>

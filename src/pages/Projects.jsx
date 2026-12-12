@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import PageHero from '@/components/sections/PageHero';
+import { PAGE_HEROES } from '@/data/visuals';
 import ProjectCarousel from '@/components/sections/ProjectCarousel';
 import CTASection from '@/components/sections/CTASection';
 import { Container, Section } from '@/components/ui';
@@ -19,7 +20,7 @@ export default function Projects() {
 
   return (
     <>
-      <PageHero title="Des chantiers réels, pas des images d’archives." />
+      <PageHero title="Des chantiers réels, pas des images d’archives." image={PAGE_HEROES.realisations.src} />
 
       <Section tone="cream" className="pb-0 pt-10 md:pb-0 lg:pb-0 lg:pt-14">
         <Container>

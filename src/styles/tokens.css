@@ -7,39 +7,40 @@
 
 :root {
   /* ---------- Couleur ----------
-     Sombre dominant, adouci (novembre 2026, demande client : le crème vif
-     contre le brun presque noir fatiguait les yeux).
+     Beige dominant (décembre 2026, choix client sur planches de référence :
+     intérieurs chauds, planche de matières). Crème, beige clair, beige foncé
+     et doré ne sont jamais posés en aplats par section : le fond de page est
+     un seul dégradé continu (`.site-ground`, index.css) qui passe d'une zone
+     à l'autre sans frontière. Le sombre ne vit plus que sur les photos.
 
-     Les noms Tailwind gardent leur rôle d'origine, mais la page entière est
-     désormais sombre : à la racine, `bg-cream` est le fond de page (brun
-     chaud) et `text-ink` le texte (crème atténué). Dans un bloc `.on-dark`
-     (sections profondes) ou `.on-light` (encarts crème), les rôles
-     reprennent leur sens premier : `text-cream` clair, `text-ink` foncé.
-
-     Racine (page) :
-     - cream #231E1A  fond de page - texte dessus 12,7:1 (au lieu de 16:1)
-     - shell #2C2621  surfaces surélevées (cartes, champs)
-     - sand  #1D1916  aplats en creux, image en attente
-     - ink   #EAE0D3  texte - jamais de blanc pur ; 70 % = 6,9:1
-     - bark  #1A1613  sections profondes, nav, pied de page
-     - gold  #AE8A56  bronze de la porte : fonds de bouton (libellé bark
-                      5,6:1), filets, repères - 5,2:1 sur la page
-     - gold-deep / gold-light #CDAE7E  bronze lisible sur le sombre (7,8:1) */
-  --c-cream-rgb: 35 30 26;
-  --c-shell-rgb: 44 38 33;
-  --c-sand-rgb: 29 25 22;
-  --c-ink-rgb: 234 224 211;
-  --c-bark-rgb: 26 22 19;
-  --c-gold-rgb: 174 138 86;
-  --c-gold-deep-rgb: 205 174 126;
-  --c-gold-hover-rgb: 190 154 100;
-  --c-gold-light-rgb: 205 174 126;
-  --c-green-rgb: 127 176 141;
+     Les noms Tailwind reprennent leur sens premier : `bg-cream` est le fond,
+     `text-ink` le texte.
+     - cream #F3ECE2  crème, base du fond
+     - shell #F9F5EF  surfaces claires (champs, cartes)
+     - sand  #E4D6C2  beige : image en attente, creux
+     - dune  #D6C2A6  beige foncé : zones du dégradé de fond
+     - ink   #211A15  texte, brun très foncé : 13:1 sur le crème ; à 70 %
+                      il reste au-dessus de 4,5:1 sur la zone la plus foncée
+     - bark  #221B16  voile des photos, libellé sur le doré (5,4:1)
+     - gold  #B08D57  doré de la porte : fond du bouton principal, filets
+     - gold-deep  #6E5126  doré lisible en texte sur le beige (4,6:1 au pire)
+     - gold-light #D8BF92  doré sur photo sombre */
+  --c-cream-rgb: 243 236 226;
+  --c-shell-rgb: 249 245 239;
+  --c-sand-rgb: 228 214 194;
+  --c-dune-rgb: 214 194 166;
+  --c-ink-rgb: 33 26 21;
+  --c-bark-rgb: 34 27 22;
+  --c-gold-rgb: 176 141 87;
+  --c-gold-deep-rgb: 110 81 38;
+  --c-gold-hover-rgb: 191 156 102;
+  --c-gold-light-rgb: 216 191 146;
+  --c-green-rgb: 61 107 78;
   --c-green-light-rgb: 127 176 141;
-  --c-error-rgb: 232 145 122;
+  --c-error-rgb: 154 59 35;
   --c-error-light-rgb: 232 145 122;
-  /* Ombres : toujours foncées, quel que soit le sens de la palette. */
-  --c-shadow-rgb: 8 6 4;
+  /* Ombres : un brun chaud, jamais du noir sur le beige. */
+  --c-shadow-rgb: 74 54 32;
 
   --c-cream: rgb(var(--c-cream-rgb));
   --c-shell: rgb(var(--c-shell-rgb));
@@ -57,22 +58,23 @@
   /* ---------- Verre ----------
      Le verre est la matière des fenêtres de la marque : il ne se pose que là
      où il laisse voir quelque chose derrière lui (photo, champ sombre, page
-     qui défile sous la navigation). Bord crème d'un pixel, reflet en haut,
-     ombre teintée. Sans `backdrop-filter`, le fond devient presque opaque. */
+     qui défile sous la navigation). Un filet d'un pixel, peu contrasté,
+     une ombre courte. Sans `backdrop-filter`, le fond devient presque opaque. */
   --glass-blur: 16px;
-  --glass-dark-bg: linear-gradient(140deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04) 60%);
-  --glass-dark-edge: rgb(255 255 255 / 0.15);
-  --glass-light-bg: linear-gradient(140deg, rgb(var(--c-shell-rgb) / 0.86), rgb(var(--c-cream-rgb) / 0.66));
-  --glass-light-edge: rgb(var(--c-ink-rgb) / 0.1);
-  --glass-light-hi: rgb(255 255 255 / 0.06);
+  --glass-dark-bg: linear-gradient(140deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05) 60%);
+  --glass-dark-edge: rgb(255 255 255 / 0.18);
+  /* Carte claire translucide : le dégradé du fond passe à travers, la carte
+     prend la nuance de la zone où elle se trouve. */
+  --glass-light-bg: linear-gradient(150deg, rgb(255 253 249 / 0.66), rgb(255 253 249 / 0.3));
+  --glass-light-edge: rgb(var(--c-ink-rgb) / 0.08);
 
   /* ---------- Rayons ----------
-     Commandes en pilule, surfaces en 24 px, fenêtres en 32 px. */
-  --r-xs: 0.625rem;
-  --r-sm: 0.875rem;
-  --r-md: 1.125rem;
-  --r-lg: 1.5rem;
-  --r-xl: 2rem;
+     Arrondis mesurés (retour client, décembre 2026 : « les bords doivent
+     quand même être arrondis »). Deux rayons : 6 px pour ce qu'on touche
+     (boutons, champs, pastilles), 14 px pour ce qu'on regarde (photos,
+     cartes). Toujours pas de pilule ; seuls les points restent ronds. */
+  --r: 6px;
+  --r-lg: 14px;
   --r-logo: 0.8125rem;
 
   /* ---------- Rythme vertical ----------
@@ -84,9 +86,9 @@
   --space-group: clamp(1.75rem, 2.5vw, 2.5rem);
 
   /* ---------- Élévation ----------
-     Toujours un décalage vertical et un flou, teintés dans le noir chaud. */
-  --shadow-soft: 0 1px 2px rgb(var(--c-shadow-rgb) / 0.2), 0 12px 30px -16px rgb(var(--c-shadow-rgb) / 0.55);
-  --shadow-lift: 0 2px 4px rgb(var(--c-shadow-rgb) / 0.25), 0 30px 60px -28px rgb(var(--c-shadow-rgb) / 0.7);
+     Toujours un décalage vertical et un flou, teintés dans le brun chaud. */
+  --shadow-soft: 0 1px 2px rgb(var(--c-shadow-rgb) / 0.08), 0 14px 32px -18px rgb(var(--c-shadow-rgb) / 0.4);
+  --shadow-lift: 0 2px 4px rgb(var(--c-shadow-rgb) / 0.1), 0 30px 60px -30px rgb(var(--c-shadow-rgb) / 0.5);
 
   /* ---------- Mouvement ----------
      Une seule courbe de sortie, partagée par le CSS et Motion
@@ -97,27 +99,17 @@
   --dur-slow: 520ms;
 
   /* ---------- Typographie ----------
-     Deux voix, prises au logo. Prata - contraste fort, empattements en coin,
-     la famille du monogramme CR - porte les titres. Albert Sans - capitales
-     larges et calmes, proches du mot CHAUDREL - porte tout le reste ; espacée
-     en capitales, elle rappelle RÉNOVATION. */
-  --font-ui: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif;
+     Deux voix. Prata - contraste fort, empattements en coin, la famille du
+     monogramme CR - porte les titres. Satoshi - grotesque nette et calme -
+     porte tout le reste : texte, navigation, boutons (Medium, 500). */
+  --font-ui: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Prata', Georgia, 'Times New Roman', serif;
 }
 
-/* Sections profondes et encarts crème : les rôles reprennent leur sens
-   premier - `text-cream` clair sur `bg-bark`, `text-ink` foncé sur
-   `bg-cream`. Le crème reste atténué (#EAE0D3), jamais un blanc éclatant. */
-.on-dark,
-.on-light {
-  --c-cream-rgb: 234 224 211;
-  --c-shell-rgb: 244 235 223;
-  --c-sand-rgb: 221 209 194;
-  --c-ink-rgb: 36 34 30;
-  --c-gold-deep-rgb: 110 83 44; /* bronze lisible sur l'encart crème : 5,5:1 */
-  --c-green-rgb: 61 107 78;
-  --c-error-rgb: 154 59 35;
-  --glass-light-bg: linear-gradient(140deg, rgb(255 255 255 / 0.7), rgb(var(--c-cream-rgb) / 0.62));
-  --glass-light-edge: rgb(var(--c-ink-rgb) / 0.08);
-  --glass-light-hi: rgb(255 255 255 / 0.8);
+/* Sur une photo (hero, en-têtes, barre mobile) : le texte est clair, le
+   doré et les états se lisent dans leur version claire. */
+.on-dark {
+  --c-gold-deep-rgb: 216 191 146;
+  --c-green-rgb: 127 176 141;
+  --c-error-rgb: 232 145 122;
 }

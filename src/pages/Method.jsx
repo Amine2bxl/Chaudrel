@@ -1,5 +1,6 @@
 import { HouseIcon, KeyIcon, PersonIcon, QuoteDocIcon } from '@/components/ui/Icons';
 import PageHero from '@/components/sections/PageHero';
+import { PAGE_HEROES } from '@/data/visuals';
 import CTASection from '@/components/sections/CTASection';
 import { Container, Panel, Section } from '@/components/ui';
 import { Row } from '@/components/layout/ContactList';
@@ -31,7 +32,7 @@ const PRINCIPES = [
 export default function Method() {
   return (
     <>
-      <PageHero title="Notre méthode." />
+      <PageHero title="Notre méthode." image={PAGE_HEROES.methode.src} />
 
       <Section tone="cream" className="pt-block">
         <Container>

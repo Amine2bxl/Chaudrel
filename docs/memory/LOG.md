@@ -40,3 +40,18 @@
 - Bug production : CSP `font-src https://fonts.gstatic.com` bloquait Prata / Albert Sans auto-hébergées depuis la passe 2 → `font-src 'self'` (vérifié en local avec la CSP appliquée).
 - Canva MCP : pas de vignette pour une transaction non enregistrée ; les formes insérées passent devant (faire `layer_element back`) ; `update_fill` recadre en mode couvrir (corriger avec `crop_media`). Pas de choix de police par l'API.
 - Coffret testé : bonne clé → page ; mauvaise clé / id inconnu → message d'erreur ; relancer garde le même QR.
+
+## 2026-12-12 — Finitions UI (point 9 du brief)
+- Satoshi auto-hébergée via `scripts/fonts.mjs` (voir D-017) ; testé : téléchargement à froid (fichier identique à celui du kit officiel, 42 588 o) et repli hors ligne (avertissement, sortie 0).
+- Bug corrigé pendant la passe : le flou du voile de navigation ne voyait pas la page. Cause : `view-transition-name` sur `<header>` en fait une « backdrop root ». Solution : le nom de transition est posé sur la rangée intérieure.
+- Leçon : retirer les boîtes des rangées impose de revoir les conteneurs qui les empilaient (FAQ, provinces) sinon on garde des cadres dans la carte.
+- Vérifié : `npm run build` OK (21 pages) ; détecteur impeccable 0 point bloquant ; captures 1440 et 390 (nav, voile, menu, dialogue, devis, FAQ, carte, hero) ; aucune erreur console.
+
+## 2026-12-12 — Univers beige (PR #11)
+- Fond continu `.site-ground` (dégradés radiaux en % de la page + grain PNG 3 Ko), sections transparentes ; tokens beige ; rayons 6/14 px ; footer et barre mobile sans bloc sombre.
+- Hero refait (photo plein cadre, rangée des faits) ; `FactsBand` supprimé (fusionné). `PageHero` : bandeau photo par page (`PAGE_HEROES`). Planche de matières + `InteriorBand` (masqué tant que `INTERIOR.src` est vide).
+- Contraste : avec l'encre #2A231D, le texte à 70 % tombait sous 4,5:1 sur la zone la plus foncée → encre #211A15 (5,04:1 au pire).
+- Débordement à 390 px : la légende de planche en `nowrap` dépassait (masquée par `overflow-x: clip` mais coupée). Trouvé en masquant les éléments un à un jusqu'à ce que `body.scrollWidth` revienne à 390.
+- Captures pleine page : défiler d'abord, sinon les images `loading="lazy"` restent vides.
+- `scripts/responsive-images.mjs` dépend de `sips`/`cwebp` (macOS) : inutilisable sous Windows et dans le conteneur ; images IA intégrées par Claude (PIL) à la réception.
+- Vérifié : build OK (21 pages), 12 routes à 1440 et 390 sans erreur console ni débordement, nav crème → encre au défilement (avec et sans réduction d'animations), focus visible, détecteur 0 point bloquant.

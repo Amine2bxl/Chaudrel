@@ -1,44 +1,42 @@
 # STATE
 
 ## Objectif
-Refonte complète du site Chaudrel (nouvelle DA tirée du nouveau logo, verre animé, animations Motion + Lenis), puis kit de marque dans `brand/` (carte de visite, t-shirts, fiche Google Business, documents).
+Site Chaudrel (DA beige tirée du logo et des références client, photos et visuels d'ambiance), plus kit de marque dans `marque/` (carte de visite, t-shirts, fiche Google, documents).
 
 ## État actuel
-- 2026-11-21 : PR #3 puis PR #4 fusionnées dans `main` (refonte + passe 2 + kit de marque) — `main` = nouveau site.
-- Ancien `main` figé : branche `archive/site-v2-avant-refonte` (78795e9) et PR #5 (draft) qui restaure l'ancien site ; ne la fusionner que pour revenir en arrière. Tag impossible (proxy Git refuse les tags).
-- Logo client vectorisé : `marque/logo/*.svg`, monogramme dans `src/components/ui/Logo.jsx`.
-- 2026-11-21 (PR #6) : `brand/` → `marque/` (par support) + `studio/` (modèle réutilisable : `generer.cjs` lit `marque/marque.json`, `coffret.cjs`, `ETAPES.md` A → Z). Bug corrigé : la CSP bloquait les polices auto-hébergées en production (font-src 'self').
-- Coffret : certificat de réalisation (PDF) + page `/c/#id.clé` chiffrée (AES-GCM, clé seulement dans le QR) ; fiches clients dans `marque/coffret/chantiers/` (hors Git, dépôt public).
-- Système documenté : `DESIGN.md`, `.impeccable/design.json`, brief `.impeccable/surfaces/`.
-- Kit de marque livré (PR #4, choix client ; aujourd'hui dans `marque/`) : logos PNG/PDF/variantes, carte Canva exportée, t-shirts noirs (or métallisé, crème + bronze), fiche Google, réseaux, charte PDF, papier à en-tête, signatures e-mail ; régénération `node brand/outils/generer.cjs`.
+- `main` = refonte (PR #3, #4). Ancien site figé : branche `archive/site-v2-avant-refonte` + PR #5 (draft, retour arrière seulement). Tags refusés par le proxy Git.
+- Logo vectorisé : `marque/logo/*.svg`, monogramme dans `src/components/ui/Logo.jsx`.
+- PR #6 : `marque/` + `studio/` (modèle réutilisable), coffret (certificat PDF + page `/c/#id.clé` chiffrée ; fiches clients hors Git).
+- PR #11 (branche `claude/confident-mendel-r3jx09`, draft) : finitions UI (Satoshi partout, D-017) puis **univers beige** (D-019) : fond dégradé continu, rayons 6/14 px, hero photo plein cadre + faits, planche « Les matières de nos métiers », grille symétrique, bandeaux photo des pages intérieures.
+- Images IA : emplacements dans `src/data/visuals.js`, consignes Grok / Gemini dans `docs/VISUELS-IA.md` (D-020, ambiance seulement). Bibliothèque de 91 prompts en plus (MAT, SCN, INT, ESP, CHA, PLN en gris, IMP, FON) : `docs/PROMPTS-VISUELS.md`. Liste ordonnée des 57 images à générer pour l'arborescence : `docs/IMAGES-A-GENERER.md` (générées par le client, pas encore reçues) ; série 2, extérieur devant (drone, façades, chantier, 3D, 44 prompts Gemini) : `docs/IMAGES-SERIE-2.md`. Planche provisoire : textures Poly Haven CC0. `INTERIOR` vide → bande d'intérieur masquée.
+- Arborescence proposée (client) : 3 univers (extérieur : terrasse, piscine, façade ; intérieur : cuisine, salle de bains et WC, pièces de vie ; complète), 2 modèles de page, images par page : `docs/ARBORESCENCE.md`. Pas encore codée.
+- Système documenté : `DESIGN.md` (univers beige), `.impeccable/design.json`, brief `.impeccable/surfaces/src-pages-home-jsx.md` (contrat de direction du 2026-12-12).
 
 ## Décisions clés
-- D-001 : kit de marque dans `brand/` — seul dépôt accessible.
-- D-002 : réécriture libre, zéro invention.
-- D-003 : cible = propriétaires, rénovations complètes.
-- D-004 : direction « La porte qui s'ouvre » — choisie par le client parmi 3 maquettes.
-- D-005 : Motion limité aux menus/dialogue ; Lenis retiré (D-008).
-- D-008 : perf d'abord — défilement natif, animations CSS/WAAPI sur la carte graphique, rien à l'arrêt.
-- D-009 : palette sombre dominante adoucie (choix client), crème en encarts.
-- D-006 : crème/nuit/bronze, Prata + Albert Sans — relevés sur le logo.
-- D-007 : photo d'ambiance (stock) gardée derrière la porte, jamais légendée comme chantier.
-
-- D-013 : un seul bloc pour tout le corps du site = la carte de verre de /liens (`Panel` + `Row` + `GroupLabel`) ; titres seuls (ni sous-titre, ni intro, ni fil d'Ariane) ; même bandeau « Parlons de votre projet. » en fin de page.
-- Passes 3 et 4 (branche de session, PR #6) : icônes Chaudrel (lucide-react retiré), grille éditoriale des chantiers, escalier des 4 étapes, puis passe 4 : fenêtre de contact au visuel de /liens, carte de Belgique en verre (provinces qui s'allument), faits/métiers/fondateurs/méthode/FAQ/pages métier et chantier sur la carte de verre ; bloc « Quel est votre projet ? » et présélection `?projet=` retirés.
-
-- D-014 : `marque/` (client) + `studio/` (modèle générique, piloté par `marque.json`) ; site à la racine (Vercel inchangé).
-- D-015 : page de remerciement privée = statique chiffrée, clé dans le fragment du QR ; rien de personnel dans le dépôt public.
-- D-016 : domaine principal = chaudrelrenovation.be (choix client) ; chaudrel.be et www redirigent vers lui.
+- D-002 : réécriture libre, zéro invention. D-003 : cible = propriétaires, rénovations complètes.
+- D-007 : photo d'ambiance (stock) jamais légendée comme chantier.
+- D-008 : perf d'abord — défilement natif, animations CSS/WAAPI, rien à l'arrêt.
+- D-013 : corps du site = carte de verre (`Panel` + `Row` + `GroupLabel`) ; titres seuls ; même bandeau de fin.
+- D-014 : `marque/` (client) + `studio/` (générique) ; site à la racine.
+- D-015 : remerciement privé = statique chiffré, clé dans le QR.
+- D-016 : domaine principal chaudrelrenovation.be.
+- D-017 : Satoshi téléchargée au build (licence : pas dans le dépôt public).
+- D-018 : filets au lieu de boîtes, ombres seulement sur ce qui flotte (rayon 2 px remplacé par D-019).
+- D-019 : univers beige — fond continu sans blocs, or seul accent, rayons 6/14 px, symétrie, photos fondues (remplace D-009 et l'animation de porte de D-004).
+- D-020 : images IA = ambiance seulement, jamais une réalisation ; mention IA au pied de page dès la première en ligne.
 
 ## Prochaines étapes
-1. Vérifier le site en production après le déploiement de `main`.
-1b. Recevoir de vraies paires avant/après (même point de vue) → `beforeAfter` dans projects.js.
-2. Carte de visite : copie Canva enregistrée (mise en page d'origine, logo CR, QR doré vers chaudrelrenovation.be/devis) ; PDF dans `marque/carte-de-visite/` sans fonds perdus (à ajouter à l'export Canva « PDF impression »). Scanner le QR doré avec plusieurs téléphones avant impression.
-2c. Domaine chaudrelrenovation.be : l'acheter si besoin, le relier au projet Vercel, créer la boîte info@chaudrelrenovation.be AVANT de fusionner la PR #6.
-2d. T-shirt photo : Higgsfield à 0 crédit ; générer le t-shirt vierge dans Grok ou Gemini (Nano Banana), puis poser le vrai logo.
-2b. Renseigner `avisGoogle` dans `marque/marque.json` dès que la fiche Google existe ; valider le contenu physique du coffret.
-3. Remplacer `public/photos/hero.webp` par une vraie photo de chantier.
+1. Recevoir les images Grok / Gemini (ordre et codes : `docs/IMAGES-A-GENERER.md`) → recadrer, WebP, brancher dans `visuals.js`, ajouter la mention IA au pied de page.
+2. Faire relire la PR #11 au client, puis fusionner.
+3. Recevoir de vraies paires avant/après (même point de vue) → `beforeAfter` dans projects.js.
+4. Carte de visite : PDF impression avec fonds perdus ; scanner le QR doré avec plusieurs téléphones.
+5. Domaine chaudrelrenovation.be relié à Vercel + boîte info@ AVANT de fusionner la PR #6.
+6. T-shirt photo : Higgsfield à 0 crédit ; t-shirt vierge dans Grok ou Gemini, puis le vrai logo.
+7. `avisGoogle` dans `marque/marque.json` dès que la fiche existe ; valider le contenu du coffret.
 
 ## Questions ouvertes
-- Fichier vectoriel natif du logo disponible chez le graphiste ?
+- Toiture et châssis/portes absents de la nouvelle liste client (NACE = couverture, réalisations réelles) : garder ? Voir `docs/ARBORESCENCE.md` §7.
+- Points 1 à 8 du brief initial du hero : toujours non reçus (hero refait d'après les références du 2026-12-12).
+- Fichier vectoriel natif du logo chez le graphiste ?
 - Horaires réels, avis Google, chiffres validés (voir docs/VERIFICATION.md).
+- Mention IA au pied de page : à faire valider (obligation de transparence non vérifiée juridiquement).

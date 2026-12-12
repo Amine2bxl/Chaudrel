@@ -90,16 +90,19 @@ Les images vont dans `public/photos/` (WebP, largeur ≥ 1600 px pour les visuel
 
 ## Design system
 
-Tiré du logo Chaudrel (monogramme CR, porte bronze) : voir `DESIGN.md`.
-Sombre dominant adouci (page `#231E1A`, texte `#EAE0D3`), un seul métal (bronze
-`#AE8A56`), le crème réservé aux encarts. Prata pour les titres, Albert Sans pour le
-reste, polices hébergées sur le site (`@fontsource`). Jetons dans
-`src/styles/tokens.css`, verre (`.glass-dark`, `.glass-light`) dans `src/index.css`.
+Tiré du logo Chaudrel (monogramme CR, porte bronze) et des références du client : voir `DESIGN.md`.
+Univers beige : un seul fond dégradé sur toute la page (crème, sable, dune, or pâle,
+`.site-ground`), sections transparentes, encre `#211A15`, un seul métal (or `#B08D57`).
+Prata pour les titres (`@fontsource`), Satoshi pour le reste (téléchargée au build par
+`scripts/fonts.mjs`, jamais commitée : licence ITF FFL). Rayons 6 px (contrôles) et 14 px
+(cartes, photos). Jetons dans `src/styles/tokens.css`, fond, verre et masques photo dans
+`src/index.css`. Images d'ambiance et consignes IA : `src/data/visuals.js`, `docs/VISUELS-IA.md`.
 
 Animations, sans rien qui tourne à l'arrêt :
 - défilement natif (pas de bibliothèque de défilement amorti) ;
 - `<Reveal>` (`src/lib/reveal.jsx`) : une classe CSS posée une fois, transform + opacity ;
-- hero « porte » : Web Animations pilotées par la `ViewTimeline` native ;
+- planche de matières : traits dorés tracés une fois à l'entrée (CSS) ;
+- navigation : couleur et voile pilotés par `animation-timeline: scroll()` ;
 - cartes de chantier empilées et parallaxe : `animation-timeline` CSS ;
 - [Motion](https://motion.dev) seulement pour le menu, la fenêtre de contact et la pastille de navigation ;
 - changements de page : View Transitions natives.

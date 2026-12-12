@@ -59,7 +59,7 @@ export default function BelgiumCoverage({ className }) {
           {REGIONS.map((r) => (
             <div key={r.name} className={cn(r.ids.length === 1 && 'sm:col-span-2')}>
               <GroupLabel>{r.name}</GroupLabel>
-              <ul className="grid gap-2">
+              <ul className="divide-y divide-ink/[0.07]">
                 {r.ids.map((id) => {
                   const on = active === id;
                   return (
@@ -72,8 +72,9 @@ export default function BelgiumCoverage({ className }) {
                         onFocus={() => setActive(id)}
                         onBlur={() => setActive(null)}
                         className={cn(
-                          'flex w-full items-center gap-3 rounded-[14px] border px-4 py-2.5 text-left transition-[border-color,background-color] duration-fast ease-soft',
-                          on ? 'border-gold/60 bg-gold/[0.12]' : 'border-ink/[0.09] bg-shell hover:border-ink/20'
+                          // Une ligne par province, séparées par un filet : pas de cadre dans la carte.
+                          'flex w-full items-center gap-3 rounded px-2 py-2.5 text-left transition-colors duration-fast ease-soft',
+                          on && 'bg-gold/[0.1]'
                         )}
                       >
                         <span

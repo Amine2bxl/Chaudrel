@@ -1,13 +1,23 @@
 @import './styles/tokens.css';
 
+/* Satoshi variable (300-900), servie par le site : voir scripts/fonts.mjs. */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi-variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ============================================================
    CHAUDREL - DESIGN SYSTEM
-   Crème, nuit, bronze : les trois matières du logo.
-   Prata pour les titres, Albert Sans pour le reste.
+   Crème, beiges et doré, en zones fondues les unes dans les autres :
+   aucun aplat par section. Le sombre ne vit que sur les photos.
+   Prata pour les titres, Satoshi pour le reste.
    Le verre est réservé aux surfaces qui laissent voir derrière elles.
    Les animations passent par Motion (src/lib/motion.js) ; ce fichier ne
    garde que les transitions d'état (survol, focus, repli).
@@ -62,7 +72,7 @@
   :focus-visible {
     outline: 2px solid var(--c-gold);
     outline-offset: 3px;
-    border-radius: var(--r-xs);
+    border-radius: var(--r);
   }
 
   @supports (-webkit-touch-callout: none) {
@@ -170,6 +180,60 @@
     line-height: 1.75;
   }
 
+  /* ---------- Fond de page ----------
+     Un seul dégradé pour toute la hauteur du document : il passe du crème
+     au beige clair, au beige foncé, au doré pâle, sans jamais suivre les
+     limites des sections. Les zones sont des ellipses posées en pourcentage
+     de la page, donc elles se répartissent sur n'importe quelle longueur.
+     Un grain chaud, presque invisible, casse les paliers du dégradé et donne
+     une matière de papier ou d'enduit. Statique : peint une fois. */
+  .site-ground {
+    background-color: rgb(var(--c-cream-rgb));
+    background-image:
+      url('/textures/grain.png'),
+      radial-gradient(70% 900px at 100% 9%, rgb(var(--c-gold-light-rgb) / 0.34), transparent 72%),
+      radial-gradient(65% 1100px at 0% 27%, rgb(var(--c-dune-rgb) / 0.55), transparent 72%),
+      radial-gradient(60% 900px at 94% 46%, rgb(var(--c-gold-light-rgb) / 0.3), transparent 72%),
+      radial-gradient(70% 1200px at 4% 66%, rgb(var(--c-dune-rgb) / 0.5), transparent 72%),
+      radial-gradient(65% 1000px at 96% 85%, rgb(var(--c-gold-light-rgb) / 0.3), transparent 72%),
+      linear-gradient(180deg, rgb(var(--c-cream-rgb)) 0%, #eee4d6 22%, #f4ede3 40%, #e9ddcb 62%, #f1e9de 80%, #e4d5bf 100%);
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  }
+
+  /* Une photo qui se fond dans le fond de page au lieu de s'y arrêter net :
+     le bas de l'image s'efface sur `--dissolve`. */
+  .photo-dissolve {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--dissolve, 16vh)), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - var(--dissolve, 16vh)), transparent);
+  }
+
+  /* Bande photo entre deux sections : fondue en haut et en bas. */
+  .photo-band {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  }
+
+  /* Titre de planche, comme en pied des planches de matières : Prata en
+     capitales très espacées. Jamais au-dessus d'un titre. */
+  .t-plate {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+    line-height: 1.5;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* Annotation de planche : intitulé en petites capitales, une ligne de
+     description dessous. */
+  .t-note {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
   /* ---------- Verre ----------
      Deux versions : sur la nuit ou une photo (`glass-dark`), sur le crème
      (`glass-light`). Le reflet suit le pointeur quand `usePointerGlow` est
@@ -182,24 +246,22 @@
     backdrop-filter: blur(var(--glass-blur)) saturate(160%);
   }
 
+  /* Un seul contour - le filet d'un pixel - et une ombre courte, seulement
+     parce que ces surfaces flottent au-dessus de la page. */
   .glass-dark {
     background: var(--glass-dark-bg);
     border: 1px solid var(--glass-dark-edge);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.2),
-      0 30px 60px -32px rgb(0 0 0 / 0.6);
+    box-shadow: 0 18px 36px -24px rgb(0 0 0 / 0.55);
   }
 
   .glass-light {
     background: var(--glass-light-bg);
     border: 1px solid var(--glass-light-edge);
-    box-shadow:
-      inset 0 1px 0 var(--glass-light-hi),
-      0 26px 54px -30px rgb(var(--c-shadow-rgb) / 0.6);
+    box-shadow: 0 18px 36px -24px rgb(var(--c-shadow-rgb) / 0.55);
   }
 
-  /* Reflet : une lueur douce sous le pointeur, et le bord qui s'allume en
-     bronze au même endroit. Les deux restent éteints sans pointeur. */
+  /* Reflet : une lueur très douce sous le pointeur, éteinte sans pointeur.
+     Pas de bord qui s'allume : un seul contour par surface. */
   .glass-dark::before,
   .glass-light::before {
     content: '';
@@ -209,34 +271,10 @@
     border-radius: inherit;
     pointer-events: none;
     background: radial-gradient(
-      380px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(255 255 255 / 0.12),
-      transparent 65%
-    );
-    opacity: var(--glow, 0);
-    transition: opacity var(--dur-slow) var(--ease-soft);
-  }
-
-  .glass-dark::after,
-  .glass-light::after {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    pointer-events: none;
-    background: radial-gradient(
-      240px circle at var(--mx, 50%) var(--my, 0%),
-      rgb(var(--c-gold-light-rgb) / 0.75),
+      420px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(255 255 255 / 0.05),
       transparent 70%
     );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
     opacity: var(--glow, 0);
     transition: opacity var(--dur-slow) var(--ease-soft);
   }
@@ -248,14 +286,78 @@
       background: rgb(var(--c-bark-rgb) / 0.94);
     }
     .glass-light {
-      background: rgb(var(--c-shell-rgb) / 0.96);
+      background: rgb(var(--c-shell-rgb) / 0.9);
     }
+  }
+
+  /* ---------- Navigation ----------
+     Sur la photo d'ouverture : transparente, texte crème. Dès les premiers
+     96 px de défilement, un voile crème se pose et le texte passe à l'encre,
+     le tout via `animation-timeline` - aucun script, rien à l'arrêt. Les
+     éléments de la barre suivent `currentColor`.
+     Sans cette API (Firefox) ou sans photo en haut de page (`/liens`) : voile
+     et encre d'emblée. */
+  .site-header {
+    color: rgb(var(--c-ink-rgb));
+  }
+
+  .nav-veil,
+  .nav-sheet {
+    background: rgb(var(--c-cream-rgb) / 0.82);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .nav-veil {
+    border-bottom: 1px solid rgb(var(--c-ink-rgb) / 0.08);
+  }
+
+  .nav-sheet {
+    background: rgb(var(--c-cream-rgb) / 0.97);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .site-header.on-photo {
+      animation: nav-fg linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 96px;
+    }
+    .site-header.on-photo .nav-veil {
+      animation: nav-veil linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 96px;
+    }
+  }
+
+  @keyframes nav-fg {
+    from {
+      color: rgb(var(--c-cream-rgb));
+    }
+  }
+
+  @keyframes nav-veil {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Menu mobile ouvert : la barre fait corps avec le panneau. */
+  .site-header[data-open],
+  .site-header[data-open] .nav-veil {
+    animation: none;
+  }
+  .site-header[data-open] {
+    color: rgb(var(--c-ink-rgb));
+  }
+  .site-header[data-open] .nav-veil {
+    opacity: 1;
+    background: rgb(var(--c-cream-rgb) / 0.97);
   }
 
   /* ---------- Champs de saisie ---------- */
   .field {
     width: 100%;
-    border-radius: var(--r-md);
+    border-radius: var(--r);
     border: 1px solid rgb(var(--c-ink-rgb) / 0.12);
     background-color: var(--c-shell);
     padding: 0.875rem 1.125rem;
@@ -353,15 +455,15 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--c-bark);
+  background: var(--c-cream);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgb(var(--c-gold-rgb) / 0.55);
-  border-radius: 999px;
-  border: 2px solid var(--c-bark);
+  background: rgb(var(--c-gold-rgb) / 0.6);
+  border-radius: var(--r);
+  border: 2px solid var(--c-cream);
 }
 html {
-  scrollbar-color: rgb(var(--c-gold-rgb) / 0.6) var(--c-bark);
+  scrollbar-color: rgb(var(--c-gold-rgb) / 0.65) var(--c-cream);
 }
 @media (max-width: 1023px) {
   ::-webkit-scrollbar {
@@ -444,73 +546,27 @@ html {
 }
 
 /* ============================================================
-   HERO - LA PORTE (src/components/sections/Hero.jsx)
-   Un écran de défilement épinglé. Entrées au chargement en CSS
-   (transform / opacity), progression pilotée par la ViewTimeline.
+   HERO ET EN-TÊTES PHOTO (Hero.jsx, PageHero.jsx)
+   La photo se pose au chargement (léger recul d'échelle), le texte monte.
+   Une seule fois, en transform / opacity.
    ============================================================ */
-.door-hero {
-  height: 200svh;
+.photo-in {
+  animation: photo-in 1.6s var(--ease-soft) both;
 }
-.door-final {
-  opacity: 0;
-  transform: translateY(28px);
+/* Real phone photos shot under grey Belgian skies: a slight warm grade so they
+   sit in the beige world. Grade only, nothing removed or added. */
+.photo-warm {
+  filter: sepia(0.16) saturate(0.9);
 }
-.door-letters-in {
-  animation: door-letters 1.2s var(--ease-soft) both;
-}
-.door-panel-in {
-  animation: door-open 1s var(--ease-soft) 0.5s both;
-}
-.door-word {
-  animation: door-word 1s var(--ease-soft) both;
-}
-.door-bar {
-  animation: door-rise 0.9s var(--ease-soft) 1.05s both;
-}
-@keyframes door-letters {
+@keyframes photo-in {
   from {
-    opacity: 0;
-    transform: scale(0.94);
+    transform: scale(1.06);
   }
 }
-@keyframes door-open {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes door-word {
-  from {
-    transform: translateY(105%);
-  }
-}
-@keyframes door-rise {
+@keyframes rise {
   from {
     opacity: 0;
     transform: translateY(16px);
-  }
-}
-/* Moins de mouvement : pas d'épinglage, la photo et la carte d'emblée. Le
-   titre reste dans la page pour les lecteurs d'écran. */
-@media (prefers-reduced-motion: reduce) {
-  .door-hero {
-    height: auto;
-  }
-  .door-mono,
-  .door-glow,
-  .door-fade {
-    display: none;
-  }
-  .door-intro {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .door-final {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -542,11 +598,39 @@ html {
 
 /* Entrée au chargement d'une page (en-têtes) : délai posé en ligne. */
 .rise-in {
-  animation: door-rise 0.9s var(--ease-soft) both;
+  animation: rise 0.9s var(--ease-soft) both;
 }
-.door-open-in {
-  animation: door-open 1.3s var(--ease-soft) 0.2s both;
-  transform-origin: left center;
+
+/* ============================================================
+   PLANCHE DE MATIÈRES (MaterialsPlate)
+   Le point apparaît, puis le filet part du point vers le bord et rejoint
+   le texte. `--o` = origine (côté du point), `--d` = délai. Une seule fois.
+   ============================================================ */
+.plate-line,
+.plate-line-y {
+  transition: transform 0.9s var(--ease-soft) var(--d, 0ms);
+  transform-origin: var(--o, left center);
+}
+.plate-line {
+  transform: scaleX(0);
+}
+.plate-line-y {
+  transform: scaleY(0);
+}
+.plate-dot {
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 0.5s var(--ease-soft) var(--d, 0ms),
+    scale 0.6s var(--ease-soft) var(--d, 0ms);
+}
+.is-in .plate-line,
+.is-in .plate-line-y {
+  transform: none;
+}
+.is-in .plate-dot {
+  opacity: 1;
+  scale: 1;
 }
 
 /* ============================================================
@@ -641,9 +725,13 @@ details[open] .faq-a {
   .rv,
   .rv-line,
   .rv-line-y,
-  .rv-veil > * {
+  .rv-veil > *,
+  .plate-line,
+  .plate-line-y,
+  .plate-dot {
     opacity: 1 !important;
     transform: none !important;
+    scale: 1 !important;
   }
   .rv-veil::after {
     display: none;

@@ -4,7 +4,8 @@ import { cn } from '@/lib/utils';
 import { Panel } from '@/components/ui';
 
 /**
- * Accordéon de questions.
+ * Accordéon de questions : des lignes séparées par un filet, dans la carte.
+ * Pas de boîte par question - un seul contour, celui de la carte.
  *
  * La question dans la voix du site (serif), le texte en grotesque sous elle.
  * Une croix stable invite au geste ; quand la question s'ouvre, un trait
@@ -18,23 +19,20 @@ export default function FaqAccordion({ items = [], tone = 'dark', className }) {
   const light = tone === 'light';
 
   return (
-    <Panel className={cn('space-y-2.5', className)}>
+    <Panel
+      pad="px-5 py-1 sm:px-8 sm:py-2"
+      className={cn('divide-y', light ? 'divide-cream/[0.12]' : 'divide-ink/[0.09]', className)}
+    >
       {items.map((f, i) => (
         <Reveal
           as="details"
           key={f.q + String(i)}
           delay={Math.min(i, 6) * 60}
-          className={cn(
-            'group overflow-hidden rounded-lg border transition-colors duration-300 ease-soft',
-            'open:border-gold/60',
-            light
-              ? 'border-cream/15 bg-cream/[0.04] open:bg-cream/[0.06] hover:border-cream/30'
-              : 'border-ink/[0.08] bg-shell open:bg-shell hover:border-ink/15'
-          )}
+          className="group"
         >
           <summary
             className={cn(
-              'flex cursor-pointer list-none items-start justify-between gap-5 px-6 py-5 sm:px-7 sm:py-4',
+              'flex cursor-pointer list-none items-start justify-between gap-5 py-5 sm:py-6',
               light ? 'text-cream' : 'text-ink'
             )}
           >
@@ -42,7 +40,7 @@ export default function FaqAccordion({ items = [], tone = 'dark', className }) {
               <span
                 aria-hidden="true"
                 className={cn(
-                  'mt-0.5 grid h-10 w-10 flex-none place-items-center rounded-full',
+                  'mt-0.5 grid h-10 w-10 flex-none place-items-center rounded',
                   light ? 'bg-cream/10 text-gold-light' : 'bg-gold/15 text-gold-deep'
                 )}
               >
@@ -59,10 +57,10 @@ export default function FaqAccordion({ items = [], tone = 'dark', className }) {
                 rabattre. */}
             <span
               className={cn(
-                'mt-0.5 grid h-8 w-8 flex-none place-items-center rounded-full border transition-all duration-300 ease-soft group-open:rotate-45',
+                'mt-0.5 grid h-8 w-8 flex-none place-items-center rounded border transition-[transform,border-color,color] duration-300 ease-soft group-open:rotate-45',
                 light
-                  ? 'border-cream/20 text-cream/70 group-open:border-gold-light group-open:text-gold-light'
-                  : 'border-ink/[0.14] text-ink/70 group-open:border-gold group-open:text-gold-deep'
+                  ? 'border-cream/20 text-cream/70 group-hover:border-cream/40 group-open:border-gold-light group-open:text-gold-light'
+                  : 'border-ink/[0.14] text-ink/70 group-hover:border-ink/30 group-open:border-gold group-open:text-gold-deep'
               )}
               aria-hidden="true"
             >
@@ -70,7 +68,7 @@ export default function FaqAccordion({ items = [], tone = 'dark', className }) {
             </span>
           </summary>
 
-          <div className="px-6 pb-6 sm:px-7 sm:pb-6">
+          <div className="pb-6 sm:pb-7">
             <span
               aria-hidden="true"
               className={cn('mb-4 block h-px w-9 transition-colors duration-300', light ? 'bg-gold-light/70' : 'bg-gold/70')}
