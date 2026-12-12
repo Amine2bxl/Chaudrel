@@ -18,7 +18,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Albert Sans pour l'interface et le texte, Prata pour les titres.
+        // Satoshi pour l'interface et le texte, Prata pour les titres.
         sans: ['var(--font-ui)'],
         display: ['var(--font-display)'],
       },
@@ -26,6 +26,7 @@ export default {
         cream: rgb('cream'),
         shell: rgb('shell'),
         sand: rgb('sand'),
+        dune: rgb('dune'),
         ink: rgb('ink'),
         bark: rgb('bark'),
         gold: {
@@ -44,12 +45,14 @@ export default {
         },
       },
       borderRadius: {
-        xs: 'var(--r-xs)',
-        sm: 'var(--r-sm)',
-        DEFAULT: 'var(--r-md)',
-        md: 'var(--r-md)',
+        // Deux rayons : `rounded` (6 px) pour ce qu'on touche, `rounded-lg`
+        // (14 px) pour les photos et les cartes.
+        xs: 'var(--r)',
+        sm: 'var(--r)',
+        DEFAULT: 'var(--r)',
+        md: 'var(--r)',
         lg: 'var(--r-lg)',
-        xl: 'var(--r-xl)',
+        xl: 'var(--r-lg)',
         logo: 'var(--r-logo)',
       },
       boxShadow: {

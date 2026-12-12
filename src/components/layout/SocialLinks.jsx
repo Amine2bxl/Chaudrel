@@ -23,7 +23,7 @@ const NETWORKS = [
 export default function SocialLinks({ tone = 'dark', source = 'footer', size = 'md', className }) {
   const light = tone === 'light';
   const circle = cn(
-    'grid place-items-center rounded-full transition-all duration-fast ease-soft',
+    'grid place-items-center rounded transition-all duration-fast ease-soft',
     size === 'sm' ? 'h-9 w-9' : 'h-10 w-10',
     light
       ? 'border border-cream/20 text-cream/70 hover:border-cream/45 hover:bg-cream/10 hover:text-cream'

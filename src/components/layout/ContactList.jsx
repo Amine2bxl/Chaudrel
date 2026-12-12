@@ -10,13 +10,13 @@ import { PhoneIcon } from '@/components/ui/BrandIcons';
  * tout garde exactement le même dessin.
  */
 
-/** L'icône dans sa pastille ronde ; `accent` la passe en bronze clair. */
+/** L'icône dans sa pastille carrée ; `accent` la passe en bronze clair. */
 export function Chip({ icon: Icon, primary = false, compact = false, accent = false }) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        'grid flex-none place-items-center rounded-full transition-colors duration-fast',
+        'grid flex-none place-items-center rounded transition-colors duration-fast',
         compact ? 'h-10 w-10' : 'h-11 w-11',
         primary ? 'bg-bark/10 text-bark' : 'bg-ink/[0.06] group-hover:bg-ink/10',
         !primary && (accent ? 'text-gold-light' : 'text-ink')
@@ -64,12 +64,12 @@ export function Row({ to, href, icon, label, hint, onClick, primary = false, com
   );
 
   const classes = cn(
-    'group flex w-full items-center gap-3.5 rounded-lg text-left',
-    linked && 'transition-[background-color,border-color,box-shadow,transform] duration-200 ease-soft active:scale-[0.98]',
-    compact ? 'px-4 py-3' : 'px-5 py-4',
-    primary
-      ? 'bg-gold text-bark shadow-soft hover:bg-gold-hover hover:shadow-lift'
-      : cn('border border-ink/[0.09] bg-shell', linked && 'hover:border-ink/20 hover:shadow-soft'),
+    'group flex w-full items-center gap-3.5 rounded text-left',
+    linked && 'transition-[background-color,transform] duration-200 ease-soft active:scale-[0.99]',
+    compact ? 'px-3 py-3' : 'px-3 py-4 sm:px-4',
+    // Pas de boîte dans la carte : un seul contour, celui de la carte. La
+    // rangée se teinte au survol ; seule l'action principale est pleine.
+    primary ? 'bg-gold text-bark hover:bg-gold-hover' : linked && 'hover:bg-ink/[0.05]',
     className
   );
 

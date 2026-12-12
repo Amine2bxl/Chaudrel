@@ -70,7 +70,7 @@ export default function Service() {
                           {g.items.map((item) => (
                             <li
                               key={item}
-                              className="t-small rounded-full border border-ink/[0.09] bg-shell px-3.5 py-1.5 text-ink/80"
+                              className="t-small rounded border border-ink/[0.09] bg-shell px-3.5 py-1.5 text-ink/80"
                             >
                               {item}
                             </li>

@@ -1,4 +1,5 @@
 import PageHero from '@/components/sections/PageHero';
+import { PAGE_HEROES } from '@/data/visuals';
 import FaqAccordion from '@/components/sections/FaqAccordion';
 import CTASection from '@/components/sections/CTASection';
 import { Container, Section, SectionHeading } from '@/components/ui';
@@ -13,7 +14,7 @@ const serviceFaqs = SERVICES.flatMap((s) =>
 export default function Faq() {
   return (
     <>
-      <PageHero title="Les questions qu’on nous pose." />
+      <PageHero title="Les questions qu’on nous pose." image={PAGE_HEROES.faq.src} />
 
       <Section tone="cream" className="pt-block">
         <Container>

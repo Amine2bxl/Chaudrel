@@ -33,7 +33,8 @@ export function BronzeGradient({ id }) {
 }
 
 /**
- * `tone` : couleur des lettres - `ink` sur fond clair, `cream` sur fond sombre.
+ * `tone` : couleur des lettres - `ink` sur fond clair, `cream` sur fond sombre,
+ * `current` pour suivre la couleur du texte (barre de navigation).
  * `doorRef` / `lettersRef` : poignées pour l'animation du hero.
  */
 export function Monogram({ tone = 'ink', className, doorRef, lettersRef, title }) {
@@ -54,7 +55,7 @@ export function Monogram({ tone = 'ink', className, doorRef, lettersRef, title }
         ref={lettersRef}
         d={LETTERS_PATH}
         fillRule="evenodd"
-        className={tone === 'cream' ? 'fill-cream' : 'fill-ink'}
+        className={{ cream: 'fill-cream', current: 'fill-current' }[tone] ?? 'fill-ink'}
       />
       <path ref={doorRef} d={DOOR_PATH} fill={`url(#${gid})`} />
     </svg>
@@ -74,7 +75,7 @@ export function Logo({ tone = 'ink', className, size = 'md' }) {
         className={cn(
           'font-medium uppercase leading-none tracking-[0.26em]',
           size === 'lg' ? 'text-[18px]' : 'text-[14px] sm:text-[15px]',
-          tone === 'cream' ? 'text-cream' : 'text-ink',
+          { cream: 'text-cream', current: '' }[tone] ?? 'text-ink',
         )}
       >
         Chaudrel

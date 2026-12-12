@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import PageHero from '@/components/sections/PageHero';
+import { PAGE_HEROES } from '@/data/visuals';
 import { Button, Container, Section } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { BRAND, whatsappUrl } from '@/data/site';
@@ -286,7 +287,7 @@ export default function Quote() {
   if (status === 'success') {
     return (
       <>
-        <PageHero title="C’est noté. Merci." />
+        <PageHero title="C’est noté. Merci." image={PAGE_HEROES.devis.src} />
         <Section tone="cream" className="pt-block">
           <Container className="max-w-[46rem]">
             <p className="t-body measure text-ink/80">
@@ -332,7 +333,7 @@ export default function Quote() {
 
   return (
     <>
-      <PageHero title="Cinq questions, deux minutes." />
+      <PageHero title="Cinq questions, deux minutes." image={PAGE_HEROES.devis.src} />
 
       <Section tone="cream" className="pb-16 pt-block">
         <Container className="max-w-[46rem]">
@@ -847,7 +848,7 @@ function FileUpload({ files, onChange }) {
                 type="button"
                 onClick={() => remove(i)}
                 aria-label={`Retirer ${f.name}`}
-                className="grid h-8 w-8 flex-none place-items-center rounded-full text-ink/70 transition-colors duration-fast hover:bg-error/[0.08] hover:text-error"
+                className="grid h-8 w-8 flex-none place-items-center rounded text-ink/70 transition-colors duration-fast hover:bg-error/[0.08] hover:text-error"
               >
                 <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M1 1l12 12M13 1L1 13" strokeLinecap="round" />
@@ -889,7 +890,7 @@ function Choice({ name, label, checked, onChange }) {
       className={cn(
         'flex cursor-pointer items-center gap-4 rounded-md border px-5 py-4 transition-all duration-300 ease-soft',
         checked
-          ? 'border-gold bg-gold/[0.06] text-ink shadow-soft'
+          ? 'border-gold bg-gold/[0.06] text-ink'
           : 'border-ink/[0.12] bg-shell text-ink/70 hover:border-ink/25 hover:text-ink'
       )}
     >

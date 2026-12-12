@@ -1,4 +1,5 @@
 import PageHero from '@/components/sections/PageHero';
+import { PAGE_HEROES } from '@/data/visuals';
 import CTASection from '@/components/sections/CTASection';
 import { Container, Media, Panel, Section } from '@/components/ui';
 import { FounderRows } from '@/components/layout/ContactList';
@@ -9,6 +10,7 @@ export default function About() {
   return (
     <>
       <PageHero
+        image={PAGE_HEROES.aPropos.src}
         title={
           <>
             Une entreprise de rénovation
