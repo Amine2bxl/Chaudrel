@@ -303,7 +303,6 @@
     padding-right: 2.75rem;
   }
 
-  /* Appui : la commande s'enfonce légèrement. */
   /* Pastille de filtre ou de sommaire : même dessin partout (métiers,
      réalisations, matériaux). Le compte reste discret ; choisie, elle
      s'inverse. */
@@ -323,6 +322,17 @@
     @apply text-ivory/70;
   }
 
+  /* Bulle de légende posée sur une photo (cartes de métier et de chantier, D-051) :
+     le nom seul, dans un cadre de verre, plus de voile sombre sur la photo. */
+  .card-label {
+    @apply inline-block max-w-full text-balance rounded-2xl bg-walnut/70 px-4 py-2 font-display text-[1.25rem] leading-tight text-ink ring-1 ring-inset ring-ink/[0.12] backdrop-blur-md;
+    box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.7);
+  }
+  .card-label-sm {
+    @apply rounded-xl px-3 py-1.5 text-[0.9375rem] sm:text-[1.0625rem];
+  }
+
+  /* Appui : la commande s'enfonce légèrement. */
   .press {
     transition: transform var(--dur-press) var(--ease-out);
   }
@@ -507,6 +517,52 @@
   opacity: 0;
   transform: translateY(28px);
 }
+/* Repères de métiers posés dans la pièce (D-051) : boîte au cadrage de la
+   photo (cover 16/9 sur un plateau de 100svh, 35rem minimum). */
+.door-spots {
+  width: max(100%, calc(max(100svh, 35rem) * 16 / 9));
+  translate: -50% -50%;
+}
+.door-spot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+}
+.door-spot-dot {
+  height: 0.875rem;
+  width: 0.875rem;
+  flex: none;
+  border-radius: 9999px;
+  background: rgb(var(--c-gilt-rgb));
+  box-shadow:
+    0 0 0 4px rgb(var(--c-gilt-rgb) / 0.28),
+    0 0 18px 3px rgb(var(--c-gilt-rgb) / 0.5);
+  transition: transform 200ms var(--ease-out);
+}
+.door-spot-label {
+  border-radius: 9999px;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: rgb(var(--c-ink-rgb));
+  background: rgb(var(--c-walnut-rgb) / 0.62);
+  box-shadow: inset 0 0 0 1px rgb(var(--c-ink-rgb) / 0.14);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  transition: background-color 150ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .door-spot:hover .door-spot-dot {
+    transform: scale(1.2);
+  }
+  .door-spot:hover .door-spot-label {
+    background: rgb(var(--c-walnut-rgb) / 0.85);
+  }
+}
 .door-letters-in {
   animation: door-letters 1.1s var(--ease-out) both;
 }
@@ -561,9 +617,11 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .door-final {
+  .door-final,
+  .door-spot {
     opacity: 1;
     transform: none;
+    visibility: visible;
   }
 }
 
@@ -648,13 +706,113 @@
     transform: translate3d(0, -0.7%, 0);
   }
 }
+/* Lueurs arrière : deux halos sur leur propre rythme (pas celui des couches),
+   qui glissent vers la couche active. Rien d'autre que transform et opacity. */
+.wall {
+  --gx: 50%;
+  --gy: 52%;
+}
+.wall-glow {
+  position: absolute;
+  z-index: -10;
+  left: var(--gx);
+  top: var(--gy);
+  border-radius: 9999px;
+  pointer-events: none;
+  translate: -50% -50%;
+  transition:
+    left 700ms var(--ease-out),
+    top 700ms var(--ease-out),
+    opacity 400ms var(--ease-out);
+  animation-play-state: paused;
+}
+.wall-glow-a {
+  width: 135%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgb(var(--c-bronze-rgb) / 0.5), rgb(var(--c-bronze-rgb) / 0.16) 50%, transparent);
+  animation: wall-glow-a 11s ease-in-out infinite alternate;
+}
+.wall-glow-b {
+  width: 70%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgb(var(--c-gilt-rgb) / 0.34), transparent);
+  opacity: 0.7;
+  animation: wall-glow-b 7.4s ease-in-out -3s infinite alternate;
+}
+.wall[data-active] .wall-glow-b {
+  opacity: 1;
+}
+.wall[data-live] .wall-glow {
+  animation-play-state: running;
+}
+@keyframes wall-glow-a {
+  from {
+    transform: translate3d(-4%, 3%, 0) scale(0.94);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) scale(1.06);
+  }
+}
+@keyframes wall-glow-b {
+  from {
+    transform: translate3d(8%, -6%, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(-7%, 5%, 0) scale(0.9);
+  }
+}
+/* Pastilles du mur : vignette du rendu + numéro + nom. */
+.wall-chip {
+  display: inline-flex;
+  height: 3rem;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0 1rem 0 0.3125rem;
+  font-size: 0.9375rem;
+  color: rgb(var(--c-ink-rgb) / 0.85);
+  background: rgb(var(--c-ink-rgb) / 0.04);
+  box-shadow: inset 0 0 0 1px rgb(var(--c-ink-rgb) / 0.1);
+  transition:
+    background-color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+.wall-chip[data-on] {
+  color: rgb(var(--c-ink-rgb));
+  background: rgb(var(--c-gilt-rgb) / 0.1);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--c-gilt-rgb) / 0.55),
+    0 0 24px -6px rgb(var(--c-gilt-rgb) / 0.45);
+}
+.wall-chip-thumb {
+  display: grid;
+  height: 2.375rem;
+  width: 2.375rem;
+  flex: none;
+  place-items: center;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(var(--c-umber-rgb)), rgb(var(--c-card-rgb)));
+  box-shadow: inset 0 0 0 1px rgb(var(--c-ink-rgb) / 0.08);
+}
+.wall-chip-thumb img {
+  height: 1.75rem;
+  width: 1.75rem;
+  object-fit: contain;
+  transition: transform 300ms cubic-bezier(0.34, 1.28, 0.54, 1);
+}
+.wall-chip[data-on] .wall-chip-thumb img {
+  transform: translateY(-2px) scale(1.08);
+}
 @media (prefers-reduced-motion: reduce) {
   .wall-move,
   .wall[data-open] .wall-move {
     transform: none;
     transition: none;
   }
-  .wall-breath {
+  .wall-breath,
+  .wall-glow {
     animation: none;
   }
   .wall-lift {

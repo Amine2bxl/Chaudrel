@@ -111,11 +111,11 @@ const byId = (id) => MATERIALS.find((m) => m.id === id);
 export const WALL = {
   alt: 'Mur éclaté en cinq couches : plâtre, maçonnerie, isolation, brique de parement et châssis',
   layers: [
-    { key: 'platre', n: '01', name: 'Plafonnage', line: 'Murs lisses, prêts à peindre.', to: '/materiaux#enduits' },
-    { key: 'maconnerie', n: '02', name: 'Maçonnerie', line: 'Les murs et cloisons qui tiennent tout.', to: '/services/renovation-complete' },
-    { key: 'isolation', n: '03', name: 'Isolation', line: 'Panneaux isolants, chevillés au mur.', to: '/materiaux#facade' },
-    { key: 'brique', n: '04', name: 'Brique de parement', line: 'La façade que voit la rue.', to: '/materiaux#facade' },
-    { key: 'chassis', n: '05', name: 'Châssis', line: 'Posé dans la baie, raccords compris.', to: '/services/chassis-et-portes' },
+    { key: 'platre', n: '01', name: 'Plafonnage', to: '/materiaux#enduits' },
+    { key: 'maconnerie', n: '02', name: 'Maçonnerie', to: '/services/renovation-complete' },
+    { key: 'isolation', n: '03', name: 'Isolation', to: '/materiaux#facade' },
+    { key: 'brique', n: '04', name: 'Briques de parement', to: '/materiaux#facade' },
+    { key: 'chassis', n: '05', name: 'Châssis', to: '/services/chassis-et-portes' },
   ],
 };
 

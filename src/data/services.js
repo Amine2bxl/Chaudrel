@@ -46,6 +46,10 @@ export const SERVICES = [
     imageH: 768,
     excerpt: 'Tout le chantier, un seul interlocuteur.',
     intro: 'Appartement, maison ou commerce : gros œuvre, techniques, finitions. Une seule personne, du premier rendez-vous aux clés.',
+    gallery: [
+      { src: '/photos/chantier-echafaudage.webp', alt: 'Rue bruxelloise vue d’en haut, une maison sous échafaudage, matériaux sur le trottoir', w: 1344, h: 756 },
+      { src: '/photos/plafonnage-chantier.webp', alt: 'Pièce en cours de plafonnage : enduit frais sur la brique, tréteau et seau', w: 928, h: 1152 },
+    ],
     groups: [
       {
         title: 'Le chantier',
@@ -83,6 +87,9 @@ export const SERVICES = [
     imageH: 756,
     excerpt: 'Le parachèvement, du sol au plafond.',
     intro: 'Notre métier d’origine. Sols, cloisons, plafonnage, peinture : tout ce qui fait l’allure d’une pièce.',
+    gallery: [
+      { src: '/photos/plafonnage-chantier.webp', alt: 'Pièce en cours de plafonnage : enduit frais sur la brique, tréteau et seau', w: 928, h: 1152 },
+    ],
     groups: [
       {
         title: 'Sols',
@@ -184,6 +191,9 @@ export const SERVICES = [
     imageH: 1080,
     excerpt: 'Création, ravalement, isolation par l’extérieur.',
     intro: 'Elle protège la maison autant qu’elle la montre. Nous la créons, la ravalons, l’isolons, la rejointoyons.',
+    gallery: [
+      { src: '/photos/chantier-echafaudage.webp', alt: 'Rue bruxelloise vue d’en haut, une maison sous échafaudage, matériaux sur le trottoir', w: 1344, h: 756 },
+    ],
     groups: [
       {
         title: 'Traitement',
@@ -212,6 +222,11 @@ export const SERVICES = [
     imageH: 933,
     excerpt: 'Charpente, couverture, étanchéité, zinguerie.',
     intro: 'Toits en pente ou plats, en rénovation comme en construction, jusqu’à l’évacuation des eaux.',
+    gallery: [
+      { src: '/photos/charpente-toiture.webp', alt: 'Maison mitoyenne sous échafaudage, nouvelle charpente en bois sur le toit', w: 1344, h: 756 },
+      { src: '/photos/toits-bruxelles.webp', alt: 'Toits d’ardoise et cheminées en brique, Bruxelles au soleil couchant', w: 1408, h: 704 },
+      { src: '/photos/charpente-bois.webp', alt: 'Charpente en bois neuve vue d’en dessous, murs en brique', w: 895, h: 1120 },
+    ],
     groups: [
       {
         title: 'Charpente',
@@ -280,6 +295,11 @@ export const SERVICES = [
     imageH: 1333,
     excerpt: 'Du terrassement à la terrasse finie.',
     intro: 'Allées, terrasses, annexes. Le support est repris avant la pose : c’est ce qui fait tenir un extérieur.',
+    gallery: [
+      { src: '/photos/toit-terrasse.webp', alt: 'Toit-terrasse en bois, bacs plantés, toits de Bruxelles au coucher du soleil', w: 1344, h: 756 },
+      { src: '/photos/carport-bois.webp', alt: 'Carport en bois accolé à une maison en brique, sol pavé', w: 1344, h: 756 },
+      { src: '/photos/terrasse-pergola.webp', alt: 'Terrasse en pierre sous une pergola noire, façade arrière en brique', w: 2880, h: 1620 },
+    ],
     groups: [
       {
         title: 'Terrain',
@@ -319,6 +339,10 @@ export const SERVICES = [
     imageH: 756,
     excerpt: 'Le gros œuvre, du terrassement aux finitions.',
     intro: 'Creuser, maçonner, étanchéifier, finir les contours : une piscine tient d’abord à son gros œuvre.',
+    gallery: [
+      { src: '/photos/piscine-crepuscule.webp', alt: 'Piscine éclairée à la tombée du jour, pool house au fond', w: 1344, h: 756 },
+      { src: '/photos/margelle-piscine.webp', alt: 'Margelle en pierre bleue au bord d’une piscine', w: 895, h: 1120 },
+    ],
     groups: [
       {
         title: 'Gros œuvre',

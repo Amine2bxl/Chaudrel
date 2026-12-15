@@ -8,11 +8,13 @@ import BelgiumCoverage from '@/components/sections/BelgiumCoverage';
 import ProjectCard from '@/components/ui/ProjectCard';
 import { Container, Section, SectionHeading, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
+import { imageAttrs } from '@/lib/image';
 import { BRAND } from '@/data/site';
 import { getProject, PROJECTS } from '@/data/projects';
 import { METHOD } from '@/data/method';
 import { TESTIMONIALS_VALIDATED } from '@/data/testimonials';
 import Testimonials from '@/components/sections/Testimonials';
+import { CalendarIcon, ClockIcon, PersonIcon, QuoteIcon } from '@/components/ui/BrandIcons';
 
 /**
  * Ordre de référence (demandes client du 2026-12-15) : hero, signature,
@@ -37,31 +39,33 @@ export default function Home() {
   );
 }
 
-/* ---------- 2. Signature : quatre faits validés ---------- */
+/* ---------- 2. Pourquoi nous : quatre badges, un fait chacun ---------- */
 
 const FACTS = [
-  { title: `Depuis ${BRAND.founded}`, text: 'Né à Schaerbeek.' },
-  { title: 'Un seul interlocuteur', text: `${BRAND.founders[0].name}, du plan aux clés.` },
-  { title: 'Devis détaillé', text: 'Poste par poste, gratuit.' },
-  { title: BRAND.promises.responseTime, text: 'À chaque demande.' },
+  { icon: CalendarIcon, title: `Depuis ${BRAND.founded}` },
+  { icon: PersonIcon, title: 'Un seul interlocuteur' },
+  { icon: QuoteIcon, title: 'Devis poste par poste' },
+  { icon: ClockIcon, title: BRAND.promises.responseTime },
 ];
 
-/* Une bande terre, quatre faits : pas de filets, pas de colonnes à lire. */
+/* D-051 : quatre badges de même taille, une icône et quelques mots, rien à lire de plus. */
 function WhyChaudrel() {
   return (
-    <Section aria-labelledby="why-title">
+    <Section aria-labelledby="why-title" className="!pt-8 sm:!pt-12">
       <Container>
         <h2 id="why-title" className="sr-only">
           Pourquoi Chaudrel
         </h2>
-        <Reveal
-          as="ul"
-          className="grid grid-cols-2 gap-x-5 gap-y-6 rounded-frame bg-umber/70 px-5 py-6 ring-1 ring-inset ring-ink/[0.06] sm:px-8 sm:py-8 lg:grid-cols-4 lg:gap-x-10"
-        >
-          {FACTS.map((f) => (
-            <li key={f.title}>
-              <h3 className="t-h4 text-ink">{f.title}</h3>
-              <p className="mt-1 text-[0.875rem] leading-snug text-muted">{f.text}</p>
+        <Reveal as="ul" className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+          {FACTS.map(({ icon: Icon, title }) => (
+            <li
+              key={title}
+              className="flex min-h-[8.5rem] flex-col justify-between gap-5 rounded-card bg-umber/60 p-4 ring-1 ring-inset ring-ink/[0.07] sm:p-6 lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-4 lg:px-5 lg:py-6"
+            >
+              <span className="grid size-11 place-items-center rounded-full bg-gilt/[0.1] text-gilt ring-1 ring-inset ring-gilt/25 sm:size-12">
+                <Icon className="size-5" />
+              </span>
+              <h3 className="text-balance font-display text-[1.0625rem] leading-tight text-ink sm:text-[1.375rem]">{title}</h3>
             </li>
           ))}
         </Reveal>
@@ -164,7 +168,7 @@ function BeforeAfterMoment() {
   );
 }
 
-/* ---------- 6. Méthode : quatre cartes sur la bande terre ---------- */
+/* ---------- 6. Méthode : quatre cartes photo sur la bande terre, le titre seul ---------- */
 
 function MethodMoment() {
   return (
@@ -183,13 +187,26 @@ function MethodMoment() {
               as="li"
               key={step.n}
               delay={i * 40}
-              className="flex w-[64%] flex-none snap-start flex-col rounded-card bg-ivory/45 p-5 ring-1 ring-inset ring-ink/[0.06] sm:w-auto sm:p-6"
+              className="relative isolate aspect-[4/5] w-[58%] flex-none snap-start overflow-hidden rounded-card bg-linen sm:w-auto"
             >
-              <span aria-hidden="true" className="font-display text-[2.25rem] leading-none text-gilt/90">
-                {step.n}
+              <img
+                {...imageAttrs(step.image, '(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 58vw')}
+                alt=""
+                width={step.w}
+                height={step.h}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 -z-10 h-full w-full object-cover"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute left-3 top-3 grid size-9 place-items-center rounded-full bg-charcoal/60 font-display text-[1rem] text-gilt backdrop-blur-sm sm:left-4 sm:top-4"
+              >
+                {Number(step.n)}
               </span>
-              <h3 className="t-h4 mt-8 text-ink">{step.title}</h3>
-              <p className="mt-1 text-[0.875rem] leading-snug text-muted">{step.short}</p>
+              <div className="absolute bottom-0 left-0 max-w-full p-2.5 sm:p-4">
+                <h3 className="card-label card-label-sm">{step.title}</h3>
+              </div>
             </Reveal>
           ))}
         </ol>

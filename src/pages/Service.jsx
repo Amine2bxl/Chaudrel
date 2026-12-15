@@ -8,6 +8,8 @@ import MaterialSwatch from '@/components/ui/MaterialSwatch';
 import { Button, Container, Pills, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { EVENTS, track } from '@/lib/analytics';
+import { imageAttrs } from '@/lib/image';
+import { cn } from '@/lib/utils';
 import { CTA } from '@/data/site';
 import { domainLabel, getService, servicesByDomain } from '@/data/services';
 import { landscapeOf, projectsByDomain, projectsForService } from '@/data/projects';
@@ -92,6 +94,39 @@ export default function Service() {
                 </Reveal>
               ))}
             </div>
+          </Container>
+        </section>
+      )}
+
+      {/* Inspirations : ambiances du métier, titrées comme telles pour ne pas se
+          lire comme nos chantiers (D-033, D-051). */}
+      {service.gallery?.length > 0 && (
+        <section aria-labelledby="gallery-title" className="sec pb-section">
+          <Container>
+            <h2 id="gallery-title" className="t-caps text-muted">
+              Inspirations
+            </h2>
+            <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
+              {service.gallery.map((g, i) => {
+                const wide = service.gallery.length % 2 === 1 && i === 0;
+                return (
+                  <Reveal as="li" key={g.src} delay={(i % 2) * 40} className={wide ? 'col-span-2' : undefined}>
+                    <img
+                      {...imageAttrs(g.src, wide ? '(min-width: 1320px) 1320px, 100vw' : '(min-width: 1320px) 660px, 50vw')}
+                      alt={g.alt}
+                      width={g.w}
+                      height={g.h}
+                      loading="lazy"
+                      decoding="async"
+                      className={cn(
+                        'w-full rounded-card bg-linen object-cover',
+                        wide ? 'aspect-[4/3] sm:aspect-[21/9]' : 'aspect-[4/5] sm:aspect-[4/3]'
+                      )}
+                    />
+                  </Reveal>
+                );
+              })}
+            </ul>
           </Container>
         </section>
       )}

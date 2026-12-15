@@ -11,6 +11,17 @@ import GEO from '@/data/wall-3d.json';
 const STAGE = { desktop: '38rem', mobile: '92vw' };
 const FRONT = GEO.layers.brique;
 
+/** Vignette de chaque couche dans sa pastille : le rendu lui-même, en petit. */
+const thumb = (key) => (key === 'chassis' ? GEO.layers.chassis.src : GEO.layers[key].src.replace('.webp', '-480.webp'));
+
+/** Centre de la couche active, pour y faire glisser la lueur (centre du mur au repos). */
+const glowAt = (key) => {
+  const g = key && GEO.layers[key];
+  if (!g) return undefined;
+  const h = (g.width * GEO.w * g.h) / (g.w * GEO.h);
+  return { '--gx': `${(g.x + g.width / 2).toFixed(1)}%`, '--gy': `${(g.y + h / 2).toFixed(1)}%` };
+};
+
 /**
  * Le mur, couche par couche : cinq rendus 3D superposés, de l'intérieur
  * (fond) vers la rue (devant). À l'arrivée, le mur s'ouvre comme un jeu de
@@ -101,11 +112,6 @@ export default function WallLayers() {
             <h2 id="wall-title" className="t-h2 max-w-[12ch] text-balance">
               Un mur, <span className="t-accent">couche par couche.</span>
             </h2>
-            <p className="t-lead mt-3 text-muted">
-              Cinq couches, un seul devis.
-              <span className="hidden [@media(hover:hover)]:inline"> Survolez-les.</span>
-              <span className="[@media(hover:hover)]:hidden"> Touchez-les.</span>
-            </p>
           </Reveal>
 
           <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
@@ -117,12 +123,11 @@ export default function WallLayers() {
               data-live={live || undefined}
               data-active={active || undefined}
               className="wall relative mx-auto w-full max-w-[38rem] select-none"
-              style={{ aspectRatio: `${GEO.w} / ${GEO.h}` }}
+              style={{ aspectRatio: `${GEO.w} / ${GEO.h}`, ...glowAt(active) }}
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-[4%] -z-10 bg-[radial-gradient(closest-side,rgb(var(--c-bronze-rgb)/0.2),transparent)]"
-              />
+              {/* Lueurs derrière le mur, sur leur propre rythme ; elles glissent vers la couche active. */}
+              <div aria-hidden="true" className="wall-glow wall-glow-a" />
+              <div aria-hidden="true" className="wall-glow wall-glow-b" />
               <Layer geo={GEO.shadow} className="wall-shadow" />
 
               {WALL.layers.map((l, i) => {
@@ -168,17 +173,14 @@ export default function WallLayers() {
                 ref={tipRef}
                 aria-hidden="true"
                 data-show={(tip && current) || undefined}
-                className="wall-tip pointer-events-none absolute left-0 top-0 z-10 w-[13.5rem]"
+                className="wall-tip pointer-events-none absolute left-0 top-0 z-10 whitespace-nowrap"
               >
-                <div className="rounded-xl border border-ink/10 bg-walnut/90 px-3.5 py-2.5 shadow-soft backdrop-blur-md">
+                <div className="rounded-full border border-ink/10 bg-walnut/90 px-3.5 py-1.5 shadow-soft backdrop-blur-md">
                   {current && (
-                    <>
-                      <p className="flex items-baseline gap-2 text-[0.9375rem] font-medium text-ink">
-                        <span className="text-[0.75rem] font-semibold tabular-nums text-gilt">{current.n}</span>
-                        {current.name}
-                      </p>
-                      <p className="mt-0.5 text-[0.875rem] leading-snug text-mist">{current.line}</p>
-                    </>
+                    <p className="flex items-baseline gap-2 text-[0.9375rem] font-medium text-ink">
+                      <span className="text-[0.75rem] font-semibold tabular-nums text-gilt">{current.n}</span>
+                      {current.name}
+                    </p>
                   )}
                 </div>
               </div>
@@ -187,7 +189,7 @@ export default function WallLayers() {
 
           <div className="lg:col-span-5 lg:self-start">
             <ul
-              className="-mx-gutter flex gap-2 overflow-x-auto px-gutter pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
+              className="-mx-gutter flex gap-2 overflow-x-auto px-gutter py-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
               aria-label="Les couches du mur"
             >
               {WALL.layers.map((l) => (
@@ -206,16 +208,14 @@ export default function WallLayers() {
                       setTip(false);
                     }}
                     onBlur={out}
-                    className={cn(
-                      'press relative inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-[0.875rem] transition-[background-color,border-color,color] duration-150 ease-out lg:px-4 lg:text-[0.9375rem]',
-                      active === l.key
-                        ? 'border-gilt/60 bg-gilt/[0.12] text-ink'
-                        : 'border-ink/15 text-ink/80 hover:border-ink/30'
-                    )}
+                    data-on={active === l.key || undefined}
+                    className="wall-chip press"
                   >
-                    <span className="text-[0.75rem] font-semibold tabular-nums text-bronze-deep">{l.n}</span>
+                    <span className="wall-chip-thumb" aria-hidden="true">
+                      <img src={thumb(l.key)} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                    </span>
+                    <span className="text-[0.75rem] font-semibold tabular-nums text-bronze-ink">{l.n}</span>
                     {l.name}
-                    <span className="sr-only">. {l.line}</span>
                   </Link>
                 </li>
               ))}

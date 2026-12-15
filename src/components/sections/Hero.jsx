@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { Button, Container } from '@/components/ui';
 import { BronzeGradient, DOOR_POINTS, LETTERS_PATH, MONO_VIEWBOX } from '@/components/ui/Logo';
 import { PhoneIcon } from '@/components/ui/BrandIcons';
@@ -6,6 +7,7 @@ import { BRAND, CTA } from '@/data/site';
 import { SERVICES } from '@/data/services';
 import { EVENTS, track } from '@/lib/analytics';
 import { imageAttrs, SIZES } from '@/lib/image';
+import { cn } from '@/lib/utils';
 
 /* Repère du monogramme : viewBox « x y largeur hauteur » du tracé d'origine. */
 const [VX, VY, VW, VH] = MONO_VIEWBOX.split(' ').map(Number);
@@ -19,6 +21,15 @@ const M = 2400;
 const MASK_D = `M${VX - M} ${VY - M} H${VX + VW + M} V${VY + VH + M} H${VX - M} Z ${DOOR_D}`;
 
 const HEADLINE = 'Du premier plan à la dernière clé.';
+
+/* Repères posés dans la pièce, en fraction de la photo (16/9, cadrée au centre) :
+   ce que nous faisons, là où ça se voit. `wide` : masqué au téléphone (hors cadre). */
+const SPOTS = [
+  { label: 'Plafonnage', x: 0.44, y: 0.2, to: '/services/finitions-interieures' },
+  { label: 'Châssis', x: 0.405, y: 0.37, to: '/services/chassis-et-portes' },
+  { label: 'Peinture', x: 0.86, y: 0.36, to: '/services/finitions-interieures', wide: true },
+  { label: 'Sols', x: 0.78, y: 0.9, to: '/services/finitions-interieures', wide: true },
+];
 const NUMBERS = ['Zéro', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix'];
 const SERVICE_COUNT = NUMBERS[SERVICES.length] ?? SERVICES.length;
 
@@ -37,9 +48,30 @@ const LAYERS = {
   mask: (p) => ({ opacity: 1 - range(p, 0.55, 0.86) }),
   glow: (p) => ({ opacity: 1 - range(p, 0, 0.35) }),
   photo: (p) => ({ transform: `scale(${1.14 - 0.14 * range(p, 0.25, 0.8)})` }),
-  intro: (p) => ({ opacity: 1 - range(p, 0, 0.16), transform: `translateY(${-32 * range(p, 0, 0.16)}px)` }),
+  /* pointerEvents : une couche invisible ne capte plus les appuis de celle d'en dessous. */
+  intro: (p) => ({
+    opacity: 1 - range(p, 0, 0.16),
+    transform: `translateY(${-32 * range(p, 0, 0.16)}px)`,
+    pointerEvents: range(p, 0, 0.16) < 0.5 ? 'auto' : 'none',
+  }),
   fade: (p) => ({ opacity: 1 - range(p, 0, 0.12) }),
-  final: (p) => ({ opacity: range(p, 0.8, 0.98), transform: `translateY(${28 * (1 - range(p, 0.8, 0.98))}px)` }),
+  final: (p) => ({
+    opacity: range(p, 0.8, 0.98),
+    transform: `translateY(${28 * (1 - range(p, 0.8, 0.98))}px)`,
+    pointerEvents: range(p, 0.8, 0.98) > 0.5 ? 'auto' : 'none',
+  }),
+  ...Object.fromEntries(
+    SPOTS.map((_, i) => {
+      const a = 0.84 + i * 0.035;
+      return [
+        `spot${i}`,
+        (p) => {
+          const t = range(p, a, a + 0.07);
+          return { opacity: t, transform: `translateY(${10 * (1 - t)}px) scale(${0.9 + 0.1 * t})`, visibility: t > 0 ? 'visible' : 'hidden' };
+        },
+      ];
+    })
+  ),
 };
 const STOPS = 32;
 const framesFor = (fn) => Array.from({ length: STOPS + 1 }, (_, i) => ({ offset: i / STOPS, ...fn(i / STOPS) }));
@@ -135,17 +167,32 @@ export default function Hero() {
           fetchpriority="low"
           className="door-photo absolute inset-0 h-full w-full object-cover"
         />
-        {/* Lumière de fin de journée : un voile brun posé en multiplication réchauffe
-            la photo, puis la nuit remonte du bas et descend du haut. */}
-        <div aria-hidden="true" className="absolute inset-0 bg-walnut/30 mix-blend-multiply" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/15 to-charcoal/55" />
-        <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-charcoal/70 via-transparent to-transparent sm:block" />
+        {/* Voiles légers (D-051) : la pièce reste claire, juste assez d'ombre en
+            bas et à gauche pour la carte et la barre. */}
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-charcoal/30" />
+        <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-charcoal/50 via-charcoal/5 to-transparent sm:block" />
+
+        {/* Les métiers posés dans la pièce. Même cadrage que la photo (cover, 16/9). */}
+        <div aria-hidden="true" className="door-spots pointer-events-none absolute left-1/2 top-1/2 z-[1] aspect-video">
+          {SPOTS.map((spot, i) => (
+            <div
+              key={spot.label}
+              className={cn('absolute', spot.wide && 'max-sm:hidden')}
+              style={{ left: `${spot.x * 100}%`, top: `${spot.y * 100}%`, translate: '-0.4375rem -50%' }}
+            >
+              <Link ref={bind(`spot${i}`)} to={spot.to} tabIndex={-1} className="door-spot pointer-events-auto">
+                <span className="door-spot-dot" />
+                <span className="door-spot-label">{spot.label}</span>
+              </Link>
+            </div>
+          ))}
+        </div>
 
         {/* La porte : la nuit percée, le monogramme, le panneau bronze. */}
         <div
           ref={bind('door')}
           aria-hidden="true"
-          className="door-mono relative z-[1] aspect-[476/372] w-[min(72vw,22.5rem,58svh)] sm:w-[min(50vw,28.75rem,60svh)] lg:w-[min(38vw,33.75rem,62vh)]"
+          className="door-mono pointer-events-none relative z-[1] aspect-[476/372] w-[min(72vw,22.5rem,58svh)] sm:w-[min(50vw,28.75rem,60svh)] lg:w-[min(38vw,33.75rem,62vh)]"
           style={{ transformOrigin: `${ORIGIN_X}% ${ORIGIN_Y}%` }}
         >
           <svg
@@ -224,13 +271,13 @@ export default function Hero() {
           <div
             ref={bind('final')}
             data-page-cta
-            className="door-final glass pointer-events-auto rounded-frame p-6 sm:w-[32rem] sm:p-8 lg:p-10"
+            className="door-final glass pointer-events-auto rounded-frame p-6 sm:w-[30rem] sm:p-8"
           >
             <h2 className="t-h2">Bienvenue chez vous.</h2>
-            <p className="t-lead mt-4 text-ink/85">
-              {SERVICE_COUNT} métiers, un seul interlocuteur : {BRAND.founders[0].name}, du premier plan à la remise des clés.
+            <p className="t-lead mt-3 text-ink/85">
+              {SERVICE_COUNT} métiers, un seul interlocuteur.
             </p>
-            <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
               <Button to={CTA.to} size="lg" onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}>
                 {CTA.label}
               </Button>
@@ -238,9 +285,6 @@ export default function Hero() {
                 Nos réalisations
               </Button>
             </div>
-            <p className="t-small mt-5 text-ink/70">
-              {BRAND.promises.quote} · {BRAND.promises.responseTime}
-            </p>
           </div>
         </Container>
       </div>

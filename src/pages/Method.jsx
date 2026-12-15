@@ -29,16 +29,15 @@ export default function Method() {
                     decoding="async"
                     className="absolute inset-0 -z-10 h-full w-full object-cover"
                   />
-                  <div aria-hidden="true" className="veil-bottom absolute inset-0 -z-10" />
                   <span
                     aria-hidden="true"
                     className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-charcoal/60 font-display text-[1rem] text-gilt backdrop-blur-sm sm:left-4 sm:top-4"
                   >
                     {Number(step.n)}
                   </span>
-                  <h2 className="t-h4 absolute inset-x-3 bottom-3 text-ink sm:inset-x-5 sm:bottom-5 sm:text-[1.375rem]">
-                    {step.title}
-                  </h2>
+                  <div className="absolute bottom-0 left-0 max-w-full p-2.5 sm:p-4">
+                    <h2 className="card-label card-label-sm">{step.title}</h2>
+                  </div>
                 </div>
                 <p className="mt-3 text-[0.875rem] leading-snug text-muted sm:text-[0.9375rem]">{step.text}</p>
                 <p className="mt-2 text-[0.8125rem] text-bronze-ink">

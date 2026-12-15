@@ -39,11 +39,21 @@
     1600,
     2400
   ],
+  "/photos/chantier-echafaudage.webp": [
+    480,
+    800,
+    1200
+  ],
   "/photos/charpente-bois.webp": [
     480,
     800,
     1200,
     1600
+  ],
+  "/photos/charpente-toiture.webp": [
+    480,
+    800,
+    1200
   ],
   "/photos/cuisine-noyer.webp": [
     480,
@@ -69,6 +79,10 @@
     1600
   ],
   "/photos/maison-brique.webp": [
+    480,
+    800
+  ],
+  "/photos/margelle-piscine.webp": [
     480,
     800
   ],
@@ -120,6 +134,10 @@
     1200,
     1600,
     2400
+  ],
+  "/photos/plafonnage-chantier.webp": [
+    480,
+    800
   ],
   "/photos/plans-table.webp": [
     480,
@@ -188,6 +206,11 @@
     2400
   ],
   "/photos/toit-terrasse.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/toits-bruxelles.webp": [
     480,
     800,
     1200

@@ -44,10 +44,10 @@
 
 export const CATEGORIES = [
   { id: 'facade', label: 'Façade' },
-  { id: 'menuiseries', label: 'Châssis et portes' },
-  { id: 'gros-oeuvre', label: 'Gros œuvre et extensions' },
+  { id: 'menuiseries', label: 'Châssis' },
+  { id: 'gros-oeuvre', label: 'Extension' },
   { id: 'toiture', label: 'Toiture' },
-  { id: 'exterieur', label: 'Abords et garages' },
+  { id: 'exterieur', label: 'Aménagement extérieur' },
 ];
 
 const img = (src, alt, w, h) => ({ src, alt, w, h });
@@ -55,7 +55,7 @@ const img = (src, alt, w, h) => ({ src, alt, w, h });
 export const PROJECTS = [
   {
     slug: 'abords-et-garages',
-    title: 'Abords et garages',
+    title: 'Aménagement extérieur',
     type: 'Aménagement extérieur',
     domain: 'exterieur',
     categories: ['exterieur'],
@@ -75,7 +75,7 @@ export const PROJECTS = [
   },
   {
     slug: 'chassis-et-volets',
-    title: 'Châssis et volets',
+    title: 'Châssis',
     type: 'Châssis et portes',
     domain: 'enveloppe',
     categories: ['menuiseries', 'facade'],
@@ -131,7 +131,7 @@ export const PROJECTS = [
   },
   {
     slug: 'facades-enduites',
-    title: 'Façades enduites',
+    title: 'Façade',
     type: 'Façade',
     domain: 'enveloppe',
     categories: ['facade', 'exterieur'],
@@ -166,7 +166,7 @@ export const PROJECTS = [
   },
   {
     slug: 'toitures-et-volumes',
-    title: 'Toitures et volumes',
+    title: 'Toiture',
     type: 'Toiture',
     domain: 'enveloppe',
     categories: ['toiture', 'gros-oeuvre'],
@@ -196,7 +196,7 @@ export const PROJECTS = [
   },
   {
     slug: 'extensions-baies-vitrees',
-    title: 'Extensions et baies vitrées',
+    title: 'Extension',
     type: 'Gros œuvre',
     domain: 'enveloppe',
     categories: ['gros-oeuvre'],

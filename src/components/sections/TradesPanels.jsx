@@ -73,7 +73,6 @@ export default function TradesPanels({ className }) {
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
-                <span aria-hidden="true" className="veil-bottom absolute inset-0" />
                 {/* Replié : voile plein, pour que le nom reste lisible sur une photo claire. */}
                 <span
                   aria-hidden="true"
@@ -96,18 +95,15 @@ export default function TradesPanels({ className }) {
                   {s.title}
                 </span>
 
-                {/* Ouvert : le nom en grand et une phrase. */}
+                {/* Ouvert : le nom en grand, rien d'autre. */}
                 <span
                   aria-hidden={!open}
                   className={cn(
-                    'absolute inset-x-5 bottom-5 transition-[opacity,transform] duration-500 ease-out sm:inset-x-7 sm:bottom-7 lg:inset-x-8 lg:bottom-8',
+                    'absolute bottom-6 left-6 max-w-[calc(100%-3rem)] transition-[opacity,transform] duration-500 ease-out',
                     open ? 'translate-y-0 opacity-100 delay-200' : 'pointer-events-none translate-y-2 opacity-0',
                   )}
                 >
-                  <span className="block font-display text-[1.75rem] leading-[1.1] tracking-[-0.01em] sm:text-[2.25rem] lg:text-[2.625rem]">
-                    {s.title}
-                  </span>
-                  <span className="mt-2 block max-w-[34ch] text-[0.9375rem] text-ink/80">{s.excerpt}</span>
+                  <span className="card-label whitespace-nowrap px-5 py-3 text-[2rem] tracking-[-0.01em]">{s.title}</span>
                 </span>
               </Link>
             </li>
