@@ -28,8 +28,10 @@
 
   body {
     @apply bg-ivory font-sans text-ink;
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    /* D-050 : corps plus fin et plus petit (le client trouvait le texte épais). */
+    font-size: 1rem;
+    font-weight: 380;
+    line-height: 1.6;
     font-feature-settings: 'kern', 'liga';
     /* Grain d'enduit très léger, image fixe de 9 Ko : rien ne se calcule. */
     background-image: url('/textures/grain.png'), var(--glow-top);
@@ -92,39 +94,39 @@
   .t-h1 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
-    line-height: 1.04;
+    font-size: clamp(1.875rem, 1.45rem + 1.7vw, 3rem);
+    line-height: 1.06;
     letter-spacing: -0.02em;
   }
   /* Titre de section. */
   .t-h2 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
-    line-height: 1.08;
+    font-size: clamp(1.5rem, 1.22rem + 1.05vw, 2.25rem);
+    line-height: 1.1;
     letter-spacing: -0.016em;
   }
   /* Nom de carte, de métier, de chantier. */
   .t-h3 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
-    line-height: 1.15;
+    font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4375rem);
+    line-height: 1.2;
     letter-spacing: -0.01em;
   }
   .t-h4 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: 1.25rem;
-    line-height: 1.2;
+    font-size: 1.125rem;
+    line-height: 1.25;
   }
   .t-lead {
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-    line-height: 1.6;
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0938rem);
+    line-height: 1.55;
   }
   .t-body {
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    font-size: 1rem;
+    line-height: 1.6;
   }
   .t-small {
     font-size: 0.9375rem;
@@ -189,26 +191,35 @@
     transform: translate(-50%, -50%);
   }
 
-  /* Bouton principal : le bronze brossé de la porte. Au survol, le métal
-     s'éclaire (le dégradé glisse), rien ne change de taille. */
+  /* Bouton principal : bronze patiné, libellé blanc chaud (D-050, 4,7:1 au
+     point le plus clair du dégradé). Au survol, le reflet glisse, rien ne
+     change de taille. */
   .btn-bronze,
   .press.btn-bronze {
-    background-image: linear-gradient(115deg, #9c7946 0%, #c9a46c 35%, #e1c69a 50%, #c9a46c 65%, #a8844f 100%);
+    color: #fff8ee;
+    background-image: linear-gradient(115deg, #6f532f 0%, #82633a 38%, #8a6a3e 50%, #82633a 62%, #735631 100%);
     background-size: 220% 100%;
     background-position: 100% 0;
+    box-shadow: inset 0 1px 0 rgb(255 236 200 / 0.16), 0 1px 2px rgb(0 0 0 / 0.25), 0 14px 30px -18px rgb(0 0 0 / 0.6);
     transition: background-position 300ms var(--ease-out), transform var(--dur-press) var(--ease-out),
       box-shadow var(--dur-hover) var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
     .btn-bronze:hover {
       background-position: 0 0;
-      box-shadow: 0 0 0 1px rgb(var(--c-gilt-rgb) / 0.35), 0 18px 40px -18px rgb(176 141 87 / 0.65);
+      box-shadow: inset 0 1px 0 rgb(255 236 200 / 0.2), 0 0 0 1px rgb(var(--c-gilt-rgb) / 0.3),
+        0 18px 40px -18px rgb(176 141 87 / 0.55);
     }
   }
 
   /* Fonds en dégradé : la nuit chaude, jamais un aplat. */
   .bg-dusk {
     background-image: var(--night-fall);
+  }
+  /* Bande terre : la nuance claire du site (beige très foncé, brun). */
+  .bg-umber {
+    background-color: rgb(var(--c-umber-rgb));
+    background-image: radial-gradient(80% 90% at 50% 0%, rgb(176 141 87 / 0.12), transparent 70%);
   }
   .bg-glow {
     background-image: var(--glow-top);
@@ -300,16 +311,13 @@
     transform: scale(0.97);
   }
 
-  /* Carte cliquable : la flèche dans son cercle se remplit au survol. */
-  .card-link .card-arrow {
-    transition: transform var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out),
-      color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
+  /* Cartes photo : au survol, la photo avance d'un cran (D-050). */
+  .card-link .card-img {
+    transition: transform 500ms var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
-    .card-link:hover .card-arrow {
-      background-color: rgb(var(--c-bronze-rgb));
-      border-color: rgb(var(--c-bronze-rgb));
-      color: rgb(var(--c-charcoal-rgb));
+    .card-link:hover .card-img {
+      transform: scale(1.03);
     }
   }
 }
@@ -468,7 +476,13 @@
    Moment rare, vu une fois : il a droit à plus de temps qu'un survol.
    ============================================================ */
 .door-hero {
-  height: 200svh;
+  /* Téléphone : la porte s'ouvre sur un écran et demi, pas deux (D-050). */
+  height: 160svh;
+}
+@media (min-width: 1024px) {
+  .door-hero {
+    height: 200svh;
+  }
 }
 .door-final {
   opacity: 0;
@@ -646,6 +660,11 @@
 }
 .be-map path.is-home {
   fill: rgb(var(--c-bronze-rgb));
+}
+.be-map.is-in path.is-lit {
+  fill: rgb(var(--c-gilt-rgb) / 0.55);
+  transition-delay: 0ms;
+  transition-duration: 200ms;
 }
 
 /* ============================================================

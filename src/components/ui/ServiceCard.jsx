@@ -1,35 +1,34 @@
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { imageAttrs } from '@/lib/image';
-import { ArrowCircle } from '@/components/ui';
 
 /**
- * Carte de métier : l'image du métier dans son cadre, le nom en Prata, sa
- * ligne, la flèche dans son cercle. Toute la carte est le lien. Même
- * grammaire que la carte de chantier, sans les capitales de lieu.
+ * Carte de métier : même grammaire que la carte de chantier (D-050), l'image
+ * seule, le nom et une ligne courte posés dessus. Toute la carte est le lien.
  */
-export default function ServiceCard({ service, ratio = 'aspect-[4/3]', sizes, className, headingLevel = 'h3' }) {
+export default function ServiceCard({ service, ratio = 'aspect-[4/3]', sizes, small = false, className, headingLevel = 'h3' }) {
   const Heading = headingLevel;
 
   return (
-    <Link to={`/services/${service.slug}`} className={cn('card-link group flex flex-col rounded-card', className)}>
-      <div className={cn('relative overflow-hidden rounded-card bg-linen', ratio)}>
-        <img
-          {...imageAttrs(service.image, sizes)}
-          alt=""
-          width={service.imageW}
-          height={service.imageH}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      </div>
-      <div className="mt-4 flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <Heading className="t-h3">{service.title}</Heading>
-          <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{service.excerpt}</p>
-        </div>
-        <ArrowCircle className="mt-0.5" />
+    <Link
+      to={`/services/${service.slug}`}
+      className={cn('card-link group relative isolate block overflow-hidden rounded-card bg-linen', ratio, className)}
+    >
+      <img
+        {...imageAttrs(service.image, sizes)}
+        alt=""
+        width={service.imageW}
+        height={service.imageH}
+        loading="lazy"
+        decoding="async"
+        className="card-img absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div aria-hidden="true" className={cn('veil-bottom absolute inset-x-0 bottom-0 -z-10', small ? 'h-full' : 'h-3/5')} />
+      <div className={cn('absolute inset-x-0 bottom-0', small ? 'p-3.5 sm:p-5' : 'p-5 sm:p-6')}>
+        <Heading className={cn('text-ink', small ? 't-h4 sm:t-h3' : 't-h3')}>{service.title}</Heading>
+        {!small && service.excerpt && (
+          <p className="mt-1 max-w-[34ch] text-[0.9375rem] leading-snug text-ink/75">{service.excerpt}</p>
+        )}
       </div>
     </Link>
   );

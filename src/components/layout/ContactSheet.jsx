@@ -103,7 +103,7 @@ export default function ContactSheet() {
         <Link
           to={CTA.to}
           onClick={act(EVENTS.QUOTE_CTA)}
-          className="press mt-5 flex h-14 w-full items-center justify-center gap-2.5 btn-bronze rounded-btn text-[1rem] font-semibold text-charcoal"
+          className="press mt-5 flex h-14 w-full items-center justify-center gap-2.5 btn-bronze rounded-btn text-[1rem] font-semibold"
         >
           {CTA.label}
           <Arrow size={15} />

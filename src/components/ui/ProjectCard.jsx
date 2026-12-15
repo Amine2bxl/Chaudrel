@@ -1,18 +1,17 @@
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { imageAttrs } from '@/lib/image';
-import { ArrowCircle } from '@/components/ui';
 
 /**
- * Carte de chantier : la photo dans son cadre, le nom en Prata, puis le lieu
- * et le métier en petites capitales (le lieu seulement s'il est confirmé),
- * la flèche dans son cercle. Toute la carte est le lien.
+ * Carte de chantier : la photo seule, le nom et le métier posés dessus, en
+ * bas, sur un voile léger (D-050 : plus de flèche ni de ligne de texte sous
+ * la photo). Toute la carte est le lien ; au survol la photo avance un peu.
  *
  * `image` remplace la couverture quand la mise en page demande un autre
- * format (une photo paysage du même chantier). `fill` : la photo prend la
- * hauteur que lui laisse la grille, sur grand écran.
+ * format. `fill` : la photo prend la hauteur que lui laisse la grille, sur
+ * grand écran. `small` : titre réduit, pour deux cartes côte à côte.
  */
-export default function ProjectCard({ project, image, sizes, ratio = 'aspect-[4/3]', fill = false, className, headingLevel = 'h3' }) {
+export default function ProjectCard({ project, image, sizes, ratio = 'aspect-[4/3]', fill = false, small = false, className, headingLevel = 'h3' }) {
   const photo = image ?? project.cover;
   const Heading = headingLevel;
   const meta = [project.location, project.type].filter(Boolean).join(' · ');
@@ -20,15 +19,9 @@ export default function ProjectCard({ project, image, sizes, ratio = 'aspect-[4/
   return (
     <Link
       to={`/realisations/${project.slug}`}
-      className={cn('card-link group flex flex-col rounded-card', className)}
+      className={cn('card-link group flex flex-col overflow-hidden rounded-card bg-linen', className)}
     >
-      <div
-        className={cn(
-          'relative overflow-hidden rounded-card bg-linen',
-          ratio,
-          fill && 'lg:aspect-auto lg:min-h-0 lg:flex-1'
-        )}
-      >
+      <div className={cn('relative isolate', ratio, fill && 'lg:aspect-auto lg:min-h-0 lg:flex-1')}>
         <img
           {...imageAttrs(photo.src, sizes)}
           alt={photo.alt}
@@ -36,15 +29,13 @@ export default function ProjectCard({ project, image, sizes, ratio = 'aspect-[4/
           height={photo.h}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="card-img absolute inset-0 -z-10 h-full w-full object-cover"
         />
-      </div>
-      <div className="mt-4 flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <Heading className="t-h3">{project.title}</Heading>
-          <p className="t-caps mt-2 text-muted">{meta}</p>
+        <div aria-hidden="true" className={cn('veil-bottom absolute inset-x-0 bottom-0 -z-10', small ? 'h-full' : 'h-3/5')} />
+        <div className={cn('absolute inset-x-0 bottom-0', small ? 'p-3.5 sm:p-5' : 'p-5 sm:p-6')}>
+          <Heading className={cn('text-ink', small ? 't-h4 sm:t-h3' : 't-h3')}>{project.title}</Heading>
+          {meta && <p className="t-caps mt-1.5 text-ink/70">{meta}</p>}
         </div>
-        <ArrowCircle className="mt-0.5" />
       </div>
     </Link>
   );

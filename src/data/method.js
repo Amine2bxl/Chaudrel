@@ -10,6 +10,7 @@
  *
  * Rien n'a été retiré du fond, seulement du découpage.
  *
+ * `short` : la ligne de l'accueil, quelques mots (D-050).
  * `icon` désigne un symbole de BrandIcons. `receive` : ce que le client a
  * en main à la fin de l'étape. `image` : ambiance (docs/PHOTOS.md), jamais
  * un chantier.
@@ -18,6 +19,7 @@ export const METHOD = [
   {
     n: '01',
     title: 'Contact et visite',
+    short: 'On vient voir, gratuitement.',
     icon: 'pin',
     text: 'Vous nous écrivez ou vous appelez. On vient voir le lieu, mesurer et écouter. Gratuit, sans engagement.',
     receive: 'Une réponse sous 48 h, puis une visite sur place.',
@@ -29,6 +31,7 @@ export const METHOD = [
   {
     n: '02',
     title: 'Plans et devis',
+    short: 'Plans, croquis, devis détaillé.',
     icon: 'quote',
     // D-036 : Matteo dessine les plans et croquis. Jamais « architecte ».
     text: 'Matteo dessine les plans et les croquis. Le devis suit, poste par poste, fourniture et pose séparées.',
@@ -41,6 +44,7 @@ export const METHOD = [
   {
     n: '03',
     title: 'Chantier',
+    short: 'Dates fixées, un seul contact.',
     icon: 'tools',
     text: 'Dates et ordre des travaux fixés avant de commencer. Un seul interlocuteur vous tient informé.',
     receive: 'Les dates, l’ordre des travaux et un seul interlocuteur.',
@@ -52,6 +56,7 @@ export const METHOD = [
   {
     n: '04',
     title: 'Remise des clés',
+    short: 'Fini quand vous le dites.',
     icon: 'check',
     text: 'On parcourt le chantier avec vous. Il est terminé quand vous le dites.',
     receive: 'Le chantier parcouru ensemble, puis les clés.',

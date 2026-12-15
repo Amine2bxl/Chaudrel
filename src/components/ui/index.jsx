@@ -25,6 +25,8 @@ const TONES = {
   charcoal: 'on-dark bg-charcoal',
   // Brun qui monte puis redescend : la lumière d'une lampe dans la nuit.
   dusk: 'sec bg-dusk',
+  // Beige très foncé, brun clair : la nuance claire du site (D-050).
+  umber: 'bg-umber',
 };
 
 export function Section({ id, tone = 'ivory', className, children, as: Tag = 'section', ...rest }) {
@@ -45,10 +47,10 @@ export function Caps({ children, className, as: Tag = 'span' }) {
  * `accent` : la fin du titre passe en bronze. `children` se pose en regard
  * (un lien), jamais un paragraphe.
  */
-export function SectionHeading({ title, accent, as: Tag = 'h2', className, titleClassName, children }) {
+export function SectionHeading({ title, accent, as: Tag = 'h2', id, className, titleClassName, children }) {
   return (
-    <div className={cn('flex flex-col gap-5 md:flex-row md:items-end md:justify-between', className)}>
-      <Tag className={cn('t-h2 max-w-[24ch] text-balance', titleClassName)}>
+    <div className={cn('flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-5', className)}>
+      <Tag id={id} className={cn('t-h2 max-w-[24ch] text-balance', titleClassName)}>
         {title}
         {accent && (
           <>
@@ -65,11 +67,11 @@ export function SectionHeading({ title, accent, as: Tag = 'h2', className, title
 /* ---------- Boutons ----------
    Rectangles arrondis de 10 px (géométrie de la PR 9, comme la barre de
    navigation), libellé en casse normale. Trois hauteurs : 44, 48, 56 px.
-   Un seul bouton principal par écran : le bronze de la porte, libellé
-   charbon. À l'appui, le bouton s'enfonce (scale .97). */
+   Un seul bouton principal par écran : bronze patiné, libellé blanc chaud
+   (D-050). À l'appui, le bouton s'enfonce (scale .97). */
 const VARIANTS = {
-  // Le bronze brossé de la porte ; au survol, le reflet glisse (btn-bronze).
-  primary: 'btn-bronze text-charcoal shadow-soft',
+  // Bronze patiné, libellé blanc ; au survol, le reflet glisse (btn-bronze).
+  primary: 'btn-bronze',
   outline: 'border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/[0.05]',
   quiet: 'bg-card text-ink border border-greige hover:border-ink/40',
 };

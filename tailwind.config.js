@@ -15,6 +15,12 @@ export default {
 
   theme: {
     extend: {
+      // D-050 : Albert Sans variable, un cran plus fin partout.
+      fontWeight: {
+        normal: '380',
+        medium: '470',
+        semibold: '580',
+      },
       fontFamily: {
         sans: ['var(--font-ui)'],
         display: ['var(--font-display)'],
@@ -27,6 +33,7 @@ export default {
         ink: rgb('ink'),
         charcoal: rgb('charcoal'),
         walnut: rgb('walnut'),
+        umber: rgb('umber'),
         muted: rgb('muted'),
         taupe: rgb('taupe'),
         mist: rgb('mist'),
