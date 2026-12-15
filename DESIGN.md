@@ -2,13 +2,14 @@
 name: Chaudrel Rénovation
 description: Rénovation complète, intérieur, enveloppe et extérieur, depuis Schaerbeek dans toute la Belgique.
 colors:
-  ivory: "#16110E"
-  card: "#211A15"
-  linen: "#1C1612"
-  greige: "#3A2F27"
+  ivory: "#1A1410"
+  card: "#2A211A"
+  linen: "#231B15"
+  greige: "#43372D"
   ink: "#EEE4D7"
-  charcoal: "#0E0B09"
-  walnut: "#2E2017"
+  charcoal: "#130F0C"
+  walnut: "#33261C"
+  umber: "#3A2E24"
   muted: "#A99B8C"
   taupe: "#7A6B5E"
   mist: "#B8AA9A"
@@ -21,13 +22,13 @@ colors:
 typography:
   headline:
     fontFamily: "Prata, Georgia, serif"
-    fontSize: "clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem)"
+    fontSize: "clamp(1.875rem, 1.45rem + 1.7vw, 3rem)"
     fontWeight: 400
     lineHeight: 1.04
     letterSpacing: "-0.02em"
   title:
     fontFamily: "Prata, Georgia, serif"
-    fontSize: "clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem)"
+    fontSize: "clamp(1.5rem, 1.22rem + 1.05vw, 2.25rem)"
     fontWeight: 400
     lineHeight: 1.08
     letterSpacing: "-0.016em"
@@ -48,14 +49,14 @@ typography:
     lineHeight: 1.2
   lead:
     fontFamily: "Albert Sans, system-ui, sans-serif"
-    fontSize: "clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem)"
+    fontSize: "clamp(1rem, 0.96rem + 0.2vw, 1.0938rem)"
     fontWeight: 400
     lineHeight: 1.6
   body:
     fontFamily: "Albert Sans, system-ui, sans-serif"
-    fontSize: "17px"
-    fontWeight: 400
-    lineHeight: 1.65
+    fontSize: "16px"
+    fontWeight: 380
+    lineHeight: 1.6
   control-lg:
     fontFamily: "Albert Sans, system-ui, sans-serif"
     fontSize: "16px"
@@ -178,19 +179,20 @@ A renovation company that is believed, not admired. The site reads like a lived-
 Token names keep their role, not their hue: `ivory` is the page background, `ink` the text set on it.
 
 ### Primary
-- **Bronze** (#B08D57): primary button fill (charcoal label, 6.4:1), rules, markers.
+- **Bronze** (#B08D57): rules, markers, map provinces. The primary button is a darker brushed bronze with a near-white label (D-050).
 - **Bronze deep** (#D2B27E): accent word fallback and active indicators (9.4:1 on the page).
 - **Bronze ink** (#C8A673): small bronze text, caps, icons (8.1:1).
 - **Gilt** (#E1C69A): the light reflection of bronze: active dots, link hovers, gradient highlights.
 
 ### Neutral
-- **Ivory** (#16110E): page.
-- **Card** (#211A15): raised surfaces: tab bar, contact sheet, summary card.
-- **Linen** (#1C1612): recessed fills, image placeholders.
-- **Greige** (#3A2F27): 1px rules and borders, decoration only.
+- **Ivory** (#1A1410): page, a warm dark brown rather than black (D-050).
+- **Card** (#2A211A): raised surfaces: tab bar, contact sheet, material tiles, FAQ items.
+- **Linen** (#231B15): recessed fills, image placeholders.
+- **Greige** (#43372D): 1px borders, decoration only.
+- **Umber** (#3A2E24): very dark beige, the breathing bands (`.bg-umber`, `tone="umber"`): « Pourquoi Chaudrel », the home method, the about commitments, the materials closing.
 - **Ink** (#EEE4D7): text (15.6:1).
-- **Charcoal** (#0E0B09): the deepest: footer, photo veils, primary button label.
-- **Walnut** (#2E2017): the warm brown at the middle of the night-fall band.
+- **Charcoal** (#130F0C): the deepest: footer, photo veils.
+- **Walnut** (#33261C): the warm brown at the middle of the night-fall band.
 - **Muted** (#A99B8C): secondary text (7:1). **Mist** (#B8AA9A): secondary text on charcoal. **Taupe** (#7A6B5E): decoration only.
 
 ### Gradients
@@ -242,7 +244,7 @@ Cards and images 14px, large frames 24px, fields 12px, buttons 10px, navigation 
 ## Components
 
 ### Buttons
-- **Primary:** brushed bronze (`.btn-bronze`), charcoal label, 10px rectangle 44 / 48 / 56px, a bare arrow that slides 2px on hover; hover moves the grain toward gilt. Press scale(.97), 160ms. Label: « Demander un devis gratuit » (`CTA.label`) or « Devis gratuit » (`CTA.short`), always to /devis. One per screen.
+- **Primary:** brushed bronze (`.btn-bronze`, #6F532F → #8A6A3E), near-white label #FFF8EE (4.7:1 at its lightest), 10px rectangle 44 / 48 / 56px, a bare arrow that slides 2px on hover; hover moves the grain toward gilt. Press scale(.97), 160ms. Label: « Demander un devis gratuit » (`CTA.label`) or « Devis gratuit » (`CTA.short`), always to /devis. One per screen.
 - **Outline:** 1px ink 25% border, ink label; hover border 60% and a 4% fill.
 - **Text link:** underline drawn left to right on hover (180ms) and an arrow.
 
@@ -250,16 +252,16 @@ Cards and images 14px, large frames 24px, fields 12px, buttons 10px, navigation 
 From PR 9: an 18px-radius bar 10–12px from the top, 56px then 60px from 1024px, as wide as the frame; the logo sits on the content's left edge at every width. Desktop: the real logo, the navigation centred (Accueil · Nos métiers · Réalisations · Notre entreprise · Contact; Contact opens the sheet), « Devis gratuit » on the right. The current page gets ink and a 1px bronze rule. At the top, a hairline on the page; once scrolled (8px), charcoal smoked glass with blur, a warm edge and a soft shadow. Below 1024px: logo, « Devis » and the menu button.
 
 ### Menu (phone)
-Native `<dialog>` full screen on the page colour, its header in the exact place of the bar: the pages in Prata separated by rules, then the primary CTA, Matteo's line and WhatsApp.
+Native `<dialog>` full screen on the page colour, its header in the exact place of the bar: the pages in Prata, no rules, then the primary CTA and two pills: Appeler Matteo, WhatsApp.
 
 ### Tab bar (phone)
 Floating 12px from the edges, 64px, card with blur. Accueil · Métiers · Réalisations · Contact; the active tab gets the filled icon and a dot. Hidden while a form field has focus.
 
 ### Contact sheet
-Native `<dialog>`: bottom sheet on phones, centred card from 768px. The primary CTA, then rows: Appeler Matteo, WhatsApp, E-mail.
+Native `<dialog>`: bottom sheet on phones, centred card from 768px. The primary CTA, then three soft cards (4% ink fill, 6% inset ring, no arrow): Appeler Matteo, WhatsApp, E-mail.
 
 ### Footer
-Charcoal (`bg-charcoal`), the deepest of the page. Band 1: the stacked logo, one line on what Chaudrel does, Matteo's line, e-mail, address. Band 2: every page, « Devis gratuit » in gilt, the networks. Band 3: copyright and VAT, Nous joindre, Tous nos liens, Mentions légales.
+Charcoal (`bg-charcoal`), compact (D-050). Row 1: the stacked logo (6.5–7.5rem), phone and e-mail pills, the address. Row 2: every page (two columns on phones), « Devis gratuit » in gilt, the networks. Row 3: copyright and VAT, Tous nos liens, Mentions légales.
 
 ### Door hero (home, signature)
 200svh, pinned, on charcoal with the bronze glow. The cream CR monogram with its bronze door, the H1 « Du premier plan à la dernière clé. » in full cream, « Devis gratuit » and Matteo's number. The door opens with the scroll onto the salon photo (`salon-moulures.webp`, walnut and charcoal veils), then a glass card rises: « Bienvenue chez vous. », one line on the nine trades and Matteo, the primary CTA and « Nos réalisations ». A gilt scroll line is the only mark under the promise. The ViewTimeline uses `inset: 0`: without it the page's `scroll-padding-top` shifted the timeline and the H1 showed half faded. Reduced motion: no pin, the final card shows at once.
@@ -277,7 +279,7 @@ Shared by Home and Notre entreprise: Matteo's plans on the table (`plans-table.w
 From PR 9: the nine trades as photo panels in a row (38rem), one open and the others folded to strips with the name set vertically under a charcoal veil (55%). Hover or keyboard focus opens a panel, a click enters; on touch the first tap opens, the second enters. Below 1024px the strips stack. Only `flex-grow` animates (700ms), none with reduced motion.
 
 ### Cards (jobs, trades)
-Photo in a 14px frame, Prata name, category in caps, an arrow in a 36px outline circle that fills on hover. Real job photos only for jobs.
+Photo alone in a 14px frame; the Prata name and the category in caps sit on the photo over a bottom veil (D-050), no arrow; the photo moves forward 3% on hover. `small` keeps the name only; `small="mobile"` does so on phones, where cards sit two by two. Real job photos only for jobs.
 
 ### Method moment and method page
 Home: a night-fall band (`tone="dusk"`), the title and « Notre méthode » on the left, the four steps in two columns (number in caps, name, one line). Méthode page: one row per step, image always on the left (3:2), number in caps, name, the step, then « Vous recevez : … » under a rule; then the coverage map and three questions.
@@ -286,10 +288,10 @@ Home: a night-fall band (`tone="dusk"`), the title and « Notre méthode » on t
 Four steps: Projet, Lieu et calendrier, Budget (optional), Coordonnées. A four-segment bronze progress bar. The project type is chosen on photo cards (a bottom veil and cream label; the « Autre » card is a night-fall tile with a gilt label); `?metier=` preselects it. The summary card follows on the right (sticky) on desktop. Same fields, honeypot and `/api/lead` with its fallback.
 
 ### Wall layers (home, « Un mur, couche par couche. »)
-The home materials moment (D-049). On the left the title, one line (« chaque couche a sa ligne dans le devis ») and a numbered legend of five layers, from inside to the street: Plafonnage, Maçonnerie, Isolation, Brique de parement, Châssis, each a link to its family on /materiaux or its trade. On the right the exploded wall (`mur-en-couches-detoure.webp`, an AI illustration cut out from its cream background, never captioned as a job), floating on a faint bronze halo with a warm drop shadow, and five numbered pins on the layers. Hovering or focusing a legend row lights its pin in gilt (150ms ease-out). Below, « Et dans le reste de la maison »: one swatch per family the wall does not show (parquet, carrelage, zinguerie), three columns from 768px, a scroll-snap strip on phones, and « Tous les matériaux ». Data: `WALL` and `BOARD` in `materials.js`.
+The home materials moment (D-050). A wall modelled in Blender (`scripts/blender/wall.py`), five layers rendered apart from inside to the street (Plafonnage, Maçonnerie, Isolation, Brique de parement, Châssis), cut by `scripts/wall-layers.py` into `mur-3d-*.webp` plus `wall-3d.json` (frame, positions, SVG hit outlines). On entry the layers slide together from an exploded view (900ms, 70ms cascade); at rest they breathe (5.2s, 0.7%, only while on screen). Hover lifts a layer by 7% like a card pulled from a deck (420ms, soft overshoot) and dims the others; a small tooltip follows the pointer with one short line. Click goes to the layer's trade or material family; on touch, first tap lifts, second goes. Under the wall, five pill links. Reduced motion: no slide, no breath, a 3% lift without transition. An illustration, never a job (D-033). Data: `WALL` in `materials.js`.
 
 ### Materials page
-Anchor pills per family, then each family's swatches on the page, each with its line and the trades it serves. « Choisis avec vous. » closes on the page: Matteo's plans with samples, three ruled promises, a call button to Matteo.
+A material library (D-050). Eleven samples modelled in Blender (`scripts/blender/materials.py`: real planks, setts, slates, bricks, a zinc gutter on one 0.30m footprint, one studio light, one camera), rendered from nine angles and packed by `scripts/material-sprites.py` into `mat3d/<id>.webp` strips. Each sits on a square studio tile (`.mat-tile`: card with a warm umber halo). The rest view loads lazily; the strip loads on first hover or touch and the pointer position picks the view, so the sample turns under the hand; nothing moves on its own. Filter chips (`.chip`, aria-pressed) above a 2 / 3 / 4 column grid; the URL hash picks a family (`/materiaux#facade`). Closing band in umber: Matteo's plans, three pills, a call button.
 
 ### FAQ
 Three themes with a pinned anchor list on desktop; native `<details>` rows between rules, the question in Prata, a plus in a circle.
@@ -317,9 +319,11 @@ Chaudrel's own set (`Icons.jsx`, `BrandIcons.jsx`): 24px grid, 1.5 stroke, round
 - **Do** honour `prefers-reduced-motion`: every movement stops, final states show.
 - **Do** keep touch targets at 44px and focus visible everywhere.
 - **Do** say a thing once per page: one line where a paragraph was.
+- **Do** list short items as pills (`Pills`, `.chip`) and actions as soft cards; on phones, put images two by two.
 
 ### Don't:
 - **Don't** put an eyebrow above a title or a watermark behind it.
+- **Don't** build ruled rows with a trailing arrow (D-050): no hairline lists, no arrow circles on cards.
 - **Don't** add a gradient outside the named ones (glow top, night fall, brushed bronze, bronze text, veils), or glass outside the bar and the hero card.
 - **Don't** let a glow pass 25% bronze, or use pure white or pure black.
 - **Don't** caption an ambience image as a Chaudrel job, or put one in Réalisations.

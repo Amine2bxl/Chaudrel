@@ -117,3 +117,13 @@
 - Non relancé : Lighthouse, aperçu Vercel (SSO), vrais appareils.
 - Dossiers locaux du client : `list_computer_folders` vide ; seules les images du dépôt sont utilisées.
 
+## 2026-12-15 — Phase 4 du client : brun nuancé, 3D, densité (D-050)
+- Blender : `pip install bpy` (5.3.1, Python 3.13) dans un venv du scratchpad ; Cycles CPU 4 cœurs. Mur : ~1 min par couche à 1800 px. Matériaux : 99 vues (11 × 9) à 560 px, 40 échantillons, ~20 min.
+- Erreurs Blender : faces noires sur les briques = faces coplanaires entre le noyau de mortier et la coupe des briques (ombre sur soi) ; noyau raccourci de 4 mm. Ardoises traversées par les liteaux = rotation autour du centre qui enfonçait le bas de l'ardoise ; rangs empilés à plat. Tout trop clair et délavé = lumières ~2 diaphragmes trop fortes ; `exposure -1.2` + look AgX « Medium High Contrast ».
+- Erreur : `JSON int64` dans `wall-layers.py` (cast `int`). Ombre du mur 1512×1952 px : le cadre suit maintenant les couches seules, ombre recadrée et fondue (59 Ko).
+- Bug toucher du mur : `pointerleave` arrive après `pointerup` au doigt et effaçait la couche soulevée ; ignoré hors souris. Page dézoomée à 605 px : un `sr-only` absolu sortait d'une liste défilante (`relative` sur la pastille).
+- Erreur de reprise : `STORY` d'À propos restait en chaînes alors que le rendu lisait `{when, text}` (cartes vides) ; corrigé.
+- Contrôles : build 25 pages ; débordement à 390 (isMobile) sur 12 pages : aucun ; `wall3d.cjs` (survol 1440, double appui 390) ; `mat3d.cjs` (vues qui changent au survol et au glisser, filtres, `#facade`) ; captures 1440 / 390 ; menu, feuille Contact, /liens ; `impeccable detect` : 0 ; Lighthouse mobile sur l'aperçu local : accueil 96 / 100 / 100 / 100, matériaux 94 / 100 / 100 / 100.
+- Hauteurs téléphone : accueil 8 878 → 6 068 px, métiers 4 470 → 2 880, réalisations 3 461 → 2 657.
+- Non vérifié : vrais appareils, aperçu Vercel (SSO), Lighthouse en production. Ordinateur du client injoignable (`list_computer_folders` vide) : Open Code, Gemini, Vibe non utilisés.
+
