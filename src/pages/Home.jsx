@@ -3,6 +3,7 @@ import CTASection from '@/components/sections/CTASection';
 import Interlocutor from '@/components/sections/Interlocutor';
 import TradesPanels from '@/components/sections/TradesPanels';
 import BeforeAfter from '@/components/sections/BeforeAfter';
+import WallLayers from '@/components/sections/WallLayers';
 import ProjectCard from '@/components/ui/ProjectCard';
 import { Container, Section, SectionHeading, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
@@ -13,9 +14,9 @@ import { TESTIMONIALS_VALIDATED } from '@/data/testimonials';
 import Testimonials from '@/components/sections/Testimonials';
 
 /**
- * Ordre de référence (demande client du 2026-12-15) : hero, signature,
- * métiers, réalisations, avant / après, méthode, à propos, devis.
- * Les matériaux gardent leur page (/materiaux) ; ils ne sont plus ici.
+ * Ordre de référence (demandes client du 2026-12-15) : hero, signature,
+ * métiers, réalisations, avant / après, matériaux (le mur éclaté), méthode,
+ * à propos, devis.
  */
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
       <Trades />
       <FeaturedProjects />
       <BeforeAfterMoment />
+      <WallLayers />
       <MethodMoment />
       <Interlocutor source="home" />
       {TESTIMONIALS_VALIDATED && <Testimonials />}
@@ -153,11 +155,11 @@ function BeforeAfterMoment() {
   );
 }
 
-/* ---------- 6. Méthode : le seul moment ardoise de la page ---------- */
+/* ---------- 6. Méthode : la tombée de la nuit ---------- */
 
 function MethodMoment() {
   return (
-    <Section tone="charcoal" aria-labelledby="method-title">
+    <Section tone="dusk" aria-labelledby="method-title">
       <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-4">
           <h2 id="method-title" className="t-h2 max-w-[12ch]">

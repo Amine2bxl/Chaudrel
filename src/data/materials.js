@@ -123,10 +123,32 @@ export const MATERIALS = [
   },
 ];
 
-/** La planche de l'accueil : une matière par famille, plus l'enduit. */
-export const BOARD = ['parquet', 'carrelage', 'enduit', 'brique', 'ardoise', 'zinguerie'].map((id) =>
-  MATERIALS.find((m) => m.id === id)
-);
+const byId = (id) => MATERIALS.find((m) => m.id === id);
+
+/**
+ * Le mur éclaté de l'accueil, de l'intérieur vers la rue. Image IA détourée
+ * (D-033 : une illustration, jamais un chantier). Chaque couche renvoie à un
+ * poste réel de `services.js`. `pin` : repère sur l'image, en % de sa largeur
+ * et de sa hauteur.
+ */
+export const WALL = {
+  image: photo(
+    '/photos/mur-en-couches-detoure.webp',
+    'Vue éclatée d’un mur : plâtre, maçonnerie, panneaux isolants, brique de parement et châssis',
+    742,
+    853
+  ),
+  layers: [
+    { n: '01', name: 'Plafonnage', line: byId('enduit').line, to: '/materiaux#enduits', pin: [8, 47] },
+    { n: '02', name: 'Maçonnerie', line: 'Cloisons et maçonnerie, dans une rénovation complète.', to: '/services/renovation-complete', pin: [26, 61] },
+    { n: '03', name: 'Isolation', line: byId('isolation').line, to: '/materiaux#facade', pin: [39, 71] },
+    { n: '04', name: 'Brique de parement', line: byId('brique').line, to: '/materiaux#facade', pin: [58, 56] },
+    { n: '05', name: 'Châssis', line: 'Posés dans la maçonnerie existante, raccords compris.', to: '/services/chassis-et-portes', pin: [83, 58] },
+  ],
+};
+
+/** Sous le mur, une matière par famille qu'il ne montre pas : bois, pierre, toiture. */
+export const BOARD = ['parquet', 'carrelage', 'zinguerie'].map(byId);
 
 export const materialsByFamily = (id) => MATERIALS.filter((m) => m.family === id);
 export const familyLabel = (id) => MATERIAL_FAMILIES.find((f) => f.id === id)?.title ?? id;

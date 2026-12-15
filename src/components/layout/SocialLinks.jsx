@@ -29,8 +29,8 @@ export default function SocialLinks({ tone = 'ink', source = 'footer', className
             className={cn(
               'press grid h-11 w-11 place-items-center rounded-full border transition-colors duration-hover ease-out',
               light
-                ? 'border-ink/20 text-ink/75 hover:border-ink/50 hover:text-ink'
-                : 'border-greige text-ink/75 hover:border-ink/50 hover:text-ink'
+                ? 'border-ink/20 text-ink/75 hover:border-gilt/60 hover:text-gilt'
+                : 'border-greige text-ink/75 hover:border-gilt/60 hover:text-gilt'
             )}
           >
             <Icon width={17} height={17} aria-hidden="true" />

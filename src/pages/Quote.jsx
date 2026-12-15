@@ -619,7 +619,7 @@ function Progress({ step }) {
               <span className="block h-[3px] overflow-hidden rounded-full bg-ink/10">
                 <span
                   className={cn(
-                    'block h-full origin-left rounded-full bg-bronze transition-transform duration-enter ease-out',
+                    'block h-full origin-left rounded-full bg-[image:var(--bronze-text)] transition-transform duration-enter ease-out',
                     n <= step ? 'scale-x-100' : 'scale-x-0'
                   )}
                 />
@@ -678,18 +678,18 @@ function ProjectTypes({ value, onChange, error }) {
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-[400ms] ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-linen text-bronze-ink">
+                  <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-dusk text-gilt">
                     <PlusIcon size={26} />
                   </span>
                 )}
                 {t.image && <span aria-hidden="true" className="veil-bottom absolute inset-0" />}
-                <span className={cn('absolute inset-x-3 bottom-2.5 text-[0.9375rem] font-medium leading-tight', t.image && 'on-dark')}>
+                <span className="absolute inset-x-3 bottom-2.5 text-[0.9375rem] font-medium leading-tight text-ink">
                   {t.value}
                 </span>
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full bg-bronze-deep text-ivory transition-[opacity,transform] duration-hover ease-out',
+                    'absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full bg-gilt text-charcoal transition-[opacity,transform] duration-hover ease-out',
                     on ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
                   )}
                 >
@@ -734,7 +734,7 @@ function Summary({ data, onEdit }) {
           />
         )}
         <span aria-hidden="true" className="veil-bottom absolute inset-0" />
-        <div className="on-dark absolute inset-x-5 bottom-4">
+        <div className="absolute inset-x-5 bottom-4">
           <p className="t-caps text-gilt">Votre demande</p>
           <p className="t-h3 mt-1.5">{data.projectType || 'Projet à préciser'}</p>
         </div>
@@ -998,7 +998,7 @@ function FileUpload({ files, onChange }) {
                 aria-label={`Retirer ${f.name}`}
                 className="press absolute right-1 top-1 grid h-11 w-11 place-items-center"
               >
-                <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-ink/80 text-ivory">
+                <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-charcoal/80 text-ink">
                   <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6">
                     <path d="M1 1l12 12M13 1L1 13" strokeLinecap="round" />
                   </svg>

@@ -110,3 +110,10 @@
 - Contrôles : `qa.cjs` (barre, Contact, menu, panneaux souris / clavier / toucher, 1920 → 320 sans débordement, aucune erreur console), captures 1440 et 390, mouvement réduit (carte finale lisible), `impeccable detect` sur fichiers (0) et pages rendues (fond crème : choix client ; colonne longue du devis : récapitulatif collant, gardé).
 - Non relancé : Lighthouse.
 
+## 2026-12-15 — Phase 3 du client : sombre doré revenu, mur éclaté (D-049)
+- Restauration : `git show 3eca806:<fichier>` pour `tokens.css`, `index.css`, `Hero.jsx`, puis réapplication des valeurs de phase 2 (espacements, `t-h1` / `t-h2`, `inset: '0px'` de la ViewTimeline, repères de coin retirés). Erreur : la variante `outlineLight` n'existait plus après restauration ; remplacée par `outline`.
+- Détourage du mur : `cv2.grabCut` seul gardait l'ombre crème du sol et coupait le haut du panneau de plâtre (trop proche du fond en Lab : plâtre a,b ≈ 129/137, fond 128/133). Solution : deux passes (rectangle, puis masque avec sol en fond certain et cœurs de couches en premier plan certain), union sur la zone du plâtre, deux coins de sol retirés à la main, bord adouci (érosion 2 px + flou 1,1) et couleurs de bord « dé-mélangées » du crème. Script : `<scratchpad>/cut/` (non versionné). PIL écrit le WebP avec alpha ; `responsive-images.mjs` (ImageMagick) garde l'alpha à 480 px.
+- Contrôles : build 25 pages ; `heroop.cjs` (titre du hero opacité 1) ; `qa.cjs` (barre, Contact, menu, panneaux, 1920 → 320 sans débordement, aucune erreur) ; `audit2.cjs` (en-têtes 28–56 % à 1440, 23–55 % à 390) ; captures 1440 de 8 pages et 390 de la section ; focus clavier (contour or, repère allumé) ; `impeccable detect` sur les fichiers modifiés : 0.
+- Non relancé : Lighthouse, aperçu Vercel (SSO), vrais appareils.
+- Dossiers locaux du client : `list_computer_folders` vide ; seules les images du dépôt sont utilisées.
+

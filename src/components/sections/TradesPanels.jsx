@@ -47,7 +47,7 @@ export default function TradesPanels({ className }) {
                   setActive(i);
                 }
               }}
-              className="on-dark group absolute inset-0 block"
+              className="group absolute inset-0 block text-ink"
             >
               <img
                 {...imageAttrs(s.image, '(min-width: 1024px) 50vw, 100vw')}
@@ -63,7 +63,7 @@ export default function TradesPanels({ className }) {
               <span
                 aria-hidden="true"
                 className={cn(
-                  'absolute inset-0 bg-charcoal/25 transition-opacity duration-500',
+                  'absolute inset-0 bg-charcoal/55 transition-opacity duration-500',
                   open ? 'opacity-0' : 'opacity-100'
                 )}
               />

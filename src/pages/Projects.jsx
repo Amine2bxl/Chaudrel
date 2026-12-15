@@ -74,11 +74,11 @@ export default function Projects() {
                   onClick={() => choose(f.id)}
                   className={cn(
                     'press inline-flex h-11 items-center gap-2.5 rounded-full border px-5 text-[0.875rem] font-medium transition-colors duration-hover ease-out',
-                    on ? 'border-ink bg-ink text-ivory' : 'border-greige bg-card/60 text-ink hover:border-ink/40'
+                    on ? 'border-bronze bg-bronze text-charcoal' : 'border-greige bg-card/60 text-ink hover:border-ink/40'
                   )}
                 >
                   {f.label}
-                  <span className={cn('text-[0.75rem] tabular-nums', on ? 'text-ivory/80' : 'text-muted')}>{f.count}</span>
+                  <span className={cn('text-[0.75rem] tabular-nums', on ? 'text-charcoal/85' : 'text-muted')}>{f.count}</span>
                 </button>
               );
             })}

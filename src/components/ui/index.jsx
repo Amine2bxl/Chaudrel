@@ -18,11 +18,13 @@ export function Container({ className, children, as: Tag = 'div', ...rest }) {
    fond de page) - deux sections voisines partagent un seul espace. */
 const TONES = {
   ivory: 'sec',
-  // Bande de gris minéral : un bord visible, donc pas de `.sec`.
+  // Bande en creux : un bord visible, donc pas de `.sec`.
   linen: 'bg-linen',
   card: 'bg-card',
-  // Moment sombre (un par page au plus) : les rôles passent en ardoise.
-  charcoal: 'on-dark bg-ivory',
+  // Moment le plus profond : texte crème, accents dorés.
+  charcoal: 'on-dark bg-charcoal',
+  // Brun qui monte puis redescend : la lumière d'une lampe dans la nuit.
+  dusk: 'sec bg-dusk',
 };
 
 export function Section({ id, tone = 'ivory', className, children, as: Tag = 'section', ...rest }) {
@@ -63,12 +65,12 @@ export function SectionHeading({ title, accent, as: Tag = 'h2', className, title
 /* ---------- Boutons ----------
    Rectangles arrondis de 10 px (géométrie de la PR 9, comme la barre de
    navigation), libellé en casse normale. Trois hauteurs : 44, 48, 56 px.
-   Un seul bouton principal par écran : l'ardoise pleine, libellé ivoire
-   (dans un moment sombre, il s'inverse avec les rôles). À l'appui, le
-   bouton s'enfonce (scale .97). */
+   Un seul bouton principal par écran : le bronze de la porte, libellé
+   charbon. À l'appui, le bouton s'enfonce (scale .97). */
 const VARIANTS = {
-  primary: 'bg-ink text-ivory hover:bg-ink/85',
-  outline: 'border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/[0.04]',
+  // Le bronze brossé de la porte ; au survol, le reflet glisse (btn-bronze).
+  primary: 'btn-bronze text-charcoal shadow-soft',
+  outline: 'border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/[0.05]',
   quiet: 'bg-card text-ink border border-greige hover:border-ink/40',
 };
 

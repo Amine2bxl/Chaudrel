@@ -13,8 +13,8 @@ const DOOR_D = `M${DOOR_POINTS.map((p) => p.join(' ')).join(' L')} Z`;
 /* Centre de la porte, en fraction du monogramme : c'est là qu'on entre. */
 const ORIGIN_X = ((DOOR_POINTS.reduce((s, p) => s + p[0], 0) / 4 - VX) / VW) * 100;
 const ORIGIN_Y = ((DOOR_POINTS.reduce((s, p) => s + p[1], 0) / 4 - VY) / VH) * 100;
-/* Le mur autour de la porte : un grand aplat ivoire percé de la porte, assez
-   large pour couvrir l'écran à l'échelle 1 sur n'importe quelle largeur. */
+/* La nuit autour de la porte : un grand aplat percé de la porte, assez large
+   pour couvrir l'écran à l'échelle 1 sur n'importe quelle largeur. */
 const M = 2400;
 const MASK_D = `M${VX - M} ${VY - M} H${VX + VW + M} V${VY + VH + M} H${VX - M} Z ${DOOR_D}`;
 
@@ -35,6 +35,7 @@ const LAYERS = {
   letters: (p) => ({ opacity: 1 - range(p, 0.08, 0.3) }),
   panel: (p) => ({ opacity: 1 - range(p, 0.03, 0.2) }),
   mask: (p) => ({ opacity: 1 - range(p, 0.55, 0.86) }),
+  glow: (p) => ({ opacity: 1 - range(p, 0, 0.35) }),
   photo: (p) => ({ transform: `scale(${1.14 - 0.14 * range(p, 0.25, 0.8)})` }),
   intro: (p) => ({ opacity: 1 - range(p, 0, 0.16), transform: `translateY(${-32 * range(p, 0, 0.16)}px)` }),
   fade: (p) => ({ opacity: 1 - range(p, 0, 0.12) }),
@@ -46,13 +47,13 @@ const framesFor = (fn) => Array.from({ length: STOPS + 1 }, (_, i) => ({ offset:
 /**
  * Hero - la porte du logo s'ouvre sur une maison.
  *
- * Premier écran : le monogramme CR en ardoise sur l'ivoire de la page, la
- * porte bronze, la promesse et deux issues côte à côte : le devis, l'appel.
- * Un seul écran de défilement suffit à entrer : la porte s'efface et laisse
- * voir la photo à travers son contour, on avance vers elle jusqu'au plein
- * cadre, puis une carte ivoire porte l'offre.
+ * Premier écran : le monogramme CR sur la nuit, la porte bronze, la promesse
+ * et deux issues côte à côte, comme la PR 9 : le devis, l'appel. Un seul écran de défilement
+ * suffit à entrer : la porte s'efface et laisse voir la photo à travers son
+ * contour, on avance vers elle jusqu'au plein cadre, puis une carte de verre
+ * porte l'offre.
  *
- * Performance : le mur est un aplat percé de la porte que l'on agrandit par
+ * Performance : la nuit est un aplat percé de la porte que l'on agrandit par
  * `transform` - jamais de `clip-path` ni de calcul de mise en page. Les
  * animations sont des Web Animations pilotées par la `ViewTimeline` native :
  * le navigateur les joue sur la carte graphique, sans JavaScript à chaque
@@ -121,7 +122,7 @@ export default function Hero() {
   const words = HEADLINE.split(' ');
 
   return (
-    <section ref={sectionRef} aria-label="Chaudrel Rénovation" className="door-hero relative bg-ivory">
+    <section ref={sectionRef} aria-label="Chaudrel Rénovation" className="door-hero relative bg-charcoal">
       <div className="door-stage sticky top-0 flex h-[100svh] min-h-[35rem] flex-col items-center justify-center overflow-hidden text-ink">
         {/* La maison derrière la porte. */}
         <img
@@ -134,7 +135,13 @@ export default function Hero() {
           fetchpriority="low"
           className="door-photo absolute inset-0 h-full w-full object-cover"
         />
-        {/* La porte : le mur percé, le monogramme, le panneau bronze. */}
+        {/* Lumière de fin de journée : un voile brun posé en multiplication réchauffe
+            la photo, puis la nuit remonte du bas et descend du haut. */}
+        <div aria-hidden="true" className="absolute inset-0 bg-walnut/30 mix-blend-multiply" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/15 to-charcoal/55" />
+        <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-charcoal/70 via-transparent to-transparent sm:block" />
+
+        {/* La porte : la nuit percée, le monogramme, le panneau bronze. */}
         <div
           ref={bind('door')}
           aria-hidden="true"
@@ -146,7 +153,7 @@ export default function Hero() {
             viewBox={MONO_VIEWBOX}
             className="door-mask absolute inset-0 h-full w-full overflow-visible"
           >
-            <path d={MASK_D} fillRule="evenodd" fill="rgb(var(--c-ivory-rgb))" />
+            <path d={MASK_D} fillRule="evenodd" fill="rgb(var(--c-charcoal-rgb))" />
           </svg>
           <div className="door-letters-in absolute inset-0">
             <svg ref={bind('letters')} viewBox={MONO_VIEWBOX} className="door-letters absolute inset-0 h-full w-full">
@@ -162,6 +169,13 @@ export default function Hero() {
             </svg>
           </div>
         </div>
+
+        {/* Lueur chaude derrière le monogramme. */}
+        <div
+          ref={bind('glow')}
+          aria-hidden="true"
+          className="door-glow pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(40rem_30rem_at_50%_40%,rgb(var(--c-bronze-rgb)/0.16),transparent_70%)]"
+        />
 
         {/* Promesse et actions du premier écran. */}
         <div
@@ -197,23 +211,23 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Le fil de défilement : seul repère sous la promesse. */}
+        {/* Le fil de défilement : seul repère sous la promesse (repères de coin retirés, D-048). */}
         <span
           ref={bind('fade')}
           aria-hidden="true"
-          className="door-fade absolute bottom-0 left-1/2 z-[3] h-12 w-px -translate-x-1/2 bg-bronze/50"
+          className="door-fade absolute bottom-0 left-1/2 z-[3] h-12 w-px -translate-x-1/2 bg-gradient-to-b from-transparent to-gilt/70"
         />
 
-        {/* Derrière la porte : l'offre, sur une carte ivoire alignée sur le bord
-            gauche du contenu. Au téléphone, elle laisse la barre d'onglets. */}
+        {/* Derrière la porte : l'offre, sur une carte de verre alignée sur le
+            bord gauche du contenu. Au téléphone, elle laisse la barre d'onglets. */}
         <Container className="pointer-events-none absolute inset-x-0 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[4] sm:bottom-10 lg:bottom-14">
           <div
             ref={bind('final')}
             data-page-cta
-            className="door-final pointer-events-auto rounded-frame border border-greige bg-card p-6 shadow-raised sm:w-[30rem] sm:p-8"
+            className="door-final glass pointer-events-auto rounded-frame p-6 sm:w-[32rem] sm:p-8 lg:p-10"
           >
             <h2 className="t-h2">Bienvenue chez vous.</h2>
-            <p className="t-lead mt-4 text-muted">
+            <p className="t-lead mt-4 text-ink/85">
               {SERVICE_COUNT} métiers, un seul interlocuteur : {BRAND.founders[0].name}, du premier plan à la remise des clés.
             </p>
             <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
@@ -224,7 +238,7 @@ export default function Hero() {
                 Nos réalisations
               </Button>
             </div>
-            <p className="t-small mt-5 text-muted">
+            <p className="t-small mt-5 text-ink/70">
               {BRAND.promises.quote} · {BRAND.promises.responseTime}
             </p>
           </div>

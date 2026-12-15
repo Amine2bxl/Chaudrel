@@ -24,7 +24,8 @@ Les dossiers de photos réelles annoncés (facade, toit, piscine, ouvertures, pl
 | cuisine-noyer.webp | interieurs | IA | — | Domaine Intérieur, métier Cuisines | Cuisine en noyer, hotte enduite, piano de cuisson au centre |
 | salle-de-bain-pierre.webp | interieurs | IA | — | Métier Salles de bain | Salle de bain en pierre claire, baignoire îlot sous une haute fenêtre |
 | wc-zellige.webp | interieurs | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Toilettes, carrelage crème à mi-hauteur, lave-mains en pierre |
-| mur-en-couches.webp | divers | IA | — | Réserve (fond crème : fait une plaque claire sur la page sombre, D-042) | Coupe d'un mur : plâtre, bloc, isolant, brique de parement et châssis |
+| mur-en-couches.webp | divers | IA | — | Source de la version détourée (fond crème, D-042) | Coupe d'un mur : plâtre, bloc, isolant, brique de parement et châssis |
+| mur-en-couches-detoure.webp | divers | IA | — | Section Matériaux de l'accueil : « Un mur, couche par couche » (D-049). Détourée ici (OpenCV GrabCut + masques du sol), 742 px, fond transparent | Vue éclatée d'un mur : plâtre, maçonnerie, panneaux isolants, brique de parement et châssis |
 | toit-ardoise-lucarne.webp | toit | IA | — | Domaine Enveloppe (accueil) | Toiture en ardoise, lucarne habillée de zinc, toits bruxellois autour |
 | charpente-bois.webp | toit | IA | — | Étape 3 de la méthode (le métier Toiture montre une vraie photo) | Charpente en bois neuve vue d'en dessous, murs en brique |
 | gouttiere-zinc.webp | toit | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Gouttière et descente en zinc contre un mur de brique |
