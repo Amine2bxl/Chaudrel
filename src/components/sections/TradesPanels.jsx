@@ -37,7 +37,13 @@ export default function TradesPanels({ className }) {
       >
         {SERVICES.map((s) => (
           <li key={s.slug} className="w-[42%] flex-none snap-start sm:w-[30%]">
-            <ServiceCard service={s} small ratio="aspect-[3/4]" sizes="(min-width: 640px) 30vw, 42vw" />
+            <ServiceCard
+              service={s}
+              small
+              ratio="aspect-[3/4]"
+              sizes="(min-width: 640px) 30vw, 42vw"
+              labelClassName="px-2.5 py-1.5 text-[0.8125rem] tracking-[0.005em] sm:text-[0.875rem]"
+            />
           </li>
         ))}
       </ul>
@@ -86,7 +92,7 @@ export default function TradesPanels({ className }) {
                 <span
                   aria-hidden={open}
                   className={cn(
-                    'absolute whitespace-nowrap text-[0.9375rem] font-medium transition-opacity duration-300',
+                    'absolute whitespace-nowrap text-[0.875rem] font-medium tracking-[0.005em] transition-opacity duration-300',
                     'left-5 top-1/2 -translate-y-1/2',
                     'lg:bottom-6 lg:left-1/2 lg:top-auto lg:-translate-x-1/2 lg:translate-y-0 lg:rotate-180 lg:[writing-mode:vertical-rl]',
                     open ? 'opacity-0' : 'opacity-100 delay-200',
@@ -103,7 +109,7 @@ export default function TradesPanels({ className }) {
                     open ? 'translate-y-0 opacity-100 delay-200' : 'pointer-events-none translate-y-2 opacity-0',
                   )}
                 >
-                  <span className="card-label whitespace-nowrap px-5 py-3 text-[2rem] tracking-[-0.01em]">{s.title}</span>
+                  <span className="card-label whitespace-nowrap px-4 py-2.5 font-display text-[1.375rem] tracking-[-0.01em]">{s.title}</span>
                 </span>
               </Link>
             </li>

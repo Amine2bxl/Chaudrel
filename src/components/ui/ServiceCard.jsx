@@ -8,7 +8,7 @@ import { imageAttrs } from '@/lib/image';
  * lien. `small` : bulle réduite (grilles serrées) ; `small="mobile"` : réduite
  * sur téléphone seulement.
  */
-export default function ServiceCard({ service, ratio = 'aspect-[4/3]', sizes, small = false, className, headingLevel = 'h3' }) {
+export default function ServiceCard({ service, ratio = 'aspect-[4/3]', sizes, small = false, className, labelClassName, headingLevel = 'h3' }) {
   const Heading = headingLevel;
 
   return (
@@ -27,7 +27,12 @@ export default function ServiceCard({ service, ratio = 'aspect-[4/3]', sizes, sm
       />
       <div className={cn('absolute bottom-0 left-0 max-w-full', small ? 'p-2.5 sm:p-4' : 'p-3 sm:p-5')}>
         <Heading
-          className={cn('card-label', small === true && 'card-label-sm', small === 'mobile' && 'max-sm:card-label-sm')}
+          className={cn(
+            'card-label',
+            small === true && 'card-label-sm',
+            small === 'mobile' && 'max-sm:card-label-sm',
+            labelClassName,
+          )}
         >
           {service.title}
         </Heading>
