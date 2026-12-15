@@ -135,3 +135,14 @@
 - Repères du hero : boîte au cadrage de la photo (`width: max(100%, max(100svh, 35rem) * 16/9)`, 16/9, centrée) pour que les points restent sur le plafond, la fenêtre, le mur et le parquet à toutes les tailles.
 - Contrôles : build 25 pages ; débordement à 390 sur 11 pages : aucun ; `wall3d.cjs` (survol 1440, double appui 390) ; captures 1440 / 390 (accueil, métiers, réalisations, méthode, piscine, toiture) ; mouvement réduit (carte et repères visibles) ; aucune erreur console ; `impeccable detect` : 0 ; Lighthouse mobile accueil (aperçu local) 95 / 100 / 100 / 100, LCP 2,4 s, TBT 120 ms, CLS 0,002.
 - Non vérifié : vrais appareils, aperçu Vercel (SSO), Safari et Firefox (animation de `pointer-events` par WAAPI testée sous Chromium seulement).
+
+
+## 2026-12-15 — Phase 6 du client : polices, rectangles, méthode sur l'accueil (D-052)
+- Polices : planche comparative (Prata/Albert, Gloock + Familjen, Castoro, Brygada + SUSE, Marcellus, Imbue) rendue au scratchpad avant choix ; paquets `@fontsource/gloock`, `@fontsource-variable/familjen-grotesk`, `@fontsource/castoro-titling`.
+- Grain : premier essai (tuile 160 px, grumeaux) trop fort et motif visible ; second : 256 px, bruit fin + 25 % de flou doux, alpha ≤ 16/255, WebP sans perte 25 Ko (PNG 41 Ko).
+- Halo de la carte : un premier dégradé (62 % × 76 % centré sur Bruxelles) dépassait le haut de la carte et laissait un bord net ; resserré à 46 % × 46 % pour s'éteindre avant les bords.
+- Barre : `h-9` donnait 31,5 px (racine 87,5 % sur grand écran) ; fixé à 38 px.
+- Erreur de manipulation : un `cd` dans la copie de la PR 9 a déplacé le dossier de travail ; rien n'y a été modifié, retour par chemins absolus.
+- Contrôles : build 25 pages ; débordement à 390 sur 12 pages : aucun ; feuille Contact (flou 10 px, 390×664 défile, 1440 centrée) ; carte (survol Liège : 1 province allumée) ; menu « Méthode » → `/#methode` (section à 96 px du haut) ; `wall3d.cjs`, `menus.cjs`, `heroclick2.cjs`, `herorm.cjs` : OK ; aucune erreur console ; `impeccable detect` : 0 ; Lighthouse mobile accueil (aperçu local) 95 / 100 / 100 / 100, LCP 2,4 s, TBT 130 ms, CLS 0,002.
+- Non vérifié : vrais appareils, aperçu Vercel (SSO), Safari et Firefox (flou du `::backdrop`).
+

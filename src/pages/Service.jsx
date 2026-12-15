@@ -171,7 +171,7 @@ export default function Service() {
                 Sur nos chantiers
               </h2>
               {domainJobs > related.length && (
-                <TextLink to={`/realisations?domaine=${service.domain}`} className="mt-6">
+                <TextLink to={`/realisations#${service.domain}`} className="mt-6">
                   Tous les chantiers · {domainLabel(service.domain)}
                 </TextLink>
               )}

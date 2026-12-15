@@ -78,7 +78,8 @@ const VARIANTS = {
 
 const BTN_SIZES = {
   // Barre de navigation : en pixels, comme la barre (60 px, retrait 8 px).
-  nav: 'h-[44px] px-[18px] text-[14px]',
+  // D-052 : le devis de la barre, aplati (38 px, 44 avant) ; le téléphone se pose à côté.
+  nav: 'h-[38px] px-4 text-[14px]',
   sm: 'h-11 px-5 text-[0.9375rem]',
   md: 'h-12 px-6 text-[0.9375rem]',
   lg: 'h-14 px-7 text-[1rem]',
@@ -151,8 +152,8 @@ export function Arrow({ size = 14, className }) {
 }
 
 /**
- * Liste en pastilles (D-050) : ce qu'un métier ou un chantier comprend, en
- * quelques mots chacun. Remplace les listes à filets.
+ * Liste d'étiquettes (D-050, rectangles plats depuis D-052) : ce qu'un métier
+ * ou un chantier comprend, en quelques mots chacun.
  */
 export function Pills({ items, className, size = 'md' }) {
   return (
@@ -161,8 +162,8 @@ export function Pills({ items, className, size = 'md' }) {
         <li
           key={item}
           className={cn(
-            'inline-flex items-center rounded-full bg-ink/[0.06] text-ink/85 ring-1 ring-inset ring-ink/[0.08]',
-            size === 'sm' ? 'h-8 px-3 text-[0.8125rem]' : 'h-9 px-3.5 text-[0.875rem]'
+            'inline-flex items-center rounded-tag bg-ink/[0.05] text-ink/85 ring-1 ring-inset ring-ink/[0.12]',
+            size === 'sm' ? 'h-7 px-2.5 text-[0.8125rem]' : 'h-8 px-3 text-[0.875rem]'
           )}
         >
           {item}

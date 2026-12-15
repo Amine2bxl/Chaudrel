@@ -12,7 +12,7 @@ import { FAQ_THEMES } from '@/data/faqs';
 export default function Faq() {
   return (
     <>
-      <PageHero title="Questions fréquentes" lead="Devis, chantier, zone : nos réponses." />
+      <PageHero title="Questions fréquentes" />
 
       <Section>
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">

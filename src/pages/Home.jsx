@@ -5,13 +5,14 @@ import TradesPanels from '@/components/sections/TradesPanels';
 import BeforeAfter from '@/components/sections/BeforeAfter';
 import WallLayers from '@/components/sections/WallLayers';
 import BelgiumCoverage from '@/components/sections/BelgiumCoverage';
+import MethodSteps from '@/components/sections/MethodSteps';
+import FaqAccordion from '@/components/sections/FaqAccordion';
 import ProjectCard from '@/components/ui/ProjectCard';
 import { Container, Section, SectionHeading, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
-import { imageAttrs } from '@/lib/image';
 import { BRAND } from '@/data/site';
 import { getProject, PROJECTS } from '@/data/projects';
-import { METHOD } from '@/data/method';
+import { faqsById } from '@/data/faqs';
 import { TESTIMONIALS_VALIDATED } from '@/data/testimonials';
 import Testimonials from '@/components/sections/Testimonials';
 import { CalendarIcon, ClockIcon, PersonIcon, QuoteIcon } from '@/components/ui/BrandIcons';
@@ -168,48 +169,28 @@ function BeforeAfterMoment() {
   );
 }
 
-/* ---------- 6. Méthode : quatre cartes photo sur la bande terre, le titre seul ---------- */
+/* ---------- 6. Méthode : la page /methode reprise telle quelle (D-052) ---------- */
 
 function MethodMoment() {
   return (
-    <Section tone="umber" aria-labelledby="method-title">
+    <Section tone="umber" id="methode" aria-labelledby="method-title">
       <Container>
         <Reveal>
-          <SectionHeading title="Quatre étapes," accent="du plan aux clés." id="method-title">
-            <TextLink to="/methode">Notre méthode</TextLink>
-          </SectionHeading>
+          <SectionHeading title="Quatre étapes," accent="du plan aux clés." id="method-title" />
         </Reveal>
+        <MethodSteps className="mt-block grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5" />
 
-        {/* Téléphone : une rangée qui défile, une carte et demie visible. */}
-        <ol className="-mx-gutter mt-block flex snap-x snap-mandatory scroll-px-gutter gap-3 overflow-x-auto px-gutter pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-          {METHOD.map((step, i) => (
-            <Reveal
-              as="li"
-              key={step.n}
-              delay={i * 40}
-              className="relative isolate aspect-[4/5] w-[58%] flex-none snap-start overflow-hidden rounded-card bg-linen sm:w-auto"
-            >
-              <img
-                {...imageAttrs(step.image, '(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 58vw')}
-                alt=""
-                width={step.w}
-                height={step.h}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 -z-10 h-full w-full object-cover"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute left-3 top-3 grid size-9 place-items-center rounded-full bg-charcoal/60 font-display text-[1rem] text-gilt backdrop-blur-sm sm:left-4 sm:top-4"
-              >
-                {Number(step.n)}
-              </span>
-              <div className="absolute bottom-0 left-0 max-w-full p-2.5 sm:p-4">
-                <h3 className="card-label card-label-sm">{step.title}</h3>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+        <div className="mt-section grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <h3 className="t-h3">Trois questions</h3>
+            <TextLink to="/faq" className="mt-4">
+              Toutes les questions
+            </TextLink>
+          </Reveal>
+          <Reveal delay={40} className="lg:col-span-8">
+            <FaqAccordion items={faqsById('deroulement', 'duree', 'habiter')} />
+          </Reveal>
+        </div>
       </Container>
     </Section>
   );
@@ -221,7 +202,7 @@ function Coverage() {
   return (
     <Section aria-labelledby="coverage-title">
       <Container>
-        <BelgiumCoverage compact titleId="coverage-title" />
+        <BelgiumCoverage titleId="coverage-title" />
       </Container>
     </Section>
   );

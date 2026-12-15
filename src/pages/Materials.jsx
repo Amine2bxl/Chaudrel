@@ -43,7 +43,7 @@ export default function Materials() {
 
   return (
     <>
-      <PageHero title="Matériaux" lead="Les matières que nous posons, en volume.">
+      <PageHero title="Matériaux">
         <p className="-mt-4 mb-6 text-[0.875rem] text-muted">
           <span className="hidden [@media(hover:hover)]:inline">Survolez un échantillon : il tourne.</span>
           <span className="[@media(hover:hover)]:hidden">Glissez le doigt sur un échantillon : il tourne.</span>
@@ -108,9 +108,6 @@ export default function Materials() {
           <div className="lg:col-span-5 lg:col-start-8">
             <Reveal as="h2" id="choice-title" className="t-h2 max-w-[14ch]">
               Choisis <span className="t-accent">avec vous.</span>
-            </Reveal>
-            <Reveal as="p" delay={40} className="t-lead mt-3 max-w-[40ch] text-muted">
-              Matteo vous aide à choisir, plans en main.
             </Reveal>
             <Reveal delay={80}>
               <Pills items={CHOICE} className="mt-6" />

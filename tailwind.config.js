@@ -53,6 +53,7 @@ export default {
         bar: 'var(--r-bar)',
         nav: 'var(--r-nav)',
         btn: 'var(--r-btn)',
+        tag: 'var(--r-tag)',
       },
       boxShadow: {
         soft: 'var(--shadow-soft)',

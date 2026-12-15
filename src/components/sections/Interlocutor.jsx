@@ -34,7 +34,6 @@ export default function Interlocutor({ source, story = true, className }) {
             <h2 className="t-h2">
               {m.name}, <span className="t-accent">votre interlocuteur.</span>
             </h2>
-            <p className="t-lead mt-3 max-w-[40ch] text-muted">Il dessine les plans et vous suit jusqu’aux clés.</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a
                 href={`tel:${m.tel}`}

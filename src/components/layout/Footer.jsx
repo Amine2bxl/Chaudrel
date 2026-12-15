@@ -14,7 +14,7 @@ export default function Footer() {
   const { address } = BRAND;
   const link = 'inline-flex min-h-9 items-center text-ink/70 transition-colors duration-hover ease-out hover:text-ink';
   const pill =
-    'press inline-flex h-10 items-center gap-2 rounded-full border border-ink/15 px-4 text-[0.875rem] text-ink/85 transition-colors duration-hover ease-out hover:border-ink/35';
+    'press inline-flex h-9 items-center gap-2 rounded-tag border border-ink/15 px-3.5 text-[0.875rem] text-ink/85 transition-colors duration-hover ease-out hover:border-ink/35';
 
   return (
     <footer className="border-t border-ink/[0.08] bg-charcoal text-ink">

@@ -113,7 +113,8 @@ export const NAV = [
 
 export const MENU = [
   ...NAV,
-  { label: 'Méthode', to: '/methode' },
+  // D-052 : la méthode vit sur l'accueil ; /methode reste servie pour les anciens liens.
+  { label: 'Méthode', to: '/#methode', end: true },
   { label: 'Matériaux', to: '/materiaux' },
   { label: 'FAQ', to: '/faq' },
 ];

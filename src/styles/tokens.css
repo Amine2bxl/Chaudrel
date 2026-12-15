@@ -55,7 +55,15 @@
      posé en halo, et des voiles noirs chauds sur les photos. */
   --bronze-grain: linear-gradient(135deg, #9c7946 0%, #c9a46c 48%, #a8844f 100%);
   --bronze-text: linear-gradient(100deg, #e6cb9c 0%, #c19a5f 55%, #dcbd8a 100%);
-  --glow-top: radial-gradient(70% 60% at 50% 0%, rgb(176 141 87 / 0.16), transparent 70%);
+  /* Halo du haut de page (D-052) : un cœur doré plus clair, puis le bronze
+     qui s'éteint. Repris en bas de page autour de l'appel final. */
+  --glow-top: radial-gradient(70% 60% at 50% 0%, rgb(225 198 154 / 0.13) 0%, rgb(176 141 87 / 0.13) 24%, rgb(176 141 87 / 0.05) 50%, transparent 72%);
+  --glow-lamp: radial-gradient(46% 62% at 50% 52%, rgb(225 198 154 / 0.1) 0%, rgb(176 141 87 / 0.12) 30%, rgb(176 141 87 / 0.04) 56%, transparent 72%);
+  /* Grain d'enduit (D-052) : points clairs et sombres mêlés, tuile de 256 px
+     sans motif visible. Posé sous chaque fond (page, bandes, appel final)
+     pour que halo et grain se lisent ensemble. */
+  --grain: url('/textures/grain-fin.webp');
+  --grain-size: 256px 256px;
   --glow-side: radial-gradient(55% 70% at 100% 50%, rgb(176 141 87 / 0.1), transparent 70%);
   --night-fall: linear-gradient(180deg, rgb(var(--c-ivory-rgb)) 0%, rgb(var(--c-walnut-rgb)) 55%, rgb(var(--c-ivory-rgb)) 100%);
   --veil-bottom: linear-gradient(0deg, rgb(19 15 12 / 0.8) 0%, rgb(19 15 12 / 0.42) 38%, rgb(19 15 12 / 0) 70%);
@@ -78,6 +86,8 @@
   /* Barre de navigation (rectangle arrondi, PR 9) et boutons d'action. */
   --r-nav: 18px;
   --r-btn: 10px;
+  /* Filtres, étiquettes, pastilles du mur (D-052) : le rectangle du bouton, aplati. */
+  --r-tag: 6px;
 
   /* ---------- Ombres : toujours dans le noir chaud ---------- */
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.25), 0 14px 34px -18px rgb(0 0 0 / 0.7);
@@ -119,12 +129,14 @@
   --dur-enter: 240ms;
   --dur-sheet: 320ms;
 
-  /* ---------- Typographie ----------
-     Prata (relevée sur le logo) porte les titres ; elle n'a pas d'italique :
-     le mot mis en accent passe en bronze, jamais en faux italique. Albert
-     Sans porte tout le reste. */
-  --font-ui: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif;
-  --font-display: 'Prata', Georgia, 'Times New Roman', serif;
+  /* ---------- Typographie (D-052) ----------
+     Gloock porte les titres : un didone doux à fort contraste, rare, qui
+     tient le bronze ; une seule graisse, pas d'italique : le mot mis en
+     accent passe en bronze. Familjen Grotesk porte le texte. Castoro
+     Titling, des capitales gravées, porte les petites capitales. */
+  --font-ui: 'Familjen Grotesk Variable', 'Familjen Grotesk', system-ui, sans-serif;
+  --font-display: 'Gloock', Georgia, 'Times New Roman', serif;
+  --font-caps: 'Castoro Titling', Georgia, serif;
 
   /* Hauteur de la barre d'onglets mobile, marge comprise : les pages
      réservent cette place en bas pour que rien ne passe dessous. */

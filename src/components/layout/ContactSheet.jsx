@@ -5,7 +5,8 @@ import { useContactDialog } from '@/lib/contactDialog';
 import { EVENTS, track } from '@/lib/analytics';
 import { Arrow } from '@/components/ui';
 import { CloseIcon } from '@/components/ui/Icons';
-import { MailIcon, PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
+import { GalleryIcon, MailIcon, PhoneIcon, PinIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
+import SocialLinks from '@/components/layout/SocialLinks';
 
 /** Une carte de contact : pastille, libellé, détail. */
 function ContactRow({ href, to, icon: Icon, label, detail, onClick, external }) {
@@ -80,7 +81,7 @@ export default function ContactSheet() {
         if (e.target === e.currentTarget) closeDialog();
       }}
     >
-      <div className="rounded-t-bar border border-b-0 border-greige bg-card px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-raised md:rounded-frame md:border-b md:px-7 md:pb-7 md:pt-6">
+      <div className="max-h-[calc(100dvh-0.75rem)] overflow-y-auto overscroll-contain rounded-t-bar border border-b-0 border-greige bg-card px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-raised md:rounded-frame md:border-b md:px-7 md:pb-7 md:pt-6">
         <span aria-hidden="true" className="mx-auto mb-3 block h-1 w-9 rounded-full bg-greige md:hidden" />
 
         <div className="flex items-start justify-between gap-4">
@@ -88,7 +89,6 @@ export default function ContactSheet() {
             <h2 id="contact-sheet-title" className="t-h3">
               Contact
             </h2>
-            <p className="mt-1 text-[0.875rem] text-muted">Un seul interlocuteur, du devis aux clés.</p>
           </div>
           <button
             type="button"
@@ -141,7 +141,35 @@ export default function ContactSheet() {
               onClick={act(EVENTS.EMAIL_CLICK)}
             />
           </li>
+          {/* D-052 : les mêmes entrées que la page /liens. */}
+          <li>
+            <ContactRow
+              to="/realisations"
+              icon={GalleryIcon}
+              label="Nos réalisations"
+              detail="Chantiers livrés, photos réelles"
+              onClick={closeDialog}
+            />
+          </li>
+          <li>
+            <ContactRow
+              to="/services"
+              icon={PinIcon}
+              label="Nos métiers"
+              detail="Intérieur, enveloppe, extérieur"
+              onClick={closeDialog}
+            />
+          </li>
         </ul>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+          <SocialLinks tone="light" source={`sheet:${source}`} />
+          <address className="text-[max(12px,0.8125rem)] not-italic leading-snug text-muted">
+            {BRAND.address.street}, {BRAND.address.postalCode} {BRAND.address.city}
+            <br />
+            TVA {BRAND.vat}
+          </address>
+        </div>
       </div>
     </dialog>
   );

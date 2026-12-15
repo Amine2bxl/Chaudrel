@@ -75,7 +75,7 @@ function MenuScreen({ open, onClose }) {
                   {({ isActive }) => (
                     <>
                       {item.label}
-                      {isActive && (
+                      {isActive && !item.to.includes('#') && (
                         <span aria-hidden="true" className="h-1.5 w-1.5 flex-none rounded-full bg-bronze-deep" />
                       )}
                     </>
@@ -219,7 +219,15 @@ export default function Navbar() {
               </ul>
             </nav>
 
-            <div className="flex items-center gap-1 justify-self-end">
+            <div className="flex items-center gap-1.5 justify-self-end">
+              <a
+                href={`tel:${BRAND.founders[0].tel}`}
+                aria-label={`Appeler ${BRAND.founders[0].name} au ${BRAND.founders[0].number}`}
+                onClick={() => track(EVENTS.PHONE_CLICK, { source: 'navbar' })}
+                className="press grid size-[38px] place-items-center rounded-btn text-gilt ring-1 ring-inset ring-ink/[0.16] transition-[background-color,box-shadow] duration-hover ease-out hover:bg-ink/[0.06] hover:ring-ink/30"
+              >
+                <PhoneIcon width={16} height={16} aria-hidden="true" />
+              </a>
               <Button
                 to={CTA.to}
                 size="nav"

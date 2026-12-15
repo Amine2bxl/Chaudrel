@@ -1,23 +1,20 @@
-import { useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import CTASection from '@/components/sections/CTASection';
 import ProjectCard from '@/components/ui/ProjectCard';
 import { Container } from '@/components/ui';
 import PageHero from '@/components/sections/PageHero';
 import Reveal from '@/lib/reveal';
-import { PROJECTS, isPortrait, landscapeOf, projectsByDomain } from '@/data/projects';
+import { isPortrait, landscapeOf, projectsByDomain } from '@/data/projects';
 import { DOMAINS } from '@/data/services';
 import { cn } from '@/lib/utils';
 
-const PARAM = 'domaine';
 const HALF = '(min-width: 1024px) 46vw, 100vw';
 const PAIR = '(min-width: 1024px) 46vw, 50vw';
 
-/** Les filtres : Tout, puis chaque domaine qui a au moins un chantier publié. */
-const FILTERS = [
-  { id: 'all', label: 'Tout', count: PROJECTS.length },
-  ...DOMAINS.map((d) => ({ id: d.id, label: d.title, count: projectsByDomain(d.id).length })).filter((f) => f.count > 0),
-];
+/** Les domaines qui ont au moins un chantier publié, chacun avec ses chantiers. */
+const GROUPS = DOMAINS.map((d) => ({
+  ...d,
+  projects: projectsByDomain(d.id),
+})).filter((d) => d.projects.length > 0);
 
 /**
  * Rythme « un grand, deux petits », répété. Le grand cadre revient à un
@@ -39,111 +36,103 @@ function arrange(list) {
 }
 
 /**
- * /realisations : les vrais chantiers, filtrés par domaine.
- *
- * Le filtre s'écrit dans l'adresse (`?domaine=enveloppe`) sans passer par le
- * routeur : on peut partager ou rouvrir une sélection, et le changer ne
- * remonte pas la page.
+ * /realisations : le titre de la page, puis les vrais chantiers rangés par
+ * domaine sous un intertitre en capitales (D-052). Pas de filtre : chaque
+ * domaine a son ancre (#enveloppe, #exterieur), visée par /services.
  */
 export default function Projects() {
-  const { pathname, search } = useLocation();
-  const [filter, setFilter] = useState(() => {
-    const wanted = new URLSearchParams(search).get(PARAM);
-    return FILTERS.some((f) => f.id === wanted) ? wanted : 'all';
-  });
-  const groups = useMemo(() => arrange(projectsByDomain(filter)), [filter]);
-  const count = FILTERS.find((f) => f.id === filter)?.count ?? 0;
-
-  const choose = (id) => {
-    setFilter(id);
-    const url = id === 'all' ? pathname : `${pathname}?${PARAM}=${id}`;
-    window.history.replaceState(window.history.state, '', url);
-  };
-
   return (
     <>
-      <PageHero title="Réalisations" lead="Nos chantiers, photographiés sur place.">
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-          <div role="group" aria-label="Filtrer par domaine" className="flex flex-wrap gap-2">
-            {FILTERS.map((f) => {
-              const on = f.id === filter;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => choose(f.id)}
-                  className="press chip"
-                >
-                  {f.label}
-                  <span>{f.count}</span>
-                </button>
-              );
-            })}
-          </div>
-          <p aria-live="polite" aria-atomic="true" className="t-caps text-muted">
-            {count} {count > 1 ? 'chantiers' : 'chantier'}
-          </p>
-        </div>
-      </PageHero>
+      <PageHero title="Réalisations" />
 
-      <section aria-label="Chantiers" className="sec py-section">
-        <Container>
-          <div key={filter} className="space-y-3 sm:space-y-8 lg:space-y-16">
-            {groups.map((g, gi) =>
-              g.pair ? (
-                <div key={g.pair[0].slug} className="grid grid-cols-2 gap-3 sm:gap-8">
-                  {g.pair.map((p, i) => (
-                    <Reveal key={p.slug} delay={i * 40} className="flex">
-                      <ProjectCard
-                        project={p}
-                        image={landscapeOf(p)}
-                        small="mobile"
-                        ratio="aspect-[3/4] sm:aspect-[4/3]"
-                        sizes={PAIR}
-                        headingLevel="h2"
-                        className="w-full"
-                      />
-                    </Reveal>
-                  ))}
-                </div>
-              ) : (
-                <div key={g.big.slug} className="grid gap-3 sm:gap-8 lg:grid-cols-2">
-                  <Reveal className={cn('flex', gi % 2 === 1 && 'lg:order-last')}>
-                    <ProjectCard
-                      project={g.big}
-                      ratio={isPortrait(g.big) ? 'aspect-[4/5] lg:aspect-square' : 'aspect-[4/3] lg:aspect-square'}
-                      sizes={HALF}
-                      headingLevel="h2"
-                      className="w-full"
-                    />
-                  </Reveal>
-                  {g.small.length > 0 && (
-                    <div className="grid grid-cols-2 gap-3 sm:gap-8 lg:grid-cols-1 lg:grid-rows-2">
-                      {g.small.map((p, i) => (
-                        <Reveal key={p.slug} delay={(i + 1) * 40} className="flex">
-                          <ProjectCard
-                            project={p}
-                            image={landscapeOf(p)}
-                            small="mobile"
-                            ratio="aspect-[3/4] sm:aspect-[4/3]"
-                            fill
-                            sizes={PAIR}
-                            headingLevel="h2"
-                            className="w-full"
-                          />
-                        </Reveal>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )
-            )}
-          </div>
-        </Container>
-      </section>
+      <div className="sec space-y-section pb-section">
+        {GROUPS.map((d) => (
+          <section key={d.id} id={d.id} aria-labelledby={`${d.id}-title`}>
+            <Container>
+              <Reveal as="h2" id={`${d.id}-title`} className="t-sub mb-5 sm:mb-8">
+                {d.title}
+              </Reveal>
+              <Groups list={d.projects} />
+            </Container>
+          </section>
+        ))}
+      </div>
 
       <CTASection source="projects" />
     </>
+  );
+}
+
+/** Les chantiers d'un domaine au rythme « un grand, deux petits ». */
+function Groups({ list }) {
+  // Un chantier seul prend toute la largeur, en bandeau.
+  if (list.length === 1) {
+    const [p] = list;
+    return (
+      <Reveal className="flex">
+        <ProjectCard
+          project={p}
+          image={landscapeOf(p)}
+          ratio="aspect-[4/3] sm:aspect-[21/9]"
+          sizes="(min-width: 1320px) 1240px, 100vw"
+          headingLevel="h3"
+          className="w-full"
+        />
+      </Reveal>
+    );
+  }
+
+  return (
+    <div className="space-y-3 sm:space-y-8 lg:space-y-16">
+      {arrange(list).map((g, gi) =>
+        g.pair ? (
+          <div key={g.pair[0].slug} className="grid grid-cols-2 gap-3 sm:gap-8">
+            {g.pair.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 40} className="flex">
+                <ProjectCard
+                  project={p}
+                  image={landscapeOf(p)}
+                  small="mobile"
+                  ratio="aspect-[3/4] sm:aspect-[4/3]"
+                  sizes={PAIR}
+                  headingLevel="h3"
+                  className="w-full"
+                />
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <div key={g.big.slug} className="grid gap-3 sm:gap-8 lg:grid-cols-2">
+            <Reveal className={cn('flex', gi % 2 === 1 && 'lg:order-last')}>
+              <ProjectCard
+                project={g.big}
+                ratio={isPortrait(g.big) ? 'aspect-[4/5] lg:aspect-square' : 'aspect-[4/3] lg:aspect-square'}
+                sizes={HALF}
+                headingLevel="h3"
+                className="w-full"
+              />
+            </Reveal>
+            {g.small.length > 0 && (
+              <div className="grid grid-cols-2 gap-3 sm:gap-8 lg:grid-cols-1 lg:grid-rows-2">
+                {g.small.map((p, i) => (
+                  <Reveal key={p.slug} delay={(i + 1) * 40} className="flex">
+                    <ProjectCard
+                      project={p}
+                      image={landscapeOf(p)}
+                      small="mobile"
+                      ratio="aspect-[3/4] sm:aspect-[4/3]"
+                      fill
+                      sizes={PAIR}
+                      headingLevel="h3"
+                      className="w-full"
+                    />
+                  </Reveal>
+                ))}
+              </div>
+            )}
+          </div>
+        )
+      )}
+    </div>
   );
 }

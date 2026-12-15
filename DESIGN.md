@@ -21,81 +21,87 @@ colors:
   error: "#E8917A"
 typography:
   headline:
-    fontFamily: "Prata, Georgia, serif"
+    fontFamily: "Gloock, Georgia, serif"
     fontSize: "clamp(1.875rem, 1.45rem + 1.7vw, 3rem)"
     fontWeight: 400
     lineHeight: 1.04
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "Prata, Georgia, serif"
+    fontFamily: "Gloock, Georgia, serif"
     fontSize: "clamp(1.5rem, 1.22rem + 1.05vw, 2.25rem)"
     fontWeight: 400
     lineHeight: 1.08
     letterSpacing: "-0.016em"
   name:
-    fontFamily: "Prata, Georgia, serif"
+    fontFamily: "Gloock, Georgia, serif"
     fontSize: "clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem)"
     fontWeight: 400
     lineHeight: 1.15
   menu:
-    fontFamily: "Prata, Georgia, serif"
+    fontFamily: "Gloock, Georgia, serif"
     fontSize: "32px"
     fontWeight: 400
     lineHeight: 1.15
   name-sm:
-    fontFamily: "Prata, Georgia, serif"
+    fontFamily: "Gloock, Georgia, serif"
     fontSize: "1.25rem"
     fontWeight: 400
     lineHeight: 1.2
   lead:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
     fontSize: "clamp(1rem, 0.96rem + 0.2vw, 1.0938rem)"
     fontWeight: 400
     lineHeight: 1.6
   body:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
     fontSize: "16px"
-    fontWeight: 380
+    fontWeight: 400
     lineHeight: 1.6
   control-lg:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 500
     lineHeight: 1
   control:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 500
     lineHeight: 1
   nav:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1
   meta:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.4
   wordmark:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
     fontSize: "12.5px"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "0.2em"
   caps:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
-    fontSize: "12px"
-    fontWeight: 600
+    fontFamily: "Castoro Titling, Georgia, serif"
+    fontSize: "13px"
+    fontWeight: 400
     lineHeight: 1.3
-    letterSpacing: "0.16em"
+    letterSpacing: "0.14em"
+  subhead:
+    fontFamily: "Castoro Titling, Georgia, serif"
+    fontSize: "clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem)"
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: "0.12em"
   tab:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
     fontSize: "11px"
     fontWeight: 500
     lineHeight: 1
   place:
-    fontFamily: "Albert Sans, system-ui, sans-serif"
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
     fontSize: "9.5px"
     fontWeight: 500
     lineHeight: 1
@@ -166,9 +172,9 @@ A renovation company that is believed, not admired. The site reads like a lived-
 
 **Key Characteristics:**
 - Espresso page (#16110E), cream text (#EEE4D7, never pure white), bronze as the only metal.
-- Light comes from gradients, never flat fills: a bronze halo at the top of every page, a walnut "night fall" band for the strong moments, black veils on photos.
-- Prata for titles (one accent word in a brushed-bronze gradient, never italic), Albert Sans for everything else.
-- Headers are short: an explicit H1, one sentence, then the content in the first viewport. No eyebrow, no watermark.
+- Light comes from gradients, never flat fills: a bronze halo with a gilt core at the top of every page, the same halo as a lamp under the closing call and around the map, umber bands lit from above, black veils on photos. A fine plaster grain sits under every fill so halo and grain read together (D-052).
+- Gloock for titles (one accent word in a brushed-bronze gradient, never italic), Familjen Grotesk for everything else, Castoro Titling for engraved caps (D-052).
+- Headers are short: an explicit H1 alone (D-052: no sentence under it), then the content in the first viewport. No eyebrow, no watermark.
 - Photos are large and framed (14px or 24px radius), never small and lost; one image per idea.
 - Glass only where something shows behind it: the navigation capsule, the hero card and trade spots on the photo, the name bubbles on photo cards (D-051).
 - Desktop renders at 87.5% (`html{font-size:87.5%}` from 1024px): the client reads the site best at that zoom on a 13–16" Mac.
@@ -196,8 +202,10 @@ Token names keep their role, not their hue: `ivory` is the page background, `ink
 - **Muted** (#A99B8C): secondary text (7:1). **Mist** (#B8AA9A): secondary text on charcoal. **Taupe** (#7A6B5E): decoration only.
 
 ### Gradients
-- **Glow top**: a bronze halo (13%) behind the top of every page, fixed in the body background with the grain.
-- **Night fall** (`.bg-dusk`): page → walnut → page, top to bottom: the home method moment and the closing call. Its edges match the page, so bands never show a seam.
+- **Glow top** (`--glow-top`): a halo at the top of every page, gilt core 13% then bronze 13% → 5% → nothing, in the body background with the grain.
+- **Lamp** (`--glow-lamp`, `.bg-lamp`): the same halo centred under the closing call, fading out before its edges so no seam shows. The map takes a contained version around the seat.
+- **Grain** (`--grain`, `grain-fin.webp`, 256px tile): light and dark specks mixed, at most 6% opacity, no visible repeat. Layered under the body, the umber bands (`.bg-umber`), `.bg-glow`, `.bg-lamp` and the menu.
+- **Night fall** (`.bg-dusk`): page → walnut → page, top to bottom; since D-052 only the quote's « Autre » tile. Its edges match the page, so bands never show a seam.
 - **Brushed bronze** (`.btn-bronze`, `--bronze-grain`): stops #9C7946 → #C9A46C → #E1C69A → #A8844F, the metal of the logo's door. Glass highlights use white at 10–14% and shadows warm black; neither is a palette colour.
 - **Bronze text** (`.t-accent`): brushed bronze clipped to the accent word.
 - **Veils** (`.veil-bottom`, `.veil-left`): warm black under text set on a photo.
@@ -209,8 +217,10 @@ Token names keep their role, not their hue: `ivory` is the page background, `ink
 
 ## Typography
 
-**Display Font:** Prata (with Georgia, serif), self-hosted, latin 400.
-**Body Font:** Albert Sans Variable (with system-ui, sans-serif), self-hosted.
+**Display Font:** Gloock (with Georgia, serif), self-hosted (`@fontsource/gloock`, latin 400): a high-contrast didone, sharp but warm.
+**Body Font:** Familjen Grotesk Variable (with system-ui, sans-serif), self-hosted, weight 400.
+**Caps Font:** Castoro Titling (with Georgia, serif), self-hosted, latin 400: engraved capitals for `.t-caps` and the subheads.
+D-052: chosen for being rare and in the brand's world (a plaque on a door, an engraved stone). `marque/`, `studio/` and `/c/` keep Prata and Albert Sans.
 
 ### Hierarchy
 - **Headline** (`t-h1`, clamp 2.125–3.5rem: 34px on phones, 49px at 1440): every H1, home included.
@@ -218,10 +228,11 @@ Token names keep their role, not their hue: `ivory` is the page background, `ink
 - **Name** (`t-h3`, clamp 1.375–1.75rem): card, trade, step and promise names. **Name-sm** 1.25rem: questions.
 - **Lead / Body** (17–19px / 17px, 1.6–1.65): 46–52ch; one short sentence where possible.
 - **Control** 15px medium, sentence case. **Nav** 14px. **Meta** 13px.
-- **Caps** (12px, never under 11px at the desktop zoom, 600, 0.16em): places, categories, step numbers. Never above a title as a kicker.
+- **Subhead** (`.t-sub`, Castoro Titling caps, 17–22px, bronze ink, a 2rem rule before): the subcategories under a page title (Intérieur, Enveloppe, Extérieur; Notre histoire). Distinct from the H1 by font, case and colour.
+- **Caps** (`.t-caps`, Castoro Titling, 13px, 0.14em): places, categories, step labels. Never above a title as a kicker.
 
 ### Named Rules
-**The Two Voices Rule.** Serif titles, sans everything else; never bold serif.
+**The Three Voices Rule.** Serif titles, engraved caps for labels and subheads, sans everything else; never bold serif.
 
 **The Accent Word Rule.** One accent per title at most, in bronze deep. Never italic, never a gradient.
 
@@ -239,26 +250,26 @@ Depth comes from light, not lines: the bronze halo at the top, the night-fall ba
 
 ## Shapes
 
-Cards and images 14px, large frames 24px, fields 12px, buttons 10px, navigation bar 18px; filters and chips stay pills; tab bar and sheet 22px.
+Cards and images 14px, large frames 24px, fields 12px, buttons 10px, navigation bar 18px; tab bar and sheet 22px. Filters, choices and tags (`.chip`, `Pills`, `.wall-chip`, quote choices, footer contacts) are flat rectangles at 6px (`--r-tag`, D-052): the button's shape, much thinner (36–40px), ink 5% fill and 14% ring, gilt ring when on. Never a rounded pill.
 
 ## Components
 
 ### Buttons
-- **Primary:** brushed bronze (`.btn-bronze`, #6F532F → #8A6A3E), near-white label #FFF8EE (4.7:1 at its lightest), 10px rectangle 44 / 48 / 56px, a bare arrow that slides 2px on hover; hover moves the grain toward gilt. Press scale(.97), 160ms. Label: « Demander un devis gratuit » (`CTA.label`) or « Devis gratuit » (`CTA.short`), always to /devis. One per screen.
+- **Primary:** brushed bronze (`.btn-bronze`, #6F532F → #8A6A3E), near-white label #FFF8EE (4.7:1 at its lightest), 10px rectangle 38 (bar) / 44 / 48 / 56px, a bare arrow that slides 2px on hover; hover moves the grain toward gilt. Press scale(.97), 160ms. Label: « Demander un devis gratuit » (`CTA.label`) or « Devis gratuit » (`CTA.short`), always to /devis. One per screen.
 - **Outline:** 1px ink 25% border, ink label; hover border 60% and a 4% fill.
 - **Text link:** underline drawn left to right on hover (180ms) and an arrow.
 
 ### Navigation bar (desktop and phone)
-From PR 9: an 18px-radius bar 10–12px from the top, 56px then 60px from 1024px, as wide as the frame; the logo sits on the content's left edge at every width. Desktop: the real logo, the navigation centred (Accueil · Nos métiers · Réalisations · Notre entreprise · Contact; Contact opens the sheet), « Devis gratuit » on the right. The current page gets ink and a 1px bronze rule. At the top, a hairline on the page; once scrolled (8px), charcoal smoked glass with blur, a warm edge and a soft shadow. Below 1024px: logo, « Devis » and the menu button.
+From PR 9: an 18px-radius bar 10–12px from the top, 56px then 60px from 1024px, as wide as the frame; the logo sits on the content's left edge at every width. Desktop: the real logo, the navigation centred (Accueil · Nos métiers · Réalisations · Notre entreprise · Contact; Contact opens the sheet), a phone square (38px, gilt glyph, `tel:` Matteo) then « Devis gratuit » flattened to 38px on the right (D-052). The current page gets ink and a 1px bronze rule. At the top, a hairline on the page; once scrolled (8px), charcoal smoked glass with blur, a warm edge and a soft shadow. Below 1024px: logo, phone, « Devis » and the menu button.
 
 ### Menu (phone)
-Native `<dialog>` full screen on the page colour, its header in the exact place of the bar: the pages in Prata, no rules, then the primary CTA and two pills: Appeler Matteo, WhatsApp.
+Native `<dialog>` full screen on the page colour, its header in the exact place of the bar: the pages in Gloock, no rules (« Méthode » goes to `/#methode` on the home page), then the primary CTA and two flat tags: Appeler Matteo, WhatsApp.
 
 ### Tab bar (phone)
 Floating 12px from the edges, 64px, card with blur. Accueil · Métiers · Réalisations · Contact; the active tab gets the filled icon and a dot. Hidden while a form field has focus.
 
 ### Contact sheet
-Native `<dialog>`: bottom sheet on phones, centred card from 768px. The primary CTA, then three soft cards (4% ink fill, 6% inset ring, no arrow): Appeler Matteo, WhatsApp, E-mail.
+Native `<dialog>`: bottom sheet on phones, centred card from 768px, over a blurred backdrop (10px, warm black 45%). Title « Contact » alone, the primary CTA, then the entries of `/liens` as soft cards (4% ink fill, 6% inset ring, no arrow): Appeler Matteo, WhatsApp, E-mail, Nos réalisations, Nos métiers; then the social circles and the address with the VAT number (D-052). Scrolls inside itself on short screens.
 
 ### Footer
 Charcoal (`bg-charcoal`), compact (D-050). Row 1: the stacked logo (6.5–7.5rem), phone and e-mail pills, the address. Row 2: every page (two columns on phones), « Devis gratuit » in gilt, the networks. Row 3: copyright and VAT, Tous nos liens, Mentions légales.
@@ -267,40 +278,46 @@ Charcoal (`bg-charcoal`), compact (D-050). Row 1: the stacked logo (6.5–7.5rem
 200svh, pinned, on charcoal with the bronze glow. The cream CR monogram with its bronze door, the H1 « Du premier plan à la dernière clé. » in full cream, « Devis gratuit » and Matteo's number. The door opens with the scroll onto the salon photo (`salon-moulures.webp`; light veils since D-051: charcoal 75% at the bottom, 30% at the top, 50% on the left from 640px, no walnut multiply). Four trade spots appear one after the other in the room, pinned to the photo's own cover frame (`.door-spots`: 16/9, `max(100svh, 35rem)`): Plafonnage on the cornice, Châssis on the window, Peinture on the wall, Sols on the parquet (the last two hidden on phones, outside the crop); each is a gilt dot and a glass pill linking to its trade. Then a glass card rises: « Bienvenue chez vous. », « Neuf métiers, un seul interlocuteur. », the primary CTA and « Nos réalisations ». Invisible layers animate `pointer-events` with their opacity, so the hidden card never takes the taps meant for the first screen. A gilt scroll line is the only mark under the promise. The ViewTimeline uses `inset: 0`: without it the page's `scroll-padding-top` shifted the timeline and the H1 showed half faded. Reduced motion: no pin, the final card shows at once.
 
 ### Page header (inner pages, `PageHero`)
-One component for every inner page except the sheets: the H1, one sentence in muted, then `children` (filters, anchors, buttons). Optional photo (Notre entreprise): text on the left, the photo in a 24px frame on the right (2:1 on desktop, 16:9 on phones), `alt` empty. No eyebrow, no watermark, no glow.
+One component for every inner page except the sheets: the H1 alone (D-052: the `lead` sentence is gone from every page), then `children` (Matériaux keeps its filters). Optional photo, unused since D-052. No eyebrow, no watermark. Subcategories follow as `.t-sub` subheads: Nos métiers and Réalisations have no filter, one subhead per domain with its anchor (`#interieur`, `#enveloppe`, `#exterieur`).
 
 ### Sheet header (`DetailHeader`, jobs and trades)
 Back link, H1, facts in caps, then the sheet's first content (place, works, intro, CTA) directly under the title; the photo on the right, capped at min(64svh, 36rem), above the content on phones (4:3, square for portrait photos).
 
 ### Interlocutor
-Shared by Home and Notre entreprise: Matteo's plans on the table (`plans-table.webp`) in a frame on the left, « Matteo, votre interlocuteur. », one line on his role, his direct line as an outline button, « Notre entreprise » on Home. Never « architecte ».
+Shared by Home and Notre entreprise: Matteo's plans on the table (`plans-table.webp`) in a frame on the left, « Matteo, votre interlocuteur. » (no line under it since D-052), his direct line as an outline button, « Notre entreprise » on Home. Never « architecte ».
+
+### Coverage map (home)
+« Toute la Belgique, depuis Schaerbeek. », then Bruxelles-Capitale (« siège ») and the ten provinces one by one as flat tags, nearest first (D-052: no grouping by region). Hover, focus or tap lights the province on the map in gilt; the seat stays bronze with a gilt dot and ring. A contained halo glows around the seat. Provinces, not municipalities: a list of served communes would need Chaudrel's validation.
+
+### Notre entreprise
+The H1, then « Notre histoire » as a subhead, « Une entreprise de rénovation née à Schaerbeek en 2009. » at title size with the accent on the place and year, and one paragraph of validated facts only. Three photo cards tell it again: Au départ · Finitions intérieures, Ensuite · Chantiers complets (a real job), Aujourd'hui · Toute la Belgique. Matteo, then « Pourquoi nous confier la maison. » on an umber band: a site photo (ambience) beside three badges in the home's language (gilt ring icon, Gloock name, one short line).
 
 ### Why badges (home, right after the hero)
-Four equal badges (D-051), no sub-text: an icon in a gilt ring and a few Prata words: « Depuis 2009 », « Un seul interlocuteur », « Devis poste par poste », « Réponse sous 48 h ». 2×2 on phones (icon above the words), one row of four on desktop (icon beside the words). Umber fill, 7% inset ring.
+Four equal badges (D-051), no sub-text: an icon in a gilt ring and a few Gloock words: « Depuis 2009 », « Un seul interlocuteur », « Devis poste par poste », « Réponse sous 48 h ». 2×2 on phones (icon above the words), one row of four on desktop (icon beside the words). Umber fill, 7% inset ring.
 
 ### Trade panels (home, « Nos métiers »)
 From PR 9: the nine trades as photo panels in a row (34rem), one open and the others folded to strips with the name set vertically under a charcoal veil (55%). The open panel shows its name only, in a large glass bubble (D-051: no excerpt). Hover or keyboard focus opens a panel, a click enters; on touch the first tap opens, the second enters. Below 1024px a scrolling row of trade cards. Only `flex-grow` animates (700ms), none with reduced motion.
 
 ### Cards (jobs, trades)
-Photo alone in a 14px frame, no veil; the name alone in a glass bubble at the bottom left (`.card-label`: walnut 70%, blur, 12% inset ring, Prata 20px; `.card-label-sm` 15–17px). No excerpt, no category line, no arrow (D-051); the photo moves forward 3% on hover. `small` takes the small bubble; `small="mobile"` does so on phones, where cards sit two by two. Job names are plain trade names (Aménagement extérieur, Façade, Toiture, Châssis, Extension, Portes d'entrée). Real job photos only for jobs.
+Photo alone in a 14px frame, no veil; the name alone in a glass bubble at the bottom left (`.card-label`: walnut 70%, blur, 12% inset ring, Gloock 20px; `.card-label-sm` 15–17px). No excerpt, no category line, no arrow (D-051); the photo moves forward 3% on hover. `small` takes the small bubble; `small="mobile"` does so on phones, where cards sit two by two. Job names are plain trade names (Aménagement extérieur, Façade, Toiture, Châssis, Extension, Portes d'entrée). Real job photos only for jobs.
 
 ### Method moment and method page
-Home: an umber band, the title and « Notre méthode », then four photo cards (4:5): the step number in a round dark chip, the name in a glass bubble, nothing else (D-051); a scrolling row on phones. Méthode page: the same photo cards, two by two on phones, with the step and « Vous recevez » under each; then the coverage map and three questions. Step 3 « Chantier » shows a scaffolded Brussels house (`chantier-echafaudage.webp`, ambience).
+D-052: the method page lives on the home page as it is (`MethodSteps`, anchor `#methode`, no link to /methode): an umber band, « Quatre étapes, du plan aux clés. », four photo cards (4:5, step number in a round dark chip, name in a glass bubble) with the step text and « Vous recevez » under each, two by two on phones; then « Trois questions » and three questions. /methode still serves the same cards for old links. Step 3 « Chantier » shows a scaffolded Brussels house (`chantier-echafaudage.webp`, ambience).
 
 ### Quote (/devis)
 Four steps: Projet, Lieu et calendrier, Budget (optional), Coordonnées. A four-segment bronze progress bar. The project type is chosen on photo cards (a bottom veil and cream label; the « Autre » card is a night-fall tile with a gilt label); `?metier=` preselects it. The summary card follows on the right (sticky) on desktop. Same fields, honeypot and `/api/lead` with its fallback.
 
 ### Wall layers (home, « Un mur, couche par couche. »)
-The home materials moment (D-050). A wall modelled in Blender (`scripts/blender/wall.py`), five layers rendered apart from inside to the street (Plafonnage, Maçonnerie, Isolation, Briques de parement, Châssis), cut by `scripts/wall-layers.py` into `mur-3d-*.webp` plus `wall-3d.json` (frame, positions, SVG hit outlines). On entry the layers slide together from an exploded view (900ms, 70ms cascade); at rest they breathe (5.2s, 0.7%, only while on screen). Hover lifts a layer by 7% like a card pulled from a deck (420ms, soft overshoot) and dims the others; a pill tooltip follows the pointer with the number and the name only (D-051: no line of text, no lead under the title). Behind the wall, two independent glows (bronze 135%, gilt 70%) drift on their own rhythm (11s and 7.4s, paused off screen) and glide toward the active layer (`--gx`, `--gy`, 700ms). Click goes to the layer's trade or material family; on touch, first tap lifts, second goes. Under the title, five chips (`.wall-chip`, 48px): a round thumbnail of the layer's own render, the number, the name; the active chip takes a gilt ring and glow. Reduced motion: no slide, no breath, a 3% lift without transition. An illustration, never a job (D-033). Data: `WALL` in `materials.js`.
+The home materials moment (D-050). A wall modelled in Blender (`scripts/blender/wall.py`), five layers rendered apart from inside to the street (Plafonnage, Maçonnerie, Isolation, Briques de parement, Châssis), cut by `scripts/wall-layers.py` into `mur-3d-*.webp` plus `wall-3d.json` (frame, positions, SVG hit outlines). On entry the layers slide together from an exploded view (900ms, 70ms cascade); at rest they breathe (5.2s, 0.7%, only while on screen). Hover lifts a layer by 7% like a card pulled from a deck (420ms, soft overshoot) and dims the others; a pill tooltip follows the pointer with the number and the name only (D-051: no line of text, no lead under the title). Behind the wall, two independent glows (bronze 135%, gilt 70%) drift on their own rhythm (11s and 7.4s, paused off screen) and glide toward the active layer (`--gx`, `--gy`, 700ms). Click goes to the layer's trade or material family; on touch, first tap lifts, second goes. Under the title, five flat tags (`.wall-chip`, 40px, 6px radius, D-052): a square thumbnail of the layer's own render, the number, the name; the active tag takes a gilt ring and glow. Reduced motion: no slide, no breath, a 3% lift without transition. An illustration, never a job (D-033). Data: `WALL` in `materials.js`.
 
 ### Materials page
 A material library (D-050). Eleven samples modelled in Blender (`scripts/blender/materials.py`: real planks, setts, slates, bricks, a zinc gutter on one 0.30m footprint, one studio light, one camera), rendered from nine angles and packed by `scripts/material-sprites.py` into `mat3d/<id>.webp` strips. Each sits on a square studio tile (`.mat-tile`: card with a warm umber halo). The rest view loads lazily; the strip loads on first hover or touch and the pointer position picks the view, so the sample turns under the hand; nothing moves on its own. Filter chips (`.chip`, aria-pressed) above a 2 / 3 / 4 column grid; the URL hash picks a family (`/materiaux#facade`). Closing band in umber: Matteo's plans, three pills, a call button.
 
 ### FAQ
-Three themes with a pinned anchor list on desktop; native `<details>` rows between rules, the question in Prata, a plus in a circle.
+Three themes with a pinned anchor list on desktop; native `<details>` rows between rules, the question in Familjen Grotesk medium, a plus in a circle.
 
 ### Closing call
-A night-fall band with a low bronze glow before the charcoal footer: « Parlons de votre projet. » at title size, the primary button, « Appeler Matteo » and the note. On a job sheet: « Un projet similaire ? Parlons-en. », prefilled with the job's trade.
+Centred under the lamp halo (D-052, the off-centre night-fall band and its corner glow are gone), before the charcoal footer: « Parlons de votre projet. » at title size, the primary button and « Appeler Matteo » side by side, the note under them. On a job sheet: « Un projet similaire ? Parlons-en. », prefilled with the job's trade.
 
 ### Fields
 Page fill, 1px greige border, 12px radius, 16px text; focus: bronze border and a soft bronze ring.
@@ -317,20 +334,20 @@ Chaudrel's own set (`Icons.jsx`, `BrandIcons.jsx`): 24px grid, 1.5 stroke, round
 ## Do's and Don'ts
 
 ### Do:
-- **Do** open every page with an explicit title and one sentence, and show content in the first viewport.
+- **Do** open every page with an explicit title alone, and show content in the first viewport.
 - **Do** keep one primary button per screen, brushed bronze, pointing to /devis.
 - **Do** enter content with a 12px rise and fade, 240ms, `cubic-bezier(.22, 1, .36, 1)`, 40ms cascade.
 - **Do** honour `prefers-reduced-motion`: every movement stops, final states show.
 - **Do** keep touch targets at 44px and focus visible everywhere.
 - **Do** say a thing once per page: one line where a paragraph was.
-- **Do** list short items as pills (`Pills`, `.chip`) and actions as soft cards; on phones, put images two by two.
+- **Do** list short items as flat tags (`Pills`, `.chip`) and actions as soft cards; on phones, put images two by two.
 - **Do** name things and stop (D-051): a card, a panel, a layer or a badge carries its name only, in a bubble when it sits on a photo.
 
 ### Don't:
 - **Don't** put an eyebrow above a title or a watermark behind it.
 - **Don't** build ruled rows with a trailing arrow (D-050): no hairline lists, no arrow circles on cards.
 - **Don't** add a justifying line under a name (« Tout le chantier, un seul interlocuteur ») or a qualifier in a job title (« Façades enduites »): the name alone (D-051).
-- **Don't** add a gradient outside the named ones (glow top, night fall, brushed bronze, bronze text, veils, wall glows), or glass outside the bar, the hero and the card bubbles.
+- **Don't** add a gradient outside the named ones (glow top, lamp, night fall, brushed bronze, bronze text, veils, wall glows), or glass outside the bar, the hero and the card bubbles.
 - **Don't** let a glow pass 25% bronze, or use pure white or pure black.
 - **Don't** caption an ambience image as a Chaudrel job, or put one in Réalisations.
 - **Don't** write « architecte », name a second founder, or any number, delay, price or review Chaudrel has not validated.

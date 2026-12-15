@@ -293,10 +293,7 @@ export default function Quote() {
 
   return (
     <>
-      <PageHero
-        title="Demande de devis"
-        lead={`Gratuit, en quatre étapes. ${BRAND.promises.responseTime}.`}
-      />
+      <PageHero title="Demande de devis" />
 
       <section className="sec py-section">
         <Container className="grid gap-x-16 gap-y-14 lg:grid-cols-12">
@@ -1054,8 +1051,9 @@ function ChoiceGroup({ label, name, options, value, onChange, error, hint }) {
               <input type="radio" name={name} checked={on} onChange={() => onChange(t)} className="peer sr-only" />
               <span
                 className={cn(
-                  'press inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-[0.9375rem] transition-colors duration-hover ease-out peer-focus-visible:ring-2 peer-focus-visible:ring-bronze-deep peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ivory',
-                  on ? 'border-bronze-deep bg-bronze/[0.1] text-ink' : 'border-ink/15 text-ink/75 hover:border-ink/35 hover:text-ink'
+                  // D-052 : rectangle plat, comme les filtres (.chip).
+                  'press inline-flex min-h-10 items-center gap-2 rounded-tag border px-4 text-[0.9375rem] transition-colors duration-hover ease-out peer-focus-visible:ring-2 peer-focus-visible:ring-bronze-deep peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ivory',
+                  on ? 'border-gilt/70 bg-gilt/[0.1] text-ink' : 'border-ink/[0.14] bg-ink/[0.05] text-ink/85 hover:bg-ink/[0.09] hover:text-ink'
                 )}
               >
                 {on && <CheckIcon size={14} strokeWidth="2" className="-ml-1 text-bronze-deep" />}
