@@ -1,49 +1,32 @@
-import { HouseIcon, KeyIcon, PersonIcon, QuoteDocIcon } from '@/components/ui/Icons';
 import PageHero from '@/components/sections/PageHero';
 import CTASection from '@/components/sections/CTASection';
-import { Container, Panel, Section } from '@/components/ui';
-import { Row } from '@/components/layout/ContactList';
+import FaqAccordion from '@/components/sections/FaqAccordion';
+import { Container, Section, TextLink } from '@/components/ui';
+import MethodSteps from '@/components/sections/MethodSteps';
 import Reveal from '@/lib/reveal';
-
-const PRINCIPES = [
-  {
-    icon: QuoteDocIcon,
-    title: 'Ce qui est prévu est écrit',
-    text: 'Le devis détaille les postes. Si un imprévu sort du cadre, on vous le dit avant, pas à la facture.',
-  },
-  {
-    icon: PersonIcon,
-    title: 'Un seul interlocuteur',
-    text: 'Vous ne coordonnez pas cinq corps de métier. C’est notre travail, pas le vôtre.',
-  },
-  {
-    icon: HouseIcon,
-    title: 'Le chantier se déroule chez vous',
-    text: 'Protection des surfaces, propreté quotidienne, remise en état. Cela fait partie du travail.',
-  },
-  {
-    icon: KeyIcon,
-    title: 'Terminé veut dire terminé',
-    text: 'La livraison se fait ensemble. Tant qu’il reste une reprise, le chantier n’est pas fini.',
-  },
-];
+import { faqsById } from '@/data/faqs';
 
 export default function Method() {
   return (
     <>
-      <PageHero title="Notre méthode." />
+      <PageHero title="Notre méthode" />
 
-      <Section tone="cream" className="pt-block">
+      <Section>
         <Container>
-          {/* Les quatre règles : une rangée chacune, sur la carte de verre. */}
-          <Reveal>
-            <Panel as="ul" className="grid gap-2.5 sm:grid-cols-2">
-              {PRINCIPES.map((p) => (
-                <li key={p.title}>
-                  <Row icon={p.icon} label={p.title} hint={p.text} className="h-full" />
-                </li>
-              ))}
-            </Panel>
+          <MethodSteps headingLevel="h2" />
+        </Container>
+      </Section>
+
+      <Section>
+        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <h2 className="t-h2">Trois questions</h2>
+            <TextLink to="/faq" className="mt-6">
+              Toutes les questions
+            </TextLink>
+          </Reveal>
+          <Reveal delay={40} className="lg:col-span-8">
+            <FaqAccordion items={faqsById('deroulement', 'duree', 'habiter')} />
           </Reveal>
         </Container>
       </Section>

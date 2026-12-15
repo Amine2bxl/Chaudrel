@@ -1,26 +1,30 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
-import PageHero from '@/components/sections/PageHero';
 import BeforeAfter from '@/components/sections/BeforeAfter';
-import SiblingBar from '@/components/sections/SiblingBar';
+import DetailHeader from '@/components/sections/DetailHeader';
 import CTASection from '@/components/sections/CTASection';
-import { Container, Media, Panel, Section, SectionHeading } from '@/components/ui';
+import { Container, Pills } from '@/components/ui';
+import ProjectCard from '@/components/ui/ProjectCard';
 import Reveal from '@/lib/reveal';
-import { LEGACY_SLUGS, PROJECTS, getProject, projectSiblings } from '@/data/projects';
-import { EVENTS, track } from '@/lib/analytics';
+import { imageAttrs } from '@/lib/image';
+import { LEGACY_SLUGS, getProject, landscapeOf, projectSiblings } from '@/data/projects';
+import { domainLabel, getService } from '@/data/services';
 import { cn } from '@/lib/utils';
 
-/** Une ligne de la fiche technique : intitulé à gauche, valeur en regard. */
-function Spec({ label, children }) {
-  return (
-    <div className="grid grid-cols-[7rem_1fr] items-baseline gap-4 border-t border-ink/10 py-3.5 first:border-t-0 first:pt-0">
-      <dt className="t-label text-ink/70">{label}</dt>
-      <dd className="t-body text-ink/85">{children}</dd>
-    </div>
-  );
+/**
+ * Galerie : une vue large, puis deux côte à côte, répété. Un reste de deux
+ * vues se partage la rangée plutôt que de laisser une moitié seule.
+ */
+function isWide(i, n) {
+  const paired = n % 3 === 2 ? n - 2 : n;
+  return i < paired && i % 3 === 0;
 }
 
-/** Navigation éditoriale : le chantier précédent et le suivant, par leur nom. */
-
+/**
+ * Fiche chantier : la photo d'ouverture, une ligne de faits, « Le lieu » et
+ * « Notre intervention », la galerie, les métiers mobilisés, le chantier
+ * suivant, l'appel. Rien d'autre que ce que disent les données : ni commune
+ * ni année tant qu'elles ne sont pas confirmées, ni durée, ni budget.
+ */
 export default function Project() {
   const { slug } = useParams();
   const project = getProject(slug);
@@ -31,102 +35,131 @@ export default function Project() {
     return <Navigate to={moved ? `/realisations/${moved}` : '/realisations'} replace />;
   }
 
-  const { prev, next } = projectSiblings(project.slug);
-  // La galerie ne répète pas la photo déjà montrée en en-tête : on ne montre
-  // pas deux fois la même image sur une même page.
+  const { next } = projectSiblings(project.slug);
+  const services = (project.services ?? []).map(getService).filter(Boolean);
+  const facts = [project.location, project.type, domainLabel(project.domain), project.year].filter(Boolean);
+  // La galerie ne répète pas la photo d'ouverture.
   const gallery = (project.images ?? []).filter((im) => im.src !== project.cover.src);
 
   return (
     <>
-      <PageHero
+      <DetailHeader
+        back={{ to: '/realisations', label: 'Toutes les réalisations' }}
         title={project.title}
-        image={project.cover.src}
-      />
+        facts={facts.join(' · ')}
+        image={project.cover}
+      >
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1">
+          <Reveal delay={120}>
+            <h2 className="t-caps text-muted">Le lieu</h2>
+            <p className="t-body mt-3 max-w-[46ch] text-ink/85">{project.description}</p>
+          </Reveal>
+          {project.works?.length > 0 && (
+            <Reveal delay={160}>
+              <h2 className="t-caps text-muted">Notre intervention</h2>
+              <Pills items={project.works} className="mt-3" />
+            </Reveal>
+          )}
+        </div>
+      </DetailHeader>
 
-      {/* Contexte : le récit à gauche, la fiche technique en regard à droite. */}
-      <Section tone="cream">
+      {/* Avant / après : seulement pour deux photos prises du même point de
+          vue (aucune paire actuelle ne l'est). */}
+      {project.beforeAfter && (
+        <section aria-labelledby="ba-title" className="sec py-section">
+          <Container>
+            <h2 id="ba-title" className="t-h2">
+              Avant, <span className="t-accent">après.</span>
+            </h2>
+            <BeforeAfter
+              before={project.beforeAfter.before}
+              after={project.beforeAfter.after}
+              label={project.title}
+              ratio="aspect-[3/2]"
+              className="mt-block max-w-5xl"
+            />
+          </Container>
+        </section>
+      )}
+
+      {gallery.length > 0 && (
+        <section aria-labelledby="gallery-title" className="sec py-section">
+          <Container>
+            <Reveal as="h2" id="gallery-title" className="t-h2">
+              Sur le chantier
+            </Reveal>
+            <div className="mt-block grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
+              {gallery.map((im, i) => {
+                const wide = isWide(i, gallery.length);
+                return (
+                  <Reveal key={im.src} delay={wide ? 0 : (i % 3) * 40} className={cn(wide && 'col-span-2')}>
+                    <div
+                      className={cn(
+                        'relative overflow-hidden bg-linen',
+                        wide ? 'aspect-[4/3] rounded-frame sm:aspect-[16/9]' : 'aspect-[4/5] rounded-card sm:aspect-[4/3]'
+                      )}
+                    >
+                      <img
+                        {...imageAttrs(im.src, wide ? '(min-width: 1360px) 1300px, 100vw' : '(min-width: 1360px) 650px, 50vw')}
+                        alt={im.alt}
+                        width={im.w}
+                        height={im.h}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      <section aria-label="Pour aller plus loin" className="sec py-section">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-7">
-              <p className="t-lead measure text-ink/75">{project.description}</p>
-            </Reveal>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-16">
+            {services.length > 0 && (
+              <div className="lg:col-span-5">
+                <h2 className="t-caps text-muted">Métiers mobilisés</h2>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {services.map((s) => (
+                    <li key={s.slug}>
+                      <Link
+                        to={`/services/${s.slug}`}
+                        className="press inline-flex h-10 items-center rounded-full border border-ink/15 px-4 text-[0.875rem] transition-colors duration-hover ease-out hover:border-gilt/60 hover:bg-gilt/[0.08]"
+                      >
+                        {s.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-            <Reveal delay={120} className="lg:col-span-5 lg:col-start-8">
-              <Panel as="dl">
-              {project.location && <Spec label="Lieu">{project.location}</Spec>}
-              <Spec label="Nature">{project.type}</Spec>
-              {project.year && <Spec label="Livraison">{project.year}</Spec>}
-              {project.materials?.length > 0 && <Spec label="Matériaux">{project.materials.join(' · ')}</Spec>}
-              {project.works?.length > 0 && (
-                <div className="border-t border-ink/10 pt-4">
-                  <dt className="t-label text-ink/70">Travaux réalisés</dt>
-                  <dd className="mt-3">
-                    <ul className="space-y-2">
-                      {project.works.map((w) => (
-                        <li key={w} className="t-small flex gap-2.5 text-ink/75">
-                          <span aria-hidden="true" className="mt-[7px] h-1 w-1 flex-none rounded-full bg-gold" />
-                          {w}
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              )}
-              </Panel>
-            </Reveal>
-          </div>
-
-          {/* Avant / après, quand la comparaison existe : elle prime sur la
-              galerie car c'est la preuve la plus forte. */}
-          {project.beforeAfter && (
-            <div className="mt-block">
-              <SectionHeading title="Le même espace, avant et après." />
-              <div className="mt-10 max-w-4xl">
-                <BeforeAfter
-                  before={project.beforeAfter.before}
-                  after={project.beforeAfter.after}
-                  label={project.title}
-                  ratio="aspect-[16/10]"
+            {next && (
+              <div className="lg:col-span-6 lg:col-start-7">
+                <h2 className="t-caps text-muted">Chantier suivant</h2>
+                <ProjectCard
+                  project={next}
+                  image={landscapeOf(next)}
+                  ratio="aspect-[16/9]"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  headingLevel="p"
+                  className="mt-5"
                 />
               </div>
-            </div>
-          )}
-
-          {/* Galerie : les vues complémentaires, quand il y en a. La première
-              en grand, les suivantes en appui. */}
-          {gallery.length > 0 && (
-            <div className="mt-block">
-              <SectionHeading title="Sur le chantier." />
-              <div className="mt-10 grid gap-8 lg:grid-cols-12">
-                {gallery.map((im, i) => (
-                  <Media
-                    key={im.src}
-                    src={im.src}
-                    alt={im.alt}
-                    ratio={i === 0 ? 'aspect-[16/10]' : 'aspect-[4/5]'}
-                    className={i === 0 ? 'lg:col-span-12' : 'lg:col-span-6'}
-                    priority={i === 0}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-
+            )}
+          </div>
         </Container>
-      </Section>
+      </section>
 
-      {/* La navigation entre chantiers quitte le corps de page pour se coller
-          en bas : c'est une commande permanente, pas un paragraphe qu'on
-          dépasse en défilant. */}
-      <SiblingBar
-        label="Chantier"
-        current={project.slug}
-        items={PROJECTS}
-        prev={prev && { to: `/realisations/${prev.slug}`, title: prev.title }}
-        next={next && { to: `/realisations/${next.slug}`, title: next.title }}
+      <CTASection
+        source="project_detail"
+        title={'Un projet similaire ? Parlons-en.'}
+        to={services[0] ? `/devis?metier=${services[0].slug}` : undefined}
       />
-
-      <CTASection source="project_detail" />
     </>
   );
 }

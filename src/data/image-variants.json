@@ -1,4 +1,8 @@
 {
+  "/photos/abri-de-jardin.webp": [
+    480,
+    800
+  ],
   "/photos/ba-allee-apres.webp": [
     480,
     800
@@ -23,17 +27,81 @@
     480,
     800
   ],
-  "/photos/facade-garages.webp": [
+  "/photos/carport-bois.webp": [
     480,
     800,
     1200
+  ],
+  "/photos/chambre-enduit.webp": [
+    480,
+    800,
+    1200,
+    1600,
+    2400
+  ],
+  "/photos/chantier-echafaudage.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/charpente-bois.webp": [
+    480,
+    800,
+    1200,
+    1600
+  ],
+  "/photos/charpente-toiture.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/cuisine-noyer.webp": [
+    480,
+    800,
+    1200,
+    1600,
+    2400
+  ],
+  "/photos/facade-garages.webp": [
+    480,
+    800,
+    1200,
+    1600
+  ],
+  "/photos/gouttiere-zinc.webp": [
+    480,
+    800
   ],
   "/photos/hero.webp": [
     480,
     800,
-    1200
+    1200,
+    1600
   ],
   "/photos/maison-brique.webp": [
+    480,
+    800
+  ],
+  "/photos/margelle-piscine.webp": [
+    480,
+    800
+  ],
+  "/photos/mur-3d-brique.webp": [
+    480
+  ],
+  "/photos/mur-3d-isolation.webp": [
+    480
+  ],
+  "/photos/mur-3d-maconnerie.webp": [
+    480
+  ],
+  "/photos/mur-3d-ombre.webp": [
+    480
+  ],
+  "/photos/mur-3d-platre.webp": [
+    480
+  ],
+  "/photos/mur-en-couches.webp": [
     480,
     800
   ],
@@ -54,6 +122,50 @@
     480,
     800,
     1200
+  ],
+  "/photos/piscine-crepuscule.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/piscine-jardin.webp": [
+    480,
+    800,
+    1200,
+    1600,
+    2400
+  ],
+  "/photos/plafonnage-chantier.webp": [
+    480,
+    800
+  ],
+  "/photos/plans-table.webp": [
+    480,
+    800,
+    1200,
+    1600,
+    2400
+  ],
+  "/photos/salle-a-manger-portes.webp": [
+    480,
+    800,
+    1200,
+    1600,
+    2400
+  ],
+  "/photos/salle-de-bain-pierre.webp": [
+    480,
+    800,
+    1200,
+    1600,
+    2400
+  ],
+  "/photos/salon-moulures.webp": [
+    480,
+    800,
+    1200,
+    1600,
+    2400
   ],
   "/photos/svc-cuisine.webp": [
     480,
@@ -76,6 +188,34 @@
     800
   ],
   "/photos/svc-toiture.webp": [
+    480,
+    800
+  ],
+  "/photos/terrasse-pergola.webp": [
+    480,
+    800,
+    1200,
+    1600,
+    2400
+  ],
+  "/photos/toit-ardoise-lucarne.webp": [
+    480,
+    800,
+    1200,
+    1600,
+    2400
+  ],
+  "/photos/toit-terrasse.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/toits-bruxelles.webp": [
+    480,
+    800,
+    1200
+  ],
+  "/photos/wc-zellige.webp": [
     480,
     800
   ]

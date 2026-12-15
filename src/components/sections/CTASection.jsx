@@ -1,38 +1,40 @@
-import { Button, Container, Panel } from '@/components/ui';
+import { BRAND, CTA } from '@/data/site';
+import { Button, Container } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { useContactDialog } from '@/lib/contactDialog';
 import { EVENTS, track } from '@/lib/analytics';
+import { PhoneIcon } from '@/components/ui/BrandIcons';
 
 /**
- * Fin de page, la même partout : une carte de verre, un titre, deux gestes.
- * Le devis en bronze, et « Nous appeler » qui ouvre la fenêtre de contact
- * (les deux lignes directes, WhatsApp, l'e-mail). Une lueur bronze derrière.
+ * Appel final, le même en bas de chaque page (D-052) : centré, sous le halo
+ * du haut de page repris en lampe, un titre, le devis gratuit et l'appel à
+ * Matteo, une ligne de rappel. Rien d'autre : c'est la dernière chose qu'on
+ * lit avant le pied de page. `to` : la demande pré-remplie
+ * (`/devis?metier=…`) quand la page parle d'un métier.
  */
-export default function CTASection({ source = 'cta' }) {
+export default function CTASection({ source = 'cta', title = 'Parlons de votre projet.', to = CTA.to }) {
   const { openDialog } = useContactDialog();
+  const contact = BRAND.founders[0];
 
   return (
-    <section data-page-cta className="relative isolate py-section">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(45%_55%_at_50%_50%,rgb(var(--c-gold-rgb)/0.16),transparent)]"
-      />
+    <section className="sec bg-lamp py-section">
       <Container>
-        <Reveal>
-          <Panel
-            pad="p-7 sm:p-10 lg:px-14 lg:py-12"
-            className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between"
-          >
-            <h2 className="t-h2 max-w-[14ch] text-balance">Parlons de votre projet.</h2>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source })}>
-                Demander un devis gratuit
-              </Button>
-              <Button variant="outline" size="lg" onClick={() => openDialog(source)}>
-                Nous appeler
-              </Button>
-            </div>
-          </Panel>
+        <Reveal className="flex flex-col items-center text-center">
+          <h2 className="t-h2 max-w-[18ch] text-balance">{title}</h2>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+            <Button to={to} size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source })}>
+              {CTA.label}
+            </Button>
+            <button
+              type="button"
+              onClick={() => openDialog(source)}
+              className="press group inline-flex min-h-11 items-center gap-2.5 text-[0.9375rem] font-medium"
+            >
+              <PhoneIcon width={16} height={16} aria-hidden="true" className="text-gilt" />
+              <span className="link-line pb-0.5">Appeler {contact.name}</span>
+            </button>
+          </div>
+          <p className="mt-4 text-[max(12px,0.8125rem)] text-muted">{CTA.note}</p>
         </Reveal>
       </Container>
     </section>

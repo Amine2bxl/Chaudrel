@@ -1,147 +1,128 @@
-import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { imageAttrs, SIZES as IMG_SIZES } from '@/lib/image';
-import Reveal from '@/lib/reveal';
-import usePointerGlow from '@/lib/usePointerGlow';
 
 /* ============================================================
    Primitives - tout le site est composé de ces briques.
    ============================================================ */
 
-export function Container({ className, children, as: Tag = 'div' }) {
-  return <Tag className={cn('mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12', className)}>{children}</Tag>;
+export function Container({ className, children, as: Tag = 'div', ...rest }) {
+  return (
+    <Tag className={cn('mx-auto w-full max-w-page px-gutter', className)} {...rest}>
+      {children}
+    </Tag>
+  );
 }
 
+/* `sec` : fond sans bord visible (la page, ou la nuit qui part et revient au
+   fond de page) - deux sections voisines partagent un seul espace. */
 const TONES = {
-  cream: 'bg-cream text-ink',
-  white: 'bg-shell text-ink', // « white » historique : coquille, jamais blanc pur
-  shell: 'bg-shell text-ink',
-  sand: 'bg-sand text-ink',
-  // `on-dark` déclenche la compensation typographique du texte clair.
-  bark: 'bg-bark text-cream on-dark',
-  night: 'bg-bark text-cream on-dark',
+  ivory: 'sec',
+  // Bande en creux : un bord visible, donc pas de `.sec`.
+  linen: 'bg-linen',
+  card: 'bg-card',
+  // Moment le plus profond : texte crème, accents dorés.
+  charcoal: 'on-dark bg-charcoal',
+  // Brun qui monte puis redescend : la lumière d'une lampe dans la nuit.
+  dusk: 'sec bg-dusk',
+  // Beige très foncé, brun clair : la nuance claire du site (D-050).
+  umber: 'bg-umber',
 };
 
-export function Section({ id, tone = 'cream', className, children, ...rest }) {
+export function Section({ id, tone = 'ivory', className, children, as: Tag = 'section', ...rest }) {
   return (
-    <section id={id} className={cn('py-section', TONES[tone], className)} {...rest}>
+    <Tag id={id} className={cn('py-section', TONES[tone], className)} {...rest}>
       {children}
-    </section>
+    </Tag>
   );
 }
 
-/** Filet horizontal qui se dessine à l'apparition. */
-export function Rule({ tone = 'dark', className, delay = 0 }) {
-  return (
-    <Reveal
-      from="line"
-      delay={delay}
-      className={cn('h-px w-full', tone === 'light' ? 'bg-cream/20' : 'bg-ink/15', className)}
-    />
-  );
-}
-
-export function Label({ children, tone = 'dark', className }) {
-  return (
-    <span className={cn('t-label', tone === 'light' ? 'text-cream/65' : 'text-ink/65', className)}>{children}</span>
-  );
+/** Petites capitales espacées : lieux, catégories, repères. */
+export function Caps({ children, className, as: Tag = 'span' }) {
+  return <Tag className={cn('t-caps text-muted', className)}>{children}</Tag>;
 }
 
 /**
- * En-tête de section : le titre seul. Pas de phrase dessous, pas de sur-titre :
- * la section se lit à son titre et à ce qu'elle montre. `children` se pose en
- * regard (un lien, une commande), jamais un paragraphe.
+ * Titre de section : le titre seul, au plus huit mots. Pas de sur-titre.
+ * `accent` : la fin du titre passe en bronze. `children` se pose en regard
+ * (un lien), jamais un paragraphe.
  */
-export function SectionHeading({ title, tone = 'dark', className, children }) {
+export function SectionHeading({ title, accent, as: Tag = 'h2', id, className, titleClassName, children }) {
   return (
-    <div className={cn('flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between', className)}>
-      <Reveal>
-        {/* La largeur se pose sur le titre : `ch` se calcule sur sa police. */}
-        <h2 className={cn('t-h2 max-w-[18ch] text-balance', tone === 'light' ? 'text-cream' : 'text-ink')}>{title}</h2>
-      </Reveal>
-      {children}
+    <div className={cn('flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-5', className)}>
+      <Tag id={id} className={cn('t-h2 max-w-[24ch] text-balance', titleClassName)}>
+        {title}
+        {accent && (
+          <>
+            {' '}
+            <span className="t-accent">{accent}</span>
+          </>
+        )}
+      </Tag>
+      {children && <div className="flex-none">{children}</div>}
     </div>
   );
 }
 
 /* ---------- Boutons ----------
-   Commandes en pilule, libellé en casse normale. L'action de la marque - le
-   devis - porte le bronze de la porte du logo, libellé en noir chaud (5,0:1).
-   Au clic, le bouton s'enfonce légèrement (scale 0.97) : la pression se
-   voit sans attendre la page suivante. */
-
+   Rectangles arrondis de 10 px (géométrie de la PR 9, comme la barre de
+   navigation), libellé en casse normale. Trois hauteurs : 44, 48, 56 px.
+   Un seul bouton principal par écran : bronze patiné, libellé blanc chaud
+   (D-050). À l'appui, le bouton s'enfonce (scale .97). */
 const VARIANTS = {
-  // Libellé en `bark` : foncé dans tous les contextes (5,6:1 sur le bronze).
-  solid: 'bg-gold text-bark shadow-soft hover:bg-gold-hover hover:shadow-lift',
-  solidLight: 'bg-cream text-ink shadow-soft hover:bg-shell hover:shadow-lift',
-  outline: 'border border-ink/20 text-ink hover:border-ink/45 hover:bg-ink/[0.04]',
-  outlineLight: 'border border-cream/25 text-cream hover:border-cream/60 hover:bg-cream/[0.08]',
+  // Bronze patiné, libellé blanc ; au survol, le reflet glisse (btn-bronze).
+  primary: 'btn-bronze',
+  outline: 'border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/[0.05]',
+  quiet: 'bg-card text-ink border border-greige hover:border-ink/40',
 };
 
-const SIZES = {
-  sm: 'h-10 px-5 text-[14px]',
-  md: 'h-12 px-6 text-[15px]',
-  lg: 'h-14 px-7 text-[15px]',
+const BTN_SIZES = {
+  // Barre de navigation : en pixels, comme la barre (60 px, retrait 8 px).
+  // D-052 : le devis de la barre, aplati (38 px, 44 avant) ; le téléphone se pose à côté.
+  nav: 'h-[38px] px-4 text-[14px]',
+  sm: 'h-11 px-5 text-[0.9375rem]',
+  md: 'h-12 px-6 text-[0.9375rem]',
+  lg: 'h-14 px-7 text-[1rem]',
 };
 
-/* Pastille de flèche logée dans la pilule : elle donne la direction et
-   glisse au survol. Décorative - le libellé dit déjà où l'on va. */
-const ARROW_TONE = {
-  solid: 'bg-bark/10 text-bark',
-  solidLight: 'bg-ink/[0.08] text-ink',
-  outline: 'bg-ink/[0.07] text-ink',
-  outlineLight: 'bg-cream/15 text-cream',
+/* Libellé long (« Parler de votre projet d'aménagement extérieur ») : il
+   passe à la ligne au lieu de déborder, la pastille grandit en hauteur. */
+const BTN_WRAP_SIZES = {
+  sm: 'min-h-11 py-2.5 px-5 text-[0.9375rem]',
+  md: 'min-h-12 py-3 px-6 text-[0.9375rem]',
+  lg: 'min-h-14 py-3.5 px-7 text-[1rem]',
 };
 
-function ArrowChip({ variant }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        '-mr-3 ml-1 grid h-8 w-8 flex-none place-items-center rounded-full',
-        'transition-transform duration-300 ease-soft group-hover/btn:translate-x-0.5',
-        ARROW_TONE[variant]
-      )}
-    >
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M1.5 6h9M7 2.5 10.5 6 7 9.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
-  );
-}
-
-export function Button({ to, href, variant = 'solid', size = 'md', arrow = false, className, children, ...rest }) {
+export function Button({ to, href, variant = 'primary', size = 'md', className, children, icon, arrow = false, wrap = false, ...rest }) {
   const classes = cn(
-    'group/btn inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium tracking-[-0.005em]',
-    'transition-[background-color,box-shadow,transform,border-color] duration-200 ease-soft',
-    'active:scale-[0.97]',
+    'press group/btn inline-flex select-none items-center gap-3 rounded-btn font-medium',
+    wrap ? 'max-w-full justify-between text-left leading-snug' : 'justify-center whitespace-nowrap',
+    'transition-[background-color,border-color,color,transform] duration-hover ease-out',
     VARIANTS[variant],
-    SIZES[size],
+    wrap ? BTN_WRAP_SIZES[size] : BTN_SIZES[size],
     className
   );
-
   const content = (
     <>
+      {icon}
       {children}
-      {arrow && <ArrowChip variant={variant} />}
+      {arrow && (
+        <Arrow size={15} className="flex-none transition-transform duration-hover ease-out group-hover/btn:translate-x-0.5" />
+      )}
     </>
   );
-
-  if (to) {
+  if (to)
     return (
       <Link to={to} className={classes} {...rest}>
         {content}
       </Link>
     );
-  }
-  if (href) {
+  if (href)
     return (
       <a href={href} className={classes} {...rest}>
         {content}
       </a>
     );
-  }
   return (
     <button type="button" className={classes} {...rest}>
       {content}
@@ -149,152 +130,128 @@ export function Button({ to, href, variant = 'solid', size = 'md', arrow = false
   );
 }
 
-/** Lien texte avec soulignement qui se déploie au survol. La flèche est
-    toujours là : un lien discreet doit quand même dire qu'il mène quelque
-    part, et elle se décale au survol. */
-export function TextLink({ to, href, className, children, tone = 'dark', ...rest }) {
-  const classes = cn(
-    'link-line tap group t-label inline-flex items-center gap-1.5 pb-1',
-    tone === 'light' ? 'text-cream' : 'text-ink',
-    className
-  );
-
-  const arrow = (
+/** Flèche, trait 1,5. */
+export function Arrow({ size = 14, className }) {
+  return (
     <svg
-      width="11"
-      height="11"
-      viewBox="0 0 11 11"
-      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"
-      className="flex-none transition-transform duration-fast ease-soft group-hover:translate-x-0.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
     >
-      <path d="M1 5.5h9M6.5 2 10 5.5 6.5 9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
     </svg>
-  );
-
-  if (to) {
-    return (
-      <Link to={to} className={classes} {...rest}>
-        {children}
-        {arrow}
-      </Link>
-    );
-  }
-  return (
-    <a href={href} className={classes} {...rest}>
-      {children}
-      {arrow}
-    </a>
-  );
-}
-
-/** Image au ratio contrôlé, révélée par un volet au scroll. */
-export function Media({
-  src,
-  alt,
-  ratio = 'aspect-[4/5]',
-  className,
-  imgClassName,
-  priority = false,
-  reveal = true,
-  revealFrom = 'veil',
-  sizes = IMG_SIZES.half,
-  width = 1200,
-  height = 900,
-}) {
-  const img = (
-    <img
-      {...imageAttrs(src, sizes)}
-      alt={alt}
-      // Dimensions déclarées : le navigateur réserve la place avant que la
-      // photo arrive. Sans elles, le texte qui suit saute au chargement.
-      // Le cadre impose déjà son rapport ; ces valeurs ne servent qu'au calcul.
-      width={width}
-      height={height}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding={priority ? 'sync' : 'async'}
-      fetchpriority={priority ? 'high' : undefined}
-      className={cn('h-full w-full object-cover', imgClassName)}
-    />
-  );
-
-  const shell = cn('overflow-hidden rounded-lg bg-sand', ratio, className);
-
-  if (!reveal) return <div className={shell}>{img}</div>;
-
-  return (
-    <Reveal from={revealFrom ?? 'veil'} className={shell}>
-      {img}
-    </Reveal>
   );
 }
 
 /**
- * Carte de verre - celle de la page de liens, reprise par chaque section du
- * site : un seul matériau pour tout le corps des pages. Le reflet suit le
- * pointeur. `pad` et `radius` se remplacent en entier (pas de fusion de
- * classes ici). Pas de flou d'arrière-plan : derrière, il n'y a qu'un dégradé, le
- * flou ne s'y verrait pas et coûterait à chaque image du défilement.
+ * Liste d'étiquettes (D-050, rectangles plats depuis D-052) : ce qu'un métier
+ * ou un chantier comprend, en quelques mots chacun.
  */
-export function Panel({ pad = 'p-5 sm:p-8', radius = 'rounded-[28px]', className, children, as: Tag = 'div', ...rest }) {
-  const glow = usePointerGlow();
+export function Pills({ items, className, size = 'md' }) {
   return (
-    <Tag
-      {...glow}
-      className={cn('glass-light [-webkit-backdrop-filter:none] [backdrop-filter:none]', pad, radius, className)}
-      {...rest}
-    >
+    <ul className={cn('flex flex-wrap gap-2', className)}>
+      {items.map((item) => (
+        <li
+          key={item}
+          className={cn(
+            'inline-flex items-center rounded-tag bg-ink/[0.05] text-ink/85 ring-1 ring-inset ring-ink/[0.12]',
+            size === 'sm' ? 'h-7 px-2.5 text-[0.8125rem]' : 'h-8 px-3 text-[0.875rem]'
+          )}
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Lien texte : le trait se dessine au survol, la flèche dit qu'il mène ailleurs. */
+export function TextLink({ to, href, className, children, ...rest }) {
+  const classes = cn(
+    'press tap group inline-flex items-center gap-2 text-[0.9375rem] font-medium',
+    className
+  );
+  const content = (
+    <>
+      <span className="link-line pb-0.5">{children}</span>
+      <Arrow size={13} className="transition-transform duration-hover ease-out group-hover:translate-x-0.5" />
+    </>
+  );
+  if (to)
+    return (
+      <Link to={to} className={classes} {...rest}>
+        {content}
+      </Link>
+    );
+  return (
+    <a href={href} className={classes} {...rest}>
+      {content}
+    </a>
+  );
+}
+
+/**
+ * Photo dans un cadre arrondi. Largeur et hauteur toujours renseignées,
+ * chargement différé sauf pour l'image d'ouverture (`priority`).
+ */
+export function Photo({
+  src,
+  alt,
+  width,
+  height,
+  ratio,
+  sizes = IMG_SIZES.half,
+  priority = false,
+  className,
+  imgClassName,
+  rounded = 'rounded-card',
+  style,
+}) {
+  return (
+    <div className={cn('relative overflow-hidden bg-linen', rounded, ratio, className)} style={style}>
+      <img
+        {...imageAttrs(src, sizes)}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding={priority ? 'sync' : 'async'}
+        fetchpriority={priority ? 'high' : undefined}
+        className={cn('h-full w-full object-cover', imgClassName)}
+      />
+    </div>
+  );
+}
+
+/** Filet de 1 px greige. */
+export function Rule({ className }) {
+  return <hr className={cn('h-px border-0 bg-greige', className)} />;
+}
+
+/* ---------- Équivalents temporaires ----------
+   Gardés le temps que chaque page passe à la refonte ; à retirer au lot 6. */
+export function Panel({ className, children, as: Tag = 'div', pad = 'p-5 sm:p-8', radius = 'rounded-card', ...rest }) {
+  return (
+    <Tag className={cn('border border-greige/80 bg-card shadow-soft', pad, radius, className)} {...rest}>
       {children}
     </Tag>
   );
 }
 
-/**
- * Repli - un intitulé, un chevron qui pivote, du contenu qui se déploie.
- *
- * Motif repris du `StreakCard` de 21st.dev, réécrit dans notre système : le
- * composant d'origine dépendait de shadcn et d'un `StreakCalendar` absent, et
- * apportait ses propres jetons (`bg-card`, `text-primary`) en parallèle des
- * nôtres. Seule la mécanique était utile.
- *
- * `aria-expanded` + `aria-controls` : un lecteur d'écran annonce l'état et
- * trouve la zone pilotée.
- */
-export function Disclosure({ title, defaultOpen = false, className, children }) {
-  const [open, setOpen] = useState(defaultOpen);
-  const contentId = useId();
-
+export function Media({ src, alt, ratio = 'aspect-[4/5]', className, priority, sizes, width = 1200, height = 900 }) {
   return (
-    <div className={cn('overflow-hidden rounded-lg border border-ink/[0.09] bg-shell', className)}>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={contentId}
-        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-fast hover:bg-cream/60"
-      >
-        <span className="t-h3">{title}</span>
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 14 14"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          className={cn('flex-none text-ink/70 transition-transform duration-300 ease-soft', open && 'rotate-180')}
-        >
-          <path d="M2 5l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
-
-      {open && (
-        <div id={contentId} className="border-t border-ink/[0.09] px-5 py-5">
-          {children}
-        </div>
-      )}
-    </div>
+    <Photo src={src} alt={alt} ratio={ratio} className={className} priority={priority} sizes={sizes} width={width} height={height} />
   );
+}
+
+export function Label({ children, className }) {
+  return <Caps className={className}>{children}</Caps>;
 }

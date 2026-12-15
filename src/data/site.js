@@ -23,12 +23,11 @@ export const BRAND = {
     country: 'BE',
     geo: { lat: 50.868, lng: 4.3806 },
   },
-  phones: [
-    { name: 'Alberto', number: '+32 477 27 31 18', tel: '+32477273118' },
-    { name: 'Matteo', number: '+32 493 97 25 17', tel: '+32493972517' },
-  ],
-  // TODO_VALIDATION : confirmer le numéro utilisé pour WhatsApp Business.
-  whatsapp: '32477273118',
+  /* Un seul contact : Matteo (demande client, décembre 2026, D-042). Les
+     appels, WhatsApp et la feuille Contact mènent tous à lui. */
+  phones: [{ name: 'Matteo', number: '+32 493 97 25 17', tel: '+32493972517' }],
+  // TODO_VALIDATION : confirmer que WhatsApp Business est bien sur ce numéro.
+  whatsapp: '32493972517',
   /**
    * ⚠️ TODO_VALIDATION - horaires provisoires, posés pour que la fenêtre de
    * contact soit complète. À remplacer par les horaires réels avant mise en
@@ -46,7 +45,7 @@ export const BRAND = {
    * mais nulle part sur chaudrelrenovation.be.
    */
   promises: {
-    responseTime: 'Réponse sous 48 h',
+    responseTime: 'Réponse sous 48 h',
     quote: 'Devis gratuit et sans engagement',
   },
   zone: 'Toute la Belgique',
@@ -88,9 +87,9 @@ export const BRAND = {
     facebook: 'https://www.facebook.com/profile.php?id=61574019493337',
     tiktok: 'https://www.tiktok.com/@chaudrel_renovation',
   },
+  // Le seul interlocuteur affiché (D-042) ; rôle confirmé par le client.
   founders: [
-    { name: 'Alberto', role: "Maître d'œuvre" },
-    { name: 'Matteo', role: 'Design & relation client' },
+    { name: 'Matteo', role: 'Dessin, matériaux et relation client', tel: '+32493972517', number: '+32 493 97 25 17' },
   ],
 };
 
@@ -99,25 +98,34 @@ export const whatsappUrl = (
 ) => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(message)}`;
 
 /**
- * Quatre entrées, pas une de plus.
- * Un visiteur vient voir le travail, comprendre ce que Chaudrel prend en
- * charge, savoir comment ça se passe, puis appeler. « À propos » et « FAQ »
- * restent accessibles depuis l'accueil et le pied de page : ce sont des pages
- * qu'on consulte, pas des étapes du parcours.
+ * Navigation de référence (phase 1, 2026-12-15, remplace D-032) :
+ * Accueil · Nos métiers · Réalisations · Notre entreprise · Contact.
+ * « Contact » n'est pas une page : la barre l'ajoute en bouton, il ouvre la
+ * feuille Contact. Méthode, Matériaux et FAQ restent dans le menu du
+ * téléphone, le pied de page et les liens des sections.
  */
 export const NAV = [
-  { label: 'Accueil', to: '/' },
-  { label: 'Services', to: '/services' },
+  { label: 'Accueil', to: '/', end: true },
+  { label: 'Nos métiers', to: '/services' },
   { label: 'Réalisations', to: '/realisations' },
-  { label: 'À propos', to: '/a-propos' },
+  { label: 'Notre entreprise', to: '/a-propos' },
+];
+
+export const MENU = [
+  ...NAV,
+  // D-052 : la méthode vit sur l'accueil ; /methode reste servie pour les anciens liens.
+  { label: 'Méthode', to: '/#methode', end: true },
+  { label: 'Matériaux', to: '/materiaux' },
   { label: 'FAQ', to: '/faq' },
 ];
 
-export const MOBILE_NAV = [
-  { label: 'Accueil', to: '/' },
-  { label: 'Réalisations', to: '/realisations' },
-  { label: 'Devis', to: '/devis' },
-];
+/** L'appel principal, le même partout : le devis gratuit, en bronze. */
+export const CTA = {
+  label: 'Demander un devis gratuit',
+  short: 'Devis gratuit',
+  to: '/devis',
+  note: 'Sans engagement · réponse sous 48 h',
+};
 
 /**
  * L'adresse telle qu'on l'affiche : en minuscules.
@@ -129,3 +137,11 @@ export const MOBILE_NAV = [
  * et le JSON-LD gardent la graphie d'origine.
  */
 export const EMAIL_DISPLAY = BRAND.email.toLowerCase();
+
+/** Les quatre pages légales, toutes reliées depuis le pied de page (D-053). */
+export const LEGAL_PAGES = [
+  { to: '/mentions-legales', label: 'Mentions légales' },
+  { to: '/confidentialite', label: 'Confidentialité' },
+  { to: '/cookies', label: 'Cookies' },
+  { to: '/cgu', label: 'CGU' },
+];

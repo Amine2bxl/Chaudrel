@@ -1,44 +1,54 @@
 # STATE
 
 ## Objectif
-Refonte complète du site Chaudrel (nouvelle DA tirée du nouveau logo, verre animé, animations Motion + Lenis), puis kit de marque dans `brand/` (carte de visite, t-shirts, fiche Google Business, documents).
+Refonte complète depuis `main` sur la branche `claude/awesome-cannon-ekxvqv` (PR #13, draft), selon `docs/PROMPT-REFONTE.md`, `docs/PLAN-REFONTE.md` et les demandes du client. Jamais fusionnée dans `main` par Claude. « Le but n'est pas d'être joli, c'est d'être cru. »
+2026-12-15 : phases 1 (D-047), 2 (D-048), 3 (D-049), 4 (D-050), 5 (D-051) et 6 (D-052 : polices rares, rectangles plats, pages sans filtre, méthode sur l'accueil, halo et grain) faites. Suite : retours du client sur la phase 6, choix du hero.
 
 ## État actuel
-- 2026-11-21 : PR #3 puis PR #4 fusionnées dans `main` (refonte + passe 2 + kit de marque) — `main` = nouveau site.
-- Ancien `main` figé : branche `archive/site-v2-avant-refonte` (78795e9) et PR #5 (draft) qui restaure l'ancien site ; ne la fusionner que pour revenir en arrière. Tag impossible (proxy Git refuse les tags).
-- Logo client vectorisé : `marque/logo/*.svg`, monogramme dans `src/components/ui/Logo.jsx`.
-- 2026-11-21 (PR #6) : `brand/` → `marque/` (par support) + `studio/` (modèle réutilisable : `generer.cjs` lit `marque/marque.json`, `coffret.cjs`, `ETAPES.md` A → Z). Bug corrigé : la CSP bloquait les polices auto-hébergées en production (font-src 'self').
-- Coffret : certificat de réalisation (PDF) + page `/c/#id.clé` chiffrée (AES-GCM, clé seulement dans le QR) ; fiches clients dans `marque/coffret/chantiers/` (hors Git, dépôt public).
-- Système documenté : `DESIGN.md`, `.impeccable/design.json`, brief `.impeccable/surfaces/`.
-- Kit de marque livré (PR #4, choix client ; aujourd'hui dans `marque/`) : logos PNG/PDF/variantes, carte Canva exportée, t-shirts noirs (or métallisé, crème + bronze), fiche Google, réseaux, charte PDF, papier à en-tête, signatures e-mail ; régénération `node brand/outils/generer.cjs`.
+- Lots 0 à 5 faits : plan, photos, jetons, navigation, accueil, réalisations, fiches, 9 pages métier, matériaux, méthode, notre entreprise, FAQ en 3 thèmes, devis en 4 étapes sur photos.
+- Couleurs (D-050) : page #1A1410, carte #2A211A, bandes `umber` #3A2E24, crème #EEE4D7, bronze brossé à libellé #FFF8EE. Corps 16 px / 400.
+- Polices (D-052) : Gloock (titres), Familjen Grotesk (texte), Castoro Titling (capitales, intertitres `.t-sub`). `marque/`, `studio/`, `/c/` gardent Prata / Albert Sans.
+- Formes (D-052) : filtres, choix et étiquettes en rectangles plats 6 px (`--r-tag`), plus aucune pastille arrondie.
+- En-têtes de page : le titre seul (aucune phrase dessous). /services et /realisations : pas de filtre, un intertitre par domaine avec ancre.
+- Accueil : hero de porte (salon), 4 badges, métiers (panneaux), réalisations, mur 3D, méthode complète (`MethodSteps` + trois questions, `#methode`), carte (Bruxelles + 10 provinces une à une), Matteo, appel final centré sous un halo.
+- Notre entreprise : phrase de fondation + paragraphe d'histoire (faits validés seulement), trois photos du récit, « Pourquoi nous confier la maison » avec photo et badges.
+- Contact : entrées de /liens, fond flou. Barre : devis 38 px + carré téléphone.
+- Lumière : halo du haut à cœur doré, lampe sous l'appel final, halo autour du siège sur la carte ; grain `grain-fin.webp` sous tous les fonds.
+- Contrôle (2026-12-15, phase 6) : build 25 pages ; aucun débordement à 390 sur 12 pages ; mur, menus, hero, feuille Contact, carte, ancre méthode OK ; `impeccable detect` 0 ; Lighthouse mobile accueil 95/100/100/100 (aperçu local).
+- Bloquant SEO hors code : chaudrelrenovation.be sert encore l'ANCIEN site → relier le domaine au projet Vercel.
+- Aperçu Vercel derrière SSO (302) : non contrôlé. Vrais appareils, Safari, Firefox : non testés.
+- Ancien `main` figé : branche `archive/site-v2-avant-refonte` et PR #5 (draft).
+- Coffret `/c/`, `/liens`, `/api/lead` et sa chaîne de repli, CSP, redirections, titres SEO : inchangés. /methode toujours servie (anciens liens).
 
 ## Décisions clés
-- D-001 : kit de marque dans `brand/` — seul dépôt accessible.
-- D-002 : réécriture libre, zéro invention.
-- D-003 : cible = propriétaires, rénovations complètes.
-- D-004 : direction « La porte qui s'ouvre » — choisie par le client parmi 3 maquettes.
-- D-005 : Motion limité aux menus/dialogue ; Lenis retiré (D-008).
-- D-008 : perf d'abord — défilement natif, animations CSS/WAAPI sur la carte graphique, rien à l'arrêt.
-- D-009 : palette sombre dominante adoucie (choix client), crème en encarts.
-- D-006 : crème/nuit/bronze, Prata + Albert Sans — relevés sur le logo.
-- D-007 : photo d'ambiance (stock) gardée derrière la porte, jamais légendée comme chantier.
-
-- D-013 : un seul bloc pour tout le corps du site = la carte de verre de /liens (`Panel` + `Row` + `GroupLabel`) ; titres seuls (ni sous-titre, ni intro, ni fil d'Ariane) ; même bandeau « Parlons de votre projet. » en fin de page.
-- Passes 3 et 4 (branche de session, PR #6) : icônes Chaudrel (lucide-react retiré), grille éditoriale des chantiers, escalier des 4 étapes, puis passe 4 : fenêtre de contact au visuel de /liens, carte de Belgique en verre (provinces qui s'allument), faits/métiers/fondateurs/méthode/FAQ/pages métier et chantier sur la carte de verre ; bloc « Quel est votre projet ? » et présélection `?projet=` retirés.
-
-- D-014 : `marque/` (client) + `studio/` (modèle générique, piloté par `marque.json`) ; site à la racine (Vercel inchangé).
-- D-015 : page de remerciement privée = statique chiffrée, clé dans le fragment du QR ; rien de personnel dans le dépôt public.
-- D-016 : domaine principal = chaudrelrenovation.be (choix client) ; chaudrel.be et www redirigent vers lui.
+- D-002 : réécriture libre, zéro invention. D-003 : cible = propriétaires, rénovations complètes.
+- D-008 : perf d'abord — défilement natif, CSS/WAAPI, rien à l'arrêt.
+- D-014 : `marque/` (client) + `studio/` (modèle) ; site à la racine.
+- D-015 : page de remerciement privée chiffrée, clé dans le fragment du QR.
+- D-016 : domaine principal chaudrelrenovation.be.
+- D-033 : images IA et rendus 3D jamais présentés comme un chantier (hors Réalisations).
+- D-034 (amendée) : `salon-moulures.webp` derrière la porte du hero (villa `hero.webp` en comparaison).
+- D-035 : neuf métiers en trois domaines. D-036 : Matteo dessine plans et croquis ; jamais « architecte ».
+- D-038 : menu et feuille Contact en `<dialog>` natif + CSS.
+- D-039 : une vraie photo de chantier passe avant une image IA dès qu'elle montre le métier.
+- D-043 : Matteo seul interlocuteur affiché. D-044 : FAQ en trois thèmes. D-045 : devis en 4 étapes.
+- D-046 : images IA agrandies (Real-ESRGAN, local), vraies photos intactes.
+- D-047 : cadre 1320 px, barre et panneaux de la PR 9. D-048 : en-têtes courts, une convention de page.
+- D-050 : brun nuancé, 3D Blender (mur, matériaux), mobile compact (pastilles et polices remplacées par D-052).
+- D-051 : le nom seul, bulles de verre sur les photos, badges, hero clair, galeries « Inspirations ».
+- D-052 : polices rares, rectangles plats, titre de page seul, pages sans filtre, méthode sur l'accueil, Contact = /liens, halo et grain.
 
 ## Prochaines étapes
-1. Vérifier le site en production après le déploiement de `main`.
-1b. Recevoir de vraies paires avant/après (même point de vue) → `beforeAfter` dans projects.js.
-2. Carte de visite : copie Canva enregistrée (mise en page d'origine, logo CR, QR doré vers chaudrelrenovation.be/devis) ; PDF dans `marque/carte-de-visite/` sans fonds perdus (à ajouter à l'export Canva « PDF impression »). Scanner le QR doré avec plusieurs téléphones avant impression.
-2c. Domaine chaudrelrenovation.be : l'acheter si besoin, le relier au projet Vercel, créer la boîte info@chaudrelrenovation.be AVANT de fusionner la PR #6.
-2d. T-shirt photo : Higgsfield à 0 crédit ; générer le t-shirt vierge dans Grok ou Gemini (Nano Banana), puis poser le vrai logo.
-2b. Renseigner `avisGoogle` dans `marque/marque.json` dès que la fiche Google existe ; valider le contenu physique du coffret.
-3. Remplacer `public/photos/hero.webp` par une vraie photo de chantier.
+1. Retours du client sur la phase 6 ; choix du hero salon ou villa ; vraie photo de chantier pour le hero.
+2. Carte : vraies communes si le client fournit la liste des communes desservies (validée).
+3. Lot 6 : SEO (titres ≤ 60, descriptions 120–155, JSON-LD depuis services.js), a11y, revue finale, code mort (`Panel`, `Media`, `Label`, variante `image` de `PageHero`) ; LCP de /materiaux ; décider du sort de /methode (redirection vers `/#methode` ?).
+4. Hors code : relier le domaine à Vercel ; vraies photos en pleine résolution ; portrait de Matteo ; fiche Google ; photos réelles des matériaux posés.
 
 ## Questions ouvertes
-- Fichier vectoriel natif du logo disponible chez le graphiste ?
-- Horaires réels, avis Google, chiffres validés (voir docs/VERIFICATION.md).
+- Les 5 images de la phase 5 (échafaudage, charpente, toits, margelle, plafonnage) : IA ou vrais chantiers Chaudrel ? Traitées en ambiances.
+- Communes desservies, années et accord des clients pour chaque chantier publié.
+- Matériaux et partenaires réellement utilisés ; postes exacts des métiers Cuisines, Salles de bain, Châssis et portes.
+- Horaires réels, avis Google, RC professionnelle, chiffres validés (voir docs/VERIFICATION.md).
+- WhatsApp sur le numéro de Matteo ? Adresse de repli du devis (`QUOTE_FALLBACK_EMAIL` = adresse de test).
+- Dossiers locaux du client et outils de son PC : injoignables tant qu'aucun dossier n'est partagé (Claude desktop > Réglages > Claude Code > Remote Control).
+- `testimonials.js` (masqué) cite encore Alberto ; `PRODUCT.md` parle encore de deux fondateurs : à revoir.

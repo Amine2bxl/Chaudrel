@@ -17,15 +17,37 @@ import { resolve, join, parse } from 'node:path';
 
 const dir = resolve(process.cwd(), 'public/photos');
 
-/* Trois paliers couvrent le parc : téléphone, tablette / demi-écran, écran
-   large. Un quatrième n'apporterait que des octets à générer. */
-const WIDTHS = [480, 800, 1200];
+/* Téléphone, tablette / demi-écran, écran large, puis deux paliers pour les
+   écrans haute densité (une photo à 64 % d'un Mac de 1440 px en demande
+   1 840). Une source plus étroite qu'un palier ne le reçoit pas (D-046). */
+const WIDTHS = [480, 800, 1200, 1600, 2400];
 const VARIANT = new RegExp(`-(${WIDTHS.join('|')})$`);
+
+/** Vrai si la commande existe sur cette machine (sips et cwebp : macOS ; identify et convert : ImageMagick). */
+function has(cmd) {
+  try {
+    execFileSync('sh', ['-c', `command -v ${cmd}`], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+const SIPS = has('sips');
+const CWEBP = has('cwebp');
 
 /** Largeur d'une image, en pixels. */
 function widthOf(file) {
-  const out = execFileSync('sips', ['-g', 'pixelWidth', file], { encoding: 'utf8' });
-  return Number(out.match(/pixelWidth:\s*(\d+)/)?.[1] ?? 0);
+  if (SIPS) {
+    const out = execFileSync('sips', ['-g', 'pixelWidth', file], { encoding: 'utf8' });
+    return Number(out.match(/pixelWidth:\s*(\d+)/)?.[1] ?? 0);
+  }
+  return Number(execFileSync('identify', ['-format', '%w', file], { encoding: 'utf8' }));
+}
+
+/** Variante de largeur `w`, qualité 80. */
+function encode(source, w, out) {
+  if (CWEBP) execFileSync('cwebp', ['-q', '80', '-resize', String(w), '0', source, '-o', out], { stdio: 'ignore' });
+  else execFileSync('convert', [source, '-resize', `${w}x`, '-quality', '80', out], { stdio: 'ignore' });
 }
 
 let made = 0;
@@ -56,7 +78,7 @@ for (const name of readdirSync(dir)) {
     // -q 80 : le palier au-delà duquel l'œil ne distingue plus rien sur une
     // photo de chantier, et en deçà duquel les aplats se marbrent.
     try {
-      execFileSync('cwebp', ['-q', '80', '-resize', String(w), '0', source, '-o', out], { stdio: 'ignore' });
+      encode(source, w, out);
       made += 1;
     } catch (err) {
       // Un encodeur absent ou cassé ne doit pas faire échouer le build : on
@@ -84,5 +106,5 @@ writeFileSync(
 console.log(`[images] ${made} variantes générées, ${kept} déjà à jour, ${Object.keys(manifest).length} photos dans le manifeste`);
 if (failed) {
   console.warn(`[images] encodeur indisponible — ${failed}`);
-  console.warn('[images] réparer avec : brew reinstall webp libtiff');
+  console.warn('[images] réparer avec : brew reinstall webp libtiff (macOS) ou installer ImageMagick');
 }

@@ -1,9 +1,36 @@
 /**
  * Tracking des actions commerciales.
  * Sans outil configuré, `track` est un no-op silencieux : aucun script tiers,
- * aucun cookie, rien à consentir. Brancher GA4 / Plausible plus tard revient à
- * charger le script - les événements ci-dessous partiront automatiquement.
+ * aucun cookie. Brancher GA4 / Plausible plus tard revient à charger le
+ * script, et seulement si le visiteur a accepté sur le bandeau (D-053) : les
+ * événements ci-dessous ne partent qu'avec ce consentement.
  */
+
+/** Choix du bandeau cookies, gardé sur l'appareil : 'accepted', 'refused' ou null. */
+export const CONSENT_KEY = 'chaudrel-consent';
+export function consent() {
+  try {
+    return localStorage.getItem(CONSENT_KEY);
+  } catch {
+    return null;
+  }
+}
+export function setConsent(value) {
+  try {
+    localStorage.setItem(CONSENT_KEY, value);
+  } catch {
+    /* stockage refusé (navigation privée stricte) : le bandeau reviendra, rien de plus */
+  }
+}
+/** « Revoir mon choix » (page Cookies) : efface le choix et rouvre le bandeau. */
+export function resetConsent() {
+  try {
+    localStorage.removeItem(CONSENT_KEY);
+  } catch {
+    /* rien à effacer */
+  }
+  window.dispatchEvent(new Event('consent:reset'));
+}
 
 export const EVENTS = {
   QUOTE_CTA: 'quote_cta_click',
@@ -21,7 +48,7 @@ export const EVENTS = {
 };
 
 export function track(event, params = {}) {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || consent() !== 'accepted') return;
   try {
     if (typeof window.gtag === 'function') {
       window.gtag('event', event, params);

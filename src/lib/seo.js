@@ -131,6 +131,17 @@ const STATIC = {
       ]),
     ],
   },
+  '/materiaux': {
+    title: 'Matériaux - Bois, pierre, enduits, toiture | Chaudrel',
+    description:
+      'Parquet, carrelage, enduits, briques, ardoises, zinguerie : les matériaux que Chaudrel pose, famille par famille, choisis avec vous par Matteo.',
+    ld: () => [
+      breadcrumbLd([
+        { name: 'Accueil', path: '/' },
+        { name: 'Matériaux', path: '/materiaux' },
+      ]),
+    ],
+  },
   '/methode': {
     title: 'Notre méthode - Quatre étapes, zéro surprise | Chaudrel',
     description:
@@ -145,7 +156,7 @@ const STATIC = {
   '/a-propos': {
     title: 'À propos - Chaudrel, entreprise de rénovation belge',
     description:
-      "Fondée en 2009 à Bruxelles par Alberto et Matteo, Chaudrel rénove appartements, maisons et commerces partout en Belgique.",
+      "Fondée en 2009 à Schaerbeek, Chaudrel rénove maisons et appartements dans toute la Belgique.",
     ld: () => [
       localBusinessLd(),
       breadcrumbLd([
@@ -188,9 +199,27 @@ const STATIC = {
     robots: 'noindex, follow',
     ld: () => [],
   },
-  '/legal/politique-mentions': {
-    title: 'Mentions légales & politique de confidentialité | Chaudrel',
-    description: 'Mentions légales, politique de confidentialité et gestion des données personnelles de Chaudrel Rénovation.',
+  '/mentions-legales': {
+    title: 'Mentions légales | Chaudrel Rénovation',
+    description: 'Éditeur, hébergeur, numéro d’entreprise, assurance et crédits du site de Chaudrel Rénovation SRL, à Schaerbeek.',
+    robots: 'index, follow',
+    ld: () => [],
+  },
+  '/confidentialite': {
+    title: 'Confidentialité et données personnelles | Chaudrel',
+    description: 'Quelles données Chaudrel Rénovation reçoit par le formulaire de devis, pourquoi, combien de temps, et comment exercer vos droits.',
+    robots: 'index, follow',
+    ld: () => [],
+  },
+  '/cookies': {
+    title: 'Cookies | Chaudrel Rénovation',
+    description: 'Aucun cookie publicitaire ni pisteur sur le site de Chaudrel Rénovation : ce que votre navigateur garde, et comment revoir votre choix.',
+    robots: 'index, follow',
+    ld: () => [],
+  },
+  '/cgu': {
+    title: 'Conditions d’utilisation | Chaudrel Rénovation',
+    description: 'Conditions d’utilisation du site de Chaudrel Rénovation : objet, contenu, demande de devis, liens externes et droit applicable.',
     robots: 'index, follow',
     ld: () => [],
   },
@@ -242,7 +271,7 @@ export function metaFor(pathname = '/') {
       return build({
         path,
         title: `${s.title} - ${BRAND.name} Rénovation en Belgique`,
-        description: `${s.excerpt} ${s.intro.slice(0, 110)}…`,
+        description: [s.excerpt, s.intro].filter(Boolean).join(' '),
         image: abs(s.image),
         ld: [
           breadcrumbLd([

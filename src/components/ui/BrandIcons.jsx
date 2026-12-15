@@ -109,6 +109,33 @@ export function ToolsIcon(props) {
   );
 }
 
+export function CalendarIcon(props) {
+  return (
+    <svg {...box} {...props} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="3" width="12" height="11" rx="1.8" />
+      <path d="M2 6.6h12M5.2 1.6v2.6M10.8 1.6v2.6M5.6 10.2l1.6 1.5 3.2-3.3" />
+    </svg>
+  );
+}
+
+export function PersonIcon(props) {
+  return (
+    <svg {...box} {...props} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
+      <circle cx="8" cy="5.2" r="2.8" />
+      <path d="M2.6 14.2c.6-2.8 2.8-4.4 5.4-4.4s4.8 1.6 5.4 4.4" />
+    </svg>
+  );
+}
+
+export function ClockIcon(props) {
+  return (
+    <svg {...box} {...props} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="8" cy="8" r="6.2" />
+      <path d="M8 4.6V8l2.4 1.6" />
+    </svg>
+  );
+}
+
 /* Longueur du tracé de la coche, arrondie au-dessus : 4,67 + 9,72 unités. */
 const CHECK_LEN = 15;
 
@@ -125,7 +152,7 @@ export function CheckIcon({ draw = true, ...props }) {
         style={{
           strokeDasharray: CHECK_LEN,
           strokeDashoffset: draw ? 0 : CHECK_LEN,
-          transition: 'stroke-dashoffset 620ms var(--ease-soft)',
+          transition: 'stroke-dashoffset 620ms var(--ease-out)',
         }}
       />
     </svg>

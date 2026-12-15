@@ -1,7 +1,7 @@
 /**
  * Icônes Chaudrel - dessinées pour la marque, pas tirées d'une bibliothèque.
  *
- * Grille 24 px, trait 1,6 en `currentColor`, extrémités arrondies : le même
+ * Grille 24 px, trait 1,5 en `currentColor`, extrémités arrondies : le même
  * dessin que BrandIcons. Signature : la porte du logo (un trapèze entrouvert)
  * sert de porte à chaque bâtiment. Décoratives par défaut (`aria-hidden`) ;
  * le texte voisin porte le sens.
@@ -15,7 +15,7 @@ const make = (body) =>
         height={size}
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -142,18 +142,114 @@ export const PersonIcon = make(
 /** Repli / dépli (FAQ) - une croix qui pivote en moins. */
 export const PlusIcon = make(<path d="M12 5v14M5 12h14" />);
 
+/* Coche : choix retenu. */
+export const CheckIcon = make(<path d="M5 12.5l4.5 4.5L19 7" />);
+
 /** Direction - aller vers. */
 export const ArrowIcon = make(<path d="M4 12h16M14 6l6 6-6 6" />);
 
 /** Lien sortant. */
 export const ArrowUpRightIcon = make(<path d="M7 17 17 7M9 7h8v8" />);
 
+/** Cuisine - plan de travail, plaque, hotte. */
+export const KitchenIcon = make(
+  <>
+    <path d="M3.5 12.5h17v8h-17z" />
+    <path d="M12 12.5v8M7 15.5h2M15 15.5h2" />
+    <path d="M9 9.5 10 4.5h4l1 5z" />
+  </>
+);
+
+/** Salle de bain - baignoire et robinet. */
+export const BathIcon = make(
+  <>
+    <path d="M3 12h18v2.5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" />
+    <path d="M6 12V6.2A2.2 2.2 0 0 1 8.2 4c1 0 1.8.6 2.1 1.5" />
+    <path d="M7 19.5 6 21M17 19.5l1 1.5" />
+  </>
+);
+
+/** Menu - deux traits. */
+export const MenuIcon = make(<path d="M4 9h16M4 15h16" />);
+
+/** Fermer. */
+export const CloseIcon = make(<path d="M6 6l12 12M18 6 6 18" />);
+
 /** Un symbole par métier (slug de src/data/services.js). */
 export const SERVICE_ICONS = {
   'renovation-complete': HouseIcon,
   'finitions-interieures': RollerIcon,
-  'amenagement-exterieur': LandscapeIcon,
-  toiture: RoofIcon,
+  cuisines: KitchenIcon,
+  'salles-de-bain': BathIcon,
   facade: FacadeIcon,
+  toiture: RoofIcon,
+  'chassis-et-portes': WindowIcon,
+  'amenagement-exterieur': LandscapeIcon,
   piscine: PoolIcon,
 };
+
+/* ---------- Barre d'onglets ----------
+   Chaque onglet a deux dessins : au trait (repos) et plein (page courante).
+   Les détails intérieurs de la version pleine sont tracés dans la couleur
+   de la barre pour rester lisibles. */
+const tab = (outline, filled) =>
+  function TabIcon({ active, size = 24, className }) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        width={size}
+        height={size}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        focusable="false"
+        className={className}
+      >
+        {active ? filled : outline}
+      </svg>
+    );
+  };
+
+const HOUSE = 'M4 10.6 12 4l8 6.6v9.4h-5.2v-5.6H9.2V20H4z';
+export const TabHomeIcon = tab(<path d={HOUSE} />, <path d={HOUSE} fill="currentColor" />);
+
+export const TabProjectsIcon = tab(
+  <>
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+    <path d="m3.8 16.4 4.7-4.6 3.8 3.7 2.7-2.6 5.2 5" />
+    <circle cx="15.6" cy="9" r="1.4" />
+  </>,
+  <>
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="currentColor" />
+    <path d="m4.6 16.4 3.9-3.8 3.8 3.7 2.7-2.6 4.4 4.2" stroke="rgb(var(--c-card-rgb))" />
+    <circle cx="15.6" cy="9" r="1.4" fill="rgb(var(--c-card-rgb))" stroke="none" />
+  </>
+);
+
+const HAMMER_HEAD = 'M5 5.6A1.6 1.6 0 0 1 6.6 4h8.9l3.5 2.6-3.5 2.4H6.6A1.6 1.6 0 0 1 5 7.4z';
+const HAMMER_GRIP = 'M10.75 9h2.5v10.75a1.25 1.25 0 0 1-2.5 0z';
+export const TabSkillsIcon = tab(
+  <g transform="rotate(-45 12 12)">
+    <path d={HAMMER_HEAD} />
+    <path d={HAMMER_GRIP} />
+  </g>,
+  <g transform="rotate(-45 12 12)">
+    <path d={HAMMER_HEAD} fill="currentColor" />
+    <path d={HAMMER_GRIP} fill="currentColor" />
+  </g>
+);
+
+const BUBBLE = 'M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17h0A1.5 1.5 0 0 1 4 15.5z';
+export const TabContactIcon = tab(
+  <>
+    <path d={BUBBLE} />
+    <path d="M8.5 9.5h7M8.5 12.5h4.5" />
+  </>,
+  <>
+    <path d={BUBBLE} fill="currentColor" />
+    <path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="rgb(var(--c-card-rgb))" />
+  </>
+);

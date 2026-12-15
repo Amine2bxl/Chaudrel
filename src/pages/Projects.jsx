@@ -1,84 +1,73 @@
-import { useMemo, useState } from 'react';
-import PageHero from '@/components/sections/PageHero';
-import ProjectCarousel from '@/components/sections/ProjectCarousel';
 import CTASection from '@/components/sections/CTASection';
-import { Container, Section } from '@/components/ui';
-import { PROJECTS, activeCategories, categoryLabel, projectsByCategory } from '@/data/projects';
-import { cn } from '@/lib/utils';
+import ProjectCard from '@/components/ui/ProjectCard';
+import { Container } from '@/components/ui';
+import PageHero from '@/components/sections/PageHero';
+import Reveal from '@/lib/reveal';
+import { projectsByDomain } from '@/data/projects';
+import { DOMAINS } from '@/data/services';
+
+/** Les domaines qui ont au moins un chantier publié, chacun avec ses chantiers. */
+const GROUPS = DOMAINS.map((d) => ({
+  ...d,
+  projects: projectsByDomain(d.id),
+})).filter((d) => d.projects.length > 0);
 
 /**
- * /realisations - le portfolio, un chantier à la fois, en grand.
+ * /realisations : le titre de la page, puis les vrais chantiers rangés par
+ * domaine sous un intertitre (D-052) ; le premier intertitre à droite du
+ * titre (D-053). Pas de filtre : chaque domaine a son ancre (#enveloppe,
+ * #exterieur), visée par /services.
  *
- * Le même carrousel que l'accueil, nourri par le filtre : la une est la même
- * expérience immersive, et les filtres recentrent la sélection.
+ * Chaque photo garde le format dans lequel elle a été prise (D-053) : rangées
+ * justifiées (`.just`), aucune photo recadrée ni zoomée, la bulle du nom
+ * s'adapte à la carte. Ajouter un chantier dans projects.js suffit, les
+ * rangées se recomposent.
  */
 export default function Projects() {
-  const [filter, setFilter] = useState('all');
-  const categories = useMemo(() => activeCategories(), []);
-  const items = useMemo(() => projectsByCategory(filter), [filter]);
-
   return (
     <>
-      <PageHero title="Des chantiers réels, pas des images d’archives." />
+      <PageHero
+        title="Réalisations"
+        aside={
+          <h2 id={`${GROUPS[0].id}-title`} className="t-sub">
+            {GROUPS[0].title}
+          </h2>
+        }
+      />
 
-      <Section tone="cream" className="pb-0 pt-10 md:pb-0 lg:pb-0 lg:pt-14">
-        <Container>
-          <div
-            className="flex flex-wrap items-center gap-x-7 gap-y-3 border-b border-ink/[0.09] pb-6"
-            role="group"
-            aria-label="Filtrer les réalisations"
-          >
-            {[{ id: 'all', label: 'Tout' }, ...categories].map((c) => {
-              const on = filter === c.id;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setFilter(c.id)}
-                  className={cn(
-                    'relative tap t-label pb-1 transition-colors duration-fast',
-                    on ? 'text-ink' : 'text-ink/65 hover:text-ink'
-                  )}
-                >
-                  {c.label}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      'absolute inset-x-0 -bottom-0.5 mx-auto h-1 w-1 rounded-full bg-gold transition-opacity duration-fast',
-                      on ? 'opacity-100' : 'opacity-0'
-                    )}
-                  />
-                </button>
-              );
-            })}
-            <span className="t-label ml-auto tabular-nums text-ink/70">
-              {String(items.length).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
-            </span>
-          </div>
-        </Container>
-      </Section>
-
-      {items.length > 0 ? (
-        <ProjectCarousel
-          projects={items}
-          sectionLabel="Nos chantiers"
-          title={filter === 'all' ? '' : `${categoryLabel(filter)}, en détail.`}
-        />
-      ) : (
-        <Section tone="cream" className="pt-block">
-          <Container>
-            <p className="t-lead text-ink/70">Aucun chantier publié dans cette catégorie pour le moment.</p>
-            <button
-              type="button"
-              onClick={() => setFilter('all')}
-              className="link-line tap t-label mt-5 inline-flex items-center gap-1.5 pb-1 text-ink"
-            >
-              Voir tous les chantiers
-            </button>
-          </Container>
-        </Section>
-      )}
+      <div className="sec space-y-section pb-section">
+        {GROUPS.map((d, di) => (
+          <section key={d.id} id={d.id} aria-labelledby={`${d.id}-title`} className={di > 0 ? 'seam pt-4' : undefined}>
+            <Container>
+              {di > 0 && (
+                <Reveal as="h2" id={`${d.id}-title`} className="t-sub mb-5 sm:mb-8">
+                  {d.title}
+                </Reveal>
+              )}
+              <ul className="just">
+                {d.projects.map((p, i) => (
+                  <Reveal
+                    as="li"
+                    key={p.slug}
+                    delay={(i % 4) * 40}
+                    className="flex"
+                    style={{ '--r': (p.cover.w / p.cover.h).toFixed(4) }}
+                  >
+                    <ProjectCard
+                      project={p}
+                      small="mobile"
+                      ratio="h-full"
+                      sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 70vw"
+                      headingLevel="h3"
+                      className="w-full"
+                    />
+                  </Reveal>
+                ))}
+              </ul>
+            </Container>
+          </section>
+        ))}
+      </div>
 
       <CTASection source="projects" />
     </>

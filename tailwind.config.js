@@ -7,71 +7,78 @@ const rgb = (name) => `rgb(var(--c-${name}-rgb) / <alpha-value>)`;
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
-  /* Sur un écran tactile, un `:hover` reste collé après le tap : la carte
-     touchée garde son état de survol jusqu'au tap suivant, ailleurs. Ce drapeau
-     enferme toutes les variantes `hover:` dans `@media (hover: hover)`, donc
-     l'effet n'existe que là où un curseur existe. */
+  /* Sur un écran tactile, un `:hover` reste collé après le tap. Ce drapeau
+     enferme toutes les variantes `hover:` dans `@media (hover: hover)`. */
   future: {
     hoverOnlyWhenSupported: true,
   },
 
   theme: {
     extend: {
+      // D-050 : Albert Sans variable, un cran plus fin partout.
+      fontWeight: {
+        normal: '380',
+        medium: '470',
+        semibold: '580',
+      },
       fontFamily: {
-        // Albert Sans pour l'interface et le texte, Prata pour les titres.
         sans: ['var(--font-ui)'],
         display: ['var(--font-display)'],
       },
       colors: {
-        cream: rgb('cream'),
-        shell: rgb('shell'),
-        sand: rgb('sand'),
+        ivory: rgb('ivory'),
+        card: rgb('card'),
+        linen: rgb('linen'),
+        greige: rgb('greige'),
         ink: rgb('ink'),
-        bark: rgb('bark'),
-        gold: {
-          DEFAULT: rgb('gold'),
-          deep: rgb('gold-deep'),
-          hover: rgb('gold-hover'),
-          light: rgb('gold-light'),
+        charcoal: rgb('charcoal'),
+        walnut: rgb('walnut'),
+        umber: rgb('umber'),
+        muted: rgb('muted'),
+        taupe: rgb('taupe'),
+        mist: rgb('mist'),
+        bronze: {
+          DEFAULT: rgb('bronze'),
+          deep: rgb('bronze-deep'),
+          ink: rgb('bronze-ink'),
         },
-        green: {
-          DEFAULT: rgb('green'),
-          light: rgb('green-light'),
-        },
-        error: {
-          DEFAULT: rgb('error'),
-          light: rgb('error-light'),
-        },
+        gilt: rgb('gilt'),
+        success: rgb('success'),
+        error: rgb('error'),
       },
       borderRadius: {
-        xs: 'var(--r-xs)',
-        sm: 'var(--r-sm)',
-        DEFAULT: 'var(--r-md)',
-        md: 'var(--r-md)',
-        lg: 'var(--r-lg)',
-        xl: 'var(--r-xl)',
-        logo: 'var(--r-logo)',
+        field: 'var(--r-field)',
+        card: 'var(--r-card)',
+        frame: 'var(--r-frame)',
+        bar: 'var(--r-bar)',
+        nav: 'var(--r-nav)',
+        btn: 'var(--r-btn)',
+        tag: 'var(--r-tag)',
       },
       boxShadow: {
         soft: 'var(--shadow-soft)',
-        lift: 'var(--shadow-lift)',
+        raised: 'var(--shadow-raised)',
       },
       spacing: {
         section: 'var(--space-section)',
         block: 'var(--space-block)',
         group: 'var(--space-group)',
+        gutter: 'var(--gutter)',
+        header: 'var(--space-header)',
+        'nav-h': 'var(--nav-h)',
       },
       maxWidth: {
-        page: '1320px',
-        prose: '68ch',
+        page: 'var(--container)',
+        prose: '65ch',
       },
       transitionTimingFunction: {
-        soft: 'var(--ease-soft)',
+        out: 'var(--ease-out)',
+        drawer: 'var(--ease-drawer)',
       },
       transitionDuration: {
-        fast: 'var(--dur-fast)',
-        DEFAULT: 'var(--dur)',
-        slow: 'var(--dur-slow)',
+        press: 'var(--dur-press)',
+        hover: 'var(--dur-hover)',
+        enter: 'var(--dur-enter)',
       },
     },
   },
