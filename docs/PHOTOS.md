@@ -40,17 +40,7 @@ Les dossiers de photos réelles annoncés (facade, toit, piscine, ouvertures, pl
 
 | Fichier | Tiré de | Matériau (services.js) | Alt |
 |---|---|---|---|
-| mat-parquet.webp | salon-moulures | Parquet | Parquet à bâtons rompus au pied d'un mur enduit |
-| mat-carrelage.webp | wc-zellige | Carrelage | Carrelage crème à joints fins |
-| mat-enduit.webp | chambre-enduit | Plafonnage et enduit | Mur enduit sous la lumière de deux appliques |
-| mat-charpente.webp | charpente-bois | Charpente | Fermes et chevrons d'une charpente en bois |
-| mat-terrasse-bois.webp | toit-terrasse | Terrasse bois | Lames de terrasse en bois |
-| mat-dallage.webp | piscine-jardin | Dallage | Dalles de pierre grise au bord d'un bassin |
-| mat-paves.webp | carport-bois | Pavage | Pavés et bandes de gravier |
-| mat-brique.webp | gouttiere-zinc | Briques de parement | Brique rouge et joints clairs |
-| mat-isolation.webp | mur-en-couches | Isolation | Panneaux isolants fixés entre le bloc et la brique |
-| mat-ardoise.webp | toit-ardoise-lucarne | Ardoises | Ardoises posées en rangs réguliers |
-| mat-zinc.webp | gouttiere-zinc | Zinguerie | Gouttière et naissance en zinc |
+| mat3d/<id>.webp, mat3d/<id>-rest.webp | Blender (`scripts/blender/materials.py`, `scripts/material-sprites.py`) | Matériauthèque | Onze échantillons modélisés, neuf angles chacun (D-050) ; remplacent les recadrages mat-*.webp |
 
 ## Photos de chantier (vraies, Chaudrel)
 

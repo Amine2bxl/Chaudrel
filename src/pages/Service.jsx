@@ -119,7 +119,6 @@ export default function Service() {
                       material={m}
                       nameAs="h3"
                       className="sm:w-44"
-                      sizes="(min-width: 640px) 160px, 46vw"
                     />
                   ))}
                 </ul>

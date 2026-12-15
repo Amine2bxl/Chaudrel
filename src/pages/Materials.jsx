@@ -1,101 +1,105 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CTASection from '@/components/sections/CTASection';
 import MaterialSwatch from '@/components/ui/MaterialSwatch';
-import { Container, Section } from '@/components/ui';
+import { Container, Pills, Section } from '@/components/ui';
 import PageHero from '@/components/sections/PageHero';
 import { PhoneIcon } from '@/components/ui/BrandIcons';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { EVENTS, track } from '@/lib/analytics';
+import { cn } from '@/lib/utils';
 import { BRAND } from '@/data/site';
 import { getService } from '@/data/services';
-import { MATERIAL_FAMILIES, materialsByFamily } from '@/data/materials';
+import { MATERIALS, MATERIAL_FAMILIES, materialsByFamily } from '@/data/materials';
 
 const matteo = BRAND.founders.find((f) => f.name === 'Matteo');
 
-/* Ce que dit déjà le site, rien de plus : fourniture au choix et devis
+/* Ce que dit déjà le site, rien de plus : fourniture au choix, devis
    séparé (questions des métiers), un seul interlocuteur. */
-const CHOICE = [
-  { title: 'Fournis par nous ou par vous', text: 'Nous pouvons fournir les matériaux ou poser les vôtres.' },
-  { title: 'Fourniture et pose séparées', text: 'Le devis les distingue, poste par poste.' },
-  { title: 'Un seul interlocuteur', text: 'Du premier rendez-vous à la remise des clés.' },
-];
+const CHOICE = ['Fournis par nous ou par vous', 'Fourniture et pose séparées', 'Un seul interlocuteur'];
+
+const FAMILIES = MATERIAL_FAMILIES.map((f) => ({ ...f, count: materialsByFamily(f.id).length })).filter((f) => f.count);
 
 /**
- * /materiaux : les matières que nous posons, par famille, et les métiers où
- * elles servent ; puis Matteo, qui accompagne le choix (D-032).
- * Les gros plans sont des recadrages d'ambiance (docs/PHOTOS.md), jamais
- * présentés comme un chantier.
+ * /materiaux : la matériauthèque. Onze échantillons modélisés en 3D, qui
+ * tournent sous la main, filtrés par famille ; le fragment de l'adresse
+ * (`#facade`, lien du mur de l'accueil) choisit la famille. Puis Matteo, qui
+ * accompagne le choix (D-032).
  */
 export default function Materials() {
-  const families = MATERIAL_FAMILIES.map((f) => ({ ...f, items: materialsByFamily(f.id) })).filter((f) => f.items.length);
+  const [family, setFamily] = useState('all');
+
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (FAMILIES.some((f) => f.id === id)) setFamily(id);
+  }, []);
+
+  const pick = (id) => {
+    setFamily(id);
+    window.history.replaceState(null, '', id === 'all' ? window.location.pathname : `#${id}`);
+  };
+
+  const chips = [{ id: 'all', title: 'Tout', count: MATERIALS.length }, ...FAMILIES];
 
   return (
     <>
-      <PageHero title="Matériaux" lead="Les matières que nous posons, famille par famille, et les métiers où elles servent.">
-        <nav aria-label="Familles de matériaux" className="border-b border-greige pb-6">
-          <ul className="flex flex-wrap gap-2">
-            {families.map((f) => (
-              <li key={f.id}>
-                <a
-                  href={`#${f.id}`}
-                  className="press inline-flex h-11 items-center gap-2.5 rounded-full border border-greige bg-card/60 px-5 text-[0.875rem] font-medium transition-colors duration-hover ease-out hover:border-ink/40"
-                >
-                  {f.title}
-                  <span className="text-[0.75rem] tabular-nums text-muted">{f.items.length}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <PageHero title="Matériaux" lead="Les matières que nous posons, en volume.">
+        <p className="-mt-4 mb-6 text-[0.875rem] text-muted">
+          <span className="hidden [@media(hover:hover)]:inline">Survolez un échantillon : il tourne.</span>
+          <span className="[@media(hover:hover)]:hidden">Glissez le doigt sur un échantillon : il tourne.</span>
+        </p>
+        <div role="group" aria-label="Familles de matériaux" className="-mx-gutter flex gap-2 overflow-x-auto px-gutter pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          {chips.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={family === f.id}
+              onClick={() => pick(f.id)}
+              className={cn(
+                'press inline-flex h-10 flex-none items-center gap-2 rounded-full px-4 text-[0.875rem] font-medium ring-1 ring-inset transition-colors duration-hover ease-out',
+                family === f.id
+                  ? 'bg-ink text-ivory ring-ink'
+                  : 'bg-ink/[0.06] text-ink/85 ring-ink/[0.08] hover:bg-ink/[0.1]'
+              )}
+            >
+              {f.title}
+              <span className={cn('text-[0.75rem] tabular-nums', family === f.id ? 'text-ivory/70' : 'text-muted')}>
+                {f.count}
+              </span>
+            </button>
+          ))}
+        </div>
       </PageHero>
 
-      <div className="sec space-y-16 py-section lg:space-y-20">
-        {families.map((f) => (
-          <section key={f.id} id={f.id} aria-labelledby={`${f.id}-title`}>
-            <Container>
-              <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
-                <Reveal as="h2" id={`${f.id}-title`} className="t-h3 lg:col-span-3 lg:pt-6">
-                  {f.title}
-                </Reveal>
-                <Reveal delay={40} className="lg:col-span-9">
-                  <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:gap-x-6">
-                    {f.items.map((m) => (
-                      <MaterialSwatch
-                        key={m.id}
-                        material={m}
-                        nameAs="h3"
-                        ratio="aspect-[4/3]"
-                        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 46vw"
-                      >
-                        <p className="mt-2 text-[0.875rem] leading-snug text-muted sm:pl-[1.375rem]">{m.line}</p>
-                        <p className="mt-2 text-[max(12px,0.8125rem)] leading-6 sm:pl-[1.375rem]">
-                          <span className="sr-only">Métiers : </span>
-                          {m.services
-                            .map(getService)
-                            .filter(Boolean)
-                            .map((s, i) => (
-                              <Fragment key={s.slug}>
-                                {i > 0 && <span aria-hidden="true" className="text-taupe"> · </span>}
-                                <Link to={`/services/${s.slug}`} className="link-under">
-                                  {s.title}
-                                </Link>
-                              </Fragment>
-                            ))}
-                        </p>
-                      </MaterialSwatch>
+      <section aria-label="Échantillons" className="sec pb-section">
+        <Container>
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10">
+            {MATERIALS.map((m) => (
+              <MaterialSwatch key={m.id} material={m} nameAs="h2" hidden={family !== 'all' && m.family !== family}>
+                <p className="mt-1 text-[0.875rem] leading-snug text-muted">{m.line}</p>
+                <p className="mt-1.5 text-[0.8125rem] leading-6">
+                  <span className="sr-only">Métiers : </span>
+                  {m.services
+                    .map(getService)
+                    .filter(Boolean)
+                    .map((s, i) => (
+                      <Fragment key={s.slug}>
+                        {i > 0 && <span aria-hidden="true" className="text-muted"> · </span>}
+                        <Link to={`/services/${s.slug}`} className="link-under text-bronze-ink">
+                          {s.title}
+                        </Link>
+                      </Fragment>
                     ))}
-                  </ul>
-                </Reveal>
-              </div>
-            </Container>
-          </section>
-        ))}
-      </div>
+                </p>
+              </MaterialSwatch>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
-      <Section aria-labelledby="choice-title">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <Section tone="umber" aria-labelledby="choice-title">
+        <Container className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
           {/* Les plans de Matteo et les échantillons sur la table : l'image
               d'ambiance qui dit « choisir ensemble ». */}
           <Reveal className="overflow-hidden rounded-frame lg:col-span-6">
@@ -106,26 +110,21 @@ export default function Materials() {
               height="756"
               loading="lazy"
               decoding="async"
-              className="aspect-[4/3] h-full w-full object-cover"
+              className="aspect-[16/10] h-full w-full object-cover"
             />
           </Reveal>
           <div className="lg:col-span-5 lg:col-start-8">
             <Reveal as="h2" id="choice-title" className="t-h2 max-w-[14ch]">
               Choisis <span className="t-accent">avec vous.</span>
             </Reveal>
-            <Reveal as="p" delay={40} className="t-lead mt-6 max-w-[40ch] text-muted">
-              Matteo dessine les plans et vous accompagne dans le choix des matériaux.
+            <Reveal as="p" delay={40} className="t-lead mt-3 max-w-[40ch] text-muted">
+              Matteo vous aide à choisir, plans en main.
             </Reveal>
-            <ul className="mt-10">
-              {CHOICE.map((c, i) => (
-                <Reveal as="li" key={c.title} delay={80 + i * 40} className="border-t border-ink/12 py-5">
-                  <h3 className="t-h4">{c.title}</h3>
-                  <p className="mt-1.5 text-[1rem] leading-relaxed text-muted">{c.text}</p>
-                </Reveal>
-              ))}
-            </ul>
+            <Reveal delay={80}>
+              <Pills items={CHOICE} className="mt-6" />
+            </Reveal>
             {matteo && (
-              <Reveal delay={200} className="mt-6">
+              <Reveal delay={120} className="mt-7">
                 <a
                   href={`tel:${matteo.tel}`}
                   aria-label={`Appeler Matteo au ${matteo.number}`}

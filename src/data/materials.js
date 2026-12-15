@@ -1,13 +1,13 @@
 /**
  * Matériaux - seulement ceux que `services.js` nomme dans les postes réels.
  *
- * Les photos sont des gros plans recadrés dans les images d'ambiance
- * (docs/PHOTOS.md) : elles montrent la matière, jamais un chantier. À
- * remplacer par les photos de matériaux du client dès qu'elles arrivent ; la
- * liste s'allonge alors avec les matériaux et partenaires qu'il confirme
+ * Chaque matière est un échantillon modélisé dans Blender
+ * (`scripts/blender/materials.py`), rendu sous neuf angles
+ * (`scripts/material-sprites.py` -> `public/photos/mat3d/<id>.webp`) : une
+ * illustration de la matière, jamais un chantier (D-033). La liste s'allonge
+ * avec les matériaux et partenaires que le client confirme
  * (TODO_VALIDATION, docs/PLAN-REFONTE.md, question 2).
  *
- * `tone` : couleur dominante mesurée sur la photo, pour la pastille.
  * `services` : slugs des métiers où le matériau apparaît.
  */
 
@@ -19,107 +19,83 @@ export const MATERIAL_FAMILIES = [
   { id: 'toiture', title: 'Toiture et zinguerie' },
 ];
 
-const photo = (src, alt, w, h) => ({ src, alt, w, h });
-
 export const MATERIALS = [
   {
     id: 'parquet',
     name: 'Parquet',
     family: 'bois',
-    tone: '#9E7552',
-    line: 'Au sol, avec la chape, les joints et les plinthes.',
+    line: 'Au sol, chape et plinthes comprises.',
     services: ['finitions-interieures', 'renovation-complete'],
-    photo: photo('/photos/mat-parquet.webp', 'Parquet à bâtons rompus au pied d’un mur enduit', 380, 285),
   },
   {
     id: 'charpente',
     name: 'Charpente bois',
     family: 'bois',
-    tone: '#C08A55',
-    line: 'Traditionnelle ou préfabriquée, sous la couverture.',
+    line: 'Traditionnelle ou préfabriquée.',
     services: ['toiture'],
-    photo: photo('/photos/mat-charpente.webp', 'Fermes et chevrons d’une charpente en bois', 695, 521),
   },
   {
     id: 'terrasse-bois',
     name: 'Terrasse bois',
     family: 'bois',
-    tone: '#806957',
-    line: 'Terrasses en bois ou en béton, sur un support repris.',
+    line: 'En bois ou en béton, sur un support repris.',
     services: ['amenagement-exterieur'],
-    photo: photo('/photos/mat-terrasse-bois.webp', 'Lames de terrasse en bois', 300, 225),
   },
   {
     id: 'carrelage',
     name: 'Carrelage',
     family: 'pierre',
-    tone: '#C9BBA8',
     line: 'Au sol, joints compris.',
     services: ['finitions-interieures', 'cuisines', 'salles-de-bain'],
-    photo: photo('/photos/mat-carrelage.webp', 'Carrelage crème à joints fins', 255, 191),
   },
   {
     id: 'dallage',
     name: 'Dallage',
     family: 'pierre',
-    tone: '#6F6962',
-    line: 'Revêtement extérieur, posé sur un support repris.',
+    line: 'Dehors, sur un support repris.',
     services: ['amenagement-exterieur'],
-    photo: photo('/photos/mat-dallage.webp', 'Dalles de pierre grise au bord d’un bassin', 280, 196),
   },
   {
     id: 'paves',
     name: 'Pavés',
     family: 'pierre',
-    tone: '#A89B8C',
-    line: 'Allées et entrées de garage, bordures posées.',
+    line: 'Allées, entrées de garage, bordures.',
     services: ['amenagement-exterieur'],
-    photo: photo('/photos/mat-paves.webp', 'Pavés et bandes de gravier', 260, 190),
   },
   {
     id: 'enduit',
     name: 'Plafonnage et enduit',
     family: 'enduits',
-    tone: '#CDBBA3',
-    line: 'Murs et plafonds, avant la mise en peinture.',
+    line: 'Murs et plafonds, prêts à peindre.',
     services: ['finitions-interieures', 'renovation-complete'],
-    photo: photo('/photos/mat-enduit.webp', 'Mur enduit sous la lumière de deux appliques', 400, 300),
   },
   {
     id: 'brique',
     name: 'Briques de parement',
     family: 'facade',
-    tone: '#9A6446',
-    line: 'Création de façade, ravalement, joints et rejointoiement.',
+    line: 'Façades neuves, ravalement, rejointoiement.',
     services: ['facade'],
-    photo: photo('/photos/mat-brique.webp', 'Brique rouge et joints clairs', 520, 390),
   },
   {
     id: 'isolation',
     name: 'Isolation',
     family: 'facade',
-    tone: '#D6CBAE',
-    line: 'En façade, en toiture et derrière les cloisons.',
+    line: 'En façade, en toiture, derrière les cloisons.',
     services: ['facade', 'toiture', 'finitions-interieures'],
-    photo: photo('/photos/mat-isolation.webp', 'Panneaux isolants fixés entre le bloc et la brique', 310, 232),
   },
   {
     id: 'ardoise',
     name: 'Ardoises',
     family: 'toiture',
-    tone: '#4E535D',
-    line: 'Toitures inclinées, en ardoises ou en tuiles.',
+    line: 'Toits en pente, en ardoises ou en tuiles.',
     services: ['toiture'],
-    photo: photo('/photos/mat-ardoise.webp', 'Ardoises posées en rangs réguliers', 480, 360),
   },
   {
     id: 'zinguerie',
     name: 'Zinguerie',
     family: 'toiture',
-    tone: '#9A9C98',
-    line: 'Gouttières, corniches, chéneaux et descentes d’eau de pluie.',
+    line: 'Gouttières, corniches, descentes d’eau.',
     services: ['toiture'],
-    photo: photo('/photos/mat-zinc.webp', 'Gouttière et naissance en zinc', 540, 405),
   },
 ];
 
