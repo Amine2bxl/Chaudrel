@@ -1,118 +1,250 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import MaterialSwatch from '@/components/ui/MaterialSwatch';
-import { Arrow, Container, Section, TextLink } from '@/components/ui';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Container, Section, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { cn } from '@/lib/utils';
-import { BOARD, WALL } from '@/data/materials';
+import { WALL } from '@/data/materials';
+import GEO from '@/data/wall-3d.json';
+
+/* Largeur d'affichage du plateau : sert au `sizes` de chaque couche. */
+const STAGE = { desktop: '38rem', mobile: '92vw' };
+const FRONT = GEO.layers.brique;
 
 /**
- * Matériaux de l'accueil : le mur éclaté comme une planche technique. Les
- * repères numérotés de l'image répondent à la légende ; survoler ou parcourir
- * au clavier une couche allume son repère. Dessous, le reste de la maison.
+ * Le mur, couche par couche : cinq rendus 3D superposés, de l'intérieur
+ * (fond) vers la rue (devant). À l'arrivée, le mur s'ouvre comme un jeu de
+ * cartes étalé ; au repos, chaque couche respire ; au survol, elle se soulève
+ * et une étiquette suit la souris. Au toucher : premier appui = soulever,
+ * second = ouvrir la page. Au clavier : les pastilles font la même chose.
+ *
+ * Les zones de survol sont des contours SVG fixes (pas de tremblement quand
+ * la couche bouge). Tout le mouvement est en CSS (`index.css`, `.wall`).
  */
 export default function WallLayers() {
   const [active, setActive] = useState(null);
-  const { image, layers } = WALL;
+  const [open, setOpen] = useState(false);
+  const [live, setLive] = useState(false);
+  const [tip, setTip] = useState(false);
+  const stageRef = useRef(null);
+  const tipRef = useRef(null);
+  const touch = useRef(false);
+  const leave = useRef(0);
+  const navigate = useNavigate();
+
+  // Ouverture une fois visible ; respiration seulement à l'écran.
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setOpen(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setLive(e.isIntersecting);
+        if (e.isIntersecting) setOpen(true);
+        else setActive(null);
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => () => clearTimeout(leave.current), []);
+
+  /** Place l'étiquette près du pointeur, bascule à gauche près du bord. */
+  const place = (e) => {
+    const stage = stageRef.current;
+    const t = tipRef.current;
+    if (!stage || !t) return;
+    const r = stage.getBoundingClientRect();
+    let x = e.clientX - r.left + 18;
+    const y = e.clientY - r.top + 18;
+    if (x + t.offsetWidth > r.width) x = Math.max(4, e.clientX - r.left - t.offsetWidth - 14);
+    t.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+  };
+
+  const enter = (key, e) => {
+    clearTimeout(leave.current);
+    if (e.pointerType === 'touch') return;
+    setActive(key);
+    setTip(true);
+    place(e);
+  };
+
+  const out = () => {
+    clearTimeout(leave.current);
+    leave.current = setTimeout(() => {
+      setActive(null);
+      setTip(false);
+    }, 90);
+  };
+
+  const press = (l, e) => {
+    if (touch.current && active !== l.key) {
+      setActive(l.key);
+      setTip(true);
+      place(e);
+      return;
+    }
+    navigate(l.to);
+  };
+
+  const current = WALL.layers.find((l) => l.key === active);
 
   return (
-    <Section className="isolate" aria-labelledby="wall-title">
+    <Section className="isolate overflow-x-clip" aria-labelledby="wall-title">
       <Container>
-        <div className="grid gap-y-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16">
-          <Reveal className="lg:col-span-5">
-            <h2 id="wall-title" className="t-h2 max-w-[13ch] text-balance">
+        <div className="grid grid-cols-1 items-center gap-y-6 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-x-12 lg:gap-y-8">
+          <Reveal className="lg:col-span-5 lg:self-end">
+            <h2 id="wall-title" className="t-h2 max-w-[12ch] text-balance">
               Un mur, <span className="t-accent">couche par couche.</span>
             </h2>
-            <p className="t-lead mt-4 max-w-[34ch] text-muted">
-              Du plafonnage au châssis, chaque couche a sa ligne dans le devis.
+            <p className="t-lead mt-3 text-muted">
+              Cinq couches, un seul devis.
+              <span className="hidden [@media(hover:hover)]:inline"> Survolez-les.</span>
+              <span className="[@media(hover:hover)]:hidden"> Touchez-les.</span>
             </p>
           </Reveal>
 
-          <Reveal
-            delay={40}
-            className="relative lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center"
-          >
+          <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-[6%] -z-10 bg-[radial-gradient(closest-side,rgb(var(--c-bronze-rgb)/0.22),transparent)]"
-            />
-            <div className="relative mx-auto w-full max-w-[36rem]">
-              <img
-                {...imageAttrs(image.src, '(min-width: 1024px) 36rem, 90vw')}
-                alt={image.alt}
-                width={image.w}
-                height={image.h}
-                loading="lazy"
-                decoding="async"
-                className="h-auto w-full [filter:drop-shadow(0_2rem_2.5rem_rgb(0_0_0/0.5))]"
+              ref={stageRef}
+              role="img"
+              aria-label={WALL.alt}
+              data-open={open || undefined}
+              data-live={live || undefined}
+              data-active={active || undefined}
+              className="wall relative mx-auto w-full max-w-[38rem] select-none"
+              style={{ aspectRatio: `${GEO.w} / ${GEO.h}` }}
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[4%] -z-10 bg-[radial-gradient(closest-side,rgb(var(--c-bronze-rgb)/0.2),transparent)]"
               />
-              {layers.map((l) => (
-                <span
-                  key={l.n}
-                  aria-hidden="true"
-                  style={{ left: `${l.pin[0]}%`, top: `${l.pin[1]}%` }}
-                  className={cn(
-                    'absolute grid h-7 w-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-[0.75rem] font-semibold tabular-nums ring-1 transition-[background-color,color,transform] duration-150 ease-out',
-                    active === l.n
-                      ? 'scale-110 bg-gilt text-charcoal ring-gilt'
-                      : 'bg-charcoal/75 text-gilt ring-gilt/60 backdrop-blur-sm'
-                  )}
-                >
-                  {Number(l.n)}
-                </span>
-              ))}
-            </div>
-          </Reveal>
+              <Layer geo={GEO.shadow} className="wall-shadow" />
 
-          <ol className="lg:col-span-5 lg:row-start-2">
-            {layers.map((l, i) => (
-              <Reveal as="li" key={l.n} delay={i * 40}>
-                <Link
-                  to={l.to}
-                  onPointerEnter={() => setActive(l.n)}
-                  onPointerLeave={() => setActive(null)}
-                  onFocus={() => setActive(l.n)}
-                  onBlur={() => setActive(null)}
-                  className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-3 border-t border-ink/10 py-4 transition-colors duration-150 hover:border-gilt/40"
-                >
-                  <span className="t-caps tabular-nums text-bronze-deep">{l.n}</span>
-                  <span>
-                    <span className="block text-[1.0625rem] font-medium leading-snug text-ink">{l.name}</span>
-                    <span className="mt-1 block text-[0.9375rem] leading-relaxed text-muted">{l.line}</span>
-                  </span>
-                  <Arrow
-                    size={13}
-                    className="text-muted transition-[color,transform] duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-gilt"
+              {WALL.layers.map((l, i) => {
+                const g = GEO.layers[l.key];
+                return (
+                  <div
+                    key={l.key}
+                    className="wall-move pointer-events-none absolute inset-0"
+                    style={{ '--dx': `${FRONT.x - g.x}%`, '--dy': `${FRONT.y - g.y}%`, '--i': i }}
+                  >
+                    <div className="wall-breath absolute inset-0">
+                      <div className="wall-lift absolute inset-0" data-on={active === l.key || undefined}>
+                        <Layer geo={g} />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+
+              <svg
+                viewBox={`0 0 ${GEO.w} ${GEO.h}`}
+                className="absolute inset-0 h-full w-full"
+                aria-hidden="true"
+                onPointerLeave={(e) => e.pointerType === 'mouse' && out()}
+                onPointerMove={tip ? place : undefined}
+              >
+                {WALL.layers.map((l) => (
+                  <path
+                    key={l.key}
+                    d={GEO.layers[l.key].path}
+                    fill="transparent"
+                    className="cursor-pointer"
+                    onPointerEnter={(e) => enter(l.key, e)}
+                    onPointerDown={(e) => {
+                      touch.current = e.pointerType !== 'mouse';
+                    }}
+                    onClick={(e) => press(l, e)}
                   />
-                </Link>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
+                ))}
+              </svg>
 
-        <div className="mt-block">
-          <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-            <h3 className="t-h3">Et dans le reste de la maison</h3>
-            <TextLink to="/materiaux">Tous les matériaux</TextLink>
-          </Reveal>
-          <Reveal
-            as="ul"
-            delay={40}
-            className="-mx-gutter mt-6 flex snap-x snap-mandatory scroll-px-gutter gap-4 overflow-x-auto px-gutter pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
-          >
-            {BOARD.map((m) => (
-              <MaterialSwatch
-                key={m.id}
-                material={m}
-                ratio="aspect-[4/3]"
-                sizes="(min-width: 768px) 30vw, 68vw"
-                className="w-[68%] flex-none snap-start md:w-auto"
-              />
-            ))}
-          </Reveal>
+              <div
+                ref={tipRef}
+                aria-hidden="true"
+                data-show={(tip && current) || undefined}
+                className="wall-tip pointer-events-none absolute left-0 top-0 z-10 w-[13.5rem]"
+              >
+                <div className="rounded-xl border border-ink/10 bg-walnut/90 px-3.5 py-2.5 shadow-soft backdrop-blur-md">
+                  {current && (
+                    <>
+                      <p className="flex items-baseline gap-2 text-[0.9375rem] font-medium text-ink">
+                        <span className="text-[0.75rem] font-semibold tabular-nums text-gilt">{current.n}</span>
+                        {current.name}
+                      </p>
+                      <p className="mt-0.5 text-[0.875rem] leading-snug text-mist">{current.line}</p>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 lg:self-start">
+            <ul
+              className="-mx-gutter flex gap-2 overflow-x-auto px-gutter pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
+              aria-label="Les couches du mur"
+            >
+              {WALL.layers.map((l) => (
+                <li key={l.key} className="flex-none">
+                  <Link
+                    to={l.to}
+                    onPointerEnter={() => {
+                      clearTimeout(leave.current);
+                      setActive(l.key);
+                      setTip(false);
+                    }}
+                    onPointerLeave={out}
+                    onFocus={() => {
+                      clearTimeout(leave.current);
+                      setActive(l.key);
+                      setTip(false);
+                    }}
+                    onBlur={out}
+                    className={cn(
+                      'press relative inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-[0.875rem] transition-[background-color,border-color,color] duration-150 ease-out lg:px-4 lg:text-[0.9375rem]',
+                      active === l.key
+                        ? 'border-gilt/60 bg-gilt/[0.12] text-ink'
+                        : 'border-ink/15 text-ink/80 hover:border-ink/30'
+                    )}
+                  >
+                    <span className="text-[0.75rem] font-semibold tabular-nums text-bronze-deep">{l.n}</span>
+                    {l.name}
+                    <span className="sr-only">. {l.line}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <TextLink to="/materiaux" className="mt-6">
+              Toute la matériauthèque
+            </TextLink>
+          </div>
         </div>
       </Container>
     </Section>
+  );
+}
+
+/** Une image du rendu, posée à sa place dans le cadre commun. */
+function Layer({ geo, className }) {
+  const f = geo.width / 100;
+  return (
+    <img
+      {...imageAttrs(geo.src, `(min-width: 1024px) calc(${STAGE.desktop} * ${f}), calc(${STAGE.mobile} * ${f})`)}
+      alt=""
+      width={geo.w}
+      height={geo.h}
+      loading="lazy"
+      decoding="async"
+      draggable="false"
+      className={cn('absolute h-auto max-w-none', className)}
+      style={{ left: `${geo.x}%`, top: `${geo.y}%`, width: `${geo.width}%` }}
+    />
   );
 }
