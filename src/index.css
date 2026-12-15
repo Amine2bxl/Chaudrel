@@ -140,7 +140,8 @@
   }
   /* Petites capitales espacées : lieux, catégories, repères. */
   .t-caps {
-    font-size: 0.75rem;
+    /* Plancher de 11 px : à 87,5 % sur bureau, 0,75rem tombait à 10,5 px. */
+    font-size: max(11px, 0.75rem);
     line-height: 1.3;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -240,34 +241,27 @@
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
     backdrop-filter: blur(var(--glass-blur)) saturate(150%);
   }
-  /* Reflet sous le pointeur (usePointerGlow) : une lueur douce, et le bord
-     qui s'allume en or au même endroit. Éteints sans souris. */
-  .glass::before,
-  .glass::after {
-    content: '';
-    position: absolute;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: var(--glow, 0);
-    transition: opacity var(--dur-enter) var(--ease-out);
-  }
-  .glass::before {
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.1), transparent 65%);
-  }
-  .glass::after {
-    inset: -1px;
-    padding: 1px;
-    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--c-gilt-rgb) / 0.7), transparent 70%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass {
+    .glass,
+    .nav-bar[data-scrolled='true'] {
       background: rgb(var(--c-charcoal-rgb) / 0.94);
     }
+  }
+
+  /* Barre de navigation : un filet en haut de page, le verre fumé dès que
+     la page défile (le contenu passe dessous). */
+  .nav-bar {
+    border-color: rgb(var(--c-ink-rgb) / 0.12);
+    transition: background-color var(--dur-enter) var(--ease-out), border-color var(--dur-enter) var(--ease-out),
+      box-shadow var(--dur-enter) var(--ease-out);
+  }
+  .nav-bar[data-scrolled='true'] {
+    background-color: rgb(var(--c-charcoal-rgb) / 0.74);
+    background-image: var(--glass-bg);
+    border-color: var(--glass-edge);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 24px 48px -28px rgb(0 0 0 / 0.75);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
   }
 
   /* Champs : creusés dans la nuit, bord bronze au focus. */
@@ -326,6 +320,17 @@
       color: rgb(var(--c-charcoal-rgb));
     }
   }
+}
+
+/* ============================================================
+   Rythme des sections : une seule unité entre deux blocs voisins.
+   Les sections posées sur la page (fond de page ou nuit qui se
+   réchauffe, sans bord visible) portent `.sec`. Deux `.sec` qui se
+   suivent ne doublent pas l'espace : la seconde perd son haut. Les
+   en-têtes de page portent aussi `.sec` : leur bas suffit.
+   ============================================================ */
+.sec + .sec {
+  padding-top: 0;
 }
 
 /* ============================================================

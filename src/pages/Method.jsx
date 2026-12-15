@@ -30,7 +30,7 @@ export default function Method() {
       />
 
       {/* Les étapes : un plan de cinéma chacune, l'image alternant de côté. */}
-      <Section className="pt-0">
+      <Section>
         <Container>
           <ol className="grid gap-section">
             {METHOD.map((step, i) => (
@@ -93,7 +93,7 @@ export default function Method() {
         </Container>
       </Section>
 
-      <Section className="pt-0">
+      <Section>
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
             <h2 className="t-h2">Trois questions</h2>

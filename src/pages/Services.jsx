@@ -21,7 +21,7 @@ export default function Services() {
 
   return (
     <>
-      <PageHeader title="Savoir-faire" className="pb-10 lg:pb-12">
+      <PageHeader title="Nos métiers">
         <Reveal as="p" delay={40} className="t-lead mt-6 max-w-[40ch] text-muted">
           Neuf métiers en trois domaines, et un seul interlocuteur pour coordonner le chantier.
         </Reveal>
@@ -42,7 +42,7 @@ export default function Services() {
         </nav>
       </PageHeader>
 
-      <div className="space-y-section pb-section">
+      <div className="sec space-y-section py-section">
         {domains.map((d) => {
           const odd = d.services.length % 2 === 1;
           return (

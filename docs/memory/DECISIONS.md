@@ -104,7 +104,7 @@
 - Conséquences : remplace D-009 (sombre dominant) et le verre généralisé de D-013 lors de la passe visuelle ; zéro invention inchangé (D-002) ; « plan d'architecte » banni (titre protégé), à formuler « Plans et conception » si Chaudrel dessine en interne.
 
 ## D-032 — Navigation épurée, barre d'onglets mobile, page Matériaux
-- Date : 2026-12-12 · Statut : acceptée (demande client)
+- Date : 2026-12-12 · Statut : remplacée en partie par D-047 (navigation du haut et ordre des onglets ; la page /materiaux et le menu plein écran restent) — acceptée à l'origine (demande client)
 - Décision : desktop épuré, comme la maquette beige (logo, Réalisations · Savoir-faire · Matériaux · Notre histoire, pastille contour « Parler de votre projet », aucune barre visible en haut de page). Mobile comme l'appli « Azure & Oak » : barre d'onglets flottante Accueil · Réalisations · Savoir-faire · Contact (feuille montante) et menu plein écran. Page /materiaux, puisque le client fournit photos et textes de matériaux.
 - Conséquences : remplace la MobileBar actuelle et la barre d'action proposée dans ARCHITECTURE-SITE.md ; prompt de refonte complet dans `docs/PROMPT-REFONTE.md`.
 
@@ -191,3 +191,10 @@
 - Alternatives écartées : service payant d'agrandissement (aucun achat sans accord) ; agrandir aussi les vraies photos (moins crédible).
 - Conséquences : poids des originaux plus élevé dans le dépôt ; les vraies photos restent à demander en pleine résolution au client.
 
+
+## D-047 — Phase 1 : système de layout, barre et métiers de la PR 9
+- Date : 2026-12-15 · Statut : acceptée (brief client « PHASE 1 », layout seul ; réponses : devis de la PR 13 gardé tel quel, « la navbar de la PR 9, super propre, premium, pas de AI slop »)
+- Contexte : cadre en rem (1190 px de contenu 1110 à 1440 à cause du zoom 87,5 %), capsule de barre non alignée sur le contenu, logo recomposé en texte, trois composants d'en-tête aux marges différentes (H1 63 ou 81 px, hauteurs 378 à 808 px), marges de section faites à la main (`pt-0`, doubles vides autour des bandes dusk), boutons en pastilles de trois hauteurs, accueil hors de l'ordre de référence.
+- Décision : cadre en px (`--container` 1320, `--gutter` clamp(20px, 3.5vw, 48px)) ; jetons de barre (`--nav-top/h/pad/inset`) qui posent le logo sur le bord du contenu à toutes les largeurs ; `--space-header` pour tous les en-têtes ; classe `.sec` et règle `.sec + .sec` pour le rythme ; H1 intérieurs en `t-h1`. Barre de la PR 9 : vrai logo (tracé du mot CHAUDREL tiré de `marque/logo/chaudrel-logo-cream.svg`), navigation de référence Accueil · Nos métiers · Réalisations · Notre entreprise · Contact (remplace D-032), verre fumé au défilement seulement, reflet au pointeur supprimé (`usePointerGlow`). Boutons en rectangles 10 px, flèche nue. Accueil : hero, signature, métiers (`TradesPanels` de la PR 9 sur les jetons PR 13), réalisations, avant / après (si une vraie paire existe), méthode, à propos, devis. Hero : barre du premier écran comme la PR 9 (devis + numéro), repères et carte finale sur le cadre.
+- Alternatives écartées : garder la capsule pastille (non alignée, « AI slop ») ; reprendre Material UI de la PR 9 (+65 Ko, contraire à D-008) ; sur-titres retirés d'office (contenu, à trancher en phase 2).
+- Conséquences : planche de matériaux retirée de l'accueil (page `/materiaux` gardée) ; onglets mobiles Accueil · Métiers · Réalisations · Contact ; « Savoir-faire » devient « Nos métiers » à l'écran (titres SEO inchangés) ; planchers de lisibilité (caps 11 px, notes 12 px) ; `DESIGN.md` mis à jour.

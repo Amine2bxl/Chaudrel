@@ -72,7 +72,7 @@ export default function Project() {
       {/* Avant / après : seulement pour deux photos prises du même point de
           vue (aucune paire actuelle ne l'est). */}
       {project.beforeAfter && (
-        <section aria-labelledby="ba-title" className="pb-section">
+        <section aria-labelledby="ba-title" className="sec py-section">
           <Container>
             <h2 id="ba-title" className="t-h2">
               Avant, <span className="t-accent">après.</span>
@@ -89,7 +89,7 @@ export default function Project() {
       )}
 
       {gallery.length > 0 && (
-        <section aria-labelledby="gallery-title" className="pb-section">
+        <section aria-labelledby="gallery-title" className="sec py-section">
           <Container>
             <Reveal as="h2" id="gallery-title" className="t-h2">
               Sur le chantier
@@ -127,7 +127,7 @@ export default function Project() {
         </section>
       )}
 
-      <section aria-label="Pour aller plus loin" className="pb-section">
+      <section aria-label="Pour aller plus loin" className="sec py-section">
         <Container>
           <div className="grid gap-12 border-t border-greige pt-10 lg:grid-cols-12 lg:gap-x-16 lg:pt-12">
             {services.length > 0 && (

@@ -36,7 +36,7 @@ export default function Legal() {
     <>
       <PageHero compact eyebrow="Informations" title="Mentions légales et confidentialité" />
 
-      <Section className="pt-0">
+      <Section>
         <Container className="max-w-3xl">
           <Block title="1. Éditeur du site">
             <List

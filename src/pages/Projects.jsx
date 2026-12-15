@@ -60,7 +60,7 @@ export default function Projects() {
 
   return (
     <>
-      <PageHeader title="Réalisations" className="pb-10 lg:pb-12">
+      <PageHeader title="Réalisations">
         <Reveal as="p" delay={40} className="t-lead mt-6 max-w-[40ch] text-muted">
           Des chantiers réels, photographiés sur place et regroupés par nature de travaux.
         </Reveal>
@@ -81,7 +81,7 @@ export default function Projects() {
                   )}
                 >
                   {f.label}
-                  <span className={cn('text-[0.75rem] tabular-nums', on ? 'text-charcoal/70' : 'text-muted')}>{f.count}</span>
+                  <span className={cn('text-[0.75rem] tabular-nums', on ? 'text-charcoal/85' : 'text-muted')}>{f.count}</span>
                 </button>
               );
             })}
@@ -92,7 +92,7 @@ export default function Projects() {
         </div>
       </PageHeader>
 
-      <section aria-label="Chantiers" className="pb-section">
+      <section aria-label="Chantiers" className="sec py-section">
         <Container>
           <div key={filter} className="space-y-12 lg:space-y-16">
             {groups.map((g, gi) =>

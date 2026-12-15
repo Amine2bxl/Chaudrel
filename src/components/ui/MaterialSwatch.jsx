@@ -37,7 +37,7 @@ export default function MaterialSwatch({
         />
         {m.name}
       </Name>
-      {children ?? <p className="t-caps mt-1.5 pl-[1.375rem] text-[0.6875rem] text-muted">{familyLabel(m.family)}</p>}
+      {children ?? <p className="t-caps mt-1.5 pl-[1.375rem] text-muted">{familyLabel(m.family)}</p>}
     </Tag>
   );
 }

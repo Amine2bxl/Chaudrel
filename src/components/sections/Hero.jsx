@@ -1,12 +1,11 @@
 import { useEffect, useId, useRef } from 'react';
-import { Button } from '@/components/ui';
+import { Button, Container } from '@/components/ui';
 import { BronzeGradient, DOOR_POINTS, LETTERS_PATH, MONO_VIEWBOX } from '@/components/ui/Logo';
-import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
-import { BRAND, CTA, whatsappUrl } from '@/data/site';
+import { PhoneIcon } from '@/components/ui/BrandIcons';
+import { BRAND, CTA } from '@/data/site';
 import { SERVICES } from '@/data/services';
 import { EVENTS, track } from '@/lib/analytics';
 import { imageAttrs, SIZES } from '@/lib/image';
-import usePointerGlow from '@/lib/usePointerGlow';
 
 /* Repère du monogramme : viewBox « x y largeur hauteur » du tracé d'origine. */
 const [VX, VY, VW, VH] = MONO_VIEWBOX.split(' ').map(Number);
@@ -49,7 +48,7 @@ const framesFor = (fn) => Array.from({ length: STOPS + 1 }, (_, i) => ({ offset:
  * Hero - la porte du logo s'ouvre sur une maison.
  *
  * Premier écran : le monogramme CR sur la nuit, la porte bronze, la promesse
- * et les trois issues (devis, appel, WhatsApp). Un seul écran de défilement
+ * et deux issues côte à côte, comme la PR 9 : le devis, l'appel. Un seul écran de défilement
  * suffit à entrer : la porte s'efface et laisse voir la photo à travers son
  * contour, on avance vers elle jusqu'au plein cadre, puis une carte de verre
  * porte l'offre.
@@ -71,7 +70,6 @@ export default function Hero() {
   const sectionRef = useRef(null);
   const refs = useRef({});
   const gid = useId().replace(/:/g, '');
-  const glow = usePointerGlow();
   const bind = (name) => (el) => {
     refs.current[name] = el;
   };
@@ -140,8 +138,8 @@ export default function Hero() {
         />
         {/* Lumière de fin de journée : un voile brun posé en multiplication réchauffe
             la photo, puis la nuit remonte du bas et descend du haut. */}
-        <div aria-hidden="true" className="absolute inset-0 bg-walnut/45 mix-blend-multiply" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/20 to-charcoal/60" />
+        <div aria-hidden="true" className="absolute inset-0 bg-walnut/30 mix-blend-multiply" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/15 to-charcoal/55" />
         <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-charcoal/70 via-transparent to-transparent sm:block" />
 
         {/* La porte : la nuit percée, le monogramme, le panneau bronze. */}
@@ -196,86 +194,66 @@ export default function Hero() {
             ))}
           </h1>
 
-          <div
-            data-page-cta
-            {...glow}
-            className="door-bar glass mt-8 flex w-full max-w-[22rem] items-center gap-1.5 rounded-full p-1.5 sm:w-auto sm:max-w-none"
-          >
-            <Button
-              to="/devis"
-              size="lg"
-              className="flex-1 sm:flex-none"
-              onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero' })}
-            >
+          <div data-page-cta className="door-bar mt-9 flex w-full max-w-[22rem] flex-col gap-2.5 sm:w-auto sm:max-w-none sm:flex-row">
+            <Button to={CTA.to} size="lg" onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero' })}>
               {CTA.short}
             </Button>
-            <a
+            <Button
               href={`tel:${BRAND.phones[0].tel}`}
+              variant="outlineLight"
+              size="lg"
+              icon={<PhoneIcon width={16} height={16} aria-hidden="true" />}
+              className="tabular-nums"
               onClick={() => track(EVENTS.PHONE_CLICK, { source: 'hero' })}
               aria-label={`Appeler ${BRAND.phones[0].name} au ${BRAND.phones[0].number}`}
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[0.9375rem] font-medium text-ink transition-[background-color,transform] duration-hover ease-out hover:bg-ink/10 active:scale-[0.97]"
             >
-              <PhoneIcon width={16} height={16} aria-hidden="true" />
-              <span className="hidden tabular-nums sm:inline">{BRAND.phones[0].number}</span>
-            </a>
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'hero' })}
-              aria-label="Écrire sur WhatsApp"
-              className="flex h-14 flex-none items-center justify-center gap-2.5 rounded-full px-5 text-[0.9375rem] font-medium text-ink transition-[background-color,transform] duration-hover ease-out hover:bg-ink/10 active:scale-[0.97]"
-            >
-              <WhatsappIcon width={17} height={17} />
-              <span className="hidden sm:inline">WhatsApp</span>
-            </a>
+              {BRAND.phones[0].number}
+            </Button>
           </div>
         </div>
 
-        {/* Repères de coin. */}
-        <p
-          ref={bind('fade')}
-          className="door-fade t-caps absolute bottom-8 left-8 z-[3] hidden text-ink/70 md:block lg:left-12"
-        >
-          Rénovation · depuis {BRAND.founded}
-        </p>
-        <p
-          ref={bind('fade2')}
-          className="door-fade t-caps absolute bottom-8 right-8 z-[3] hidden text-right leading-[1.9] text-ink/70 md:block lg:right-12"
-        >
-          Bruxelles
-          <br />
-          Toute la Belgique
-        </p>
+        {/* Repères de coin, posés sur les bords du contenu. */}
+        <Container className="pointer-events-none absolute inset-x-0 bottom-8 z-[3] hidden items-end justify-between md:flex">
+          <p ref={bind('fade')} className="door-fade t-caps text-ink/70">
+            Rénovation · depuis {BRAND.founded}
+          </p>
+          <p ref={bind('fade2')} className="door-fade t-caps text-right leading-[1.9] text-ink/70">
+            Bruxelles
+            <br />
+            Toute la Belgique
+          </p>
+        </Container>
         <span
           ref={bind('fade3')}
           aria-hidden="true"
           className="door-fade absolute bottom-0 left-1/2 z-[3] h-12 w-px -translate-x-1/2 bg-gradient-to-b from-transparent to-gilt/70"
         />
 
-        {/* Derrière la porte : l'offre, sur une carte de verre. */}
-        <div
-          ref={bind('final')}
-          data-page-cta
-          {...glow}
-          className="door-final glass absolute inset-x-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[4] rounded-[1.75rem] p-6 sm:inset-x-auto sm:left-8 sm:w-[34rem] sm:p-10 lg:bottom-14 lg:left-12"
-        >
-          <h2 className="t-h2">Bienvenue chez vous.</h2>
-          <p className="t-lead mt-4 text-ink/85">
-            {SERVICE_COUNT} métiers, un seul interlocuteur : {BRAND.founders[0].name}, du premier plan à la remise des clés.
-          </p>
-          <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
-            <Button to="/devis" size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}>
-              {CTA.label}
-            </Button>
-            <Button to="/realisations" variant="outlineLight" size="lg">
-              Nos réalisations
-            </Button>
+        {/* Derrière la porte : l'offre, sur une carte de verre alignée sur le
+            bord gauche du contenu. Au téléphone, elle laisse la barre d'onglets. */}
+        <Container className="pointer-events-none absolute inset-x-0 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[4] sm:bottom-10 lg:bottom-14">
+          <div
+            ref={bind('final')}
+            data-page-cta
+            className="door-final glass pointer-events-auto rounded-frame p-6 sm:w-[32rem] sm:p-8 lg:p-10"
+          >
+            <h2 className="t-h2">Bienvenue chez vous.</h2>
+            <p className="t-lead mt-4 text-ink/85">
+              {SERVICE_COUNT} métiers, un seul interlocuteur : {BRAND.founders[0].name}, du premier plan à la remise des clés.
+            </p>
+            <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
+              <Button to={CTA.to} size="lg" onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}>
+                {CTA.label}
+              </Button>
+              <Button to="/realisations" variant="outlineLight" size="lg">
+                Nos réalisations
+              </Button>
+            </div>
+            <p className="t-small mt-5 text-ink/70">
+              {BRAND.promises.quote} · {BRAND.promises.responseTime}
+            </p>
           </div>
-          <p className="t-small mt-5 text-ink/70">
-            {BRAND.promises.quote} · {BRAND.promises.responseTime}
-          </p>
-        </div>
+        </Container>
       </div>
     </section>
   );

@@ -98,26 +98,23 @@ export const whatsappUrl = (
 ) => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(message)}`;
 
 /**
- * Navigation (D-032).
- * Ordinateur : quatre entrées, la page Méthode reste accessible depuis
- * l'accueil, Savoir-faire, /devis, le menu mobile et le pied de page.
- * Téléphone : le menu plein écran liste toutes les pages ; la barre
- * d'onglets garde les trois destinations du parcours, plus Contact.
+ * Navigation de référence (phase 1, 2026-12-15, remplace D-032) :
+ * Accueil · Nos métiers · Réalisations · Notre entreprise · Contact.
+ * « Contact » n'est pas une page : la barre l'ajoute en bouton, il ouvre la
+ * feuille Contact. Méthode, Matériaux et FAQ restent dans le menu du
+ * téléphone, le pied de page et les liens des sections.
  */
 export const NAV = [
+  { label: 'Accueil', to: '/', end: true },
+  { label: 'Nos métiers', to: '/services' },
   { label: 'Réalisations', to: '/realisations' },
-  { label: 'Savoir-faire', to: '/services' },
-  { label: 'Matériaux', to: '/materiaux' },
-  { label: 'Méthode', to: '/methode' },
-  { label: 'Notre histoire', to: '/a-propos' },
+  { label: 'Notre entreprise', to: '/a-propos' },
 ];
 
 export const MENU = [
-  { label: 'Réalisations', to: '/realisations' },
-  { label: 'Savoir-faire', to: '/services' },
-  { label: 'Matériaux', to: '/materiaux' },
+  ...NAV,
   { label: 'Méthode', to: '/methode' },
-  { label: 'Notre histoire', to: '/a-propos' },
+  { label: 'Matériaux', to: '/materiaux' },
   { label: 'FAQ', to: '/faq' },
 ];
 

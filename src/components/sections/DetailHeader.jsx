@@ -19,7 +19,7 @@ export default function DetailHeader({ back, title, facts, image, sizes = '(min-
   const portrait = image.h > image.w;
 
   return (
-    <header className="pb-section pt-[calc(5.5rem+clamp(1.5rem,0.5rem+3vw,3.5rem))]">
+    <header className="sec pb-section pt-header">
       <Container>
         <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
           <div className="lg:col-span-5">

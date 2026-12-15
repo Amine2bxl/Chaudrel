@@ -44,6 +44,8 @@ export default {
         card: 'var(--r-card)',
         frame: 'var(--r-frame)',
         bar: 'var(--r-bar)',
+        nav: 'var(--r-nav)',
+        btn: 'var(--r-btn)',
       },
       boxShadow: {
         soft: 'var(--shadow-soft)',
@@ -54,9 +56,11 @@ export default {
         block: 'var(--space-block)',
         group: 'var(--space-group)',
         gutter: 'var(--gutter)',
+        header: 'var(--space-header)',
+        'nav-h': 'var(--nav-h)',
       },
       maxWidth: {
-        page: '85rem',
+        page: 'var(--container)',
         prose: '65ch',
       },
       transitionTimingFunction: {

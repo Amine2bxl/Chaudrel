@@ -81,7 +81,7 @@ export default function Links() {
           <Button to={CTA.to} size="lg" arrow className="w-full justify-between" onClick={t(EVENTS.QUOTE_CTA)}>
             {CTA.label}
           </Button>
-          <p className="mt-3 text-center text-[0.8125rem] text-muted">{CTA.note}</p>
+          <p className="mt-3 text-center text-[max(12px,0.8125rem)] text-muted">{CTA.note}</p>
 
           <ul className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
             <li>
@@ -97,7 +97,7 @@ export default function Links() {
               <Row to="/realisations" icon={GalleryIcon} label="Nos réalisations" hint="Chantiers livrés, photos réelles" />
             </li>
             <li>
-              <Row to="/services" icon={PinIcon} label="Savoir-faire" hint="Intérieur, enveloppe, extérieur" />
+              <Row to="/services" icon={PinIcon} label="Nos métiers" hint="Intérieur, enveloppe, extérieur" />
             </li>
           </ul>
 

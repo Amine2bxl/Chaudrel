@@ -17,13 +17,14 @@ const DOOR_PATH = `M${DOOR_POINTS.map((p) => p.join(' ')).join(' L')} Z`;
  * Sans photo : une lueur bronze et le monogramme en filigrane, à droite.
  *
  * Le titre s'affiche au premier rendu (pas de fondu) : c'est souvent le plus
- * grand élément de l'écran.
+ * grand élément de l'écran. Même taille de H1 sur toutes les pages
+ * intérieures (`t-h1`) ; `compact` ne change que le bas (`block`).
  */
 export default function PageHero({ eyebrow, title, lead, image, children, compact = false }) {
   const hasImage = Boolean(image);
 
   return (
-    <header className="relative isolate overflow-hidden">
+    <header className="sec relative isolate overflow-hidden">
       {hasImage ? (
         <div
           aria-hidden="true"
@@ -72,15 +73,15 @@ export default function PageHero({ eyebrow, title, lead, image, children, compac
       <Container
         className={cn(
           hasImage
-            ? '-mt-16 pb-section sm:-mt-24 lg:mt-0 lg:flex lg:min-h-[min(48rem,88svh)] lg:flex-col lg:justify-end lg:pt-40'
+            ? '-mt-16 pb-section sm:-mt-24 lg:mt-0 lg:flex lg:min-h-[min(48rem,88svh)] lg:flex-col lg:justify-end lg:pt-header'
             : compact
-              ? 'pb-10 pt-[calc(5.5rem+clamp(2rem,1rem+3vw,4rem))]'
-              : 'pb-section pt-[calc(5.5rem+clamp(2.5rem,1rem+5vw,6rem))]'
+              ? 'pb-block pt-header'
+              : 'pb-section pt-header'
         )}
       >
         <div className="max-w-[40rem]">
           {eyebrow && <p className="t-caps text-bronze-ink">{eyebrow}</p>}
-          <h1 className={cn(compact ? 't-h1' : 't-display', 'max-w-[13ch] text-balance', eyebrow && 'mt-5')}>
+          <h1 className={cn('t-h1 max-w-[13ch] text-balance', eyebrow && 'mt-5')}>
             {title}
           </h1>
           {lead && <p className="t-lead mt-6 max-w-[38ch] text-ink/80">{lead}</p>}

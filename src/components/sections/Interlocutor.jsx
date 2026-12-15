@@ -9,12 +9,12 @@ import { EVENTS, track } from '@/lib/analytics';
  *
  * Pas de portrait tant qu'on n'a pas sa photo (TODO_VALIDATION) : son
  * initiale, en très grand, dans le bronze. `story` : le lien vers Notre
- * histoire (inutile sur Notre histoire elle-même).
+ * entreprise (inutile sur cette page elle-même).
  */
 export default function Interlocutor({ source, story = true, className }) {
   const m = BRAND.founders[0];
   return (
-    <Section className={className ?? 'pt-0'}>
+    <Section className={className}>
       <Container>
         <Reveal className="grid items-center gap-8 border-t border-ink/10 pt-section lg:grid-cols-12 lg:gap-12">
           <span
@@ -34,12 +34,12 @@ export default function Interlocutor({ source, story = true, className }) {
                 href={`tel:${m.tel}`}
                 aria-label={`Appeler ${m.name} au ${m.number}`}
                 onClick={() => track(EVENTS.PHONE_CLICK, { source: `${source}_interlocutor` })}
-                className="press inline-flex h-14 items-center gap-3 rounded-full border border-ink/20 px-6 text-[1rem] font-medium tabular-nums transition-colors duration-hover ease-out hover:border-gilt/60"
+                className="press inline-flex h-14 items-center gap-3 rounded-btn border border-ink/20 px-6 text-[1rem] font-medium tabular-nums transition-colors duration-hover ease-out hover:border-gilt/60"
               >
                 <PhoneIcon width={16} height={16} aria-hidden="true" className="text-gilt" />
                 {m.number}
               </a>
-              {story && <TextLink to="/a-propos">Notre histoire</TextLink>}
+              {story && <TextLink to="/a-propos">Notre entreprise</TextLink>}
             </div>
           </div>
         </Reveal>

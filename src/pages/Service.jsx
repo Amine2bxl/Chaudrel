@@ -56,7 +56,7 @@ export default function Service() {
   return (
     <>
       <DetailHeader
-        back={{ to: `/services#${service.domain}`, label: 'Savoir-faire' }}
+        back={{ to: `/services#${service.domain}`, label: 'Nos métiers' }}
         title={service.title}
         facts={domainLabel(service.domain)}
         image={{ src: service.image, alt: service.imageAlt, w: service.imageW, h: service.imageH }}
@@ -73,13 +73,13 @@ export default function Service() {
             >
               Demander un devis {service.projectOf}
             </Button>
-            <p className="mt-3 text-[0.8125rem] text-muted">{CTA.note}</p>
+            <p className="mt-3 text-[max(12px,0.8125rem)] text-muted">{CTA.note}</p>
           </div>
         </Reveal>
       </DetailHeader>
 
       {service.groups?.length > 0 && (
-        <section aria-labelledby="scope-title" className="pb-section">
+        <section aria-labelledby="scope-title" className="sec py-section">
           <Container>
             <Reveal as="h2" id="scope-title" className="t-h2 max-w-[20ch]">
               Ce que nous <span className="t-accent">prenons en charge</span>
@@ -104,7 +104,7 @@ export default function Service() {
       )}
 
       {materials.length > 0 && (
-        <section aria-labelledby="materials-title" className="pb-section">
+        <section aria-labelledby="materials-title" className="sec py-section">
           <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
             <Reveal className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
               <h2 id="materials-title" className="t-h2">
@@ -139,7 +139,7 @@ export default function Service() {
       )}
 
       {related.length > 0 && (
-        <section aria-labelledby="jobs-title" className="pb-section">
+        <section aria-labelledby="jobs-title" className="sec py-section">
           <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
             <Reveal className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
               <h2 id="jobs-title" className="t-h2">
@@ -174,7 +174,7 @@ export default function Service() {
       )}
 
       {service.faqs?.length > 0 && (
-        <section aria-labelledby="faq-title" className="pb-section">
+        <section aria-labelledby="faq-title" className="sec py-section">
           <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
             <Reveal as="h2" id="faq-title" className="t-h2 lg:col-span-4">
               Vos questions
@@ -187,7 +187,7 @@ export default function Service() {
       )}
 
       {siblings.length > 0 && (
-        <section aria-label="Autres métiers" className="pb-section">
+        <section aria-label="Autres métiers" className="sec py-section">
           <Container>
             <div className="border-t border-greige pt-10 lg:pt-12">
               <h2 className="t-caps text-muted">Dans le même domaine · {domainLabel(service.domain)}</h2>

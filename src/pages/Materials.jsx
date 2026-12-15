@@ -32,7 +32,7 @@ export default function Materials() {
 
   return (
     <>
-      <PageHeader title="Matériaux" className="pb-10 lg:pb-12">
+      <PageHeader title="Matériaux">
         <Reveal as="p" delay={40} className="t-lead mt-6 max-w-[40ch] text-muted">
           Les matières que nous posons, famille par famille, et les métiers où elles servent.
         </Reveal>
@@ -53,7 +53,7 @@ export default function Materials() {
         </nav>
       </PageHeader>
 
-      <div className="space-y-16 pb-section lg:space-y-20">
+      <div className="sec space-y-16 py-section lg:space-y-20">
         {families.map((f) => (
           <section key={f.id} id={f.id} aria-labelledby={`${f.id}-title`}>
             <Container>
@@ -72,7 +72,7 @@ export default function Materials() {
                         sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 46vw"
                       >
                         <p className="mt-2 text-[0.875rem] leading-snug text-muted sm:pl-[1.375rem]">{m.line}</p>
-                        <p className="mt-2 text-[0.8125rem] leading-6 sm:pl-[1.375rem]">
+                        <p className="mt-2 text-[max(12px,0.8125rem)] leading-6 sm:pl-[1.375rem]">
                           <span className="sr-only">Métiers : </span>
                           {m.services
                             .map(getService)

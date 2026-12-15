@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <>
       <PageHero eyebrow="Erreur 404" title="Cette page n’existe pas." />
-      <Section className="pt-0">
+      <Section>
         {/* Deux issues, pas trois. La troisième - « Devis gratuit » - est déjà
             dans la barre de navigation et dans la barre d'action mobile : la
             répéter ici mettait trois portes de même taille devant quelqu'un qui

@@ -19,7 +19,7 @@ function ContactRow({ href, to, icon: Icon, label, detail, onClick, external }) 
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[0.9375rem] font-medium leading-snug text-ink">{label}</span>
-        {detail && <span className="mt-0.5 block text-[0.8125rem] leading-snug text-muted">{detail}</span>}
+        {detail && <span className="mt-0.5 block text-[max(12px,0.8125rem)] leading-snug text-muted">{detail}</span>}
       </span>
       <Arrow size={14} className="flex-none text-muted transition-transform duration-hover ease-out group-hover:translate-x-0.5" />
     </>
@@ -103,12 +103,12 @@ export default function ContactSheet() {
         <Link
           to={CTA.to}
           onClick={act(EVENTS.QUOTE_CTA)}
-          className="press mt-5 flex h-14 w-full items-center justify-center gap-2.5 btn-bronze rounded-full text-[1rem] font-semibold text-charcoal"
+          className="press mt-5 flex h-14 w-full items-center justify-center gap-2.5 btn-bronze rounded-btn text-[1rem] font-semibold text-charcoal"
         >
           {CTA.label}
           <Arrow size={15} />
         </Link>
-        <p className="mt-2.5 text-center text-[0.8125rem] text-muted">{CTA.note}</p>
+        <p className="mt-2.5 text-center text-[max(12px,0.8125rem)] text-muted">{CTA.note}</p>
 
         <ul className="mt-4 divide-y divide-greige border-t border-greige">
           {BRAND.founders.map((f) => (

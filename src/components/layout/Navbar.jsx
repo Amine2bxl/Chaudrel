@@ -7,7 +7,6 @@ import { Arrow, Button } from '@/components/ui';
 import { Logo } from '@/components/ui/Logo';
 import { CloseIcon } from '@/components/ui/Icons';
 import { useContactDialog } from '@/lib/contactDialog';
-import usePointerGlow from '@/lib/usePointerGlow';
 import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
 
 /** Deux traits, l'un plus court : le bouton du menu. */
@@ -44,29 +43,34 @@ function MenuScreen({ open, onClose }) {
 
   return (
     <dialog ref={ref} className="menu-screen overflow-y-auto text-ink" aria-label="Menu">
-      <div className="mx-auto flex min-h-full max-w-[35rem] flex-col px-gutter pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
-        <div className="flex h-[4.75rem] flex-none items-center justify-between">
-          <Link to="/" onClick={onClose} aria-label="Chaudrel Rénovation, accueil" className="rounded">
+      {/* Même place que la barre : le logo et la croix ne bougent pas à
+          l'ouverture, la croix prend la place du bouton menu. */}
+      <div className={BAR_FRAME}>
+        <div className={cn(BAR_INNER, 'border-transparent')}>
+          <Link to="/" onClick={onClose} aria-label="Chaudrel Rénovation, accueil" className="flex-none rounded">
             <Logo />
           </Link>
           <button
             type="button"
             onClick={onClose}
-            className="press -mr-2.5 grid h-11 w-11 place-items-center rounded-full text-ink"
+            className="press grid h-11 w-11 place-items-center rounded-btn text-ink"
             aria-label="Fermer le menu"
           >
             <CloseIcon size={22} />
           </button>
         </div>
+      </div>
 
-        <nav aria-label="Pages" className="mt-4">
+      <div className="mx-auto flex min-h-[calc(100%-var(--nav-top)-var(--nav-h))] max-w-[35rem] flex-col px-gutter pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+        <nav aria-label="Pages" className="mt-6">
           <ul className="border-t border-greige">
             {MENU.map((item, i) => (
               <li key={item.to} className="menu-item border-b border-greige" style={{ '--i': i }}>
                 <NavLink
                   to={item.to}
+                  end={item.end}
                   onClick={onClose}
-                  className="flex min-h-[3.75rem] items-center justify-between gap-4 py-2 font-display text-[2rem] leading-[1.15] tracking-[-0.015em]"
+                  className="flex min-h-[3.5rem] items-center justify-between gap-4 py-2 font-display text-[1.75rem] leading-[1.15] tracking-[-0.015em]"
                 >
                   {({ isActive }) => (
                     <>
@@ -95,7 +99,7 @@ function MenuScreen({ open, onClose }) {
             {CTA.label}
             <Arrow size={15} />
           </Button>
-          <p className="mt-3 text-center text-[0.8125rem] text-muted">{CTA.note}</p>
+          <p className="mt-3 text-center text-[max(12px,0.8125rem)] text-muted">{CTA.note}</p>
 
           <ul className="mt-6 border-t border-greige text-[0.9375rem]">
             {BRAND.founders.map((f) => (
@@ -131,96 +135,112 @@ function MenuScreen({ open, onClose }) {
   );
 }
 
+/* Cadre de la barre : le même que celui du contenu, moins le retrait
+   intérieur de la barre. Le logo tombe ainsi sur le bord gauche du contenu. */
+const BAR_FRAME =
+  'mx-auto w-full max-w-page px-[max(8px,calc(var(--gutter)-var(--nav-inset)))] pt-[var(--nav-top)]';
+const BAR_INNER =
+  'flex h-nav-h items-center justify-between gap-4 rounded-nav border pl-[var(--nav-inset)] pr-[var(--nav-pad)] lg:grid lg:grid-cols-[1fr_auto_1fr]';
+
+const LINK =
+  'relative flex h-10 items-center rounded-btn px-4 text-[1rem] transition-colors duration-hover ease-out hover:bg-ink/[0.06] hover:text-ink';
+
 /**
- * Barre du haut : une capsule de verre nuit, toujours visible, la même sur la
- * photo de l'ouverture comme sur le reste du site. Logo, cinq pages, l'appel
- * (feuille Contact) et le devis gratuit en bronze. Sur téléphone : le logo et
- * le menu plein écran.
+ * Barre du haut, d'après la PR 9 : un rectangle arrondi de 60 px, aligné sur
+ * le cadre du contenu. Logo officiel à gauche, les liens au centre exact,
+ * le devis gratuit à droite. En haut de page, la barre n'est qu'un filet ;
+ * dès que la page défile, le verre fumé la détache du contenu.
+ * Sous 1024 px : logo, devis, menu plein écran (la barre d'onglets du bas
+ * porte le reste).
  */
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
-  const { openDialog } = useContactDialog();
-  const glow = usePointerGlow();
+  const { open: contactOpen, openDialog } = useContactDialog();
 
   useEffect(() => setMenuOpen(false), [pathname]);
+
+  useEffect(() => {
+    // Un seul seuil : React ignore les mises à jour identiques, rien ne
+    // se rend pendant le défilement.
+    const sync = () => setScrolled(window.scrollY > 8);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    return () => window.removeEventListener('scroll', sync);
+  }, []);
 
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50" style={{ viewTransitionName: 'site-nav' }}>
         <a
           href="#main"
-          className="sr-only rounded-full bg-ink px-5 py-3 text-[0.9375rem] text-charcoal focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10"
+          className="sr-only rounded-btn bg-ink px-5 py-3 text-[0.9375rem] text-charcoal focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10"
         >
           Aller au contenu
         </a>
 
-        <div
-          {...glow}
-          className="glass mx-auto mt-2.5 flex w-[calc(100%-1.25rem)] max-w-[75rem] items-center justify-between gap-6 rounded-full bg-charcoal/75 py-1.5 pl-5 pr-1.5 sm:mt-3.5 lg:py-2 lg:pl-6 lg:pr-2"
-        >
-          <Link to="/" aria-label="Chaudrel Rénovation, accueil" className="flex-none rounded-full">
-            <Logo />
-          </Link>
+        <div className={BAR_FRAME}>
+          <div data-scrolled={scrolled} className={cn(BAR_INNER, 'nav-bar')}>
+            <Link to="/" aria-label="Chaudrel Rénovation, accueil" className="flex-none justify-self-start rounded">
+              <Logo />
+            </Link>
 
-          <nav aria-label="Navigation principale" className="hidden lg:block">
-            <ul className="flex items-center">
-              {NAV.map((item) => (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    className={({ isActive }) =>
-                      cn(
-                        'relative flex h-11 items-center rounded-full px-4 text-[0.875rem] transition-colors duration-hover ease-out hover:bg-ink/[0.07]',
-                        isActive ? 'text-ink' : 'text-ink/70 hover:text-ink'
-                      )
-                    }
+            <nav aria-label="Navigation principale" className="hidden lg:block">
+              <ul className="flex items-center gap-1">
+                {NAV.map((item) => (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      end={item.end}
+                      className={({ isActive }) => cn(LINK, isActive ? 'text-ink' : 'text-ink/70')}
+                    >
+                      {({ isActive }) => (
+                        <>
+                          {item.label}
+                          {isActive && (
+                            <span aria-hidden="true" className="absolute inset-x-4 bottom-1.5 h-px bg-bronze-deep" />
+                          )}
+                        </>
+                      )}
+                    </NavLink>
+                  </li>
+                ))}
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openDialog('navbar')}
+                    aria-haspopup="dialog"
+                    aria-expanded={contactOpen}
+                    className={cn(LINK, 'text-ink/70')}
                   >
-                    {({ isActive }) => (
-                      <>
-                        {item.label}
-                        {isActive && (
-                          <span
-                            aria-hidden="true"
-                            className="absolute bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gilt"
-                          />
-                        )}
-                      </>
-                    )}
-                  </NavLink>
+                    Contact
+                  </button>
                 </li>
-              ))}
-            </ul>
-          </nav>
+              </ul>
+            </nav>
 
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => openDialog('navbar')}
-              aria-label="Nous joindre"
-              title="Nous joindre"
-              className="press hidden h-11 w-11 place-items-center rounded-full text-ink/75 transition-colors duration-hover ease-out hover:bg-ink/[0.07] hover:text-ink lg:grid"
-            >
-              <PhoneIcon width={17} height={17} aria-hidden="true" />
-            </button>
-            <Button
-              to={CTA.to}
-              size="sm"
-              className="hidden lg:inline-flex"
-              onClick={() => track(EVENTS.QUOTE_CTA, { source: 'navbar' })}
-            >
-              {CTA.short}
-            </Button>
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-haspopup="dialog"
-              aria-expanded={menuOpen}
-              className="press grid h-11 w-11 place-items-center rounded-full text-ink transition-colors duration-hover ease-out hover:bg-ink/[0.07] lg:hidden"
-              aria-label="Ouvrir le menu"
-            >
-              <MenuGlyph />
-            </button>
+            <div className="flex items-center gap-1 justify-self-end">
+              <Button
+                to={CTA.to}
+                size="nav"
+                onClick={() => track(EVENTS.QUOTE_CTA, { source: 'navbar' })}
+              >
+                <span>
+                  Devis<span className="hidden sm:inline"> gratuit</span>
+                </span>
+              </Button>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(true)}
+                aria-haspopup="dialog"
+                aria-expanded={menuOpen}
+                className="press grid h-11 w-11 place-items-center rounded-btn text-ink transition-colors duration-hover ease-out hover:bg-ink/[0.06] lg:hidden"
+                aria-label="Ouvrir le menu"
+              >
+                <MenuGlyph />
+              </button>
+            </div>
           </div>
         </div>
       </header>

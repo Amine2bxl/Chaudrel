@@ -17,7 +17,7 @@ export default function CTASection({ source = 'cta', title = 'Parlons de votre p
   const contact = BRAND.founders[0];
 
   return (
-    <section className="relative isolate overflow-hidden bg-dusk py-section">
+    <section className="sec relative isolate overflow-hidden bg-dusk py-section">
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_32rem_at_85%_110%,rgb(var(--c-bronze-rgb)/0.22),transparent_70%)]"
@@ -39,7 +39,7 @@ export default function CTASection({ source = 'cta', title = 'Parlons de votre p
                 <span className="link-line pb-0.5">Appeler {contact.name}</span>
               </button>
             </div>
-            <p className="mt-4 text-[0.8125rem] text-muted">{CTA.note}</p>
+            <p className="mt-4 text-[max(12px,0.8125rem)] text-muted">{CTA.note}</p>
           </div>
         </Reveal>
       </Container>

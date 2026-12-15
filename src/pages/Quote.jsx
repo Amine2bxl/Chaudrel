@@ -300,7 +300,7 @@ export default function Quote() {
         lead={`Quatre étapes. ${BRAND.promises.responseTime}.`}
       />
 
-      <section className="pb-section">
+      <section className="sec py-section">
         <Container className="grid gap-x-16 gap-y-14 lg:grid-cols-12">
           <div className="lg:col-span-7 xl:col-span-8">
             <Progress step={step} />
@@ -628,7 +628,7 @@ function Progress({ step }) {
               </span>
               <span
                 className={cn(
-                  'mt-2.5 hidden text-[0.8125rem] sm:block',
+                  'mt-2.5 hidden text-[max(12px,0.8125rem)] sm:block',
                   n === step ? 'text-ink' : n < step ? 'text-ink/70' : 'text-muted'
                 )}
               >
@@ -744,7 +744,7 @@ function Summary({ data, onEdit }) {
       <dl className="divide-y divide-ink/[0.08] px-5">
         {rows.map((r) => (
           <div key={r.label} className="flex min-h-[3.25rem] items-center gap-4 py-2">
-            <dt className="w-20 flex-none text-[0.8125rem] text-muted">{r.label}</dt>
+            <dt className="w-20 flex-none text-[max(12px,0.8125rem)] text-muted">{r.label}</dt>
             <dd className={cn('min-w-0 flex-1 truncate text-[0.9375rem]', !r.value && 'text-ink/35')}>
               {r.value || '—'}
             </dd>
@@ -752,7 +752,7 @@ function Summary({ data, onEdit }) {
               <button
                 type="button"
                 onClick={() => onEdit(r.step)}
-                className="-mr-2 inline-flex min-h-11 flex-none items-center px-2 text-[0.8125rem] text-ink/70 transition-colors duration-hover ease-out hover:text-gilt"
+                className="-mr-2 inline-flex min-h-11 flex-none items-center px-2 text-[max(12px,0.8125rem)] text-ink/70 transition-colors duration-hover ease-out hover:text-gilt"
                 aria-label={`Modifier : ${r.label}`}
               >
                 Modifier
@@ -791,7 +791,7 @@ function Success({ contact }) {
           </Button>
         </div>
       </PageHero>
-      <section className="pb-section">
+      <section className="sec py-section">
         <Container>
           <h2 className="t-caps text-bronze-ink">La suite</h2>
           <ol className="mt-6 grid gap-10 sm:grid-cols-3">

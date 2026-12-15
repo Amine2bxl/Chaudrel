@@ -14,7 +14,7 @@ export default function Faq() {
     <>
       <PageHero eyebrow="FAQ" title="Les questions qu’on nous pose." />
 
-      <Section className="pt-0">
+      <Section>
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <nav aria-label="Thèmes" className="lg:col-span-3">
             <ul className="flex flex-wrap gap-2 lg:sticky lg:top-28 lg:flex-col lg:gap-0">

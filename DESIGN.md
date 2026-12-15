@@ -113,9 +113,13 @@ rounded:
   sheet-row: "18px"
   frame: "24px"
   bar: "22px"
+  btn: "10px"
+  nav: "18px"
   pill: "9999px"
 spacing:
-  gutter: "clamp(1.25rem, 0.6rem + 2.2vw, 3rem)"
+  container: "1320px"
+  gutter: "clamp(20px, 3.5vw, 48px)"
+  header: "nav-top + nav-h + clamp(2.5rem, 1.5rem + 4vw, 5rem)"
   group: "clamp(1.5rem, 1.2rem + 1vw, 2.25rem)"
   block: "clamp(2.25rem, 1.75rem + 2vw, 3.75rem)"
   section: "clamp(4.5rem, 3rem + 5vw, 9rem)"
@@ -123,22 +127,22 @@ components:
   button-primary:
     backgroundColor: "{colors.bronze}"
     textColor: "{colors.charcoal}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.btn}"
     height: "48px"
-    padding: "0 8px 0 24px"
+    padding: "0 24px"
   button-primary-hover:
     backgroundColor: "{colors.gilt}"
     textColor: "{colors.charcoal}"
   button-outline:
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.btn}"
     height: "44px"
     padding: "0 20px"
   nav-capsule:
     backgroundColor: "{colors.charcoal}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    height: "56px"
+    rounded: "{rounded.nav}"
+    height: "56px / 60px from 1024px"
   tab-bar:
     backgroundColor: "{colors.card}"
     textColor: "{colors.ink}"
@@ -218,7 +222,7 @@ Token names keep their role, not their hue: `ivory` is the page background, `ink
 - **Name** (clamp 1.375–1.75rem): card, job, trade and step names. **Name-sm** 1.25rem: questions, promises.
 - **Lead / Body** (17–19px / 17px, 1.6–1.65): 65ch max; one short sentence where possible. Quality over quantity.
 - **Control** 15px medium, sentence case. **Nav** 14px. **Meta** 13px.
-- **Caps** (12px, 600, 0.16em): eyebrows, places, categories.
+- **Caps** (12px, never under 11px at the desktop zoom, 600, 0.16em): eyebrows, places, categories. Notes never under 12px.
 
 ### Named Rules
 **The Two Voices Rule.** Serif titles, sans everything else; hierarchy from size and the serif/sans contrast, never bold serif.
@@ -227,7 +231,7 @@ Token names keep their role, not their hue: `ivory` is the page background, `ink
 
 ## Layout
 
-One container (max 85rem) with fluid gutters. Three vertical intervals: `section`, `block`, `group`. A floating navigation capsule; inner pages open on `PageHero`. On phones, one column and a floating tab bar; content keeps `--tabbar-space` free at the bottom.
+One frame in pixels so the 87.5% desktop zoom does not shrink it: `--container` 1320px with `--gutter` clamp(20px, 3.5vw, 48px), so content runs 1224px wide at 1440. Three vertical intervals: `section`, `block`, `group`. Sections on the page carry `.sec`; two `.sec` in a row do not double the gap (`.sec + .sec` drops the top), night-fall bands included because they start and end on the page colour. Every inner page opens with `pt-header` (bar + one interval); editorial headers end with `section`, index headers with filters end with `block`. All inner H1s are `t-h1`; `t-display` is kept for the home hero and the final call. On phones, one column and a floating tab bar; content keeps `--tabbar-space` free at the bottom.
 
 **The Open Layout Rule.** Sections sit on the page, separated by rhythm and 1px rules. A section never wraps its content in a second box (no board inside a band, no card around a list). Cards exist only where they are the object: a job, a trade, a choice in the quote form, the quote summary.
 
@@ -237,23 +241,23 @@ Depth comes from light, not shadow: halos, veils and the glass edge. Shadows are
 
 ## Shapes
 
-Cards and images 14px, large frames 24px, fields 12px; buttons, filters and chips are pills; tab bar and sheet 22px.
+Cards and images 14px, large frames 24px, fields 12px, buttons 10px, navigation bar 18px; filters and chips stay pills; tab bar and sheet 22px.
 
 ## Components
 
 ### Buttons
-- **Primary:** brushed bronze gradient, charcoal label, pill 44 / 48 / 56px, the arrow in a charcoal circle. On hover the metal lights up (the gradient slides, 300ms) and a gilt edge appears; nothing changes size. Press scale(.97), 160ms. Label: « Demander un devis gratuit » (`CTA.label`) or « Devis gratuit » (`CTA.short`), always to /devis.
+- **Primary:** brushed bronze gradient, charcoal label, 10px rectangle 44 / 48 / 56px (bar size 44px), a bare arrow that slides 2px on hover. On hover the metal lights up (the gradient slides, 300ms) and a gilt edge appears; nothing changes size. Press scale(.97), 160ms. Label: « Demander un devis gratuit » (`CTA.label`) or « Devis gratuit » (`CTA.short`), always to /devis.
 - **Outline:** 1px ink 25% border, ink label; hover border 60%.
 - **Text link:** underline drawn left to right on hover (180ms) and an arrow.
 
 ### Navigation capsule (desktop and phone)
-A glass pill floating 10–14px from the top, max 75rem: logo (monogram + CHAUDREL RÉNOVATION, nothing beneath), five links (Réalisations, Savoir-faire, Matériaux, Méthode, Notre histoire) as 44px pills with a gilt dot under the current page, a phone button that opens the contact sheet, the primary « Devis gratuit » button. Below 1024px: logo and the menu button. A soft light follows the pointer across the glass and lights its edge in gilt (`usePointerGlow`), off without a mouse.
+Taken from PR 9 (2026-12-15): an 18px-radius bar 10–12px from the top, 56px then 60px from 1024px, as wide as the frame; its inner padding (`--nav-inset`) puts the logo on the content's left edge at every width. Three columns on desktop: the real logo (CR monogram + the CHAUDREL wordmark path from `marque/logo/chaudrel-logo-cream.svg`, wordmark at 0.36 of the monogram height, no effect), the reference navigation centred (Accueil · Nos métiers · Réalisations · Notre entreprise · Contact; Contact opens the sheet), the primary « Devis gratuit » on the right. Links are 40px, 10px radius, ink 70% → ink with a faint fill on hover; the current page gets ink and a 1px bronze rule. At the top of a page the bar is a hairline on the night; once the page scrolls (8px) it turns to smoked glass (charcoal 74%, blur 16px). Below 1024px: logo, « Devis » and the menu button. No pointer glow.
 
 ### Menu (phone)
-Native `<dialog>` full screen on the page colour with grain: six pages in Prata separated by rules (bronze dot on the current page), then the primary CTA and its note, Matteo's line and WhatsApp.
+Native `<dialog>` full screen on the page colour with grain, its header in the exact place of the bar: seven pages in Prata separated by rules (bronze dot on the current page), then the primary CTA and its note, Matteo's line and WhatsApp.
 
 ### Tab bar (phone)
-Floating 12px from the edges, 64px, card 92% with blur. Accueil · Réalisations · Savoir-faire · Contact; the active tab gets the filled icon and a dot. Contact opens the sheet. Hidden while a form field has focus.
+Floating 12px from the edges, 64px, card 92% with blur. Accueil · Métiers · Réalisations · Contact (same order as the bar); the active tab gets the filled icon and a dot. Contact opens the sheet. Hidden while a form field has focus.
 
 ### Contact sheet
 Native `<dialog>`: bottom sheet on phones, centred card from 768px. The primary CTA and its note, then rows: Appeler Matteo (number), WhatsApp, E-mail.
@@ -262,13 +266,16 @@ Native `<dialog>`: bottom sheet on phones, centred card from 768px. The primary 
 Charcoal, the former `main` footer. Band 1: the stacked cream logo with one line on what Chaudrel does, Matteo's line, e-mail and address. Band 2: every page as a link, « Devis gratuit » in gilt, the networks. Band 3: copyright and VAT, Nous joindre, Tous nos liens, Mentions légales.
 
 ### Door hero (home, signature)
-The former `main` hero, 200svh, pinned. The CR monogram fills the screen, its bronze door opens with the scroll onto the salon photo (`salon-moulures.webp`), then a glass card rises: « Bienvenue chez vous. », one line on the nine trades and Matteo, the primary CTA and « Nos réalisations », the promises line. A bottom bar carries « Devis gratuit », Matteo's number and WhatsApp. On phones the card clears the tab bar. Reduced motion: no pin, the final state shows at once.
+The former `main` hero, 200svh, pinned. The CR monogram fills the screen, its bronze door opens with the scroll onto the salon photo (`salon-moulures.webp`), then a glass card rises: « Bienvenue chez vous. », one line on the nine trades and Matteo, the primary CTA and « Nos réalisations », the promises line. Under the headline, as in PR 9: « Devis gratuit » and Matteo's number as an outline button. Corner marks and the final card sit on the content frame. On phones the card clears the tab bar. Reduced motion: no pin, the final state shows at once.
 
 ### Page hero (inner pages)
-With a photo: the cinematic split. The photo takes 64% on the right and fades into the page by the left (mask from transparent to black at 55%) and by the bottom, so grain and halo run through it; the H1 sits on the night on the left. On phones the photo sits above and fades by the bottom. Without a photo: a bronze halo and the CR monogram as a watermark on the right (letters at ink 4.5%, the door in bronze). Compact variant for legal pages: no watermark, smaller H1. The title shows at first paint.
+With a photo: the cinematic split. The photo takes 64% on the right and fades into the page by the left (mask from transparent to black at 55%) and by the bottom, so grain and halo run through it; the H1 sits on the night on the left. On phones the photo sits above and fades by the bottom. Without a photo: a bronze halo and the CR monogram as a watermark on the right (letters at ink 4.5%, the door in bronze). Compact variant (legal, quote): no watermark, ends with `block`. Same `t-h1` as every inner page. The title shows at first paint.
 
 ### Interlocutor
-Shared by Home and Notre histoire: a giant « M » in the bronze gradient, « Votre interlocuteur » in caps, Matteo at headline size, one line on his role (plans, materials, site follow-up), his direct line as a pill, and « Notre histoire » when shown on Home. Never « architecte ».
+Shared by Home and Notre histoire: a giant « M » in the bronze gradient, « Votre interlocuteur » in caps, Matteo at headline size, one line on his role (plans, materials, site follow-up), his direct line as a 10px outline button, and « Notre entreprise » when shown on Home. Never « architecte ».
+
+### Trade panels (home, « Nos métiers »)
+Taken from PR 9: the nine trades as photo panels in a row (38rem tall), one open (flex 6) and the others folded to a 14px-radius strip with the name set vertically under a charcoal 55% veil. Hover or keyboard focus opens a panel, a click enters the trade; on touch the first tap opens, the second enters. Below 1024px the strips stack (46rem, 48px per folded strip). Only `flex-grow` animates (700ms ease-out), none with reduced motion. The open title is a panel step of its own: 1.75 / 2.25 / 2.625rem.
 
 ### Cards (jobs, trades)
 Photo in a 14px frame, Prata name, category in caps, an arrow in a 36px outline circle that fills on hover. Real job photos only for jobs.

@@ -6,8 +6,9 @@ import { TabContactIcon, TabHomeIcon, TabProjectsIcon, TabSkillsIcon } from '@/c
 
 const TABS = [
   { label: 'Accueil', to: '/', icon: TabHomeIcon, end: true },
+  // Même ordre que la barre du haut ; « Métiers » seul faute de place.
+  { label: 'Métiers', to: '/services', icon: TabSkillsIcon },
   { label: 'Réalisations', to: '/realisations', icon: TabProjectsIcon },
-  { label: 'Savoir-faire', to: '/services', icon: TabSkillsIcon },
 ];
 
 const FIELD = 'input, textarea, select, [contenteditable="true"]';

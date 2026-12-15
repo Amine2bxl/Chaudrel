@@ -1,36 +1,32 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import Hero from '@/components/sections/Hero';
 import CTASection from '@/components/sections/CTASection';
 import Interlocutor from '@/components/sections/Interlocutor';
+import TradesPanels from '@/components/sections/TradesPanels';
+import BeforeAfter from '@/components/sections/BeforeAfter';
 import ProjectCard from '@/components/ui/ProjectCard';
-import MaterialSwatch from '@/components/ui/MaterialSwatch';
-import { ArrowCircle, Container, Section, SectionHeading, TextLink } from '@/components/ui';
+import { Container, Section, SectionHeading, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
-import { cn } from '@/lib/utils';
 import { BRAND } from '@/data/site';
-import { getProject } from '@/data/projects';
-import { DOMAINS, servicesByDomain } from '@/data/services';
+import { getProject, PROJECTS } from '@/data/projects';
 import { METHOD } from '@/data/method';
-import { BOARD } from '@/data/materials';
 import { TESTIMONIALS_VALIDATED } from '@/data/testimonials';
 import Testimonials from '@/components/sections/Testimonials';
 
 /**
- * L'accueil répond dans l'ordre aux questions d'un propriétaire qui compare :
- * qui êtes-vous, est-ce bien fait, faites-vous mon chantier, comment ça se
- * passe, avec quoi, avec qui ; puis il demande le devis.
+ * Ordre de référence (demande client du 2026-12-15) : hero, signature,
+ * métiers, réalisations, avant / après, méthode, à propos, devis.
+ * Les matériaux gardent leur page (/materiaux) ; ils ne sont plus ici.
  */
 export default function Home() {
   return (
     <>
       <Hero />
       <WhyChaudrel />
+      <Trades />
       <FeaturedProjects />
-      <Domains />
+      <BeforeAfterMoment />
       <MethodMoment />
-      <MaterialBoard />
       <Interlocutor source="home" />
       {TESTIMONIALS_VALIDATED && <Testimonials />}
       <CTASection source="home" />
@@ -38,7 +34,7 @@ export default function Home() {
   );
 }
 
-/* ---------- 2. Pourquoi Chaudrel : quatre faits validés, entre deux filets ---------- */
+/* ---------- 2. Signature : quatre faits validés ---------- */
 
 const FACTS = [
   { title: `Depuis ${BRAND.founded}`, text: 'Né à Schaerbeek, sur chantier dans toute la Belgique.' },
@@ -49,12 +45,12 @@ const FACTS = [
 
 function WhyChaudrel() {
   return (
-    <section aria-labelledby="why-title" className="pt-section">
+    <Section aria-labelledby="why-title">
       <Container>
         <h2 id="why-title" className="sr-only">
           Pourquoi Chaudrel
         </h2>
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-4">
+        <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {FACTS.map((f, i) => (
             <Reveal as="li" key={f.title} delay={i * 40} className="border-l border-bronze/40 pl-5">
               <h3 className="t-h3">{f.title}</h3>
@@ -63,11 +59,30 @@ function WhyChaudrel() {
           ))}
         </ul>
       </Container>
-    </section>
+    </Section>
   );
 }
 
-/* ---------- 3. Réalisations : un grand, deux moyens ---------- */
+/* ---------- 3. Nos métiers : neuf panneaux photo (repris de la PR 9) ---------- */
+
+function Trades() {
+  return (
+    <Section>
+      <Container>
+        <Reveal>
+          <SectionHeading title="Du sol au toit," accent="jusqu’au jardin.">
+            <TextLink to="/services">Tous les métiers</TextLink>
+          </SectionHeading>
+        </Reveal>
+        <Reveal className="mt-block">
+          <TradesPanels />
+        </Reveal>
+      </Container>
+    </Section>
+  );
+}
+
+/* ---------- 4. Réalisations : un grand, deux moyens ---------- */
 
 function FeaturedProjects() {
   const big = getProject('abords-et-garages');
@@ -112,101 +127,34 @@ function FeaturedProjects() {
   );
 }
 
-/* ---------- 4. Savoir-faire : trois domaines ----------
-   Sur grand écran, une seule grande image à gauche : celle du domaine que
-   l'on survole ou que l'on atteint au clavier. Sur téléphone, chaque domaine
-   porte la sienne. */
+/* ---------- 5. Avant / après ----------
+   Seulement avec deux photos prises du même point de vue (`beforeAfter` dans
+   projects.js). Aucune paire ne l'est aujourd'hui : la section reste absente. */
 
-function Domains() {
-  const [active, setActive] = useState(DOMAINS[0].id);
-
+function BeforeAfterMoment() {
+  const project = PROJECTS.find((p) => p.beforeAfter);
+  if (!project) return null;
   return (
-    <Section className="pt-0">
+    <Section>
       <Container>
         <Reveal>
-          <SectionHeading title="Du sol au toit," accent="jusqu’au jardin.">
-            <TextLink to="/services">Tous les métiers</TextLink>
+          <SectionHeading title="Avant," accent="après.">
+            <TextLink to={`/realisations/${project.slug}`}>{project.title}</TextLink>
           </SectionHeading>
         </Reveal>
-
-        <div className="mt-block grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="relative hidden min-h-[26.25rem] overflow-hidden rounded-card bg-linen lg:col-span-5 lg:block">
-            {DOMAINS.map((d) => (
-              <img
-                key={d.id}
-                {...imageAttrs(d.image, '40vw')}
-                alt=""
-                width={d.w}
-                height={d.h}
-                loading="lazy"
-                decoding="async"
-                className={cn(
-                  'absolute inset-0 h-full w-full object-cover transition-opacity duration-[240ms] ease-out',
-                  active === d.id ? 'opacity-100' : 'opacity-0'
-                )}
-              />
-            ))}
-          </Reveal>
-
-          <ul className="border-t border-greige lg:col-span-7">
-            {DOMAINS.map((d, i) => (
-              <Reveal
-                as="li"
-                key={d.id}
-                delay={i * 40}
-                className="border-b border-greige py-7 lg:py-9"
-                onMouseEnter={() => setActive(d.id)}
-                onFocus={() => setActive(d.id)}
-              >
-                <div className="mb-5 aspect-[16/9] overflow-hidden rounded-card bg-linen lg:hidden">
-                  <img
-                    {...imageAttrs(d.image, '100vw')}
-                    alt={d.alt}
-                    width={d.w}
-                    height={d.h}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <h3>
-                  <Link
-                    to={`/services#${d.id}`}
-                    className="card-link group flex items-center justify-between gap-6"
-                  >
-                    <span
-                      className={cn(
-                        't-h2 transition-colors duration-hover ease-out',
-                        active === d.id ? 'lg:text-ink' : 'lg:text-ink/55'
-                      )}
-                    >
-                      {d.title}
-                    </span>
-                    <ArrowCircle />
-                  </Link>
-                </h3>
-                <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] text-muted">
-                  {servicesByDomain(d.id).map((s) => (
-                    <li key={s.slug}>
-                      <Link
-                        to={`/services/${s.slug}`}
-                        className="inline-flex min-h-11 items-center transition-colors duration-hover ease-out hover:text-ink"
-                      >
-                        <span className="link-line">{s.title}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
+        <BeforeAfter
+          before={project.beforeAfter.before}
+          after={project.beforeAfter.after}
+          label={project.title}
+          ratio="aspect-[3/2]"
+          className="mt-block"
+        />
       </Container>
     </Section>
   );
 }
 
-/* ---------- 5. Méthode : le moment sombre ---------- */
+/* ---------- 6. Méthode : le moment sombre ---------- */
 
 function MethodMoment() {
   const plans = METHOD[1];
@@ -253,30 +201,6 @@ function MethodMoment() {
             ))}
           </ol>
         </div>
-      </Container>
-    </Section>
-  );
-}
-
-/* ---------- 6. Planche de matériaux ---------- */
-
-function MaterialBoard() {
-  return (
-    <Section>
-      <Container>
-        <Reveal>
-          <SectionHeading title="Des matériaux" accent="choisis avec vous.">
-            <TextLink to="/materiaux">Tous les matériaux</TextLink>
-          </SectionHeading>
-        </Reveal>
-
-        <Reveal className="mt-block">
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-6">
-            {BOARD.map((m) => (
-              <MaterialSwatch key={m.id} material={m} sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 46vw" />
-            ))}
-          </ul>
-        </Reveal>
       </Container>
     </Section>
   );

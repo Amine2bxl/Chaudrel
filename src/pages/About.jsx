@@ -32,7 +32,7 @@ export default function About() {
         image={{ src: '/photos/salle-a-manger-portes.webp', w: 1376, h: 768 }}
       />
 
-      <Section className="pt-0">
+      <Section>
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal as="h2" className="t-caps text-bronze-ink lg:col-span-3 lg:pt-3">
             Le récit

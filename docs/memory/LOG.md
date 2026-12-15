@@ -92,3 +92,12 @@
 - Lighthouse mobile en local : mesuré pendant l'agrandissement (CPU partagé), l'accueil tombait à 80 (TBT 560 ms) ; machine libre : accueil 96, devis 95, notre histoire 95, accessibilité / bonnes pratiques / SEO 100. Toujours mesurer sur machine au repos.
 - Le devis perdait 4 points d'accessibilité : `role="progressbar"` sur un `<ol>` (rôle interdit, `<li>` orphelins). Corrigé : `<div role="progressbar">`, segments `aria-hidden`.
 - Script : `<scratchpad>/esr/towebp.py` (ne remplace que les images citées dans `src/`).
+
+## 2026-12-15 — Phase 1 du client : layout (D-047)
+- Audit mesuré au navigateur (scripts `shoot.cjs`, `audit.cjs`, `qa.cjs` du scratchpad, non versionnés) : cadre 1190 px, capsule 1050 px à x195 pour un contenu à x165, en-têtes 378–808 px, H1 63/81 px.
+- Comparaison avec la PR 9 (worktree `git worktree add ../pr9 origin/claude/nifty-cori-luil5q`) : racine 16 px, cadre 1320, barre 60 px r14, CTA r10.
+- Erreur : `git fetch` en clone superficiel ne remplissait que FETCH_HEAD ; corrigé avec `refs/heads/X:refs/remotes/origin/X`. `gh pr list` (GraphQL) refusé : `gh api repos/Amine2bxl/chaudrel/pulls`.
+- Erreur : panneaux métiers au toucher, le premier appui entrait dans la page (le focus du toucher ouvrait le panneau avant le clic). Corrigé : focus pris en compte seulement s'il est `:focus-visible`.
+- Écart logo / contenu de 6 px à 320 : `--nav-inset` 12 px sous 640 px, plancher 8 px du cadre de barre.
+- `impeccable detect` sur pages rendues : textes 9,6–11,4 px (zoom 87,5 %) corrigés par planchers ; restent dégradé de texte, halo bronze (DA, D-042), sur-titres, colonne longue du devis (gardé tel quel).
+- Dossiers locaux du client inaccessibles (aucun ordinateur joint) : références prises dans le dépôt (`docs/PHOTOS.md`, `marque/logo/`).

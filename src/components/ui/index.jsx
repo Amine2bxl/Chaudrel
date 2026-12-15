@@ -15,15 +15,17 @@ export function Container({ className, children, as: Tag = 'div', ...rest }) {
   );
 }
 
+/* `sec` : fond sans bord visible (la page, ou la nuit qui part et revient au
+   fond de page) - deux sections voisines partagent un seul espace. */
 const TONES = {
-  ivory: '',
+  ivory: 'sec',
   linen: 'bg-linen',
   card: 'bg-card',
   // Moment sombre : texte ivoire, accents dorés.
   charcoal: 'on-dark bg-charcoal',
   walnut: 'on-dark bg-walnut',
   // Brun qui monte puis redescend : la lumière d'une lampe dans la nuit.
-  dusk: 'bg-dusk',
+  dusk: 'sec bg-dusk',
 };
 
 export function Section({ id, tone = 'ivory', className, children, as: Tag = 'section', ...rest }) {
@@ -62,9 +64,10 @@ export function SectionHeading({ title, accent, as: Tag = 'h2', className, title
 }
 
 /* ---------- Boutons ----------
-   Pastilles, libellé en casse normale. Un seul bouton principal par écran :
-   le bronze de la porte, libellé charbon. À l'appui, le bouton s'enfonce
-   (scale .97). */
+   Rectangles arrondis de 10 px (géométrie de la PR 9, comme la barre de
+   navigation), libellé en casse normale. Trois hauteurs : 44, 48, 56 px.
+   Un seul bouton principal par écran : le bronze de la porte, libellé
+   charbon. À l'appui, le bouton s'enfonce (scale .97). */
 const VARIANTS = {
   // Le bronze brossé de la porte ; au survol, le reflet glisse (btn-bronze).
   primary: 'btn-bronze text-charcoal shadow-soft',
@@ -75,6 +78,8 @@ const VARIANTS = {
 };
 
 const BTN_SIZES = {
+  // Barre de navigation : en pixels, comme la barre (60 px, retrait 8 px).
+  nav: 'h-[44px] px-[18px] text-[14px]',
   sm: 'h-11 px-5 text-[0.9375rem]',
   md: 'h-12 px-6 text-[0.9375rem]',
   lg: 'h-14 px-7 text-[1rem]',
@@ -90,7 +95,7 @@ const BTN_WRAP_SIZES = {
 
 export function Button({ to, href, variant = 'primary', size = 'md', className, children, icon, arrow = false, wrap = false, ...rest }) {
   const classes = cn(
-    'press group/btn inline-flex select-none items-center gap-3 rounded-full font-medium',
+    'press group/btn inline-flex select-none items-center gap-3 rounded-btn font-medium',
     wrap ? 'max-w-full justify-between text-left leading-snug' : 'justify-center whitespace-nowrap',
     'transition-[background-color,border-color,color,transform] duration-hover ease-out',
     VARIANTS[variant],
@@ -101,14 +106,9 @@ export function Button({ to, href, variant = 'primary', size = 'md', className, 
     <>
       {icon}
       {children}
-      {arrow &&
-        (variant === 'primary' ? (
-          <span className="-mr-3 grid h-8 w-8 flex-none place-items-center rounded-full bg-charcoal/90 text-gilt transition-transform duration-hover ease-out group-hover/btn:translate-x-0.5">
-            <Arrow size={14} />
-          </span>
-        ) : (
-          <Arrow size={15} className="flex-none" />
-        ))}
+      {arrow && (
+        <Arrow size={15} className="flex-none transition-transform duration-hover ease-out group-hover/btn:translate-x-0.5" />
+      )}
     </>
   );
   if (to)
@@ -228,10 +228,11 @@ export function Photo({
 /**
  * En-tête de page intérieure : le titre seul (D-013), un H1 par page.
  * `children` : ce qui se pose sous le titre (filtres, une ligne).
+ * Pages d'index : le bas vaut `block`, la liste suit ses filtres de près.
  */
 export function PageHeader({ title, accent, children, className }) {
   return (
-    <header className={cn('pb-block pt-[calc(5.5rem+clamp(2.5rem,1.5rem+4vw,5.5rem))]', className)}>
+    <header className={cn('sec pb-block pt-header', className)}>
       <Container>
         <Reveal as="h1" className="t-h1 max-w-[18ch]">
           {title}

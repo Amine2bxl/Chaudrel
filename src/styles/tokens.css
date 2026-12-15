@@ -69,20 +69,39 @@
   --r-card: 14px;
   --r-frame: 24px;
   --r-bar: 22px;
+  /* Barre de navigation (rectangle arrondi, PR 9) et boutons d'action. */
+  --r-nav: 18px;
+  --r-btn: 10px;
 
   /* ---------- Ombres : toujours dans le noir chaud ---------- */
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.25), 0 14px 34px -18px rgb(0 0 0 / 0.7);
   --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.3), 0 30px 60px -28px rgb(0 0 0 / 0.85);
 
   /* ---------- Rythme vertical ----------
-     section  d'une section à l'autre
+     section  d'une section à l'autre (une seule fois : deux sections
+              voisines ne doublent pas l'espace, voir `.sec` dans index.css)
      block    d'un titre à son contenu
      group    d'un groupe apparenté au suivant */
   --space-section: clamp(4.5rem, 3rem + 5vw, 9rem);
   --space-block: clamp(2.25rem, 1.75rem + 2vw, 3.75rem);
   --space-group: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
-  /* Marge de page : les images ne touchent jamais les bords. */
-  --gutter: clamp(1.25rem, 0.6rem + 2.2vw, 3rem);
+
+  /* ---------- Cadre de page (phase 1, 2026-12-15) ----------
+     Le cadre est en pixels, pas en rem : le rendu à 87,5 % sur bureau
+     (D-042) réduit le texte, pas la largeur du cadre. 1320 px moins deux
+     marges de 48 px = 1224 px de contenu, la mesure de la PR 9.
+     La barre de navigation s'aligne sur ce cadre : son logo et son bouton
+     tombent sur les bords du contenu (`--nav-inset`). */
+  --container: 1320px;
+  /* Marge de page : 20 px au téléphone, 48 px sur grand écran. */
+  --gutter: clamp(20px, 3.5vw, 48px);
+  --nav-top: 10px;
+  --nav-h: 56px;
+  /* Retrait intérieur de la barre : bouton à 8 px du bord, rayon 18 - 8 = 10. */
+  --nav-pad: 8px;
+  --nav-inset: 12px;
+  /* Haut des en-têtes de page : sous la barre, puis le même air partout. */
+  --space-header: calc(var(--nav-top) + var(--nav-h) + clamp(2.5rem, 1.5rem + 4vw, 5rem));
 
   /* ---------- Mouvement ----------
      Une seule courbe de sortie, sans rebond ; jamais d'ease-in. */
@@ -103,4 +122,18 @@
   /* Hauteur de la barre d'onglets mobile, marge comprise : les pages
      réservent cette place en bas pour que rien ne passe dessous. */
   --tabbar-space: calc(64px + 24px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Barre : plus haute et plus détachée du bord sur grand écran. */
+@media (min-width: 640px) {
+  :root {
+    --nav-top: 12px;
+    --nav-inset: 16px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --nav-h: 60px;
+    --nav-inset: 20px;
+  }
 }
