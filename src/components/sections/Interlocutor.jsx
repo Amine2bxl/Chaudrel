@@ -20,7 +20,7 @@ export default function Interlocutor({ source, story = true, className }) {
   return (
     <Section className={className}>
       <Container>
-        <Reveal className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="grid items-center gap-6 lg:grid-cols-12 lg:gap-16">
           <Photo
             src={PLANS.image}
             alt=""
@@ -34,10 +34,8 @@ export default function Interlocutor({ source, story = true, className }) {
             <h2 className="t-h2">
               {m.name}, <span className="t-accent">votre interlocuteur.</span>
             </h2>
-            <p className="t-lead mt-4 max-w-[44ch] text-muted">
-              Il dessine les plans, choisit les matériaux avec vous et suit votre chantier jusqu’à la remise des clés.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <p className="t-lead mt-3 max-w-[40ch] text-muted">Il dessine les plans et vous suit jusqu’aux clés.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a
                 href={`tel:${m.tel}`}
                 aria-label={`Appeler ${m.name} au ${m.number}`}

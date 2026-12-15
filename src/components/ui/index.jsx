@@ -166,6 +166,28 @@ export function ArrowCircle({ className, tone = 'ink' }) {
   );
 }
 
+/**
+ * Liste en pastilles (D-050) : ce qu'un métier ou un chantier comprend, en
+ * quelques mots chacun. Remplace les listes à filets.
+ */
+export function Pills({ items, className, size = 'md' }) {
+  return (
+    <ul className={cn('flex flex-wrap gap-2', className)}>
+      {items.map((item) => (
+        <li
+          key={item}
+          className={cn(
+            'inline-flex items-center rounded-full bg-ink/[0.06] text-ink/85 ring-1 ring-inset ring-ink/[0.08]',
+            size === 'sm' ? 'h-8 px-3 text-[0.8125rem]' : 'h-9 px-3.5 text-[0.875rem]'
+          )}
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Lien texte : le trait se dessine au survol, la flèche dit qu'il mène ailleurs. */
 export function TextLink({ to, href, className, children, ...rest }) {
   const classes = cn(

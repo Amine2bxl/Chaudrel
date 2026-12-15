@@ -1,63 +1,53 @@
 import PageHero from '@/components/sections/PageHero';
 import CTASection from '@/components/sections/CTASection';
-import BelgiumCoverage from '@/components/sections/BelgiumCoverage';
 import FaqAccordion from '@/components/sections/FaqAccordion';
-import { Container, Section, SectionHeading, TextLink } from '@/components/ui';
+import { Container, Section, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { METHOD } from '@/data/method';
 import { faqsById } from '@/data/faqs';
 
-const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
-
-
 export default function Method() {
   return (
     <>
-      <PageHero
-        title="Notre méthode"
-        lead="Quatre étapes, un seul interlocuteur. Des plans avant le devis, des dates avant le chantier."
-      />
+      <PageHero title="Notre méthode" lead="Quatre étapes, un seul interlocuteur." />
 
-      {/* Les étapes : une rangée chacune, l'image toujours du même côté. */}
+      {/* Les étapes en cartes photo (D-050) : deux par rangée sur téléphone,
+          quatre sur grand écran. Peu de mots, ce que vous recevez en bas. */}
       <Section>
         <Container>
-          <ol className="grid gap-block">
+          <ol className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
             {METHOD.map((step, i) => (
-              <li key={step.n} className="grid items-center gap-6 sm:grid-cols-12 sm:gap-10 lg:gap-16">
-                <Reveal className="relative aspect-[3/2] overflow-hidden rounded-frame bg-linen sm:col-span-5">
+              <Reveal as="li" key={step.n} delay={i * 40} className="flex flex-col">
+                <div className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-linen">
                   <img
-                    {...imageAttrs(step.image, '(min-width: 640px) 40vw, 100vw')}
+                    {...imageAttrs(step.image, '(min-width: 1024px) 24vw, 50vw')}
                     alt={step.alt}
                     width={step.w}
                     height={step.h}
-                    loading={i ? 'lazy' : undefined}
+                    loading={i > 1 ? 'lazy' : undefined}
                     decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover"
+                    className="absolute inset-0 -z-10 h-full w-full object-cover"
                   />
-                </Reveal>
-                <Reveal delay={40} className="sm:col-span-7">
-                  <span aria-hidden="true" className="t-caps tabular-nums text-bronze-ink">
-                    {step.n}
+                  <div aria-hidden="true" className="veil-bottom absolute inset-0 -z-10" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-charcoal/60 font-display text-[1rem] text-gilt backdrop-blur-sm sm:left-4 sm:top-4"
+                  >
+                    {Number(step.n)}
                   </span>
-                  <h2 className="t-h3 mt-2">{step.title}</h2>
-                  <p className="mt-3 max-w-[52ch] text-[1.0625rem] leading-relaxed text-muted">{step.text}</p>
-                  <p className="mt-4 max-w-[52ch] border-t border-greige pt-4 text-[1rem] leading-relaxed">
-                    <span className="font-medium">Vous recevez :</span> {lowerFirst(step.receive)}
-                  </p>
-                </Reveal>
-              </li>
+                  <h2 className="t-h4 absolute inset-x-3 bottom-3 text-ink sm:inset-x-5 sm:bottom-5 sm:text-[1.375rem]">
+                    {step.title}
+                  </h2>
+                </div>
+                <p className="mt-3 text-[0.875rem] leading-snug text-muted sm:text-[0.9375rem]">{step.text}</p>
+                <p className="mt-2 text-[0.8125rem] text-bronze-ink">
+                  <span className="sr-only">Vous recevez : </span>
+                  {step.receive}
+                </p>
+              </Reveal>
             ))}
           </ol>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <Reveal>
-            <SectionHeading title="Toute la Belgique," accent="depuis Schaerbeek." />
-          </Reveal>
-          <BelgiumCoverage className="mt-block" />
         </Container>
       </Section>
 

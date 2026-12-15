@@ -2,7 +2,8 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import BeforeAfter from '@/components/sections/BeforeAfter';
 import DetailHeader from '@/components/sections/DetailHeader';
 import CTASection from '@/components/sections/CTASection';
-import { Arrow, ArrowCircle, Container } from '@/components/ui';
+import { Container, Pills } from '@/components/ui';
+import ProjectCard from '@/components/ui/ProjectCard';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { LEGACY_SLUGS, getProject, landscapeOf, projectSiblings } from '@/data/projects';
@@ -56,14 +57,7 @@ export default function Project() {
           {project.works?.length > 0 && (
             <Reveal delay={160}>
               <h2 className="t-caps text-muted">Notre intervention</h2>
-              <ul className="mt-3 border-b border-greige">
-                {project.works.map((w) => (
-                  <li key={w} className="t-body flex items-center gap-3 border-t border-greige py-2.5 text-ink/85">
-                    <span aria-hidden="true" className="h-1 w-1 flex-none rounded-full bg-bronze" />
-                    {w}
-                  </li>
-                ))}
-              </ul>
+              <Pills items={project.works} className="mt-3" />
             </Reveal>
           )}
         </div>
@@ -94,19 +88,19 @@ export default function Project() {
             <Reveal as="h2" id="gallery-title" className="t-h2">
               Sur le chantier
             </Reveal>
-            <div className="mt-block grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:gap-x-8">
+            <div className="mt-block grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
               {gallery.map((im, i) => {
                 const wide = isWide(i, gallery.length);
                 return (
-                  <Reveal as="figure" key={im.src} delay={wide ? 0 : (i % 3) * 40} className={cn(wide && 'sm:col-span-2')}>
+                  <Reveal key={im.src} delay={wide ? 0 : (i % 3) * 40} className={cn(wide && 'col-span-2')}>
                     <div
                       className={cn(
                         'relative overflow-hidden bg-linen',
-                        wide ? 'aspect-[4/3] rounded-frame sm:aspect-[16/9]' : 'aspect-[4/3] rounded-card'
+                        wide ? 'aspect-[4/3] rounded-frame sm:aspect-[16/9]' : 'aspect-[4/5] rounded-card sm:aspect-[4/3]'
                       )}
                     >
                       <img
-                        {...imageAttrs(im.src, wide ? '(min-width: 1360px) 1300px, 100vw' : '(min-width: 640px) 46vw, 100vw')}
+                        {...imageAttrs(im.src, wide ? '(min-width: 1360px) 1300px, 100vw' : '(min-width: 1360px) 650px, 50vw')}
                         alt={im.alt}
                         width={im.w}
                         height={im.h}
@@ -115,10 +109,6 @@ export default function Project() {
                         className="absolute inset-0 h-full w-full object-cover"
                       />
                     </div>
-                    {/* La légende redit l'alternative : masquée aux lecteurs d'écran. */}
-                    <figcaption aria-hidden="true" className="mt-3 max-w-[60ch] text-[0.875rem] leading-snug text-muted">
-                      {im.alt}
-                    </figcaption>
                   </Reveal>
                 );
               })}
@@ -129,7 +119,7 @@ export default function Project() {
 
       <section aria-label="Pour aller plus loin" className="sec py-section">
         <Container>
-          <div className="grid gap-12 border-t border-greige pt-10 lg:grid-cols-12 lg:gap-x-16 lg:pt-12">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-16">
             {services.length > 0 && (
               <div className="lg:col-span-5">
                 <h2 className="t-caps text-muted">Métiers mobilisés</h2>
@@ -138,13 +128,9 @@ export default function Project() {
                     <li key={s.slug}>
                       <Link
                         to={`/services/${s.slug}`}
-                        className="press group inline-flex h-11 items-center gap-2.5 rounded-full border border-greige bg-card/60 px-5 text-[0.875rem] font-medium transition-colors duration-hover ease-out hover:border-ink/40"
+                        className="press inline-flex h-10 items-center rounded-full border border-ink/15 px-4 text-[0.875rem] transition-colors duration-hover ease-out hover:border-gilt/60 hover:bg-gilt/[0.08]"
                       >
                         {s.title}
-                        <Arrow
-                          size={12}
-                          className="text-muted transition-transform duration-hover ease-out group-hover:translate-x-0.5"
-                        />
                       </Link>
                     </li>
                   ))}
@@ -155,24 +141,14 @@ export default function Project() {
             {next && (
               <div className="lg:col-span-6 lg:col-start-7">
                 <h2 className="t-caps text-muted">Chantier suivant</h2>
-                <Link to={`/realisations/${next.slug}`} className="card-link group mt-5 flex items-center gap-5 rounded-card">
-                  <div className="relative aspect-[4/3] w-28 flex-none overflow-hidden rounded-card bg-linen sm:w-36">
-                    <img
-                      {...imageAttrs(landscapeOf(next).src, '144px')}
-                      alt=""
-                      width={landscapeOf(next).w}
-                      height={landscapeOf(next).h}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="t-h3">{next.title}</p>
-                    <p className="t-caps mt-2 text-muted">{[next.location, next.type].filter(Boolean).join(' · ')}</p>
-                  </div>
-                  <ArrowCircle />
-                </Link>
+                <ProjectCard
+                  project={next}
+                  image={landscapeOf(next)}
+                  ratio="aspect-[16/9]"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  headingLevel="p"
+                  className="mt-5"
+                />
               </div>
             )}
           </div>
