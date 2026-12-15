@@ -7,3 +7,9 @@ Certificat de réalisation (à encadrer) + page de remerciement privée ouverte 
 - Générer : `node studio/coffret.cjs marque marque/coffret/chantiers/<nom>`
 - Publier : commiter `public/c/<id>.bin` (chiffré, illisible sans le QR).
 - Bouton « avis Google » : renseigner `avisGoogle` dans `marque/marque.json` (lien de la fiche).
+
+## Modèle généré
+
+`modele/` contient un certificat d'exemple en PDF (`certificat.pdf`), son aperçu et la fiche
+utilisée, avec le QR vers la page de remerciement chiffrée `public/c/ea10a89adfa3.bin` :
+voir `modele/README.md`.

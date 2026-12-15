@@ -36,6 +36,9 @@
   },
   "photoCouverture": "public/photos/facade-garages.webp",
   "avisGoogle": "",
+  "carte": {
+    "contact": "Matteo"
+  },
   "charte": {
     "date": "novembre 2026",
     "devise": "La porte entrouverte.",
