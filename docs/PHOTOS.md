@@ -27,14 +27,19 @@ Les dossiers de photos réelles annoncés (facade, toit, piscine, ouvertures, pl
 | mur-en-couches.webp | divers | IA | — | Source de la version détourée (fond crème, D-042) | Coupe d'un mur : plâtre, bloc, isolant, brique de parement et châssis |
 | mur-3d-{platre,maconnerie,isolation,brique,chassis,ombre}.webp | divers | Rendu 3D (Blender) | — | Section « Un mur, couche par couche » de l'accueil (D-050) : une image détourée par couche + l'ombre au sol. Scène `scripts/blender/wall.py`, découpe `scripts/wall-layers.py` | Mur éclaté en cinq couches |
 | toit-ardoise-lucarne.webp | toit | IA | — | Domaine Enveloppe (accueil) | Toiture en ardoise, lucarne habillée de zinc, toits bruxellois autour |
-| charpente-bois.webp | toit | IA | — | Étape 3 de la méthode (le métier Toiture montre une vraie photo) | Charpente en bois neuve vue d'en dessous, murs en brique |
+| charpente-bois.webp | toit | IA | — | Inspirations du métier Toiture (D-051) | Charpente en bois neuve vue d'en dessous, murs en brique |
 | gouttiere-zinc.webp | toit | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Gouttière et descente en zinc contre un mur de brique |
-| terrasse-pergola.webp | terrasses | IA | — | Domaine Extérieur (accueil) | Terrasse en pierre sous une pergola noire, façade arrière en brique |
+| terrasse-pergola.webp | terrasses | IA | — | Domaine Extérieur (accueil), inspirations du métier Aménagement extérieur | Terrasse en pierre sous une pergola noire, façade arrière en brique |
 | abri-de-jardin.webp | jardin | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Abri de jardin en bois à toit végétalisé, allée de dalles |
-| carport-bois.webp | jardin | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Carport en bois, allée en pavés et gravier |
-| toit-terrasse.webp | terrasses | IA | — | Réserve | Toit-terrasse en bois, oliviers en bacs, toits de Bruxelles au couchant |
+| carport-bois.webp | jardin | IA | — | Inspirations du métier Aménagement extérieur (D-051) | Carport en bois, allée en pavés et gravier |
+| toit-terrasse.webp | terrasses | IA | — | Inspirations du métier Aménagement extérieur (D-051) | Toit-terrasse en bois, oliviers en bacs, toits de Bruxelles au couchant |
 | piscine-jardin.webp | piscine | IA | — | Métier Piscine (image du métier) | Piscine rectangulaire bordée de pierre, pool house enduit |
-| piscine-crepuscule.webp | piscine | IA | — | Réserve (lot 4 : pas de galerie IA sur les pages métier, elle se lirait comme nos chantiers) | Piscine éclairée au crépuscule devant un pool house |
+| chantier-echafaudage.webp | chantier | Envoyée par le client le 2026-12-15 (même lot que les images IA, à confirmer) | — | Étape 3 de la méthode ; inspirations Rénovation complète et Façade (D-051) | Rue bruxelloise vue d'en haut, une maison sous échafaudage |
+| charpente-toiture.webp | toit | Idem | — | Inspirations du métier Toiture (D-051) | Maison mitoyenne sous échafaudage, nouvelle charpente en bois |
+| toits-bruxelles.webp | toit | Idem | — | Inspirations du métier Toiture (D-051) | Toits d'ardoise et cheminées de Bruxelles au couchant |
+| margelle-piscine.webp | piscine | Idem | — | Inspirations du métier Piscine (D-051) | Margelle en pierre bleue au bord d'une piscine |
+| plafonnage-chantier.webp | interieurs | Idem | — | Inspirations Finitions intérieures et Rénovation complète (D-051) | Pièce en cours de plafonnage, tréteau et seau |
+| piscine-crepuscule.webp | piscine | IA | — | Inspirations du métier Piscine (D-051) | Piscine éclairée au crépuscule devant un pool house |
 
 ## Gros plans de matériaux (recadrages des images IA)
 

@@ -127,3 +127,11 @@
 - Hauteurs téléphone : accueil 8 878 → 6 068 px, métiers 4 470 → 2 880, réalisations 3 461 → 2 657.
 - Non vérifié : vrais appareils, aperçu Vercel (SSO), Lighthouse en production. Ordinateur du client injoignable (`list_computer_folders` vide) : Open Code, Gemini, Vibe non utilisés.
 
+
+## 2026-12-15 — Phase 5 du client : nom seul, bulles, hero clair (D-051)
+- Comparaison hero : `hero.webp` (villa, Unsplash, 1920×1080) posé à la place du salon le temps d'un build, captures 1440 / 390 (porte ouverte, carte finale), puis salon remis (copie de `Hero.jsx` gardée au scratchpad).
+- Images du client : 10 reçues ; 6 à 10 = déjà dans le dépôt (comparaison visuelle) ; 1 à 5 copiées sous des noms parlants, variantes par `node scripts/responsive-images.mjs` (13 variantes, manifeste 46 photos). Pas d'EXIF.
+- Bug trouvé (antérieur) : à 390×844 et 390×664, `elementFromPoint` sur « Devis gratuit » et le numéro du premier écran tombait sur la carte finale (opacité 0, z-4, `pointer-events-auto`). Correctif : `pointerEvents` dans les images clés de `intro` et `final`, `pointer-events-none` sur le monogramme (agrandi 34 fois, il couvrait les repères). Vérifié : tous les liens touchés au bon endroit, au départ et à la fin.
+- Repères du hero : boîte au cadrage de la photo (`width: max(100%, max(100svh, 35rem) * 16/9)`, 16/9, centrée) pour que les points restent sur le plafond, la fenêtre, le mur et le parquet à toutes les tailles.
+- Contrôles : build 25 pages ; débordement à 390 sur 11 pages : aucun ; `wall3d.cjs` (survol 1440, double appui 390) ; captures 1440 / 390 (accueil, métiers, réalisations, méthode, piscine, toiture) ; mouvement réduit (carte et repères visibles) ; aucune erreur console ; `impeccable detect` : 0 ; Lighthouse mobile accueil (aperçu local) 95 / 100 / 100 / 100, LCP 2,4 s, TBT 120 ms, CLS 0,002.
+- Non vérifié : vrais appareils, aperçu Vercel (SSO), Safari et Firefox (animation de `pointer-events` par WAAPI testée sous Chromium seulement).

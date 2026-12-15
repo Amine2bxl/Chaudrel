@@ -170,7 +170,7 @@ A renovation company that is believed, not admired. The site reads like a lived-
 - Prata for titles (one accent word in a brushed-bronze gradient, never italic), Albert Sans for everything else.
 - Headers are short: an explicit H1, one sentence, then the content in the first viewport. No eyebrow, no watermark.
 - Photos are large and framed (14px or 24px radius), never small and lost; one image per idea.
-- Glass only where something shows behind it: the navigation capsule and the hero card on the photo.
+- Glass only where something shows behind it: the navigation capsule, the hero card and trade spots on the photo, the name bubbles on photo cards (D-051).
 - Desktop renders at 87.5% (`html{font-size:87.5%}` from 1024px): the client reads the site best at that zoom on a 13–16" Mac.
 - Native scroll; transform and opacity only; nothing computes at rest.
 
@@ -235,7 +235,7 @@ One frame in pixels so the 87.5% desktop zoom does not shrink it: `--container` 
 
 ## Elevation & Depth
 
-Depth comes from light, not lines: the bronze halo at the top, the night-fall bands, warm-black veils on photos and the drop shadow of the cut-out wall. Shadows are warm black and soft (`--shadow-soft` on cards, `--shadow-raised` on the tab bar, sheet, scrolled bar and hero card). Glass (`.glass`: `--glass-bg`, `--glass-edge`, `--glass-blur`) only where something shows behind it: the scrolled bar and the hero's final card.
+Depth comes from light, not lines: the bronze halo at the top, the night-fall bands, warm-black veils on photos and the drop shadow of the cut-out wall. Shadows are warm black and soft (`--shadow-soft` on cards, `--shadow-raised` on the tab bar, sheet, scrolled bar and hero card). Glass (`.glass`: `--glass-bg`, `--glass-edge`, `--glass-blur`) only where something shows behind it: the scrolled bar, the hero's final card and spots, and the name bubbles on photo cards (`.card-label`, D-051).
 
 ## Shapes
 
@@ -264,7 +264,7 @@ Native `<dialog>`: bottom sheet on phones, centred card from 768px. The primary 
 Charcoal (`bg-charcoal`), compact (D-050). Row 1: the stacked logo (6.5–7.5rem), phone and e-mail pills, the address. Row 2: every page (two columns on phones), « Devis gratuit » in gilt, the networks. Row 3: copyright and VAT, Tous nos liens, Mentions légales.
 
 ### Door hero (home, signature)
-200svh, pinned, on charcoal with the bronze glow. The cream CR monogram with its bronze door, the H1 « Du premier plan à la dernière clé. » in full cream, « Devis gratuit » and Matteo's number. The door opens with the scroll onto the salon photo (`salon-moulures.webp`, walnut and charcoal veils), then a glass card rises: « Bienvenue chez vous. », one line on the nine trades and Matteo, the primary CTA and « Nos réalisations ». A gilt scroll line is the only mark under the promise. The ViewTimeline uses `inset: 0`: without it the page's `scroll-padding-top` shifted the timeline and the H1 showed half faded. Reduced motion: no pin, the final card shows at once.
+200svh, pinned, on charcoal with the bronze glow. The cream CR monogram with its bronze door, the H1 « Du premier plan à la dernière clé. » in full cream, « Devis gratuit » and Matteo's number. The door opens with the scroll onto the salon photo (`salon-moulures.webp`; light veils since D-051: charcoal 75% at the bottom, 30% at the top, 50% on the left from 640px, no walnut multiply). Four trade spots appear one after the other in the room, pinned to the photo's own cover frame (`.door-spots`: 16/9, `max(100svh, 35rem)`): Plafonnage on the cornice, Châssis on the window, Peinture on the wall, Sols on the parquet (the last two hidden on phones, outside the crop); each is a gilt dot and a glass pill linking to its trade. Then a glass card rises: « Bienvenue chez vous. », « Neuf métiers, un seul interlocuteur. », the primary CTA and « Nos réalisations ». Invisible layers animate `pointer-events` with their opacity, so the hidden card never takes the taps meant for the first screen. A gilt scroll line is the only mark under the promise. The ViewTimeline uses `inset: 0`: without it the page's `scroll-padding-top` shifted the timeline and the H1 showed half faded. Reduced motion: no pin, the final card shows at once.
 
 ### Page header (inner pages, `PageHero`)
 One component for every inner page except the sheets: the H1, one sentence in muted, then `children` (filters, anchors, buttons). Optional photo (Notre entreprise): text on the left, the photo in a 24px frame on the right (2:1 on desktop, 16:9 on phones), `alt` empty. No eyebrow, no watermark, no glow.
@@ -275,20 +275,23 @@ Back link, H1, facts in caps, then the sheet's first content (place, works, intr
 ### Interlocutor
 Shared by Home and Notre entreprise: Matteo's plans on the table (`plans-table.webp`) in a frame on the left, « Matteo, votre interlocuteur. », one line on his role, his direct line as an outline button, « Notre entreprise » on Home. Never « architecte ».
 
+### Why badges (home, right after the hero)
+Four equal badges (D-051), no sub-text: an icon in a gilt ring and a few Prata words: « Depuis 2009 », « Un seul interlocuteur », « Devis poste par poste », « Réponse sous 48 h ». 2×2 on phones (icon above the words), one row of four on desktop (icon beside the words). Umber fill, 7% inset ring.
+
 ### Trade panels (home, « Nos métiers »)
-From PR 9: the nine trades as photo panels in a row (38rem), one open and the others folded to strips with the name set vertically under a charcoal veil (55%). Hover or keyboard focus opens a panel, a click enters; on touch the first tap opens, the second enters. Below 1024px the strips stack. Only `flex-grow` animates (700ms), none with reduced motion.
+From PR 9: the nine trades as photo panels in a row (34rem), one open and the others folded to strips with the name set vertically under a charcoal veil (55%). The open panel shows its name only, in a large glass bubble (D-051: no excerpt). Hover or keyboard focus opens a panel, a click enters; on touch the first tap opens, the second enters. Below 1024px a scrolling row of trade cards. Only `flex-grow` animates (700ms), none with reduced motion.
 
 ### Cards (jobs, trades)
-Photo alone in a 14px frame; the Prata name and the category in caps sit on the photo over a bottom veil (D-050), no arrow; the photo moves forward 3% on hover. `small` keeps the name only; `small="mobile"` does so on phones, where cards sit two by two. Real job photos only for jobs.
+Photo alone in a 14px frame, no veil; the name alone in a glass bubble at the bottom left (`.card-label`: walnut 70%, blur, 12% inset ring, Prata 20px; `.card-label-sm` 15–17px). No excerpt, no category line, no arrow (D-051); the photo moves forward 3% on hover. `small` takes the small bubble; `small="mobile"` does so on phones, where cards sit two by two. Job names are plain trade names (Aménagement extérieur, Façade, Toiture, Châssis, Extension, Portes d'entrée). Real job photos only for jobs.
 
 ### Method moment and method page
-Home: a night-fall band (`tone="dusk"`), the title and « Notre méthode » on the left, the four steps in two columns (number in caps, name, one line). Méthode page: one row per step, image always on the left (3:2), number in caps, name, the step, then « Vous recevez : … » under a rule; then the coverage map and three questions.
+Home: an umber band, the title and « Notre méthode », then four photo cards (4:5): the step number in a round dark chip, the name in a glass bubble, nothing else (D-051); a scrolling row on phones. Méthode page: the same photo cards, two by two on phones, with the step and « Vous recevez » under each; then the coverage map and three questions. Step 3 « Chantier » shows a scaffolded Brussels house (`chantier-echafaudage.webp`, ambience).
 
 ### Quote (/devis)
 Four steps: Projet, Lieu et calendrier, Budget (optional), Coordonnées. A four-segment bronze progress bar. The project type is chosen on photo cards (a bottom veil and cream label; the « Autre » card is a night-fall tile with a gilt label); `?metier=` preselects it. The summary card follows on the right (sticky) on desktop. Same fields, honeypot and `/api/lead` with its fallback.
 
 ### Wall layers (home, « Un mur, couche par couche. »)
-The home materials moment (D-050). A wall modelled in Blender (`scripts/blender/wall.py`), five layers rendered apart from inside to the street (Plafonnage, Maçonnerie, Isolation, Brique de parement, Châssis), cut by `scripts/wall-layers.py` into `mur-3d-*.webp` plus `wall-3d.json` (frame, positions, SVG hit outlines). On entry the layers slide together from an exploded view (900ms, 70ms cascade); at rest they breathe (5.2s, 0.7%, only while on screen). Hover lifts a layer by 7% like a card pulled from a deck (420ms, soft overshoot) and dims the others; a small tooltip follows the pointer with one short line. Click goes to the layer's trade or material family; on touch, first tap lifts, second goes. Under the wall, five pill links. Reduced motion: no slide, no breath, a 3% lift without transition. An illustration, never a job (D-033). Data: `WALL` in `materials.js`.
+The home materials moment (D-050). A wall modelled in Blender (`scripts/blender/wall.py`), five layers rendered apart from inside to the street (Plafonnage, Maçonnerie, Isolation, Briques de parement, Châssis), cut by `scripts/wall-layers.py` into `mur-3d-*.webp` plus `wall-3d.json` (frame, positions, SVG hit outlines). On entry the layers slide together from an exploded view (900ms, 70ms cascade); at rest they breathe (5.2s, 0.7%, only while on screen). Hover lifts a layer by 7% like a card pulled from a deck (420ms, soft overshoot) and dims the others; a pill tooltip follows the pointer with the number and the name only (D-051: no line of text, no lead under the title). Behind the wall, two independent glows (bronze 135%, gilt 70%) drift on their own rhythm (11s and 7.4s, paused off screen) and glide toward the active layer (`--gx`, `--gy`, 700ms). Click goes to the layer's trade or material family; on touch, first tap lifts, second goes. Under the title, five chips (`.wall-chip`, 48px): a round thumbnail of the layer's own render, the number, the name; the active chip takes a gilt ring and glow. Reduced motion: no slide, no breath, a 3% lift without transition. An illustration, never a job (D-033). Data: `WALL` in `materials.js`.
 
 ### Materials page
 A material library (D-050). Eleven samples modelled in Blender (`scripts/blender/materials.py`: real planks, setts, slates, bricks, a zinc gutter on one 0.30m footprint, one studio light, one camera), rendered from nine angles and packed by `scripts/material-sprites.py` into `mat3d/<id>.webp` strips. Each sits on a square studio tile (`.mat-tile`: card with a warm umber halo). The rest view loads lazily; the strip loads on first hover or touch and the pointer position picks the view, so the sample turns under the hand; nothing moves on its own. Filter chips (`.chip`, aria-pressed) above a 2 / 3 / 4 column grid; the URL hash picks a family (`/materiaux#facade`). Closing band in umber: Matteo's plans, three pills, a call button.
@@ -308,6 +311,7 @@ Chaudrel's own set (`Icons.jsx`, `BrandIcons.jsx`): 24px grid, 1.5 stroke, round
 ## Images
 
 - AI and stock images are ambience: allowed everywhere except Réalisations, never captioned as a job (D-033). A real job photo wins as soon as it shows the trade (D-039).
+- Trade pages may carry an « Inspirations » gallery (D-051, `gallery` in `services.js`): ambience only, under that explicit caps title so it never reads as our jobs; two by two, an odd count opens on a wide image (21:9).
 - AI ambience images are upscaled (Real-ESRGAN x4plus, local and free) to 2880px on the long edge and served in 480 / 800 / 1200 / 1600 / 2400 widths. Real job photos are never upscaled.
 
 ## Do's and Don'ts
@@ -320,11 +324,13 @@ Chaudrel's own set (`Icons.jsx`, `BrandIcons.jsx`): 24px grid, 1.5 stroke, round
 - **Do** keep touch targets at 44px and focus visible everywhere.
 - **Do** say a thing once per page: one line where a paragraph was.
 - **Do** list short items as pills (`Pills`, `.chip`) and actions as soft cards; on phones, put images two by two.
+- **Do** name things and stop (D-051): a card, a panel, a layer or a badge carries its name only, in a bubble when it sits on a photo.
 
 ### Don't:
 - **Don't** put an eyebrow above a title or a watermark behind it.
 - **Don't** build ruled rows with a trailing arrow (D-050): no hairline lists, no arrow circles on cards.
-- **Don't** add a gradient outside the named ones (glow top, night fall, brushed bronze, bronze text, veils), or glass outside the bar and the hero card.
+- **Don't** add a justifying line under a name (« Tout le chantier, un seul interlocuteur ») or a qualifier in a job title (« Façades enduites »): the name alone (D-051).
+- **Don't** add a gradient outside the named ones (glow top, night fall, brushed bronze, bronze text, veils, wall glows), or glass outside the bar, the hero and the card bubbles.
 - **Don't** let a glow pass 25% bronze, or use pure white or pure black.
 - **Don't** caption an ambience image as a Chaudrel job, or put one in Réalisations.
 - **Don't** write « architecte », name a second founder, or any number, delay, price or review Chaudrel has not validated.
