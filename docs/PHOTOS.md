@@ -69,6 +69,12 @@ Les dossiers de photos réelles annoncés (facade, toit, piscine, ouvertures, pl
 | ba-terrasse-apres.webp | Chantier | extensions-baies-vitrees | Fiche chantier | Extension enduite à grandes baies vitrées aluminium, en cours de chantier |
 | svc-jardin.webp | Chantier | extensions-baies-vitrees | Fiche chantier | Extension de plain-pied, portes vitrées aluminium, avant enduit |
 | svc-nettoyage.webp | Chantier | — | Non utilisée | Façade de brique et pierre, porte-fenêtre et fenêtre blanches |
+| entree-escalier-pierre-bleue.webp | Chantier | escalier-entree-pierre-bleue | Réalisations, fiche chantier | Entrée en escalier en pierre bleue belge, marches et palier devant une porte blanche, murs de brique |
+| mur-pierre-bleue-cour.webp | Chantier | escalier-entree-pierre-bleue | Fiche chantier | Mur de cour en pierre bleue belge, chaperon et cour pavée |
+| escalier-pierre-bleue-marches.webp | Chantier | escalier-entree-pierre-bleue | Fiche chantier | Marches en pierre bleue belge, contremarches et murets de brique |
+| escalier-pierre-bleue-seuil.webp | Chantier | escalier-entree-pierre-bleue | Fiche chantier | Palier en pierre bleue devant la porte, tapis et marches descendantes |
+| escalier-pierre-bleue-rue.webp | Chantier | escalier-entree-pierre-bleue | Fiche chantier | Volée de marches en pierre bleue entre deux murets de brique, accès depuis le trottoir |
+| mur-pierre-bleue-chantier.webp | Chantier | escalier-entree-pierre-bleue | Fiche chantier | Mur de cour en pierre bleue en cours de montage, angle et soubassement de brique |
 
 Lot 4 : chaque page métier montre aussi, sous « Sur nos chantiers », une vue paysage des chantiers qui citent ce métier (`projects.js`, champ `services`), jamais la photo déjà en tête de page.
 

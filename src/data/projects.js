@@ -224,6 +224,66 @@ export const PROJECTS = [
       img('/photos/svc-jardin.webp', 'Extension de plain-pied, portes vitrées aluminium, avant enduit', 1200, 900),
     ],
   },
+  {
+    slug: 'escalier-entree-pierre-bleue',
+    title: "Escalier d'entrée",
+    type: 'Maçonnerie extérieure',
+    domain: 'exterieur',
+    categories: ['exterieur'],
+    services: ['amenagement-exterieur'],
+    location: 'Pétillon',
+    year: null,
+    featured: true,
+    summary: "Une entrée en escalier habillée de pierre bleue belge, à deux pas de l'arrêt de métro Pétillon.",
+    description:
+      "L'accès à la maison se fait par une volée de marches entre deux murets de brique. Les marches, le palier et le mur de la cour ont été repris et habillés de pierre bleue belge, chaperon compris.",
+    works: ['Reprise des marches', 'Palier et seuil en pierre bleue', 'Mur de cour en pierre bleue', 'Chaperon'],
+    materials: ['Pierre bleue belge'],
+    cover: img(
+      '/photos/entree-escalier-pierre-bleue.webp',
+      'Entrée en escalier en pierre bleue belge, marches et palier devant une porte blanche, murs de brique',
+      1600,
+      1200
+    ),
+    images: [
+      img(
+        '/photos/entree-escalier-pierre-bleue.webp',
+        'Entrée en escalier en pierre bleue belge, marches et palier devant une porte blanche, murs de brique',
+        1600,
+        1200
+      ),
+      img(
+        '/photos/mur-pierre-bleue-cour.webp',
+        'Mur de cour en pierre bleue belge, chaperon et cour pavée',
+        1600,
+        1200
+      ),
+      img(
+        '/photos/escalier-pierre-bleue-marches.webp',
+        'Marches en pierre bleue belge, contremarches et murets de brique',
+        1600,
+        1200
+      ),
+      img(
+        '/photos/escalier-pierre-bleue-seuil.webp',
+        'Palier en pierre bleue devant la porte, tapis et marches descendantes',
+        1600,
+        1200
+      ),
+      img(
+        '/photos/mur-pierre-bleue-chantier.webp',
+        'Mur de cour en pierre bleue en cours de montage, angle et soubassement de brique',
+        1200,
+        1600
+      ),
+      img(
+        '/photos/escalier-pierre-bleue-rue.webp',
+        'Volée de marches en pierre bleue entre deux murets de brique, accès depuis le trottoir',
+        1600,
+        1200
+      ),
+    ],
+  },
 ];
 
 /**
