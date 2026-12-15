@@ -34,7 +34,7 @@ function List({ items }) {
 export default function Legal() {
   return (
     <>
-      <PageHero compact eyebrow="Informations" title="Mentions légales et confidentialité" />
+      <PageHero title="Mentions légales et confidentialité" />
 
       <Section>
         <Container className="max-w-3xl">

@@ -20,7 +20,7 @@ export const METHOD = [
     title: 'Contact et visite',
     icon: 'pin',
     text: 'Vous nous écrivez ou vous appelez. On vient voir le lieu, mesurer et écouter. Gratuit, sans engagement.',
-    receive: 'Une réponse sous 48 h, puis une visite sur place.',
+    receive: 'Une réponse sous 48 h, puis une visite sur place.',
     image: '/photos/salle-a-manger-portes.webp',
     alt: 'Salle à manger, double porte en bois ouverte sur un couloir en arc',
     w: 1376,

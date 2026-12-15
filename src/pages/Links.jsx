@@ -34,7 +34,7 @@ const SOCIALS = [
 function Row({ to, href, icon: Icon, label, hint, onClick }) {
   const inner = (
     <>
-      <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-full border border-ink/15 text-gilt">
+      <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-full border border-ink/15 text-bronze-ink">
         <Icon width={17} height={17} />
       </span>
       <span className="min-w-0 flex-1">
@@ -111,7 +111,7 @@ export default function Links() {
                     rel="noopener noreferrer"
                     aria-label={label}
                     onClick={t(EVENTS.SOCIAL_CLICK, { network: key })}
-                    className="press grid h-12 w-12 place-items-center rounded-full border border-ink/15 text-ink/75 transition-colors duration-hover ease-out hover:border-gilt/60 hover:text-gilt"
+                    className="press grid h-12 w-12 place-items-center rounded-full border border-ink/15 text-ink/75 transition-colors duration-hover ease-out hover:border-ink/50 hover:text-bronze-ink"
                   >
                     <Icon width="19" height="19" />
                   </a>

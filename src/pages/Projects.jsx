@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import CTASection from '@/components/sections/CTASection';
 import ProjectCard from '@/components/ui/ProjectCard';
-import { Container, PageHeader } from '@/components/ui';
+import { Container } from '@/components/ui';
+import PageHero from '@/components/sections/PageHero';
 import Reveal from '@/lib/reveal';
 import { PROJECTS, isPortrait, landscapeOf, projectsByDomain } from '@/data/projects';
 import { DOMAINS } from '@/data/services';
@@ -60,12 +61,8 @@ export default function Projects() {
 
   return (
     <>
-      <PageHeader title="Réalisations">
-        <Reveal as="p" delay={40} className="t-lead mt-6 max-w-[40ch] text-muted">
-          Des chantiers réels, photographiés sur place et regroupés par nature de travaux.
-        </Reveal>
-
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b border-greige pb-6">
+      <PageHero title="Réalisations" lead="Des chantiers réels, photographiés sur place, classés par nature de travaux.">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b border-greige pb-6">
           <div role="group" aria-label="Filtrer par domaine" className="flex flex-wrap gap-2">
             {FILTERS.map((f) => {
               const on = f.id === filter;
@@ -77,11 +74,11 @@ export default function Projects() {
                   onClick={() => choose(f.id)}
                   className={cn(
                     'press inline-flex h-11 items-center gap-2.5 rounded-full border px-5 text-[0.875rem] font-medium transition-colors duration-hover ease-out',
-                    on ? 'border-bronze bg-bronze text-charcoal' : 'border-greige bg-card/60 text-ink hover:border-ink/40'
+                    on ? 'border-ink bg-ink text-ivory' : 'border-greige bg-card/60 text-ink hover:border-ink/40'
                   )}
                 >
                   {f.label}
-                  <span className={cn('text-[0.75rem] tabular-nums', on ? 'text-charcoal/85' : 'text-muted')}>{f.count}</span>
+                  <span className={cn('text-[0.75rem] tabular-nums', on ? 'text-ivory/80' : 'text-muted')}>{f.count}</span>
                 </button>
               );
             })}
@@ -90,7 +87,7 @@ export default function Projects() {
             {count} {count > 1 ? 'chantiers' : 'chantier'}
           </p>
         </div>
-      </PageHeader>
+      </PageHero>
 
       <section aria-label="Chantiers" className="sec py-section">
         <Container>

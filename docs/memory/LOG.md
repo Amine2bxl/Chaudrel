@@ -101,3 +101,12 @@
 - Écart logo / contenu de 6 px à 320 : `--nav-inset` 12 px sous 640 px, plancher 8 px du cadre de barre.
 - `impeccable detect` sur pages rendues : textes 9,6–11,4 px (zoom 87,5 %) corrigés par planchers ; restent dégradé de texte, halo bronze (DA, D-042), sur-titres, colonne longue du devis (gardé tel quel).
 - Dossiers locaux du client inaccessibles (aucun ordinateur joint) : références prises dans le dépôt (`docs/PHOTOS.md`, `marque/logo/`).
+
+## 2026-12-15 — Phase 2 du client : lumière et en-têtes (D-048)
+- Audit mesuré (`audit2.cjs` du scratchpad) avant : en-têtes 45–106 % de l'écran à 1440×900, 50–142 % à 390×844, H1 63 / 38 px, méthode 4 998 px. Après : 28–56 % (pages), 74 % (fiches, photo comprise) ; H1 49 / 34 px ; méthode 3 365 px.
+- Bug trouvé : à l'ouverture de l'accueil, le titre sous la porte s'affichait à 47 % d'opacité. Cause : la `ViewTimeline` lit le `scroll-padding-top` (6rem, pour les ancres) et décale la frise ; à `scrollY = 0` la progression valait déjà 0,085. Correctif : `new ViewTimeline({ …, inset: '0px' })`. Mesuré après : opacité 1.
+- `tone="dusk"` supprimé laissait 4 sections sans classe de ton (`.sec` perdu) : Matériaux et Méthode → page, Notre entreprise → `linen`, accueil → `charcoal`.
+- Espaces insécables : « 48 h » et « d’origine : » se coupaient en fin de ligne sur téléphone (remplacés dans `src/`).
+- Contrôles : `qa.cjs` (barre, Contact, menu, panneaux souris / clavier / toucher, 1920 → 320 sans débordement, aucune erreur console), captures 1440 et 390, mouvement réduit (carte finale lisible), `impeccable detect` sur fichiers (0) et pages rendues (fond crème : choix client ; colonne longue du devis : récapitulatif collant, gardé).
+- Non relancé : Lighthouse.
+

@@ -175,7 +175,7 @@ export default function Navbar() {
       <header className="fixed inset-x-0 top-0 z-50" style={{ viewTransitionName: 'site-nav' }}>
         <a
           href="#main"
-          className="sr-only rounded-btn bg-ink px-5 py-3 text-[0.9375rem] text-charcoal focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10"
+          className="sr-only rounded-btn bg-ink px-5 py-3 text-[0.9375rem] text-ivory focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10"
         >
           Aller au contenu
         </a>

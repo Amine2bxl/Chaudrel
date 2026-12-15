@@ -11,17 +11,16 @@ import { cn } from '@/lib/utils';
  * titre sur téléphone.
  *
  * La photo n'entre pas en fondu : c'est le plus grand élément de la page, elle
- * s'affiche dès le premier rendu. En hauteur, elle remplit sa colonne
- * jusqu'à 78 % de l'écran ; en largeur, plus courte que le texte, elle se
- * cale sur le bas de celui-ci.
+ * s'affiche dès le premier rendu. Sa hauteur est bornée (64 % de l'écran au
+ * plus) pour que le titre, la photo et ce qui suit tiennent au premier écran.
  */
 export default function DetailHeader({ back, title, facts, image, sizes = '(min-width: 1024px) 54vw, 100vw', children }) {
   const portrait = image.h > image.w;
 
   return (
-    <header className="sec pb-section pt-header">
+    <header className="sec pb-block pt-header">
       <Container>
-        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
+        <div className="grid gap-x-16 gap-y-7 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
           <div className="lg:col-span-5">
             <Link
               to={back.to}
@@ -30,11 +29,9 @@ export default function DetailHeader({ back, title, facts, image, sizes = '(min-
               <Arrow size={13} className="rotate-180 transition-transform duration-hover ease-out group-hover:-translate-x-0.5" />
               {back.label}
             </Link>
-            <Reveal as="h1" className="t-h1 mt-8 max-w-[14ch] lg:mt-12">
-              {title}
-            </Reveal>
+            <h1 className="t-h1 mt-6 max-w-[16ch] text-balance lg:mt-8">{title}</h1>
             {facts && (
-              <Reveal as="p" delay={40} className="t-caps mt-5 text-bronze-ink">
+              <Reveal as="p" delay={40} className="t-caps mt-4 text-bronze-ink">
                 {facts}
               </Reveal>
             )}
@@ -44,7 +41,8 @@ export default function DetailHeader({ back, title, facts, image, sizes = '(min-
             <div
               className={cn(
                 'relative overflow-hidden rounded-frame bg-linen',
-                portrait ? 'aspect-[4/5] lg:aspect-auto lg:h-[min(78svh,56rem)]' : 'aspect-[4/3] lg:aspect-[5/4]'
+                portrait ? 'aspect-square' : 'aspect-[4/3]',
+                'lg:aspect-auto lg:h-[min(64svh,36rem)]'
               )}
             >
               <img
@@ -58,7 +56,7 @@ export default function DetailHeader({ back, title, facts, image, sizes = '(min-
             </div>
           </div>
 
-          <div className="lg:col-span-5 lg:row-start-2 lg:self-end">{children}</div>
+          <div className="lg:col-span-5 lg:row-start-2 lg:self-start">{children}</div>
         </div>
       </Container>
     </header>

@@ -45,7 +45,7 @@ export const BRAND = {
    * mais nulle part sur chaudrelrenovation.be.
    */
   promises: {
-    responseTime: 'Réponse sous 48 h',
+    responseTime: 'Réponse sous 48 h',
     quote: 'Devis gratuit et sans engagement',
   },
   zone: 'Toute la Belgique',
@@ -123,7 +123,7 @@ export const CTA = {
   label: 'Demander un devis gratuit',
   short: 'Devis gratuit',
   to: '/devis',
-  note: 'Sans engagement · réponse sous 48 h',
+  note: 'Sans engagement · réponse sous 48 h',
 };
 
 /**

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { imageAttrs, SIZES as IMG_SIZES } from '@/lib/image';
-import Reveal from '@/lib/reveal';
 
 /* ============================================================
    Primitives - tout le site est composé de ces briques.
@@ -19,13 +18,11 @@ export function Container({ className, children, as: Tag = 'div', ...rest }) {
    fond de page) - deux sections voisines partagent un seul espace. */
 const TONES = {
   ivory: 'sec',
+  // Bande de gris minéral : un bord visible, donc pas de `.sec`.
   linen: 'bg-linen',
   card: 'bg-card',
-  // Moment sombre : texte ivoire, accents dorés.
-  charcoal: 'on-dark bg-charcoal',
-  walnut: 'on-dark bg-walnut',
-  // Brun qui monte puis redescend : la lumière d'une lampe dans la nuit.
-  dusk: 'sec bg-dusk',
+  // Moment sombre (un par page au plus) : les rôles passent en ardoise.
+  charcoal: 'on-dark bg-ivory',
 };
 
 export function Section({ id, tone = 'ivory', className, children, as: Tag = 'section', ...rest }) {
@@ -49,7 +46,7 @@ export function Caps({ children, className, as: Tag = 'span' }) {
 export function SectionHeading({ title, accent, as: Tag = 'h2', className, titleClassName, children }) {
   return (
     <div className={cn('flex flex-col gap-5 md:flex-row md:items-end md:justify-between', className)}>
-      <Tag className={cn('t-h2 max-w-[20ch]', titleClassName)}>
+      <Tag className={cn('t-h2 max-w-[24ch] text-balance', titleClassName)}>
         {title}
         {accent && (
           <>
@@ -66,15 +63,13 @@ export function SectionHeading({ title, accent, as: Tag = 'h2', className, title
 /* ---------- Boutons ----------
    Rectangles arrondis de 10 px (géométrie de la PR 9, comme la barre de
    navigation), libellé en casse normale. Trois hauteurs : 44, 48, 56 px.
-   Un seul bouton principal par écran : le bronze de la porte, libellé
-   charbon. À l'appui, le bouton s'enfonce (scale .97). */
+   Un seul bouton principal par écran : l'ardoise pleine, libellé ivoire
+   (dans un moment sombre, il s'inverse avec les rôles). À l'appui, le
+   bouton s'enfonce (scale .97). */
 const VARIANTS = {
-  // Le bronze brossé de la porte ; au survol, le reflet glisse (btn-bronze).
-  primary: 'btn-bronze text-charcoal shadow-soft',
-  outline: 'border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/[0.05]',
+  primary: 'bg-ink text-ivory hover:bg-ink/85',
+  outline: 'border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/[0.04]',
   quiet: 'bg-card text-ink border border-greige hover:border-ink/40',
-  light: 'bg-ink text-charcoal hover:bg-gilt',
-  outlineLight: 'border border-ink/30 text-ink hover:border-ink/70 hover:bg-ink/[0.06]',
 };
 
 const BTN_SIZES = {
@@ -222,30 +217,6 @@ export function Photo({
         className={cn('h-full w-full object-cover', imgClassName)}
       />
     </div>
-  );
-}
-
-/**
- * En-tête de page intérieure : le titre seul (D-013), un H1 par page.
- * `children` : ce qui se pose sous le titre (filtres, une ligne).
- * Pages d'index : le bas vaut `block`, la liste suit ses filtres de près.
- */
-export function PageHeader({ title, accent, children, className }) {
-  return (
-    <header className={cn('sec pb-block pt-header', className)}>
-      <Container>
-        <Reveal as="h1" className="t-h1 max-w-[18ch]">
-          {title}
-          {accent && (
-            <>
-              {' '}
-              <span className="t-accent">{accent}</span>
-            </>
-          )}
-        </Reveal>
-        {children}
-      </Container>
-    </header>
   );
 }
 

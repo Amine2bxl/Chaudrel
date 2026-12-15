@@ -1,6 +1,7 @@
 import CTASection from '@/components/sections/CTASection';
 import ServiceCard from '@/components/ui/ServiceCard';
-import { Container, PageHeader, TextLink } from '@/components/ui';
+import { Container, TextLink } from '@/components/ui';
+import PageHero from '@/components/sections/PageHero';
 import Reveal from '@/lib/reveal';
 import { DOMAINS, servicesByDomain } from '@/data/services';
 import { projectsByDomain } from '@/data/projects';
@@ -21,11 +22,8 @@ export default function Services() {
 
   return (
     <>
-      <PageHeader title="Nos métiers">
-        <Reveal as="p" delay={40} className="t-lead mt-6 max-w-[40ch] text-muted">
-          Neuf métiers en trois domaines, et un seul interlocuteur pour coordonner le chantier.
-        </Reveal>
-        <nav aria-label="Domaines" className="mt-10 border-b border-greige pb-6">
+      <PageHero title="Nos métiers" lead="Neuf métiers en trois domaines, coordonnés par un seul interlocuteur.">
+        <nav aria-label="Domaines" className="border-b border-greige pb-6">
           <ul className="flex flex-wrap gap-2">
             {domains.map((d) => (
               <li key={d.id}>
@@ -40,7 +38,7 @@ export default function Services() {
             ))}
           </ul>
         </nav>
-      </PageHeader>
+      </PageHero>
 
       <div className="sec space-y-section py-section">
         {domains.map((d) => {

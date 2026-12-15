@@ -15,7 +15,7 @@
     -moz-osx-font-smoothing: grayscale;
     scroll-padding-top: 6rem;
     accent-color: rgb(var(--c-bronze-rgb));
-    color-scheme: dark;
+    color-scheme: light;
   }
   /* Sur ordinateur, tout le site à 87,5 % : la lecture d'un écran de 13 à
      16 pouces à 100 % de zoom (demande client, D-042). Les tailles sont en
@@ -32,9 +32,8 @@
     line-height: 1.65;
     font-feature-settings: 'kern', 'liga';
     /* Grain d'enduit très léger, image fixe de 9 Ko : rien ne se calcule. */
-    background-image: url('/textures/grain.png'), var(--glow-top);
-    background-size: 128px 128px, 100% 120svh;
-    background-repeat: repeat, no-repeat;
+    background-image: url('/textures/grain.png');
+    background-size: 128px 128px;
   }
 
   /* Une page modale ouverte : le fond ne défile plus. */
@@ -54,7 +53,7 @@
   }
 
   ::selection {
-    background: rgb(var(--c-bronze-rgb) / 0.4);
+    background: rgb(var(--c-bronze-rgb) / 0.28);
     color: rgb(var(--c-ink-rgb));
   }
 
@@ -64,15 +63,12 @@
     caret-color: rgb(var(--c-bronze-deep-rgb));
   }
 
-  /* Focus visible partout, au clavier seulement : un anneau doré décollé
-     de 3 px, lisible sur la nuit comme sur une photo. */
+  /* Focus visible partout, au clavier seulement : un anneau bronze décollé
+     de 3 px (4,7:1 sur l'ivoire ; doré dans les moments sombres). */
   :focus-visible {
-    outline: 2px solid rgb(var(--c-gilt-rgb));
+    outline: 2px solid rgb(var(--c-bronze-deep-rgb));
     outline-offset: 3px;
     border-radius: 4px;
-  }
-  .on-dark :focus-visible {
-    outline-color: rgb(var(--c-gilt-rgb));
   }
 
   * {
@@ -88,19 +84,11 @@
    Composants de texte
    ============================================================ */
 @layer components {
-  /* Titre d'ouverture de l'accueil. */
-  .t-display {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(2.5rem, 1.35rem + 4.6vw, 5.75rem);
-    line-height: 1.02;
-    letter-spacing: -0.022em;
-  }
-  /* Titre de page (H1 des pages intérieures). */
+  /* Titre de page (H1 de toutes les pages, accueil compris) : net, jamais un mur. */
   .t-h1 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(2.375rem, 1.5rem + 3.4vw, 4.5rem);
+    font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
     line-height: 1.04;
     letter-spacing: -0.02em;
   }
@@ -108,7 +96,7 @@
   .t-h2 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(2rem, 1.45rem + 2.2vw, 3.375rem);
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
     line-height: 1.08;
     letter-spacing: -0.016em;
   }
@@ -147,17 +135,10 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
-  /* Mot mis en accent dans un titre : le bronze, jamais un faux italique. */
+  /* Mot mis en accent dans un titre : le bronze plein, jamais un dégradé
+     ni un faux italique. */
   .t-accent {
     color: rgb(var(--c-bronze-deep-rgb));
-  }
-  @supports (background-clip: text) or (-webkit-background-clip: text) {
-    .t-accent {
-      background-image: var(--bronze-text);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
   }
 
   /* Lien souligné : le trait se dessine de gauche à droite au survol. */
@@ -197,32 +178,6 @@
     transform: translate(-50%, -50%);
   }
 
-  /* Bouton principal : le bronze brossé de la porte. Au survol, le métal
-     s'éclaire (le dégradé glisse), rien ne change de taille. */
-  .btn-bronze,
-  .press.btn-bronze {
-    background-image: linear-gradient(115deg, #9c7946 0%, #c9a46c 35%, #e1c69a 50%, #c9a46c 65%, #a8844f 100%);
-    background-size: 220% 100%;
-    background-position: 100% 0;
-    transition: background-position 300ms var(--ease-out), transform var(--dur-press) var(--ease-out),
-      box-shadow var(--dur-hover) var(--ease-out);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .btn-bronze:hover {
-      background-position: 0 0;
-      box-shadow: 0 0 0 1px rgb(var(--c-gilt-rgb) / 0.35), 0 18px 40px -18px rgb(176 141 87 / 0.65);
-    }
-  }
-
-  /* Fonds en dégradé : la nuit chaude, jamais un aplat. */
-  .bg-dusk {
-    background-image: var(--night-fall);
-  }
-  .bg-glow {
-    background-image: var(--glow-top);
-    background-repeat: no-repeat;
-  }
-
   /* Voiles sur photo : le texte posé sur une image reste lisible. */
   .veil-bottom {
     background-image: var(--veil-bottom);
@@ -231,45 +186,33 @@
     background-image: var(--veil-left);
   }
 
-  /* Verre : seulement sur une photo ou sous la navigation. */
-  .glass {
-    position: relative;
-    isolation: isolate;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-edge);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 30px 60px -32px rgb(0 0 0 / 0.7);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-  }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass,
     .nav-bar[data-scrolled='true'] {
-      background: rgb(var(--c-charcoal-rgb) / 0.94);
+      background-color: rgb(var(--c-ivory-rgb) / 0.97);
     }
   }
 
-  /* Barre de navigation : un filet en haut de page, le verre fumé dès que
+  /* Barre de navigation : un filet en haut de page, l'ivoire dépoli dès que
      la page défile (le contenu passe dessous). */
   .nav-bar {
-    border-color: rgb(var(--c-ink-rgb) / 0.12);
+    border-color: rgb(var(--c-ink-rgb) / 0.1);
     transition: background-color var(--dur-enter) var(--ease-out), border-color var(--dur-enter) var(--ease-out),
       box-shadow var(--dur-enter) var(--ease-out);
   }
   .nav-bar[data-scrolled='true'] {
-    background-color: rgb(var(--c-charcoal-rgb) / 0.74);
-    background-image: var(--glass-bg);
-    border-color: var(--glass-edge);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 24px 48px -28px rgb(0 0 0 / 0.75);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    background-color: rgb(var(--c-ivory-rgb) / 0.84);
+    border-color: rgb(var(--c-greige-rgb));
+    box-shadow: var(--shadow-soft);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   }
 
-  /* Champs : creusés dans la nuit, bord bronze au focus. */
+  /* Champs : posés sur la page, bord bronze au focus. */
   .field {
     width: 100%;
     border-radius: var(--r-field);
-    border: 1px solid rgb(var(--c-ink-rgb) / 0.14);
-    background-color: rgb(var(--c-ink-rgb) / 0.04);
+    border: 1px solid rgb(var(--c-greige-rgb));
+    background-color: rgb(var(--c-card-rgb));
     padding: 0.875rem 1.125rem;
     font-size: 16px;
     line-height: 1.5;
@@ -278,7 +221,7 @@
       background-color var(--dur-hover) var(--ease-out);
   }
   .field::placeholder {
-    color: rgb(var(--c-ink-rgb) / 0.42);
+    color: rgb(var(--c-muted-rgb));
   }
   .field:hover {
     border-color: rgb(var(--c-ink-rgb) / 0.28);
@@ -286,15 +229,15 @@
   .field:focus {
     outline: none;
     border-color: rgb(var(--c-bronze-rgb));
-    box-shadow: 0 0 0 3px rgb(var(--c-bronze-rgb) / 0.22);
-    background-color: rgb(var(--c-ink-rgb) / 0.06);
+    box-shadow: 0 0 0 3px rgb(var(--c-bronze-rgb) / 0.2);
+    background-color: rgb(var(--c-card-rgb));
   }
   .field[aria-invalid='true'] {
     border-color: rgb(var(--c-error-rgb));
   }
   select.field {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23C8A673' stroke-width='1.5'%3E%3Cpath d='M2 4.5 6 8.5 10 4.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2376582F' stroke-width='1.5'%3E%3Cpath d='M2 4.5 6 8.5 10 4.5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1.125rem center;
     padding-right: 2.75rem;
@@ -315,9 +258,9 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .card-link:hover .card-arrow {
-      background-color: rgb(var(--c-bronze-rgb));
-      border-color: rgb(var(--c-bronze-rgb));
-      color: rgb(var(--c-charcoal-rgb));
+      background-color: rgb(var(--c-ink-rgb));
+      border-color: rgb(var(--c-ink-rgb));
+      color: rgb(var(--c-ivory-rgb));
     }
   }
 }
@@ -359,7 +302,7 @@
   color: inherit;
 }
 .sheet::backdrop {
-  background: rgb(8 6 4 / 0.6);
+  background: rgb(24 27 31 / 0.4);
   transition: opacity var(--dur-sheet) var(--ease-out), overlay var(--dur-sheet) allow-discrete,
     display var(--dur-sheet) allow-discrete;
   opacity: 0;
@@ -524,7 +467,6 @@
   }
   /* Préfixés par .door-hero : `md:block` (utilitaire) l'emporterait sinon. */
   .door-hero .door-mono,
-  .door-hero .door-glow,
   .door-hero .door-fade {
     display: none;
   }

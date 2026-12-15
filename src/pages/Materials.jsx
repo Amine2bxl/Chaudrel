@@ -2,7 +2,8 @@ import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import CTASection from '@/components/sections/CTASection';
 import MaterialSwatch from '@/components/ui/MaterialSwatch';
-import { Container, PageHeader, Section } from '@/components/ui';
+import { Container, Section } from '@/components/ui';
+import PageHero from '@/components/sections/PageHero';
 import { PhoneIcon } from '@/components/ui/BrandIcons';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
@@ -32,11 +33,8 @@ export default function Materials() {
 
   return (
     <>
-      <PageHeader title="Matériaux">
-        <Reveal as="p" delay={40} className="t-lead mt-6 max-w-[40ch] text-muted">
-          Les matières que nous posons, famille par famille, et les métiers où elles servent.
-        </Reveal>
-        <nav aria-label="Familles de matériaux" className="mt-10 border-b border-greige pb-6">
+      <PageHero title="Matériaux" lead="Les matières que nous posons, famille par famille, et les métiers où elles servent.">
+        <nav aria-label="Familles de matériaux" className="border-b border-greige pb-6">
           <ul className="flex flex-wrap gap-2">
             {families.map((f) => (
               <li key={f.id}>
@@ -51,7 +49,7 @@ export default function Materials() {
             ))}
           </ul>
         </nav>
-      </PageHeader>
+      </PageHero>
 
       <div className="sec space-y-16 py-section lg:space-y-20">
         {families.map((f) => (
@@ -96,7 +94,7 @@ export default function Materials() {
         ))}
       </div>
 
-      <Section tone="dusk" aria-labelledby="choice-title">
+      <Section aria-labelledby="choice-title">
         <Container className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           {/* Les plans de Matteo et les échantillons sur la table : l'image
               d'ambiance qui dit « choisir ensemble ». */}
@@ -112,17 +110,17 @@ export default function Materials() {
             />
           </Reveal>
           <div className="lg:col-span-5 lg:col-start-8">
-            <Reveal as="h2" id="choice-title" className="t-h1 max-w-[12ch]">
+            <Reveal as="h2" id="choice-title" className="t-h2 max-w-[14ch]">
               Choisis <span className="t-accent">avec vous.</span>
             </Reveal>
-            <Reveal as="p" delay={40} className="t-lead mt-6 max-w-[40ch] text-mist">
+            <Reveal as="p" delay={40} className="t-lead mt-6 max-w-[40ch] text-muted">
               Matteo dessine les plans et vous accompagne dans le choix des matériaux.
             </Reveal>
             <ul className="mt-10">
               {CHOICE.map((c, i) => (
                 <Reveal as="li" key={c.title} delay={80 + i * 40} className="border-t border-ink/12 py-5">
                   <h3 className="t-h4">{c.title}</h3>
-                  <p className="mt-1.5 text-[1rem] leading-relaxed text-mist">{c.text}</p>
+                  <p className="mt-1.5 text-[1rem] leading-relaxed text-muted">{c.text}</p>
                 </Reveal>
               ))}
             </ul>
@@ -132,11 +130,11 @@ export default function Materials() {
                   href={`tel:${matteo.tel}`}
                   aria-label={`Appeler Matteo au ${matteo.number}`}
                   onClick={() => track(EVENTS.PHONE_CLICK, { source: 'materials_matteo' })}
-                  className="press inline-flex h-12 items-center gap-2.5 rounded-full border border-ink/25 px-6 text-[0.9375rem] font-medium transition-colors duration-hover ease-out hover:border-ink/60"
+                  className="press inline-flex h-12 items-center gap-2.5 rounded-btn border border-ink/25 px-6 text-[0.9375rem] font-medium transition-colors duration-hover ease-out hover:border-ink/60"
                 >
-                  <PhoneIcon width={16} height={16} aria-hidden="true" className="text-gilt" />
+                  <PhoneIcon width={16} height={16} aria-hidden="true" className="text-bronze-ink" />
                   Appeler Matteo
-                  <span className="tabular-nums text-mist">{matteo.number}</span>
+                  <span className="tabular-nums text-muted">{matteo.number}</span>
                 </a>
               </Reveal>
             )}

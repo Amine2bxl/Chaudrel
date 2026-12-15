@@ -12,7 +12,7 @@ import { FAQ_THEMES } from '@/data/faqs';
 export default function Faq() {
   return (
     <>
-      <PageHero eyebrow="FAQ" title="Les questions qu’on nous pose." />
+      <PageHero title="Questions fréquentes" lead="Les réponses sur le devis, le chantier, nos métiers et notre zone." />
 
       <Section>
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -22,7 +22,7 @@ export default function Faq() {
                 <li key={t.id}>
                   <a
                     href={`#${t.id}`}
-                    className="inline-flex min-h-11 items-center rounded-full border border-ink/15 px-4 text-[0.875rem] text-ink/80 transition-colors duration-hover ease-out hover:border-gilt/60 hover:text-ink lg:rounded-none lg:border-0 lg:px-0 lg:text-[0.9375rem]"
+                    className="inline-flex min-h-11 items-center rounded-full border border-ink/15 px-4 text-[0.875rem] text-ink/80 transition-colors duration-hover ease-out hover:border-ink/50 hover:text-ink lg:rounded-none lg:border-0 lg:px-0 lg:text-[0.9375rem]"
                   >
                     <span className="link-line">{t.title}</span>
                   </a>

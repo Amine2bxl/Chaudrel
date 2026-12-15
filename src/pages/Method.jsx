@@ -5,44 +5,29 @@ import FaqAccordion from '@/components/sections/FaqAccordion';
 import { Container, Section, SectionHeading, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
-import { cn } from '@/lib/utils';
-import { BRAND } from '@/data/site';
 import { METHOD } from '@/data/method';
 import { faqsById } from '@/data/faqs';
 
-const contact = BRAND.founders[0].name;
+const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
-/* La relation : uniquement ce qui est confirmé. */
-const RELATION = [
-  { title: 'Un seul interlocuteur', text: `${contact}, du premier rendez-vous à la remise des clés.` },
-  { title: 'Des plans avant le devis', text: `Plans et croquis dessinés par ${contact}, pour décider sur pièces.` },
-  { title: 'Un devis poste par poste', text: 'Fourniture et pose séparées. Gratuit, sans engagement.' },
-  { title: 'Des dates fixées avant', text: 'Les dates et l’ordre des travaux, avant le premier coup de marteau.' },
-];
 
 export default function Method() {
   return (
     <>
       <PageHero
-        eyebrow="Méthode"
-        title="Quatre étapes, un seul interlocuteur."
-        lead="Des plans avant le devis, des dates avant le chantier."
+        title="Notre méthode"
+        lead="Quatre étapes, un seul interlocuteur. Des plans avant le devis, des dates avant le chantier."
       />
 
-      {/* Les étapes : un plan de cinéma chacune, l'image alternant de côté. */}
+      {/* Les étapes : une rangée chacune, l'image toujours du même côté. */}
       <Section>
         <Container>
-          <ol className="grid gap-section">
+          <ol className="grid gap-block">
             {METHOD.map((step, i) => (
-              <li key={step.n} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
-                <Reveal
-                  className={cn(
-                    'relative aspect-[4/3] overflow-hidden rounded-frame bg-linen lg:col-span-7',
-                    i % 2 && 'lg:order-2 lg:col-start-6'
-                  )}
-                >
+              <li key={step.n} className="grid items-center gap-6 sm:grid-cols-12 sm:gap-10 lg:gap-16">
+                <Reveal className="relative aspect-[3/2] overflow-hidden rounded-frame bg-linen sm:col-span-5">
                   <img
-                    {...imageAttrs(step.image, '(min-width: 1024px) 56vw, 100vw')}
+                    {...imageAttrs(step.image, '(min-width: 640px) 40vw, 100vw')}
                     alt={step.alt}
                     width={step.w}
                     height={step.h}
@@ -51,36 +36,19 @@ export default function Method() {
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 </Reveal>
-                <Reveal delay={40} className={cn('lg:col-span-5', i % 2 && 'lg:order-1')}>
-                  <span aria-hidden="true" className="t-accent font-display text-[clamp(4rem,3rem+3vw,6rem)] leading-none">
+                <Reveal delay={40} className="sm:col-span-7">
+                  <span aria-hidden="true" className="t-caps tabular-nums text-bronze-ink">
                     {step.n}
                   </span>
-                  <h2 className="t-h2 mt-3">{step.title}</h2>
-                  <p className="t-lead mt-4 max-w-[38ch] text-mist">{step.text}</p>
-                  <div className="mt-8 max-w-[38ch] border-t border-bronze/40 pt-5">
-                    <p className="t-caps text-bronze-ink">Ce que vous recevez</p>
-                    <p className="mt-2 text-[1rem] leading-relaxed">{step.receive}</p>
-                  </div>
+                  <h2 className="t-h3 mt-2">{step.title}</h2>
+                  <p className="mt-3 max-w-[52ch] text-[1.0625rem] leading-relaxed text-muted">{step.text}</p>
+                  <p className="mt-4 max-w-[52ch] border-t border-greige pt-4 text-[1rem] leading-relaxed">
+                    <span className="font-medium">Vous recevez :</span> {lowerFirst(step.receive)}
+                  </p>
                 </Reveal>
               </li>
             ))}
           </ol>
-        </Container>
-      </Section>
-
-      <Section tone="dusk">
-        <Container>
-          <Reveal>
-            <SectionHeading title="La relation," accent="écrite d’avance." />
-          </Reveal>
-          <ul className="mt-block grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {RELATION.map((r, i) => (
-              <Reveal as="li" key={r.title} delay={i * 40} className="border-l border-bronze/40 pl-5">
-                <h3 className="t-h3">{r.title}</h3>
-                <p className="mt-2 max-w-[28ch] text-[0.9375rem] leading-relaxed text-muted">{r.text}</p>
-              </Reveal>
-            ))}
-          </ul>
         </Container>
       </Section>
 

@@ -4,7 +4,7 @@
  * Les réponses ne s'appuient que sur des informations vérifiées : les métiers
  * de services.js, la zone confirmée, les engagements confirmés (devis gratuit
  * et sans engagement, détaillé poste par poste, fourniture et pose séparées,
- * réponse sous 48 h, un seul interlocuteur) et D-036 (Matteo dessine les plans
+ * réponse sous 48 h, un seul interlocuteur) et D-036 (Matteo dessine les plans
  * et les croquis).
  *
  * Écartés faute de confirmation : « entreprise familiale », « le patron passe

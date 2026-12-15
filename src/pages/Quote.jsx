@@ -294,10 +294,8 @@ export default function Quote() {
   return (
     <>
       <PageHero
-        compact
-        eyebrow="Devis gratuit"
-        title="Parlons de votre projet."
-        lead={`Quatre étapes. ${BRAND.promises.responseTime}.`}
+        title="Demande de devis"
+        lead={`Gratuit, en quatre étapes. ${BRAND.promises.responseTime}.`}
       />
 
       <section className="sec py-section">
@@ -428,7 +426,7 @@ export default function Quote() {
 
               {step === 3 && (
                 <Fieldset legend="Un budget en tête ?" legendRef={legendRef}>
-                  <p className="t-lead -mt-4 max-w-[44ch] text-mist">
+                  <p className="t-lead -mt-4 max-w-[44ch] text-muted">
                     Facultatif. Une fourchette nous aide seulement à proposer des solutions à sa mesure.
                   </p>
                   <ChoiceGroup
@@ -567,7 +565,7 @@ export default function Quote() {
               <ol className="mt-5 space-y-5">
                 {NEXT.map((n, i) => (
                   <li key={n.title} className="grid grid-cols-[2rem_1fr] gap-x-3">
-                    <span aria-hidden="true" className="font-display text-[1.125rem] leading-snug text-gilt">
+                    <span aria-hidden="true" className="font-display text-[1.125rem] leading-snug text-bronze-deep">
                       {i + 1}
                     </span>
                     <div>
@@ -621,7 +619,7 @@ function Progress({ step }) {
               <span className="block h-[3px] overflow-hidden rounded-full bg-ink/10">
                 <span
                   className={cn(
-                    'block h-full origin-left rounded-full bg-[image:var(--bronze-text)] transition-transform duration-enter ease-out',
+                    'block h-full origin-left rounded-full bg-bronze transition-transform duration-enter ease-out',
                     n <= step ? 'scale-x-100' : 'scale-x-0'
                   )}
                 />
@@ -665,8 +663,8 @@ function ProjectTypes({ value, onChange, error }) {
               />
               <span
                 className={cn(
-                  'relative block aspect-[4/3] overflow-hidden rounded-card bg-linen ring-1 transition-[box-shadow] duration-hover ease-out peer-focus-visible:ring-2 peer-focus-visible:ring-gilt',
-                  on ? 'ring-2 ring-gilt' : 'ring-ink/10 group-hover:ring-ink/30'
+                  'relative block aspect-[4/3] overflow-hidden rounded-card bg-linen ring-1 transition-[box-shadow] duration-hover ease-out peer-focus-visible:ring-2 peer-focus-visible:ring-bronze-deep',
+                  on ? 'ring-2 ring-bronze-deep' : 'ring-ink/10 group-hover:ring-ink/30'
                 )}
               >
                 {t.image ? (
@@ -680,18 +678,18 @@ function ProjectTypes({ value, onChange, error }) {
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-[400ms] ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-dusk text-gilt">
+                  <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-linen text-bronze-ink">
                     <PlusIcon size={26} />
                   </span>
                 )}
-                <span aria-hidden="true" className="veil-bottom absolute inset-0" />
-                <span className="absolute inset-x-3 bottom-2.5 text-[0.9375rem] font-medium leading-tight text-ink">
+                {t.image && <span aria-hidden="true" className="veil-bottom absolute inset-0" />}
+                <span className={cn('absolute inset-x-3 bottom-2.5 text-[0.9375rem] font-medium leading-tight', t.image && 'on-dark')}>
                   {t.value}
                 </span>
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full bg-gilt text-charcoal transition-[opacity,transform] duration-hover ease-out',
+                    'absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full bg-bronze-deep text-ivory transition-[opacity,transform] duration-hover ease-out',
                     on ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
                   )}
                 >
@@ -736,7 +734,7 @@ function Summary({ data, onEdit }) {
           />
         )}
         <span aria-hidden="true" className="veil-bottom absolute inset-0" />
-        <div className="absolute inset-x-5 bottom-4">
+        <div className="on-dark absolute inset-x-5 bottom-4">
           <p className="t-caps text-gilt">Votre demande</p>
           <p className="t-h3 mt-1.5">{data.projectType || 'Projet à préciser'}</p>
         </div>
@@ -752,7 +750,7 @@ function Summary({ data, onEdit }) {
               <button
                 type="button"
                 onClick={() => onEdit(r.step)}
-                className="-mr-2 inline-flex min-h-11 flex-none items-center px-2 text-[max(12px,0.8125rem)] text-ink/70 transition-colors duration-hover ease-out hover:text-gilt"
+                className="-mr-2 inline-flex min-h-11 flex-none items-center px-2 text-[max(12px,0.8125rem)] text-ink/70 transition-colors duration-hover ease-out hover:text-bronze-ink"
                 aria-label={`Modifier : ${r.label}`}
               >
                 Modifier
@@ -771,9 +769,8 @@ function Success({ contact }) {
   return (
     <>
       <PageHero
-        eyebrow="Demande envoyée"
-        title="C’est noté. Merci."
-        lead={`Votre demande est partie. ${contact} vous répond sous 48 h.`}
+        title="Demande envoyée"
+        lead={`Votre demande est partie. ${contact} vous répond sous 48 h.`}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button to="/realisations" size="lg" arrow>
@@ -967,7 +964,7 @@ function FileUpload({ files, onChange }) {
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
-        className="press mt-4 flex w-full items-center justify-center gap-3 rounded-card border border-dashed border-ink/20 px-6 py-6 text-ink/75 transition-colors duration-hover ease-out hover:border-gilt/60 hover:text-ink"
+        className="press mt-4 flex w-full items-center justify-center gap-3 rounded-card border border-dashed border-ink/20 px-6 py-6 text-ink/75 transition-colors duration-hover ease-out hover:border-ink/50 hover:text-ink"
       >
         <PlusIcon size={20} />
         <span className="text-[0.9375rem]">Ajouter des fichiers</span>
@@ -1001,7 +998,7 @@ function FileUpload({ files, onChange }) {
                 aria-label={`Retirer ${f.name}`}
                 className="press absolute right-1 top-1 grid h-11 w-11 place-items-center"
               >
-                <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-charcoal/80 text-ink">
+                <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-ink/80 text-ivory">
                   <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6">
                     <path d="M1 1l12 12M13 1L1 13" strokeLinecap="round" />
                   </svg>
@@ -1057,11 +1054,11 @@ function ChoiceGroup({ label, name, options, value, onChange, error, hint }) {
               <input type="radio" name={name} checked={on} onChange={() => onChange(t)} className="peer sr-only" />
               <span
                 className={cn(
-                  'press inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-[0.9375rem] transition-colors duration-hover ease-out peer-focus-visible:ring-2 peer-focus-visible:ring-gilt peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ivory',
-                  on ? 'border-gilt bg-gilt/[0.12] text-ink' : 'border-ink/15 text-ink/75 hover:border-ink/35 hover:text-ink'
+                  'press inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-[0.9375rem] transition-colors duration-hover ease-out peer-focus-visible:ring-2 peer-focus-visible:ring-bronze-deep peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ivory',
+                  on ? 'border-bronze-deep bg-bronze/[0.1] text-ink' : 'border-ink/15 text-ink/75 hover:border-ink/35 hover:text-ink'
                 )}
               >
-                {on && <CheckIcon size={14} strokeWidth="2" className="-ml-1 text-gilt" />}
+                {on && <CheckIcon size={14} strokeWidth="2" className="-ml-1 text-bronze-deep" />}
                 {t}
               </span>
             </label>

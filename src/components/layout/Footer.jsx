@@ -23,7 +23,7 @@ export default function Footer() {
     'inline-flex min-h-11 items-center text-ink/75 transition-colors duration-hover ease-out hover:text-ink';
 
   return (
-    <footer className="border-t border-ink/10 bg-charcoal text-ink">
+    <footer className="on-dark bg-ivory">
       <div className="mx-auto w-full max-w-page px-gutter pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-14 lg:pb-8 lg:pt-16">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-center gap-6">

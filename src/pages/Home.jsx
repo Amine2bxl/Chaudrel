@@ -6,7 +6,6 @@ import BeforeAfter from '@/components/sections/BeforeAfter';
 import ProjectCard from '@/components/ui/ProjectCard';
 import { Container, Section, SectionHeading, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
-import { imageAttrs } from '@/lib/image';
 import { BRAND } from '@/data/site';
 import { getProject, PROJECTS } from '@/data/projects';
 import { METHOD } from '@/data/method';
@@ -154,53 +153,32 @@ function BeforeAfterMoment() {
   );
 }
 
-/* ---------- 6. Méthode : le moment sombre ---------- */
+/* ---------- 6. Méthode : le seul moment ardoise de la page ---------- */
 
 function MethodMoment() {
-  const plans = METHOD[1];
   return (
-    <Section tone="dusk">
-      <Container>
-        <Reveal>
-          <SectionHeading title="Quatre étapes," accent="du plan aux clés.">
-            <TextLink to="/methode" className="text-ink">
-              Notre méthode
-            </TextLink>
-          </SectionHeading>
+    <Section tone="charcoal" aria-labelledby="method-title">
+      <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="lg:col-span-4">
+          <h2 id="method-title" className="t-h2 max-w-[12ch]">
+            Quatre étapes, <span className="t-accent">du plan aux clés.</span>
+          </h2>
+          <TextLink to="/methode" className="mt-6">
+            Notre méthode
+          </TextLink>
         </Reveal>
 
-        <div className="mt-block grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="aspect-[4/3] overflow-hidden rounded-card bg-linen lg:col-span-5 lg:aspect-auto">
-            <img
-              {...imageAttrs(plans.image, '(min-width: 1024px) 40vw, 100vw')}
-              alt={plans.alt}
-              width={plans.w}
-              height={plans.h}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover object-[40%_50%]"
-            />
-          </Reveal>
-
-          <ol className="lg:col-span-7">
-            {METHOD.map((step, i) => (
-              <Reveal
-                as="li"
-                key={step.n}
-                delay={i * 40}
-                className="grid grid-cols-[3rem_1fr] gap-x-5 border-t border-ink/12 py-7 first:border-t-0 first:pt-0 sm:grid-cols-[4.5rem_1fr]"
-              >
-                <span aria-hidden="true" className="font-display text-[1.75rem] leading-none text-gilt">
-                  {step.n}
-                </span>
-                <div>
-                  <h3 className="t-h3">{step.title}</h3>
-                  <p className="mt-2 max-w-[52ch] text-[1rem] leading-relaxed text-mist">{step.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
+        <ol className="grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:col-span-8">
+          {METHOD.map((step, i) => (
+            <Reveal as="li" key={step.n} delay={i * 40} className="border-t border-greige pt-5">
+              <span aria-hidden="true" className="t-caps tabular-nums text-bronze-deep">
+                {step.n}
+              </span>
+              <h3 className="t-h3 mt-3">{step.title}</h3>
+              <p className="mt-2 max-w-[40ch] text-[1rem] leading-relaxed text-muted">{step.text}</p>
+            </Reveal>
+          ))}
+        </ol>
       </Container>
     </Section>
   );
