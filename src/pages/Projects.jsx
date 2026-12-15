@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 
 const PARAM = 'domaine';
 const HALF = '(min-width: 1024px) 46vw, 100vw';
+const PAIR = '(min-width: 1024px) 46vw, 50vw';
 
 /** Les filtres : Tout, puis chaque domaine qui a au moins un chantier publié. */
 const FILTERS = [
@@ -61,7 +62,7 @@ export default function Projects() {
 
   return (
     <>
-      <PageHero title="Réalisations" lead="Des chantiers réels, photographiés sur place, classés par nature de travaux.">
+      <PageHero title="Réalisations" lead="Nos chantiers, photographiés sur place.">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
           <div role="group" aria-label="Filtrer par domaine" className="flex flex-wrap gap-2">
             {FILTERS.map((f) => {
@@ -88,17 +89,18 @@ export default function Projects() {
 
       <section aria-label="Chantiers" className="sec py-section">
         <Container>
-          <div key={filter} className="space-y-12 lg:space-y-16">
+          <div key={filter} className="space-y-3 sm:space-y-8 lg:space-y-16">
             {groups.map((g, gi) =>
               g.pair ? (
-                <div key={g.pair[0].slug} className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
+                <div key={g.pair[0].slug} className="grid grid-cols-2 gap-3 sm:gap-8">
                   {g.pair.map((p, i) => (
                     <Reveal key={p.slug} delay={i * 40} className="flex">
                       <ProjectCard
                         project={p}
                         image={landscapeOf(p)}
-                        ratio="aspect-[4/3]"
-                        sizes={HALF}
+                        small="mobile"
+                        ratio="aspect-[3/4] sm:aspect-[4/3]"
+                        sizes={PAIR}
                         headingLevel="h2"
                         className="w-full"
                       />
@@ -106,7 +108,7 @@ export default function Projects() {
                   ))}
                 </div>
               ) : (
-                <div key={g.big.slug} className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
+                <div key={g.big.slug} className="grid gap-3 sm:gap-8 lg:grid-cols-2">
                   <Reveal className={cn('flex', gi % 2 === 1 && 'lg:order-last')}>
                     <ProjectCard
                       project={g.big}
@@ -117,15 +119,16 @@ export default function Projects() {
                     />
                   </Reveal>
                   {g.small.length > 0 && (
-                    <div className="grid gap-y-12 lg:grid-rows-2 lg:gap-y-8">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-8 lg:grid-cols-1 lg:grid-rows-2">
                       {g.small.map((p, i) => (
                         <Reveal key={p.slug} delay={(i + 1) * 40} className="flex">
                           <ProjectCard
                             project={p}
                             image={landscapeOf(p)}
-                            ratio="aspect-[4/3]"
+                            small="mobile"
+                            ratio="aspect-[3/4] sm:aspect-[4/3]"
                             fill
-                            sizes={HALF}
+                            sizes={PAIR}
                             headingLevel="h2"
                             className="w-full"
                           />

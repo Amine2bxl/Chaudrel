@@ -4,7 +4,7 @@ import { Button, Container, Section } from '@/components/ui';
 export default function NotFound() {
   return (
     <>
-      <PageHero title="Page introuvable" lead="Erreur 404 : cette adresse ne mène à aucune page du site." />
+      <PageHero title="Page introuvable" lead="Cette adresse ne mène nulle part." />
       <Section>
         {/* Deux issues, pas trois. La troisième - « Devis gratuit » - est déjà
             dans la barre de navigation et dans la barre d'action mobile : la

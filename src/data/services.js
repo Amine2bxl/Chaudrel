@@ -45,8 +45,7 @@ export const SERVICES = [
     imageW: 1376,
     imageH: 768,
     excerpt: 'Tout le chantier, un seul interlocuteur.',
-    intro:
-      "Nous prenons en charge la rénovation entière d'un appartement, d'une maison ou d'un commerce : gros œuvre, techniques, finitions, livraison. Vous parlez à une seule personne, du premier rendez-vous aux clés en main.",
+    intro: 'Appartement, maison ou commerce : gros œuvre, techniques, finitions. Une seule personne, du premier rendez-vous aux clés.',
     groups: [
       {
         title: 'Le chantier',
@@ -83,8 +82,7 @@ export const SERVICES = [
     imageW: 1344,
     imageH: 756,
     excerpt: 'Le parachèvement, du sol au plafond.',
-    intro:
-      "C'est le métier d'origine de Chaudrel : tout ce qui vient après le gros œuvre et qui décide de l'allure finale d'une pièce. Sols, cloisons, plafonnage, peinture.",
+    intro: 'Notre métier d’origine. Sols, cloisons, plafonnage, peinture : tout ce qui fait l’allure d’une pièce.',
     groups: [
       {
         title: 'Sols',
@@ -127,8 +125,7 @@ export const SERVICES = [
     imageW: 1344,
     imageH: 756,
     excerpt: 'La pièce entière, des techniques aux finitions.',
-    intro:
-      "Nous rénovons la cuisine comme une pièce entière : démolition, électricité et plomberie, murs, sols et finitions. Un seul interlocuteur, du plan aux clés.",
+    intro: 'Démolition, électricité, plomberie, murs, sols, finitions. Un seul interlocuteur, du plan aux clés.',
     // TODO_VALIDATION : détail des postes à confirmer par Chaudrel.
     groups: [
       {
@@ -157,8 +154,7 @@ export const SERVICES = [
     imageW: 1344,
     imageH: 756,
     excerpt: 'Démolition, plomberie, étanchéité, carrelage.',
-    intro:
-      "Nous reprenons la salle de bain du support aux joints : démolition, électricité et plomberie, étanchéité, carrelage et finitions. Un seul interlocuteur pour tout le chantier.",
+    intro: 'Reprise du support aux joints, avec un seul interlocuteur pour tout le chantier.',
     // TODO_VALIDATION : détail des postes à confirmer par Chaudrel.
     groups: [
       {
@@ -187,8 +183,7 @@ export const SERVICES = [
     imageW: 1920,
     imageH: 1080,
     excerpt: 'Création, ravalement, isolation par l’extérieur.',
-    intro:
-      "La façade protège le bâtiment autant qu'elle le montre. Nous la créons, la ravalons, l'isolons et reprenons les joints.",
+    intro: 'Elle protège la maison autant qu’elle la montre. Nous la créons, la ravalons, l’isolons, la rejointoyons.',
     groups: [
       {
         title: 'Traitement',
@@ -216,8 +211,7 @@ export const SERVICES = [
     imageW: 1400,
     imageH: 933,
     excerpt: 'Charpente, couverture, étanchéité, zinguerie.',
-    intro:
-      "Toitures inclinées et plates, en rénovation comme en construction. Nous reprenons la charpente, la couverture, l'isolation et l'évacuation des eaux.",
+    intro: 'Toits en pente ou plats, en rénovation comme en construction, jusqu’à l’évacuation des eaux.',
     groups: [
       {
         title: 'Charpente',
@@ -255,8 +249,7 @@ export const SERVICES = [
     imageW: 900,
     imageH: 1125,
     excerpt: "Châssis, portes d'entrée et baies, posés dans l'existant.",
-    intro:
-      "Châssis, portes d'entrée, baies vitrées et portes de garage, posés dans la maçonnerie existante, volets et raccords compris.",
+    intro: 'Portes d’entrée, baies, portes de garage : posées dans la maçonnerie existante, volets et raccords compris.',
     // Postes relevés sur les chantiers photographiés (projects.js).
     // TODO_VALIDATION : détail à confirmer par Chaudrel.
     groups: [
@@ -286,8 +279,7 @@ export const SERVICES = [
     imageW: 1000,
     imageH: 1333,
     excerpt: 'Du terrassement à la terrasse finie.',
-    intro:
-      "Nous préparons le terrain, posons les revêtements et montons les structures : allées, terrasses, annexes. Le support est repris avant la pose, c'est ce qui fait tenir un extérieur dans le temps.",
+    intro: 'Allées, terrasses, annexes. Le support est repris avant la pose : c’est ce qui fait tenir un extérieur.',
     groups: [
       {
         title: 'Terrain',
@@ -326,8 +318,7 @@ export const SERVICES = [
     imageW: 1344,
     imageH: 756,
     excerpt: 'Le gros œuvre, du terrassement aux finitions.',
-    intro:
-      "Nous réalisons la partie construction d'une piscine : creuser, maçonner, étanchéifier, finir les contours. Une piscine tient d'abord à son gros œuvre.",
+    intro: 'Creuser, maçonner, étanchéifier, finir les contours : une piscine tient d’abord à son gros œuvre.',
     groups: [
       {
         title: 'Gros œuvre',
@@ -358,7 +349,7 @@ export const DOMAINS = [
   {
     id: 'interieur',
     title: 'Intérieur',
-    line: 'Tout ce qui se passe entre les murs, du gros œuvre aux finitions.',
+    line: 'Entre les murs, du gros œuvre aux finitions.',
     image: '/photos/cuisine-noyer.webp',
     alt: 'Cuisine en noyer, hotte enduite, piano de cuisson au centre',
     w: 1344,
@@ -367,7 +358,7 @@ export const DOMAINS = [
   {
     id: 'enveloppe',
     title: 'Enveloppe',
-    line: 'Ce qui protège la maison : façade, toiture, châssis et portes.',
+    line: 'Façade, toiture, châssis : ce qui protège la maison.',
     image: '/photos/toit-ardoise-lucarne.webp',
     alt: 'Toiture en ardoise, lucarne habillée de zinc, toits bruxellois autour',
     w: 1344,
@@ -376,7 +367,7 @@ export const DOMAINS = [
   {
     id: 'exterieur',
     title: 'Extérieur',
-    line: 'Les abords de la maison, du terrassement à la piscine.',
+    line: 'Les abords, du terrassement à la piscine.',
     image: '/photos/terrasse-pergola.webp',
     alt: 'Terrasse en pierre sous une pergola noire, façade arrière en brique',
     w: 1344,

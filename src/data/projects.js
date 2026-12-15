@@ -64,8 +64,7 @@ export const PROJECTS = [
     year: null,
     featured: true,
     summary: 'Allée asphaltée devant une grande maison en brique, et une rangée de garages à portes sectionnelles.',
-    description:
-      "Devant une grande maison en brique, une allée neuve en asphalte mène aux garages, bordée de pavés. Ailleurs, une rangée de garages en brique reçoit des portes sectionnelles blanches.",
+    description: 'Une allée neuve en asphalte, bordée de pavés, mène aux garages. Ailleurs, des portes sectionnelles blanches sur une rangée de garages en brique.',
     works: ['Allée et entrée de garage', 'Bordures', 'Portes de garage sectionnelles'],
     materials: [],
     cover: img('/photos/maison-brique.webp', 'Grande maison en brique, allée neuve en asphalte et garages', 1000, 1333),
@@ -86,8 +85,7 @@ export const PROJECTS = [
     featured: true,
     summary:
       'Menuiseries anthracite et brunes posées dans des façades existantes, en brique comme en pierre, volets roulants compris.',
-    description:
-      "Les façades gardent leur parement ; les baies changent. Châssis et portes anthracite dans la brique rouge, menuiseries brunes et caissons de volets sur une brique peinte en blanc, châssis blancs dans une maison en pierre.",
+    description: 'Les façades gardent leur parement, les baies changent : anthracite dans la brique rouge, brun sur brique blanche, blanc dans la pierre.',
     works: ['Châssis', 'Portes', 'Volets roulants', 'Raccords de façade'],
     materials: [],
     cover: img('/photos/pf-2.webp', 'Maison en brique rouge, châssis et porte anthracite, volets roulants', 900, 1125),
@@ -121,8 +119,7 @@ export const PROJECTS = [
     year: null,
     featured: true,
     summary: "Portes d'entrée posées dans la maçonnerie existante : vitrages, impostes et poignées droites.",
-    description:
-      "Trois portes, trois façades. Une porte bleu nuit à vitrages latéraux sur un seuil en pierre ; une porte taupe à fentes vitrées et poignée droite ; une porte anthracite à quatre jours carrés, posée dans la brique.",
+    description: 'Trois portes, trois façades : bleu nuit sur un seuil en pierre, taupe à fentes vitrées, anthracite dans la brique.',
     works: ["Portes d'entrée", 'Vitrages et impostes', 'Raccords de maçonnerie'],
     materials: [],
     cover: img('/photos/pf-3.webp', "Porte d'entrée bleu nuit à vitrages, façade de brique et seuil en pierre", 900, 1125),
@@ -143,8 +140,7 @@ export const PROJECTS = [
     year: null,
     featured: true,
     summary: 'Volumes enduits gris clair contre la brique, menuiseries anthracite et portes de garage sectionnelles.',
-    description:
-      "Deux façades. Sur la première, un volume enduit gris clair abrite deux portes de garage, entre une brique sombre et une colonne vitrée. La seconde, entièrement enduite, est photographiée pendant les derniers travaux.",
+    description: 'Un volume enduit gris clair entre brique sombre et colonne vitrée. Une seconde façade, toute enduite, en fin de travaux.',
     works: ['Enduit de façade', 'Portes de garage sectionnelles', "Châssis et porte d'entrée"],
     materials: [],
     cover: img(
@@ -179,8 +175,7 @@ export const PROJECTS = [
     year: null,
     featured: true,
     summary: 'Couvertures sombres neuves, sur une maison de brique et sur un volume construit de neuf.',
-    description:
-      "Sur la première maison, une couverture neuve en tuiles sombres et un volume enduit au rez-de-chaussée. Sur la seconde, un bâtiment en brique grise sous une toiture sombre, photographié à la fin du gros œuvre.",
+    description: 'Des tuiles sombres neuves sur une maison de brique. Un volume en brique grise, couvert, à la fin du gros œuvre.',
     works: ['Couverture', 'Rives et zinguerie', 'Volume enduit'],
     materials: [],
     cover: img(
@@ -210,8 +205,7 @@ export const PROJECTS = [
     year: null,
     featured: false,
     summary: 'Nouveaux volumes ouverts par de grandes baies en aluminium, photographiés en cours de chantier.',
-    description:
-      "Deux extensions de plain-pied, saisies avant les finitions extérieures. Les grandes baies aluminium sont posées, l'enduit est en cours, les abords sont encore à faire.",
+    description: 'Deux extensions de plain-pied avant les finitions : baies aluminium posées, enduit en cours.',
     works: ['Gros œuvre', 'Baies vitrées aluminium', 'Enduit'],
     materials: [],
     cover: img(

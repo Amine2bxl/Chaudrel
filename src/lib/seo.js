@@ -253,7 +253,7 @@ export function metaFor(pathname = '/') {
       return build({
         path,
         title: `${s.title} - ${BRAND.name} Rénovation en Belgique`,
-        description: `${s.excerpt} ${s.intro.slice(0, 110)}…`,
+        description: [s.excerpt, s.intro].filter(Boolean).join(' '),
         image: abs(s.image),
         ld: [
           breadcrumbLd([
