@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BRAND, CTA, EMAIL_DISPLAY, MENU } from '@/data/site';
+import { BRAND, CTA, EMAIL_DISPLAY, LEGAL_PAGES, MENU } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
 import SocialLinks from '@/components/layout/SocialLinks';
 import { MailIcon, PhoneIcon, PinIcon } from '@/components/ui/BrandIcons';
@@ -73,9 +73,11 @@ export default function Footer() {
             <Link to="/liens" className={link}>
               <span className="link-line">Tous nos liens</span>
             </Link>
-            <Link to="/legal/politique-mentions" className={link}>
-              <span className="link-line">Mentions légales</span>
-            </Link>
+            {LEGAL_PAGES.map((l) => (
+              <Link key={l.to} to={l.to} className={link}>
+                <span className="link-line">{l.label}</span>
+              </Link>
+            ))}
           </div>
         </div>
       </div>

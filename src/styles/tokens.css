@@ -62,7 +62,7 @@
   /* Grain d'enduit (D-052) : points clairs et sombres mêlés, tuile de 256 px
      sans motif visible. Posé sous chaque fond (page, bandes, appel final)
      pour que halo et grain se lisent ensemble. */
-  --grain: url('/textures/grain-fin.webp');
+  --grain: url('/textures/grain-doux.webp');
   --grain-size: 256px 256px;
   --glow-side: radial-gradient(55% 70% at 100% 50%, rgb(176 141 87 / 0.1), transparent 70%);
   --night-fall: linear-gradient(180deg, rgb(var(--c-ivory-rgb)) 0%, rgb(var(--c-walnut-rgb)) 55%, rgb(var(--c-ivory-rgb)) 100%);
@@ -129,14 +129,14 @@
   --dur-enter: 240ms;
   --dur-sheet: 320ms;
 
-  /* ---------- Typographie (D-052) ----------
-     Gloock porte les titres : un didone doux à fort contraste, rare, qui
-     tient le bronze ; une seule graisse, pas d'italique : le mot mis en
-     accent passe en bronze. Familjen Grotesk porte le texte. Castoro
-     Titling, des capitales gravées, porte les petites capitales. */
-  --font-ui: 'Familjen Grotesk Variable', 'Familjen Grotesk', system-ui, sans-serif;
+  /* ---------- Typographie (D-052, D-053) ----------
+     Gloock porte les grands titres (h1, h2) : un didone doux à fort
+     contraste, une seule graisse ; le mot mis en accent passe en bronze.
+     Albert Sans porte le texte, les petits titres (demi-gras) et les
+     capitales : sous 24 px, Gloock devient trop fin. */
+  --font-ui: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif;
   --font-display: 'Gloock', Georgia, 'Times New Roman', serif;
-  --font-caps: 'Castoro Titling', Georgia, serif;
+  --font-caps: var(--font-ui);
 
   /* Hauteur de la barre d'onglets mobile, marge comprise : les pages
      réservent cette place en bas pour que rien ne passe dessous. */

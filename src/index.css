@@ -39,6 +39,13 @@
     background-repeat: repeat, no-repeat;
   }
 
+  /* Les halos (D-053) débordent de leur bloc : rognés au bord de l'écran,
+     jamais de défilement latéral (clip ne crée pas de conteneur de
+     défilement : `sticky` continue de marcher). */
+  #root {
+    overflow-x: clip;
+  }
+
   /* Une page modale ouverte : le fond ne défile plus. */
   html:has(dialog[open]) {
     overflow: hidden;
@@ -107,18 +114,14 @@
     letter-spacing: -0.016em;
   }
   /* Nom de carte, de métier, de chantier. */
+  /* D-053 : sous 24 px, Gloock devient trop fin ; les petits titres passent
+     en Albert Sans demi-gras, net à toute taille. */
   .t-h3 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4375rem);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-  .t-h4 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 1.125rem;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
     line-height: 1.25;
+    letter-spacing: -0.01em;
   }
   .t-lead {
     font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0938rem);
@@ -134,12 +137,12 @@
   }
   /* Petites capitales espacées : lieux, catégories, repères. */
   .t-caps {
-    /* Capitales gravées (Castoro Titling, une graisse). Plancher de 12 px :
-       à 87,5 % sur bureau, 0,8125rem tombe à 11,4 px. */
+    /* Capitales en demi-gras (D-053 : Castoro Titling trop fin). Plancher de
+       12 px : à 87,5 % sur bureau, 0,8125rem tombe à 11,4 px. */
     font-family: var(--font-caps);
-    font-size: max(12px, 0.8125rem);
+    font-size: max(12px, 0.75rem);
     line-height: 1.3;
-    font-weight: 400;
+    font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
@@ -269,13 +272,16 @@
     transition: background-color var(--dur-enter) var(--ease-out), border-color var(--dur-enter) var(--ease-out),
       box-shadow var(--dur-enter) var(--ease-out);
   }
+  /* D-053 : la barre ne laisse plus passer le grain. Fond fumé plus dense,
+     flou large (le grain s'y fond), reflet doré au bord haut, filet doré
+     au bord bas : elle se détache de la page sans devenir un bloc opaque. */
   .nav-bar[data-scrolled='true'] {
-    background-color: rgb(var(--c-charcoal-rgb) / 0.74);
-    background-image: var(--glass-bg);
-    border-color: var(--glass-edge);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 24px 48px -28px rgb(0 0 0 / 0.75);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    background-color: rgb(var(--c-charcoal-rgb) / 0.82);
+    background-image: linear-gradient(180deg, rgb(225 198 154 / 0.07), rgb(225 198 154 / 0) 60%), var(--glass-bg);
+    border-color: rgb(225 198 154 / 0.16);
+    box-shadow: inset 0 1px 0 rgb(225 198 154 / 0.14), 0 24px 48px -28px rgb(0 0 0 / 0.8);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    backdrop-filter: blur(28px) saturate(140%);
   }
 
   /* Champs : creusés dans la nuit, bord bronze au focus. */
@@ -333,20 +339,21 @@
     @apply text-gilt;
   }
 
-  /* Sous-titre d'une page (D-052) : capitales gravées en bronze, un trait
-     devant ; distinct du titre de l'en-tête (Gloock). */
+  /* Intertitre (D-052, D-053) : capitales demi-grasses en bronze, un trait
+     court devant ; distinct du titre de l'en-tête (Gloock). */
   .t-sub {
-    @apply flex items-center gap-3.5 text-bronze-ink;
+    @apply flex items-center gap-3 text-bronze-ink;
     font-family: var(--font-caps);
-    font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem);
+    font-size: clamp(0.875rem, 0.82rem + 0.25vw, 1.0625rem);
+    font-weight: 600;
     line-height: 1.2;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }
   .t-sub::before {
     content: '';
     height: 1px;
-    width: 2rem;
+    width: 1.25rem;
     flex: none;
     background: currentColor;
     opacity: 0.6;
@@ -355,11 +362,121 @@
   /* Bulle de légende posée sur une photo (cartes de métier et de chantier, D-051) :
      le nom seul, dans un cadre de verre, plus de voile sombre sur la photo. */
   .card-label {
-    @apply inline-block max-w-full text-balance rounded-2xl bg-walnut/70 px-4 py-2 font-display text-[1.25rem] leading-tight text-ink ring-1 ring-inset ring-ink/[0.12] backdrop-blur-md;
+    @apply inline-block max-w-full text-balance rounded-2xl bg-walnut/70 px-4 py-2 text-[1.0625rem] font-semibold leading-tight tracking-[-0.005em] text-ink ring-1 ring-inset ring-ink/[0.12] backdrop-blur-md;
     box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.7);
   }
   .card-label-sm {
-    @apply rounded-xl px-3 py-1.5 text-[0.9375rem] sm:text-[1.0625rem];
+    @apply rounded-xl px-3 py-1.5 text-[0.875rem] sm:text-[0.9375rem];
+  }
+
+  /* Rangées justifiées (D-053) : chaque photo garde son format, sans
+     recadrage ni zoom. Les photos d'une rangée prennent la même hauteur et
+     leur largeur suit leur format (flex-grow proportionnel au rapport
+     largeur / hauteur `--r`). Une photo ne dépasse jamais `--max-h` de haut :
+     seule en fin de rangée, elle ne gonfle pas. La liste peut s'allonger,
+     les rangées se recomposent seules. */
+  .just {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.625rem;
+    --row-h: 7rem;
+    --max-h: 15rem;
+  }
+  .just > * {
+    flex: var(--r) 1 calc(var(--r) * var(--row-h));
+    aspect-ratio: var(--r);
+    max-width: calc(var(--r) * var(--max-h));
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .just {
+      gap: 1rem;
+      --row-h: 11rem;
+      --max-h: 17rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .just {
+      --row-h: 15rem;
+      --max-h: 19rem;
+    }
+  }
+
+  /* Bande de photos (D-053) : une rangée, chaque photo à son format, toutes
+     à la même hauteur ; la hauteur est bornée par la largeur maximale posée
+     en ligne (somme des formats × hauteur voulue). `strip-lead` : sur
+     téléphone et tablette, la première photo prend sa rangée. */
+  .strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+  .strip > * {
+    flex: var(--r) 1 0;
+    aspect-ratio: var(--r);
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .strip {
+      gap: 1rem;
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .strip-lead > :first-child {
+      flex-basis: 100%;
+    }
+  }
+
+  /* Photo à son vrai format, bornée en hauteur (D-053) : la largeur suit
+     (`--r` = largeur / hauteur). En-tête des fiches, Notre entreprise.
+     `--cap-h` se règle en ligne si besoin. */
+  .photo-cap {
+    aspect-ratio: var(--r);
+    width: min(100%, calc(var(--cap-h, 50svh) * var(--r)));
+  }
+  @media (min-width: 1024px) {
+    .photo-cap {
+      width: min(100%, calc(var(--cap-h-lg, min(64svh, 36rem)) * var(--r)));
+    }
+  }
+  .strip-head > :first-child {
+    flex-basis: 100%;
+  }
+
+  /* Halo doré derrière une photo ou un bloc (D-053) : la lumière du haut
+     de page reprise ailleurs, pour la profondeur. Purement décoratif. */
+  .halo {
+    position: relative;
+    isolation: isolate;
+  }
+  .halo::before {
+    content: '';
+    position: absolute;
+    inset: -16% -10%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgb(225 198 154 / 0.12), rgb(176 141 87 / 0.07) 50%, transparent);
+  }
+  /* Couture entre deux sections : une nappe de lumière dorée, posée sous
+     le haut de la section et nulle sur ses bords (aucune arête visible). */
+  .seam {
+    background-image: radial-gradient(42% 50% at 50% 50%, rgb(225 198 154 / 0.075), rgb(176 141 87 / 0.045) 45%, transparent 100%);
+    background-size: 100% min(34rem, 80svh);
+    background-repeat: no-repeat;
+  }
+
+  /* Postes d'un métier (D-053) : une phrase continue en Gloock, les postes
+     séparés par un point bronze, au lieu d'une liste à cocher. */
+  .scope-flow > li {
+    display: inline;
+  }
+  /* Le point suit le poste (espace insécable devant, espace sécable
+     après) : la ligne peut se couper entre deux postes, jamais avant un point. */
+  .scope-flow > li:not(:last-child)::after {
+    content: '\00a0\00b7\0020';
+    color: rgb(var(--c-bronze-rgb));
+    word-spacing: 0.3em;
   }
 
   /* Appui : la commande s'enfonce légèrement. */
@@ -418,10 +535,10 @@
   color: inherit;
 }
 .sheet::backdrop {
-  /* D-052 : la page reste devinable derrière, floutée. */
-  background: rgb(8 6 4 / 0.45);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  /* D-052, D-053 : la page reste devinable derrière, nettement floutée. */
+  background: rgb(8 6 4 / 0.5);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   transition: opacity var(--dur-sheet) var(--ease-out), overlay var(--dur-sheet) allow-discrete,
     display var(--dur-sheet) allow-discrete;
   opacity: 0;
@@ -865,21 +982,26 @@
   overflow: visible;
 }
 .be-map path {
-  fill: rgb(var(--c-linen-rgb));
-  stroke: rgb(var(--c-ivory-rgb));
-  stroke-width: 1.4;
-  transition: fill 420ms var(--ease-out) var(--d, 0ms);
+  fill: url(#be-dots);
+  stroke: rgb(var(--c-gilt-rgb) / 0.3);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  opacity: 0.15;
+  transition: opacity 520ms var(--ease-out) var(--d, 0ms);
+}
+.be-map pattern circle {
+  fill: rgb(var(--c-gilt-rgb) / 0.42);
 }
 .be-map.is-in path {
-  fill: rgb(var(--c-bronze-rgb) / 0.24);
+  opacity: 1;
 }
 .be-map path.is-home {
-  fill: rgb(var(--c-bronze-rgb));
+  fill: rgb(var(--c-bronze-rgb) / 0.85);
+  stroke: rgb(var(--c-gilt-rgb) / 0.7);
 }
 .be-map.is-in path.is-lit {
-  fill: rgb(var(--c-gilt-rgb) / 0.55);
-  transition-delay: 0ms;
-  transition-duration: 200ms;
+  fill: rgb(var(--c-gilt-rgb) / 0.2);
+  stroke: rgb(var(--c-gilt-rgb) / 0.75);
 }
 /* Le siège : un point doré cerclé, sans animation (rien ne bouge à l'arrêt). */
 .be-pin circle {
@@ -889,6 +1011,59 @@
   fill: none;
   stroke: rgb(var(--c-gilt-rgb) / 0.55);
   stroke-width: 1.5;
+}
+
+/* ============================================================
+   Bandeau cookies (D-053) : une carte de verre basse, qui monte de 12 px
+   en fondu ; repart en 200 ms. Au-dessus de la barre d'onglets mobile.
+   ============================================================ */
+.cookie-note {
+  position: fixed;
+  z-index: 45;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  padding: 0.625rem 0.625rem 0.625rem 1rem;
+  border-radius: var(--r-card);
+  border: 1px solid rgb(225 198 154 / 0.16);
+  background: rgb(var(--c-charcoal-rgb) / 0.86);
+  box-shadow: inset 0 1px 0 rgb(225 198 154 / 0.1), 0 24px 48px -24px rgb(0 0 0 / 0.8);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  animation: cookie-in 280ms var(--ease-out) both;
+}
+.cookie-note[data-leaving] {
+  animation: cookie-out 200ms var(--ease-out) both;
+}
+@media (min-width: 1024px) {
+  .cookie-note {
+    left: 1.5rem;
+    right: auto;
+    bottom: 1.5rem;
+    max-width: 30rem;
+  }
+}
+@keyframes cookie-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes cookie-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cookie-note,
+  .cookie-note[data-leaving] {
+    animation-duration: 1ms;
+  }
 }
 
 /* ============================================================

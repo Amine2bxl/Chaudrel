@@ -2,9 +2,8 @@ import { useEffect, useId, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Container } from '@/components/ui';
 import { BronzeGradient, DOOR_POINTS, LETTERS_PATH, MONO_VIEWBOX } from '@/components/ui/Logo';
-import { PhoneIcon } from '@/components/ui/BrandIcons';
+import { CalendarIcon, ClockIcon, PersonIcon, PhoneIcon, QuoteIcon } from '@/components/ui/BrandIcons';
 import { BRAND, CTA } from '@/data/site';
-import { SERVICES } from '@/data/services';
 import { EVENTS, track } from '@/lib/analytics';
 import { imageAttrs, SIZES } from '@/lib/image';
 import { cn } from '@/lib/utils';
@@ -30,8 +29,14 @@ const SPOTS = [
   { label: 'Peinture', x: 0.86, y: 0.36, to: '/services/finitions-interieures', wide: true },
   { label: 'Sols', x: 0.78, y: 0.9, to: '/services/finitions-interieures', wide: true },
 ];
-const NUMBERS = ['Zéro', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix'];
-const SERVICE_COUNT = NUMBERS[SERVICES.length] ?? SERVICES.length;
+/* Les quatre faits de l'entreprise (D-053), dans la carte du hero : une
+   grille de cases à filets, plus de badges sous le hero. */
+const FACTS = [
+  { icon: CalendarIcon, label: `Depuis ${BRAND.founded}` },
+  { icon: PersonIcon, label: 'Un seul interlocuteur' },
+  { icon: QuoteIcon, label: 'Devis poste par poste' },
+  { icon: ClockIcon, label: BRAND.promises.responseTime },
+];
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const range = (p, a, b) => clamp01((p - a) / (b - a));
@@ -274,9 +279,21 @@ export default function Hero() {
             className="door-final glass pointer-events-auto rounded-frame p-6 sm:w-[30rem] sm:p-8"
           >
             <h2 className="t-h2">Bienvenue chez vous.</h2>
-            <p className="t-lead mt-3 text-ink/85">
-              {SERVICE_COUNT} métiers, un seul interlocuteur.
-            </p>
+            <ul className="mt-5 grid grid-cols-2 border-y border-ink/[0.12]">
+              {FACTS.map(({ icon: Icon, label }, i) => (
+                <li
+                  key={label}
+                  className={cn(
+                    'flex items-center gap-2 py-3 text-[0.8125rem] font-medium leading-tight text-ink sm:gap-2.5 sm:text-[0.9375rem]',
+                    i % 2 === 0 ? 'border-r border-ink/[0.12] pr-3' : 'pl-4',
+                    i < 2 && 'border-b border-ink/[0.12]'
+                  )}
+                >
+                  <Icon aria-hidden="true" className="size-4 flex-none text-gilt" />
+                  {label}
+                </li>
+              ))}
+            </ul>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
               <Button to={CTA.to} size="lg" onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}>
                 {CTA.label}

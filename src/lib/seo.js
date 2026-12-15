@@ -199,9 +199,27 @@ const STATIC = {
     robots: 'noindex, follow',
     ld: () => [],
   },
-  '/legal/politique-mentions': {
-    title: 'Mentions légales & politique de confidentialité | Chaudrel',
-    description: 'Mentions légales, politique de confidentialité et gestion des données personnelles de Chaudrel Rénovation.',
+  '/mentions-legales': {
+    title: 'Mentions légales | Chaudrel Rénovation',
+    description: 'Éditeur, hébergeur, numéro d’entreprise, assurance et crédits du site de Chaudrel Rénovation SRL, à Schaerbeek.',
+    robots: 'index, follow',
+    ld: () => [],
+  },
+  '/confidentialite': {
+    title: 'Confidentialité et données personnelles | Chaudrel',
+    description: 'Quelles données Chaudrel Rénovation reçoit par le formulaire de devis, pourquoi, combien de temps, et comment exercer vos droits.',
+    robots: 'index, follow',
+    ld: () => [],
+  },
+  '/cookies': {
+    title: 'Cookies | Chaudrel Rénovation',
+    description: 'Aucun cookie publicitaire ni pisteur sur le site de Chaudrel Rénovation : ce que votre navigateur garde, et comment revoir votre choix.',
+    robots: 'index, follow',
+    ld: () => [],
+  },
+  '/cgu': {
+    title: 'Conditions d’utilisation | Chaudrel Rénovation',
+    description: 'Conditions d’utilisation du site de Chaudrel Rénovation : objet, contenu, demande de devis, liens externes et droit applicable.',
     robots: 'index, follow',
     ld: () => [],
   },

@@ -10,23 +10,20 @@ import FaqAccordion from '@/components/sections/FaqAccordion';
 import ProjectCard from '@/components/ui/ProjectCard';
 import { Container, Section, SectionHeading, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
-import { BRAND } from '@/data/site';
 import { getProject, PROJECTS } from '@/data/projects';
 import { faqsById } from '@/data/faqs';
 import { TESTIMONIALS_VALIDATED } from '@/data/testimonials';
 import Testimonials from '@/components/sections/Testimonials';
-import { CalendarIcon, ClockIcon, PersonIcon, QuoteIcon } from '@/components/ui/BrandIcons';
 
 /**
- * Ordre de référence (demandes client du 2026-12-15) : hero, signature,
- * métiers, réalisations, avant / après, matériaux (le mur éclaté), méthode,
+ * Ordre de référence (demandes client du 2026-12-15) : hero (ses quatre
+ * faits dans la carte finale, D-053), métiers, réalisations, avant / après, matériaux (le mur éclaté), méthode,
  * zone d'intervention (la Belgique), Matteo, devis.
  */
 export default function Home() {
   return (
     <>
       <Hero />
-      <WhyChaudrel />
       <Trades />
       <FeaturedProjects />
       <BeforeAfterMoment />
@@ -40,46 +37,11 @@ export default function Home() {
   );
 }
 
-/* ---------- 2. Pourquoi nous : quatre badges, un fait chacun ---------- */
-
-const FACTS = [
-  { icon: CalendarIcon, title: `Depuis ${BRAND.founded}` },
-  { icon: PersonIcon, title: 'Un seul interlocuteur' },
-  { icon: QuoteIcon, title: 'Devis poste par poste' },
-  { icon: ClockIcon, title: BRAND.promises.responseTime },
-];
-
-/* D-051 : quatre badges de même taille, une icône et quelques mots, rien à lire de plus. */
-function WhyChaudrel() {
-  return (
-    <Section aria-labelledby="why-title" className="!pt-8 sm:!pt-12">
-      <Container>
-        <h2 id="why-title" className="sr-only">
-          Pourquoi Chaudrel
-        </h2>
-        <Reveal as="ul" className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-          {FACTS.map(({ icon: Icon, title }) => (
-            <li
-              key={title}
-              className="flex min-h-[8.5rem] flex-col justify-between gap-5 rounded-card bg-umber/60 p-4 ring-1 ring-inset ring-ink/[0.07] sm:p-6 lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-4 lg:px-5 lg:py-6"
-            >
-              <span className="grid size-11 place-items-center rounded-full bg-gilt/[0.1] text-gilt ring-1 ring-inset ring-gilt/25 sm:size-12">
-                <Icon className="size-5" />
-              </span>
-              <h3 className="text-balance font-display text-[1.0625rem] leading-tight text-ink sm:text-[1.375rem]">{title}</h3>
-            </li>
-          ))}
-        </Reveal>
-      </Container>
-    </Section>
-  );
-}
-
 /* ---------- 3. Nos métiers : neuf panneaux photo (repris de la PR 9) ---------- */
 
 function Trades() {
   return (
-    <Section>
+    <Section className="seam">
       <Container>
         <Reveal>
           <SectionHeading title="Du sol au toit," accent="jusqu’au jardin.">
@@ -104,7 +66,7 @@ function FeaturedProjects() {
   ];
 
   return (
-    <Section>
+    <Section className="seam">
       <Container>
         <Reveal>
           <SectionHeading title="Des chantiers," accent="pas des promesses.">
@@ -200,7 +162,7 @@ function MethodMoment() {
 
 function Coverage() {
   return (
-    <Section aria-labelledby="coverage-title">
+    <Section aria-labelledby="coverage-title" className="seam">
       <Container>
         <BelgiumCoverage titleId="coverage-title" />
       </Container>

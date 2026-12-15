@@ -5,9 +5,10 @@ import { cn } from '@/lib/utils';
 
 /**
  * Zone d'intervention (accueil) : le titre, Bruxelles et les dix provinces
- * une à une (D-052, comme la PR 9, plus de regroupement par région), et la
- * carte. Survoler, parcourir au clavier ou toucher une entrée allume sa
- * province ; le siège reste en bronze, marqué d'un point.
+ * une à une en légende (D-052, D-053), et la carte, tramée de points fins
+ * (D-053 : plus d'aplats « dessin »). Survoler, parcourir au clavier ou
+ * toucher une ligne allume sa province ; le siège reste en bronze, marqué
+ * d'un point.
  *
  * À l'apparition, les provinces s'allument une à une en partant de Bruxelles
  * (une seule fois, CSS). La carte est une illustration (`aria-hidden`) : la
@@ -32,9 +33,11 @@ export default function BelgiumCoverage({ className, titleId }) {
         <h2 id={titleId} className="t-h2 max-w-[14ch]">
           Toute la Belgique, <span className="t-accent">depuis Schaerbeek.</span>
         </h2>
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Provinces">
+        {/* D-053 : une légende en deux colonnes plutôt qu'un nuage de
+            pastilles. Chaque ligne allume sa province. */}
+        <ul className="mt-7 grid grid-cols-2 gap-x-6 border-t border-ink/[0.1]" aria-label="Provinces">
           {LIST.map((p) => (
-            <li key={p.id}>
+            <li key={p.id} className="border-b border-ink/[0.1]">
               <button
                 type="button"
                 onPointerEnter={() => setActive(p.id)}
@@ -43,10 +46,17 @@ export default function BelgiumCoverage({ className, titleId }) {
                 onBlur={() => setActive(null)}
                 onClick={() => setActive((v) => (v === p.id ? null : p.id))}
                 aria-pressed={active === p.id}
-                className="press chip"
+                className="group flex min-h-11 w-full items-center gap-2.5 py-2 text-left text-[0.875rem] leading-tight text-ink/80 transition-colors duration-hover ease-out hover:text-ink aria-pressed:text-gilt sm:text-[0.9375rem]"
               >
-                {p.name}
-                {p.id === HOME.id && <span>siège</span>}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'size-2 flex-none rounded-[2px] transition-colors duration-hover ease-out',
+                    p.id === HOME.id ? 'bg-bronze' : 'bg-ink/20 group-hover:bg-gilt/60 group-aria-pressed:bg-gilt'
+                  )}
+                />
+                <span className="min-w-0 flex-1">{p.name}</span>
+                {p.id === HOME.id && <span className="t-caps flex-none text-[11px] text-gilt">Siège</span>}
               </button>
             </li>
           ))}
@@ -60,6 +70,11 @@ export default function BelgiumCoverage({ className, titleId }) {
         focusable="false"
         className="be-map mx-auto w-full max-w-[34rem] lg:col-span-7"
       >
+        <defs>
+          <pattern id="be-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="7" cy="7" r="2.4" />
+          </pattern>
+        </defs>
         {PROVINCES.map((p) => (
           <path
             key={p.id}

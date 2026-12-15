@@ -21,15 +21,16 @@ export default function Interlocutor({ source, story = true, className }) {
     <Section className={className}>
       <Container>
         <Reveal className="grid items-center gap-6 lg:grid-cols-12 lg:gap-16">
-          <Photo
-            src={PLANS.image}
-            alt=""
-            width={PLANS.w}
-            height={PLANS.h}
-            ratio="aspect-[16/10]"
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="lg:col-span-5"
-          />
+          <div className="halo lg:col-span-5">
+            <Photo
+              src={PLANS.image}
+              alt=""
+              width={PLANS.w}
+              height={PLANS.h}
+              style={{ aspectRatio: `${PLANS.w} / ${PLANS.h}` }}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+            />
+          </div>
           <div className="lg:col-span-7">
             <h2 className="t-h2">
               {m.name}, <span className="t-accent">votre interlocuteur.</span>

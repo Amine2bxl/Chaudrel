@@ -3,8 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import '@fontsource/gloock/latin-400.css';
-import '@fontsource-variable/familjen-grotesk/wght.css';
-import '@fontsource/castoro-titling/latin-400.css';
+import '@fontsource-variable/albert-sans/wght.css';
 import './index.css';
 import '@/lib/pwa';
 

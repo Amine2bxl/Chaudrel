@@ -6,6 +6,7 @@ import Navbar from '@/components/layout/Navbar';
 import MobileTabBar from '@/components/layout/MobileTabBar';
 import Footer from '@/components/layout/Footer';
 import ContactSheet from '@/components/layout/ContactSheet';
+import CookieNotice from '@/components/layout/CookieNotice';
 import { ContactDialogProvider } from '@/lib/contactDialog';
 import Seo from '@/lib/SeoHead';
 import Home from '@/pages/Home';
@@ -88,7 +89,11 @@ export default function App() {
               <Route path="/liens" element={<Links />} />
               <Route path="/link" element={<Navigate to="/liens" replace />} />
               <Route path="/links" element={<Navigate to="/liens" replace />} />
-              <Route path="/legal/politique-mentions" element={<Legal />} />
+              <Route path="/mentions-legales" element={<Legal doc="mentions" />} />
+              <Route path="/confidentialite" element={<Legal doc="privacy" />} />
+              <Route path="/cookies" element={<Legal doc="cookies" />} />
+              <Route path="/cgu" element={<Legal doc="cgu" />} />
+              <Route path="/legal/politique-mentions" element={<Navigate to="/mentions-legales" replace />} />
               {/* La page contact a été retirée : ses coordonnées vivent dans la
                   fenêtre de contact. On redirige plutôt que de renvoyer une 404
                   aux liens et favoris existants. */}
@@ -99,6 +104,7 @@ export default function App() {
           <Footer />
           <MobileTabBar />
           <ContactSheet />
+          <CookieNotice />
         </div>
       </ContactDialogProvider>
     </MotionConfig>

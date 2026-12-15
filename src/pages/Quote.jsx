@@ -488,7 +488,7 @@ export default function Quote() {
                     />
                     <span>
                       J’accepte que Chaudrel utilise ces informations pour me recontacter.{' '}
-                      <a href="/legal/politique-mentions" className="link-line text-ink">
+                      <a href="/confidentialite" className="link-line text-ink">
                         Politique de confidentialité
                       </a>
                     </span>

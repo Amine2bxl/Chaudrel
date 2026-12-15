@@ -137,3 +137,11 @@ export const CTA = {
  * et le JSON-LD gardent la graphie d'origine.
  */
 export const EMAIL_DISPLAY = BRAND.email.toLowerCase();
+
+/** Les quatre pages légales, toutes reliées depuis le pied de page (D-053). */
+export const LEGAL_PAGES = [
+  { to: '/mentions-legales', label: 'Mentions légales' },
+  { to: '/confidentialite', label: 'Confidentialité' },
+  { to: '/cookies', label: 'Cookies' },
+  { to: '/cgu', label: 'CGU' },
+];

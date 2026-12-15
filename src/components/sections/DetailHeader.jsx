@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Arrow, Container } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
-import { cn } from '@/lib/utils';
 
 /**
  * En-tête des fiches (chantier, métier) : un lien de retour, le titre, une
@@ -11,12 +10,10 @@ import { cn } from '@/lib/utils';
  * titre sur téléphone.
  *
  * La photo n'entre pas en fondu : c'est le plus grand élément de la page, elle
- * s'affiche dès le premier rendu. Sa hauteur est bornée (64 % de l'écran au
- * plus) pour que le titre, la photo et ce qui suit tiennent au premier écran.
+ * s'affiche dès le premier rendu. Elle garde son format ; sa hauteur est
+ * bornée (64 % de l'écran au plus sur ordinateur, 50 % sur téléphone).
  */
 export default function DetailHeader({ back, title, facts, image, sizes = '(min-width: 1024px) 54vw, 100vw', children }) {
-  const portrait = image.h > image.w;
-
   return (
     <header className="sec pb-block pt-header">
       <Container>
@@ -37,14 +34,10 @@ export default function DetailHeader({ back, title, facts, image, sizes = '(min-
             )}
           </div>
 
-          <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-end">
-            <div
-              className={cn(
-                'relative overflow-hidden rounded-frame bg-linen',
-                portrait ? 'aspect-square' : 'aspect-[4/3]',
-                'lg:aspect-auto lg:h-[min(64svh,36rem)]'
-              )}
-            >
+          <div className="halo lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-end">
+            {/* D-053 : la photo garde son vrai format (ni recadrée ni zoomée),
+                bornée en hauteur ; calée à droite sur grand écran. */}
+            <div className="photo-cap relative overflow-hidden rounded-frame bg-linen lg:ml-auto" style={{ '--r': image.w / image.h }}>
               <img
                 {...imageAttrs(image.src, sizes)}
                 alt={image.alt}

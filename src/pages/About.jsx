@@ -1,12 +1,12 @@
 import PageHero from '@/components/sections/PageHero';
 import CTASection from '@/components/sections/CTASection';
 import Interlocutor from '@/components/sections/Interlocutor';
-import { Container, Photo, Section, SectionHeading } from '@/components/ui';
+import { Container, Section, SectionHeading } from '@/components/ui';
+import PhotoStrip from '@/components/ui/PhotoStrip';
 import { ClockIcon, QuoteIcon, ToolsIcon } from '@/components/ui/BrandIcons';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { BRAND } from '@/data/site';
-import { cn } from '@/lib/utils';
 
 /* L'histoire, en un paragraphe : uniquement des faits confirmés (année et
    lieu de fondation, métier d'origine, chantiers complets, siège et zone,
@@ -14,13 +14,13 @@ import { cn } from '@/lib/utils';
 const HISTORY =
   'Au départ, les finitions intérieures : c’est notre métier d’origine. Puis sont venus les chantiers complets, la maison entière, de la façade au jardin. Notre siège est à Schaerbeek ; nos chantiers, eux, vont dans toute la Belgique. Du premier rendez-vous à la remise des clés, vous n’avez qu’un interlocuteur.';
 
-/* Le même récit en trois images. Seule la maison en brique est un chantier
-   Chaudrel ; les deux autres sont des ambiances, jamais légendées comme un
-   chantier (D-033). */
+/* Le même récit en trois images, à leur vrai format. Seule la maison en
+   brique est un chantier Chaudrel ; les deux autres sont des ambiances,
+   jamais légendées comme un chantier (D-033). */
 const STORY = [
-  { when: 'Au départ', title: 'Finitions intérieures', src: '/photos/chambre-enduit.webp', w: 2880, h: 1620 },
-  { when: 'Ensuite', title: 'Chantiers complets', src: '/photos/maison-brique.webp', w: 1000, h: 1333 },
-  { when: 'Aujourd’hui', title: 'Toute la Belgique', src: '/photos/toits-bruxelles.webp', w: 1408, h: 704 },
+  { src: '/photos/chambre-enduit.webp', alt: '', w: 2880, h: 1620 },
+  { src: '/photos/maison-brique.webp', alt: '', w: 1000, h: 1333 },
+  { src: '/photos/toits-bruxelles.webp', alt: '', w: 1408, h: 704 },
 ];
 
 /* Pourquoi nous : les engagements confirmés, rien d'autre. « Un seul
@@ -31,75 +31,58 @@ const COMMITMENTS = [
   { icon: ToolsIcon, title: 'Poste par poste', text: 'Fourniture et pose séparées.' },
 ];
 
+/**
+ * Notre entreprise (D-053) : trois blocs en zigzag. L'histoire (texte à
+ * gauche, photos à droite), Matteo (photo à gauche), pourquoi nous confier
+ * la maison (texte à gauche, photo à droite). Sur téléphone, la photo vient
+ * avant le texte : la page s'ouvre sur des images.
+ */
 export default function About() {
   const { address } = BRAND;
   return (
     <>
-      <PageHero title="Notre entreprise" />
+      <PageHero
+        title="Notre entreprise"
+        aside={
+          <h2 id="story-title" className="t-sub">
+            Notre histoire
+          </h2>
+        }
+      />
 
-      <Section aria-labelledby="story-title" className="!pt-0">
-        <Container>
-          <div className="grid gap-x-16 gap-y-5 lg:grid-cols-12 lg:items-end">
-            <Reveal className="lg:col-span-7">
-              <h2 id="story-title" className="t-sub">
-                Notre histoire
-              </h2>
-              <p className="t-h2 mt-5 max-w-[20ch] text-balance">
-                Une entreprise de rénovation née à{' '}
-                <span className="t-accent">
-                  Schaerbeek en {BRAND.founded}.
-                </span>
-              </p>
-            </Reveal>
-            <Reveal as="p" delay={40} className="max-w-[54ch] text-[1rem] leading-relaxed text-ink/85 sm:text-[1.0625rem] lg:col-span-5">
-              {HISTORY}
-            </Reveal>
-          </div>
-
-          <ol className="mt-block grid grid-cols-2 gap-3 sm:gap-8 lg:grid-cols-3">
-            {STORY.map((p, i) => (
-              <Reveal as="li" key={p.when} delay={i * 40} className={cn('flex', i === 0 && 'col-span-2 lg:col-span-1')}>
-                <figure
-                  className={cn(
-                    'relative isolate w-full overflow-hidden rounded-card bg-linen lg:aspect-[4/5]',
-                    i === 0 ? 'aspect-[16/10]' : 'aspect-[3/4] sm:aspect-[4/3]'
-                  )}
-                >
-                  <img
-                    {...imageAttrs(p.src, i === 0 ? '(min-width: 1024px) 31vw, 100vw' : '(min-width: 1024px) 31vw, 50vw')}
-                    alt=""
-                    width={p.w}
-                    height={p.h}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 -z-10 h-full w-full object-cover"
-                  />
-                  <figcaption className="absolute bottom-0 left-0 max-w-full p-2.5 sm:p-5">
-                    <span className={cn('card-label', i > 0 && 'max-sm:card-label-sm')}>
-                      <span className="t-caps mb-1 block text-gilt">{p.when}</span>
-                      {p.title}
-                    </span>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </ol>
+      <section aria-labelledby="story-title" className="sec pb-section">
+        <Container className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-12">
+          <Reveal className="halo lg:order-last lg:col-span-7">
+            <PhotoStrip photos={STORY} lead="always" maxH={60} sizes="(min-width: 1024px) 50vw, 100vw" />
+          </Reveal>
+          <Reveal delay={40} className="lg:col-span-5">
+            <p className="t-h2 max-w-[18ch] text-balance">
+              Une entreprise de rénovation née à <span className="t-accent">Schaerbeek en {BRAND.founded}.</span>
+            </p>
+            <p className="mt-6 max-w-[52ch] text-[1rem] leading-relaxed text-ink/85 sm:text-[1.0625rem]">{HISTORY}</p>
+          </Reveal>
         </Container>
-      </Section>
+      </section>
 
       <Interlocutor source="about" story={false} />
 
       <Section tone="umber" aria-labelledby="why-title">
-        <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-12 lg:items-center">
-          <Reveal className="lg:col-span-5">
-            <Photo
-              src="/photos/plafonnage-chantier.webp"
-              alt=""
-              width={928}
-              height={1152}
-              ratio="aspect-[16/10] lg:aspect-[5/4]"
-              sizes="(min-width: 1024px) 38vw, 100vw"
-            />
+        <Container className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-12">
+          <Reveal className="halo lg:order-last lg:col-span-5 lg:flex lg:justify-end">
+            <div
+              className="photo-cap overflow-hidden rounded-card bg-linen"
+              style={{ '--r': 928 / 1152, '--cap-h': '46svh', '--cap-h-lg': 'min(62svh, 32rem)' }}
+            >
+              <img
+                {...imageAttrs('/photos/plafonnage-chantier.webp', '(min-width: 1024px) 30vw, 80vw')}
+                alt=""
+                width={928}
+                height={1152}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            </div>
           </Reveal>
           <div className="lg:col-span-7">
             <Reveal>
@@ -117,8 +100,8 @@ export default function About() {
                     <Icon className="size-5" />
                   </span>
                   <div>
-                    <h3 className="font-display text-[1.125rem] leading-tight text-ink sm:text-[1.375rem]">{title}</h3>
-                    <p className="mt-1 text-[0.875rem] leading-snug text-muted">{text}</p>
+                    <h3 className="t-h3 text-ink">{title}</h3>
+                    <p className="mt-1 text-[0.9375rem] leading-snug text-muted">{text}</p>
                   </div>
                 </Reveal>
               ))}
