@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { BRAND, CTA, EMAIL_DISPLAY, whatsappUrl } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
 import Reveal from '@/lib/reveal';
-import { Arrow, Button } from '@/components/ui';
+import { Button } from '@/components/ui';
 import {
   FacebookIcon,
   GalleryIcon,
@@ -34,17 +34,17 @@ const SOCIALS = [
 function Row({ to, href, icon: Icon, label, hint, onClick }) {
   const inner = (
     <>
-      <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-full border border-ink/15 text-bronze-ink">
+      <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-full bg-ink/[0.06] text-bronze-ink">
         <Icon width={17} height={17} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[1rem] font-medium leading-snug">{label}</span>
         {hint && <span className="mt-0.5 block text-[0.875rem] text-muted">{hint}</span>}
       </span>
-      <Arrow size={14} className="flex-none text-muted transition-transform duration-hover ease-out group-hover:translate-x-0.5" />
     </>
   );
-  const cls = 'press group flex min-h-[4.5rem] items-center gap-4 py-2';
+  const cls =
+    'press flex min-h-[4.25rem] items-center gap-4 rounded-card bg-ink/[0.04] px-4 py-2 ring-1 ring-inset ring-ink/[0.06] transition-colors duration-hover ease-out hover:bg-ink/[0.08]';
   if (to)
     return (
       <Link to={to} onClick={onClick} className={cls}>
@@ -83,7 +83,7 @@ export default function Links() {
           </Button>
           <p className="mt-3 text-center text-[max(12px,0.8125rem)] text-muted">{CTA.note}</p>
 
-          <ul className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
+          <ul className="mt-8 grid gap-2">
             <li>
               <Row href={whatsappUrl()} icon={WhatsappIcon} label="WhatsApp" hint="Écrivez-nous, photos bienvenues" onClick={t(EVENTS.WHATSAPP_CLICK)} />
             </li>

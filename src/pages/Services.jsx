@@ -23,16 +23,16 @@ export default function Services() {
   return (
     <>
       <PageHero title="Nos métiers" lead="Neuf métiers en trois domaines, coordonnés par un seul interlocuteur.">
-        <nav aria-label="Domaines" className="border-b border-greige pb-6">
+        <nav aria-label="Domaines">
           <ul className="flex flex-wrap gap-2">
             {domains.map((d) => (
               <li key={d.id}>
                 <a
                   href={`#${d.id}`}
-                  className="press inline-flex h-11 items-center gap-2.5 rounded-full border border-greige bg-card/60 px-5 text-[0.875rem] font-medium transition-colors duration-hover ease-out hover:border-ink/40"
+                  className="press chip"
                 >
                   {d.title}
-                  <span className="text-[0.75rem] tabular-nums text-muted">{d.services.length}</span>
+                  <span>{d.services.length}</span>
                 </a>
               </li>
             ))}

@@ -63,9 +63,9 @@ function MenuScreen({ open, onClose }) {
 
       <div className="mx-auto flex min-h-[calc(100%-var(--nav-top)-var(--nav-h))] max-w-[35rem] flex-col px-gutter pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
         <nav aria-label="Pages" className="mt-6">
-          <ul className="border-t border-greige">
+          <ul>
             {MENU.map((item, i) => (
-              <li key={item.to} className="menu-item border-b border-greige" style={{ '--i': i }}>
+              <li key={item.to} className="menu-item" style={{ '--i': i }}>
                 <NavLink
                   to={item.to}
                   end={item.end}
@@ -101,31 +101,30 @@ function MenuScreen({ open, onClose }) {
           </Button>
           <p className="mt-3 text-center text-[max(12px,0.8125rem)] text-muted">{CTA.note}</p>
 
-          <ul className="mt-6 border-t border-greige text-[0.9375rem]">
+          <ul className="mt-5 flex flex-wrap justify-center gap-2 text-[0.9375rem]">
             {BRAND.founders.map((f) => (
-              <li key={f.tel} className="border-b border-greige">
+              <li key={f.tel}>
                 <a
                   href={`tel:${f.tel}`}
+                  aria-label={`Appeler ${f.name} au ${f.number}`}
                   onClick={() => track(EVENTS.PHONE_CLICK, { source: 'menu' })}
-                  className="flex min-h-[3.25rem] items-center gap-3"
+                  className="press chip h-11"
                 >
-                  <PhoneIcon width={16} height={16} aria-hidden="true" className="flex-none text-bronze-ink" />
-                  <span className="font-medium">Appeler {f.name}</span>
-                  <span className="ml-auto tabular-nums text-muted">{f.number}</span>
+                  <PhoneIcon width={15} height={15} aria-hidden="true" className="flex-none text-bronze-ink" />
+                  Appeler {f.name}
                 </a>
               </li>
             ))}
-            <li className="border-b border-greige">
+            <li>
               <a
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track(EVENTS.WHATSAPP_CLICK, { source: 'menu' })}
-                className="flex min-h-[3.25rem] items-center gap-3"
+                className="press chip h-11"
               >
-                <WhatsappIcon width={16} height={16} aria-hidden="true" className="flex-none text-bronze-ink" />
-                <span className="font-medium">WhatsApp</span>
-                <Arrow size={13} className="ml-auto text-muted" />
+                <WhatsappIcon width={15} height={15} aria-hidden="true" className="flex-none text-bronze-ink" />
+                WhatsApp
               </a>
             </li>
           </ul>

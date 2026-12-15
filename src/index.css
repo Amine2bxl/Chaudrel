@@ -304,6 +304,25 @@
   }
 
   /* Appui : la commande s'enfonce légèrement. */
+  /* Pastille de filtre ou de sommaire : même dessin partout (métiers,
+     réalisations, matériaux). Le compte reste discret ; choisie, elle
+     s'inverse. */
+  .chip {
+    @apply inline-flex h-10 flex-none items-center gap-2 rounded-full bg-ink/[0.06] px-4 text-[0.875rem] font-medium text-ink/85 ring-1 ring-inset ring-ink/[0.08] transition-colors duration-hover ease-out;
+  }
+  .chip:hover {
+    @apply bg-ink/[0.1] text-ink;
+  }
+  .chip > span {
+    @apply text-[0.75rem] tabular-nums text-muted;
+  }
+  .chip[aria-pressed='true'] {
+    @apply bg-ink text-ivory ring-ink;
+  }
+  .chip[aria-pressed='true'] > span {
+    @apply text-ivory/70;
+  }
+
   .press {
     transition: transform var(--dur-press) var(--ease-out);
   }

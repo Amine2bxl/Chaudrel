@@ -7,13 +7,13 @@ import { Arrow } from '@/components/ui';
 import { CloseIcon } from '@/components/ui/Icons';
 import { MailIcon, PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
 
-/** Une ligne de contact : pastille, libellé, détail, flèche. */
+/** Une carte de contact : pastille, libellé, détail. */
 function ContactRow({ href, to, icon: Icon, label, detail, onClick, external }) {
   const inner = (
     <>
       <span
         aria-hidden="true"
-        className="grid h-10 w-10 flex-none place-items-center rounded-full border border-greige bg-linen text-bronze-ink"
+        className="grid h-10 w-10 flex-none place-items-center rounded-full bg-ink/[0.06] text-bronze-ink"
       >
         <Icon width={17} height={17} />
       </span>
@@ -21,10 +21,10 @@ function ContactRow({ href, to, icon: Icon, label, detail, onClick, external }) 
         <span className="block text-[0.9375rem] font-medium leading-snug text-ink">{label}</span>
         {detail && <span className="mt-0.5 block text-[max(12px,0.8125rem)] leading-snug text-muted">{detail}</span>}
       </span>
-      <Arrow size={14} className="flex-none text-muted transition-transform duration-hover ease-out group-hover:translate-x-0.5" />
     </>
   );
-  const cls = 'group flex min-h-[4rem] items-center gap-3.5 py-2';
+  const cls =
+    'press flex min-h-[3.75rem] items-center gap-3.5 rounded-card bg-ink/[0.04] px-3.5 py-2 ring-1 ring-inset ring-ink/[0.06] transition-colors duration-hover ease-out hover:bg-ink/[0.08]';
   if (to)
     return (
       <Link to={to} onClick={onClick} className={cls}>
@@ -110,7 +110,7 @@ export default function ContactSheet() {
         </Link>
         <p className="mt-2.5 text-center text-[max(12px,0.8125rem)] text-muted">{CTA.note}</p>
 
-        <ul className="mt-4 divide-y divide-greige border-t border-greige">
+        <ul className="mt-5 grid gap-2">
           {BRAND.founders.map((f) => (
             <li key={f.tel}>
               <ContactRow

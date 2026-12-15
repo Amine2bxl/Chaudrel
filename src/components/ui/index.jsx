@@ -150,22 +150,6 @@ export function Arrow({ size = 14, className }) {
   );
 }
 
-/** Flèche dans un cercle de 36 px, en contour : marque une carte cliquable. */
-export function ArrowCircle({ className, tone = 'ink' }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        'card-arrow grid h-9 w-9 flex-none place-items-center rounded-full border',
-        tone === 'ink' ? 'border-ink/25 text-ink' : 'border-ink/40 text-ink',
-        className
-      )}
-    >
-      <Arrow size={14} />
-    </span>
-  );
-}
-
 /**
  * Liste en pastilles (D-050) : ce qu'un métier ou un chantier comprend, en
  * quelques mots chacun. Remplace les listes à filets.

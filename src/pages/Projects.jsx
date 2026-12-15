@@ -62,7 +62,7 @@ export default function Projects() {
   return (
     <>
       <PageHero title="Réalisations" lead="Des chantiers réels, photographiés sur place, classés par nature de travaux.">
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b border-greige pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
           <div role="group" aria-label="Filtrer par domaine" className="flex flex-wrap gap-2">
             {FILTERS.map((f) => {
               const on = f.id === filter;
@@ -72,13 +72,10 @@ export default function Projects() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => choose(f.id)}
-                  className={cn(
-                    'press inline-flex h-11 items-center gap-2.5 rounded-full border px-5 text-[0.875rem] font-medium transition-colors duration-hover ease-out',
-                    on ? 'border-bronze bg-bronze text-charcoal' : 'border-greige bg-card/60 text-ink hover:border-ink/40'
-                  )}
+                  className="press chip"
                 >
                   {f.label}
-                  <span className={cn('text-[0.75rem] tabular-nums', on ? 'text-charcoal/85' : 'text-muted')}>{f.count}</span>
+                  <span>{f.count}</span>
                 </button>
               );
             })}

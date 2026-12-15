@@ -8,7 +8,6 @@ import { PhoneIcon } from '@/components/ui/BrandIcons';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { EVENTS, track } from '@/lib/analytics';
-import { cn } from '@/lib/utils';
 import { BRAND } from '@/data/site';
 import { getService } from '@/data/services';
 import { MATERIALS, MATERIAL_FAMILIES, materialsByFamily } from '@/data/materials';
@@ -56,17 +55,10 @@ export default function Materials() {
               type="button"
               aria-pressed={family === f.id}
               onClick={() => pick(f.id)}
-              className={cn(
-                'press inline-flex h-10 flex-none items-center gap-2 rounded-full px-4 text-[0.875rem] font-medium ring-1 ring-inset transition-colors duration-hover ease-out',
-                family === f.id
-                  ? 'bg-ink text-ivory ring-ink'
-                  : 'bg-ink/[0.06] text-ink/85 ring-ink/[0.08] hover:bg-ink/[0.1]'
-              )}
+              className="press chip"
             >
               {f.title}
-              <span className={cn('text-[0.75rem] tabular-nums', family === f.id ? 'text-ivory/70' : 'text-muted')}>
-                {f.count}
-              </span>
+              <span>{f.count}</span>
             </button>
           ))}
         </div>
