@@ -33,9 +33,11 @@ client, on ne recopie pas Chaudrel : on remplit `marque.json`, on dépose les lo
 - Au client, on ne montre que les effets : visibilité, sécurité, demandes reçues.
 
 ## 5. Imprimés
-- **Carte de visite** : Canva (copie de travail, jamais l'original), 85 × 55 mm + 3 mm de
-  fonds perdus, QR vers `/devis?utm_source=carte` (`marque/carte-de-visite/`). Papier :
-  couché mat 350–400 g, pelliculage soft-touch, dorure à chaud du logo si budget.
+- **Carte de visite** : `node studio/carte.cjs marque` → PDF 85 × 55 mm + 3 mm de fonds perdus
+  (TrimBox / BleedBox, traits de coupe), aperçus recto / verso et QR vers `/devis?utm_source=carte`
+  (`marque/carte-de-visite/`). Contact imprimé : `carte.contact` dans `marque.json` (sinon le
+  premier contact). Papier : couché mat 350–400 g, pelliculage soft-touch, dorure à chaud du logo
+  si budget. Scanner le QR sur l'épreuve avant impression.
 - **Vêtements** : `marque/vetements/` — cœur 90 mm (SVG), dos 280 × 400 mm (PDF : logo +
   domaine en bas). Textile noir, sérigraphie or ou crème + bronze.
 

@@ -11,12 +11,12 @@ Charte complète : **`documents/charte-graphique.pdf`** (5 pages). Système du s
 | Dossier | Quoi | Pour qui |
 |---|---|---|
 | `logo/` | SVG (source), `png/` transparents haute définition, `pdf/` vectoriels | Tout le monde, imprimeurs |
-| `carte-de-visite/` | La carte Canva de Chaudrel (PDF d'impression, aperçus recto / verso), QR vers le devis (`chaudrelrenovation.be/devis?utm_source=carte`) | Imprimeur |
+| `carte-de-visite/` | La carte Chaudrel (PDF d'impression 85 × 55 mm + 3 mm de fonds perdus, aperçus recto / verso), QR vers le devis (`chaudrelrenovation.be/devis?utm_source=carte`) | Imprimeur |
 | `vetements/` | Marquage cœur (SVG 90 mm) et dos (PDF 280 × 400 mm : logo + domaine en bas) + maquettes | Imprimeur textile |
 | `google-business/` | Texte de la fiche (`fiche.md`), logo 720 px, couverture | Création de la fiche Google |
 | `reseaux/` | Photo de profil 1080 px, couverture Facebook 1640 × 624 | Instagram, Facebook, TikTok |
 | `documents/` | Charte graphique, papier à en-tête A4, signatures e-mail | Bureau |
-| `coffret/` | Certificat de réalisation + page de remerciement privée (QR) | Fin de chantier |
+| `coffret/` | Certificat de réalisation + page de remerciement privée (QR) ; un modèle généré dans `coffret/modele/` | Fin de chantier |
 | `marque.json` | Nom, contacts, couleurs, polices, textes : la seule source des fichiers générés | Mise à jour |
 
 Le logo tel que fourni par Chaudrel : `logo/source/`. Tout se régénère avec `node studio/generer.cjs marque`.
@@ -51,15 +51,22 @@ réelle (attribut `width` en mm). Faire valider une épreuve avant la série.
 
 ## Carte de visite
 
-Fichier : `carte-de-visite/carte-de-visite-chaudrel.pdf`, exporté de Canva (« Carte de visite -
-Chaudrel Rénovation (FINAL) »), 85 × 55 mm, 2 pages.
+Fichier : `carte-de-visite/carte-de-visite-chaudrel.pdf`, généré par `studio/carte.cjs` à partir
+de `marque.json` et des SVG du logo. 2 pages (recto / verso), format fini 85 × 55 mm, **3 mm de
+fonds perdus** (média 91 × 61 mm, `TrimBox` 85 × 55 mm) et traits de coupe.
 
-⚠️ À savoir avant de réimprimer :
-- elle porte **l'ancien logo** (badge rond avec les toits), pas le monogramme CR ;
-- son QR code ouvre `https://linktr.ee/chaudrel` ; `qr/qr-devis-carte.svg` mène directement au
-  devis du site et permet de mesurer les demandes venues de la carte ;
-- le PDF n'a **pas de fonds perdus** (85 × 55 mm exacts) : la plupart des imprimeurs demandent
-  3 mm de débord ; le réexporter depuis Canva avec « Fonds perdus » activé.
+- **Recto** : logo CR actuel en version crème + porte bronze sur fond nuit, signature
+  « Transformer un espace. Créer un lieu. ».
+- **Verso** : contact Matteo (`+32 493 97 25 17`, `info@chaudrelrenovation.be`,
+  Rue Henri Stacquet 49-51, 1030 Schaerbeek, `chaudrelrenovation.be`), filet bronze et QR vers
+  `https://chaudrelrenovation.be/devis?utm_source=carte` (mesure des demandes venues de la carte).
+- QR : `qr-devis-carte.svg` / `.png` (encre sur blanc) et `qr-devis-carte-or*.svg` / `.png`
+  (or sur transparent). Le QR du verso a été décodé sur l'aperçu rendu.
+- Papier conseillé : couché mat 350–400 g, pelliculage soft-touch, dorure à chaud du logo si budget.
+  Faire valider une épreuve et scanner le QR avec plusieurs téléphones avant impression.
+
+Régénérer : `node studio/carte.cjs marque` (Playwright + Chromium, `pdf-lib`, connexion pour
+les polices Google).
 
 ## Provenance
 
@@ -68,15 +75,17 @@ Chaudrel Rénovation (FINAL) »), 85 × 55 mm, 2 pages.
   tracé séparé, redessiné à partir de ses quatre coins mesurés. Couleurs relevées sur le fichier.
   Une vectorisation reste une approximation : pour l'impression grand format, demander le fichier
   vectoriel natif au graphiste d'origine s'il existe.
-- `carte-de-visite/` — export Canva du design de Chaudrel, non modifié ; aperçus rendus depuis le PDF.
-- Tout le reste — rendu par `outils/generer.cjs` (Chromium) à partir des SVG ; la couverture
+- `carte-de-visite/` — rendue par `studio/carte.cjs` (Chromium) à partir de `marque.json` et des
+  SVG du logo ; l'ancien export Canva reste dans l'historique Git.
+- Tout le reste — rendu par `studio/generer.cjs` (Chromium) à partir des SVG ; la couverture
   Google est une vraie photo de chantier (`public/photos/facade-garages.webp`). Aucune image
   générée par IA.
 
 ## Régénérer
 
 ```bash
-node studio/generer.cjs marque
+node studio/generer.cjs marque     # logos, charte, vêtements, réseaux, documents
+node studio/carte.cjs marque       # carte de visite (PDF avec fonds perdus + aperçus + QR)
 ```
 
 Depuis la racine du dépôt ; nécessite Playwright + Chromium et une connexion (polices Google).
