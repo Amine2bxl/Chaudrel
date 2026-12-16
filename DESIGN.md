@@ -218,9 +218,9 @@ Token names keep their role, not their hue: `ivory` is the page background, `ink
 ## Typography
 
 **Display Font:** Gloock (with Georgia, serif), self-hosted (`@fontsource/gloock`, latin 400): a high-contrast didone, sharp but warm.
-**Body Font:** Familjen Grotesk Variable (with system-ui, sans-serif), self-hosted, weight 400.
-**Caps Font:** Castoro Titling (with Georgia, serif), self-hosted, latin 400: engraved capitals for `.t-caps` and the subheads.
-D-052: chosen for being rare and in the brand's world (a plaque on a door, an engraved stone). `marque/`, `studio/` and `/c/` keep Prata and Albert Sans.
+**Body Font:** Albert Sans Variable (with system-ui, sans-serif), self-hosted, weight 400 (back since D-053).
+**Caps Font:** Albert Sans semibold caps (`--font-caps`, D-053: Castoro Titling was too thin at small sizes).
+D-052 chose Gloock for being rare and in the brand's world (a plaque on a door, an engraved stone). `marque/`, `studio/` and `/c/` keep Prata and Albert Sans.
 
 ### Hierarchy
 - **Headline** (`t-h1`, clamp 2.125–3.5rem: 34px on phones, 49px at 1440): every H1, home included.
@@ -229,7 +229,8 @@ D-052: chosen for being rare and in the brand's world (a plaque on a door, an en
 - **Lead / Body** (17–19px / 17px, 1.6–1.65): 46–52ch; one short sentence where possible.
 - **Control** 15px medium, sentence case. **Nav** 14px. **Meta** 13px.
 - **Subhead** (`.t-sub`, Castoro Titling caps, 17–22px, bronze ink, a 2rem rule before): the subcategories under a page title (Intérieur, Enveloppe, Extérieur; Notre histoire). Distinct from the H1 by font, case and colour.
-- **Caps** (`.t-caps`, Castoro Titling, 13px, 0.14em): places, categories, step labels. Never above a title as a kicker.
+- **Caps** (`.t-caps`, 13px, 0.14em): places, categories, step labels. Never above a title as a kicker.
+- **Sheet trio** (`ZIG` in `Zig.jsx`, D-054): on job and trade sheets and on Notre entreprise, every block reads title (`t-h2`), subtitle (`.t-caps` bronze ink), paragraph (`t-lead`, 44ch), at the same sizes from the header to the last row. The sheet H1 uses the title size too, so the page reads in one tone.
 
 ### Named Rules
 **The Three Voices Rule.** Serif titles, engraved caps for labels and subheads, sans everything else; never bold serif.
@@ -238,7 +239,7 @@ D-052: chosen for being rare and in the brand's world (a plaque on a door, an en
 
 ## Layout
 
-One frame in pixels so the 87.5% desktop zoom does not shrink it: `--container` 1320px with `--gutter` clamp(20px, 3.5vw, 48px). Three vertical intervals: `section` (4–7.5rem), `block` (2–3.25rem), `group`. Sections on the page carry `.sec`; two `.sec` in a row do not double the gap (`.sec + .sec` drops the top). Bands with a visible edge (linen, card, charcoal) do not carry `.sec`; the night-fall band does, its edges match the page. Every page opens with `pt-header` (bar + 1.75–3rem) and its header ends with `block`. On phones, one column and a floating tab bar; content keeps `--tabbar-space` free at the bottom.
+One frame in pixels so the 87.5% desktop zoom does not shrink it: `--container` 1320px with `--gutter` clamp(20px, 3.5vw, 48px). Three vertical intervals: `section` (4–7.5rem), `block` (2–3.25rem), `group`. Sections on the page carry `.sec`; two `.sec` in a row do not double the gap (`.sec + .sec` drops the top). Bands with a visible edge (linen, card, charcoal) do not carry `.sec`; the night-fall band does, its edges match the page. Every page opens with `pt-header` (bar + 1.75–3rem) and its header ends with `block` (sheets end with `zig`). Zigzag rows breathe with `--space-zig` (3–4.5rem), more than the 28px between a row's text and its image on phones. On phones, one column and a floating tab bar; content keeps `--tabbar-space` free at the bottom.
 
 **The First Screen Rule.** A page header takes at most about half the viewport (measured 28–56% at 1440×900 and 390×844); a job or trade sheet shows its title, its photo and its first line together.
 
@@ -263,7 +264,7 @@ Cards and images 14px, large frames 24px, fields 12px, buttons 10px, navigation 
 From PR 9: an 18px-radius bar 10–12px from the top, 56px then 60px from 1024px, as wide as the frame; the logo sits on the content's left edge at every width. Desktop: the real logo, the navigation centred (Accueil · Nos métiers · Réalisations · Notre entreprise · Contact; Contact opens the sheet), a phone square (38px, gilt glyph, `tel:` Matteo) then « Devis gratuit » flattened to 38px on the right (D-052). The current page gets ink and a 1px bronze rule. At the top, a hairline on the page; once scrolled (8px), charcoal smoked glass with blur, a warm edge and a soft shadow. Below 1024px: logo, phone, « Devis » and the menu button.
 
 ### Menu (phone)
-Native `<dialog>` full screen on the page colour, its header in the exact place of the bar: the pages in Gloock, no rules (« Méthode » goes to `/#methode` on the home page), then the primary CTA and two flat tags: Appeler Matteo, WhatsApp.
+Native `<dialog>` full screen on the card colour with grain and a gilt glow from the top, its header in the exact place of the bar (D-054). The four pages as soft rows (`.menu-row`: an icon in a round ring, the name in Gloock, a gilt dot on the current page); under « Pour préparer votre projet » (caps), Méthode (`/#methode`), Matériaux and FAQ as three small tiles (`.menu-tile`: icon above the name). At the bottom the primary CTA, the note, and two flat tags: Appeler Matteo, WhatsApp.
 
 ### Tab bar (phone)
 Floating 12px from the edges, 64px, card with blur. Accueil · Métiers · Réalisations · Contact; the active tab gets the filled icon and a dot. Hidden while a form field has focus.
@@ -272,40 +273,46 @@ Floating 12px from the edges, 64px, card with blur. Accueil · Métiers · Réal
 Native `<dialog>`: bottom sheet on phones, centred card from 768px, over a blurred backdrop (10px, warm black 45%). Title « Contact » alone, the primary CTA, then the entries of `/liens` as soft cards (4% ink fill, 6% inset ring, no arrow): Appeler Matteo, WhatsApp, E-mail, Nos réalisations, Nos métiers; then the social circles and the address with the VAT number (D-052). Scrolls inside itself on short screens.
 
 ### Footer
-Charcoal (`bg-charcoal`), compact (D-050). Row 1: the stacked logo (6.5–7.5rem), phone and e-mail pills, the address. Row 2: every page (two columns on phones), « Devis gratuit » in gilt, the networks. Row 3: copyright and VAT, Tous nos liens, Mentions légales.
+Charcoal (`bg-charcoal`), compact (D-050, tighter on phones since D-054). Row 1: the stacked logo (5.25rem on phones, 6.5–7.5rem above) with the network circles beside it on phones, phone and e-mail pills, the address. Row 2 (from 640px): every page, « Devis gratuit » in gilt, the networks; on phones the tab bar and the menu already list the pages. Row 3: copyright and VAT, Tous nos liens and the legal pages in 12px.
 
 ### Door hero (home, signature)
 200svh, pinned, on charcoal with the bronze glow. The cream CR monogram with its bronze door, the H1 « Du premier plan à la dernière clé. » in full cream, « Devis gratuit » and Matteo's number. The door opens with the scroll onto the salon photo (`salon-moulures.webp`; light veils since D-051: charcoal 75% at the bottom, 30% at the top, 50% on the left from 640px, no walnut multiply). Four trade spots appear one after the other in the room, pinned to the photo's own cover frame (`.door-spots`: 16/9, `max(100svh, 35rem)`): Plafonnage on the cornice, Châssis on the window, Peinture on the wall, Sols on the parquet (the last two hidden on phones, outside the crop); each is a gilt dot and a glass pill linking to its trade. Then a glass card rises: « Bienvenue chez vous. », « Neuf métiers, un seul interlocuteur. », the primary CTA and « Nos réalisations ». Invisible layers animate `pointer-events` with their opacity, so the hidden card never takes the taps meant for the first screen. A gilt scroll line is the only mark under the promise. The ViewTimeline uses `inset: 0`: without it the page's `scroll-padding-top` shifted the timeline and the H1 showed half faded. Reduced motion: no pin, the final card shows at once.
 
 ### Page header (inner pages, `PageHero`)
-One component for every inner page except the sheets: the H1 alone (D-052: the `lead` sentence is gone from every page), then `children` (Matériaux keeps its filters). Optional photo, unused since D-052. No eyebrow, no watermark. Subcategories follow as `.t-sub` subheads: Nos métiers and Réalisations have no filter, one subhead per domain with its anchor (`#interieur`, `#enveloppe`, `#exterieur`).
+One component for every inner page except the sheets: the H1 alone (D-052: the `lead` sentence is gone from every page), then `children` (Matériaux keeps its filters). Optional photo, unused since D-052. No eyebrow, no watermark. Subcategories follow as `.t-sub` subheads: Nos métiers and Réalisations have no filter, one subhead per domain with its anchor (`#interieur`, `#enveloppe`, `#exterieur`), each under the title and above its own cards (D-054: the first one no longer sits beside the H1, where it read as misaligned).
 
 ### Sheet header (`DetailHeader`, jobs and trades)
-Back link, H1, facts in caps, then the sheet's first content (place, works, intro, CTA) directly under the title; the photo on the right, capped at min(64svh, 36rem), above the content on phones (4:3, square for portrait photos).
+Back link, then the trio (D-054): H1 at title size, facts or domain as the caps subtitle, the paragraph (job summary or trade intro) and, on trades, the CTA. The photo keeps its own ratio on the right, capped at min(70svh, 38rem); on phones it comes after the text, like every zigzag row.
+
+### Zigzag rows (`Zig`, sheets and Notre entreprise)
+D-054: text on five columns, image on seven, alternating sides (`flip`); photos keep their real ratio (`ZigPhoto`, capped at 58svh on phones, min(70svh, 38rem) on desktop) and sit on the outer edge. On phones: text first, image below, every row. Trade sheet: header, « Ce que nous prenons en charge » (each group as subtitle + one sentence), « Les matériaux », « Dans le même domaine » (title, domain, line, link, cards), quote strip. Job sheet: header, « Notre intervention » (Les travaux, Les matériaux), « Sur le chantier » (Le lieu + the other photos in two columns at their own ratio, captioned), before / after, « Métiers mobilisés » and « Chantier suivant », closing call.
 
 ### Interlocutor
-Shared by Home and Notre entreprise: Matteo's plans on the table (`plans-table.webp`) in a frame on the left, « Matteo, votre interlocuteur. » (no line under it since D-052), his direct line as an outline button, « Notre entreprise » on Home. Never « architecte ».
+Shared by Home and Notre entreprise: Matteo's plans on the table (`plans-table.webp`) on the left half, the trio on the right (D-054): « Matteo, votre interlocuteur. », « Plans et croquis », one sentence (he draws the plans and sketches and stays the only contact), then his direct line as an outline button, « Notre entreprise » on Home. Never « architecte ».
 
 ### Coverage map (home)
 « Toute la Belgique, depuis Schaerbeek. », then Bruxelles-Capitale (« siège ») and the ten provinces one by one as flat tags, nearest first (D-052: no grouping by region). Hover, focus or tap lights the province on the map in gilt; the seat stays bronze with a gilt dot and ring. A contained halo glows around the seat. Provinces, not municipalities: a list of served communes would need Chaudrel's validation.
 
 ### Notre entreprise
-The H1, then « Notre histoire » as a subhead, « Une entreprise de rénovation née à Schaerbeek en 2009. » at title size with the accent on the place and year, and one paragraph of validated facts only. Three photo cards tell it again: Au départ · Finitions intérieures, Ensuite · Chantiers complets (a real job), Aujourd'hui · Toute la Belgique. Matteo, then « Pourquoi nous confier la maison. » on an umber band: a site photo (ambience) beside three badges in the home's language (gilt ring icon, Gloock name, one short line).
+The H1, then three zigzag rows (D-054), validated facts only: « Une entreprise de rénovation née à Schaerbeek en 2009. » (Au départ · Finitions intérieures, image right), « Puis la maison entière. » (Ensuite · Chantiers complets, a real job, image left), « Aujourd'hui, toute la Belgique. » (Aujourd'hui · Depuis Schaerbeek, image right). Matteo (photo left, text right), then « Pourquoi nous confier la maison. » on an umber band: three badges on the left (devis gratuit, réponse sous 48 h, poste par poste), a site photo (ambience) on the right. No seat / VAT block: both are in the footer.
 
 ### Why badges (home, right after the hero)
 Four equal badges (D-051), no sub-text: an icon in a gilt ring and a few Gloock words: « Depuis 2009 », « Un seul interlocuteur », « Devis poste par poste », « Réponse sous 48 h ». 2×2 on phones (icon above the words), one row of four on desktop (icon beside the words). Umber fill, 7% inset ring.
 
 ### Trade panels (home, « Nos métiers »)
-From PR 9: the nine trades as photo panels in a row (34rem), one open and the others folded to strips with the name set vertically under a charcoal veil (55%). The open panel shows its name only, in a large glass bubble (D-051: no excerpt). Hover or keyboard focus opens a panel, a click enters; on touch the first tap opens, the second enters. Below 1024px a scrolling row of trade cards. Only `flex-grow` animates (700ms), none with reduced motion.
+From PR 9: the nine trades as photo panels in a row (34rem), one open and the others folded to strips with the name set vertically under a charcoal veil (55%). The open panel shows its name only, in a large glass bubble (D-051: no excerpt). Hover or keyboard focus opens a panel, a click enters; on touch the first tap opens, the second enters. Below 1024px the same panels stacked as horizontal bands, one open (D-054: the scrolling row of cards is gone). Only `flex-grow` animates (700ms), none with reduced motion.
 
 ### Cards (jobs, trades)
-Photo alone in a 14px frame, no veil; the name alone in a glass bubble at the bottom left (`.card-label`: walnut 70%, blur, 12% inset ring, Gloock 20px; `.card-label-sm` 15–17px). No excerpt, no category line, no arrow (D-051); the photo moves forward 3% on hover. `small` takes the small bubble; `small="mobile"` does so on phones, where cards sit two by two. Job names are plain trade names (Aménagement extérieur, Façade, Toiture, Châssis, Extension, Portes d'entrée). Real job photos only for jobs.
+Photo alone in a 14px frame, no veil; the name alone in a glass bubble at the bottom left (`.card-label`: walnut 70%, blur, 12% inset ring, Gloock 20px; `.card-label-sm` 15–17px). No excerpt, no category line, no arrow (D-051); the photo moves forward 3% on hover. `small` takes the small bubble; `small="mobile"` does so on phones, where cards sit two by two. Job names are plain trade names (Aménagement extérieur, Façade, Toiture, Châssis, Extension, Portes d'entrée). Real job photos only for jobs. In justified rows a narrow card (≤160px) shrinks its bubble to 12px so long names fit (container query on `.just > *`). Home « Des chantiers, pas des promesses. » (D-054): five jobs at their own ratio in justified rows of equal height, 3 + 2 on desktop, 2 + 2 + 1 on phones.
+
+### App shell (PWA)
+D-054, client request: installed or not, the site behaves like an app on phones. No pinch or double-tap zoom (`user-scalable=no`, `touch-action: pan-x pan-y`, iOS `gesturestart` blocked), no sideways scroll (`overflow-x: clip` on html and body), no tap flash, dark theme colour #1A1410 in the manifest and the status bar, safe areas respected (bar top, tab bar bottom). Desktop keyboard zoom is untouched.
 
 ### Method moment and method page
 D-052: the method page lives on the home page as it is (`MethodSteps`, anchor `#methode`, no link to /methode): an umber band, « Quatre étapes, du plan aux clés. », four photo cards (4:5, step number in a round dark chip, name in a glass bubble) with the step text and « Vous recevez » under each, two by two on phones; then « Trois questions » and three questions. /methode still serves the same cards for old links. Step 3 « Chantier » shows a scaffolded Brussels house (`chantier-echafaudage.webp`, ambience).
 
 ### Quote (/devis)
-Four steps: Projet, Lieu et calendrier, Budget (optional), Coordonnées. A four-segment bronze progress bar. The project type is chosen on photo cards (a bottom veil and cream label; the « Autre » card is a night-fall tile with a gilt label); `?metier=` preselects it. The summary card follows on the right (sticky) on desktop. Same fields, honeypot and `/api/lead` with its fallback.
+Four steps: Projet, Lieu et calendrier, Budget (optional), Coordonnées. A compact header (D-054): « Demande de devis » on the left, « Étape n/4 » and the step's name on the right, the four-segment progress bar under both; no « Type de travaux » label above the cards (kept for screen readers). The project type is chosen on photo cards (a bottom veil and cream label; the « Autre » card is a night-fall tile with a gilt label); `?metier=` preselects it. The summary card sits on the right on desktop, top-aligned with the form and no longer sticky. Same fields, honeypot and `/api/lead` with its fallback.
 
 ### Wall layers (home, « Un mur, couche par couche. »)
 The home materials moment (D-050). A wall modelled in Blender (`scripts/blender/wall.py`), five layers rendered apart from inside to the street (Plafonnage, Maçonnerie, Isolation, Briques de parement, Châssis), cut by `scripts/wall-layers.py` into `mur-3d-*.webp` plus `wall-3d.json` (frame, positions, SVG hit outlines). On entry the layers slide together from an exploded view (900ms, 70ms cascade); at rest they breathe (5.2s, 0.7%, only while on screen). Hover lifts a layer by 7% like a card pulled from a deck (420ms, soft overshoot) and dims the others; a pill tooltip follows the pointer with the number and the name only (D-051: no line of text, no lead under the title). Behind the wall, two independent glows (bronze 135%, gilt 70%) drift on their own rhythm (11s and 7.4s, paused off screen) and glide toward the active layer (`--gx`, `--gy`, 700ms). Click goes to the layer's trade or material family; on touch, first tap lifts, second goes. Under the title, five flat tags (`.wall-chip`, 40px, 6px radius, D-052): a square thumbnail of the layer's own render, the number, the name; the active tag takes a gilt ring and glow. Reduced motion: no slide, no breath, a 3% lift without transition. An illustration, never a job (D-033). Data: `WALL` in `materials.js`.
@@ -329,7 +336,7 @@ Chaudrel's own set (`Icons.jsx`, `BrandIcons.jsx`): 24px grid, 1.5 stroke, round
 
 - AI and stock images are ambience: allowed everywhere except Réalisations, never captioned as a job (D-033). A real job photo wins as soon as it shows the trade (D-039).
 - Trade pages may carry an « Inspirations » gallery (D-051, `gallery` in `services.js`): ambience only, under that explicit caps title so it never reads as our jobs; two by two, an odd count opens on a wide image (21:9).
-- AI ambience images are upscaled (Real-ESRGAN x4plus, local and free) to 2880px on the long edge and served in 480 / 800 / 1200 / 1600 / 2400 widths. Real job photos are never upscaled.
+- AI ambience images are upscaled (Real-ESRGAN x4plus, local and free) to 2880px on the long edge. Since D-054 (client request: never pixelated), real job photos under 3840px are upscaled too, with the gentler realesr-general-x4v3 (denoise 0.5) to 3840px; the originals stay in git history. Every photo is served in 480 / 800 / 1200 / 1600 / 2400 / 3200 widths plus its source width in the `srcset`.
 
 ## Do's and Don'ts
 

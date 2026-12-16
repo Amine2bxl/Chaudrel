@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "Chaudrel Rénovation",
   "short_name": "Chaudrel",
   "description": "Façades, toitures, châssis et rénovations complètes, depuis Schaerbeek dans toute la Belgique.",
@@ -8,9 +9,12 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F4EFE8",
-  "theme_color": "#F4EFE8",
-  "categories": ["business", "lifestyle"],
+  "background_color": "#1A1410",
+  "theme_color": "#1A1410",
+  "categories": [
+    "business",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "/icon-192.png",
@@ -39,5 +43,8 @@
       "name": "Nos réalisations",
       "url": "/realisations"
     }
+  ],
+  "display_override": [
+    "standalone"
   ]
 }

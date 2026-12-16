@@ -131,6 +131,15 @@ export const KeyIcon = make(
   </>
 );
 
+/** Questions - FAQ. */
+export const QuestionIcon = make(
+  <>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.25-1 .8-1 1.45v.65" />
+    <path d="M12 16.9v.1" strokeWidth="2" />
+  </>
+);
+
 /** Interlocuteur - une personne, un seul fil. */
 export const PersonIcon = make(
   <>

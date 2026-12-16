@@ -38,6 +38,9 @@ const OWNER_STATUS_OPTIONS = ['Je suis propriétaire', 'Je suis locataire'];
 const PROVINCE_NAMES = PROVINCES.map((p) => p.name);
 
 const STEPS = ['Projet', 'Lieu et calendrier', 'Budget', 'Coordonnées'];
+/* D-054 : la question de l'étape, en haut à droite face au titre de la page
+   (elle remplace le grand titre d'étape qui empilait trois lignes à gauche). */
+const STEP_TITLES = ['Votre projet', 'Où et quand\u00a0?', 'Votre budget', 'Vos coordonnées'];
 
 /* « Et ensuite ? » : uniquement les engagements confirmés. */
 const NEXT = [
@@ -293,14 +296,34 @@ export default function Quote() {
 
   return (
     <>
-      <PageHero title="Demande de devis" />
+      {/* En-tête compact (D-054) : le titre à gauche, l'étape en cours à
+          droite, la progression dessous ; le formulaire et le récapitulatif
+          partent ensuite de la même ligne. */}
+      <header className="sec pb-8 pt-header sm:pb-10">
+        <Container>
+          <div className="flex items-end justify-between gap-x-5">
+            <h1 className="t-h2 min-w-0 text-balance lg:t-h1">Demande de devis</h1>
+            <p
+              ref={legendRef}
+              tabIndex={-1}
+              className="flex-none scroll-mt-24 text-right outline-none lg:scroll-mt-28"
+            >
+              <span className="t-caps block tabular-nums text-bronze-ink">
+                Étape {step}/{STEPS.length}
+              </span>
+              <span className="mt-1.5 block font-display text-[1.125rem] leading-tight sm:text-[1.375rem] lg:text-[1.5rem]">
+                {STEP_TITLES[step - 1]}
+              </span>
+            </p>
+          </div>
+          <Progress step={step} />
+        </Container>
+      </header>
 
-      <section className="sec py-section">
+      <section className="sec pb-section">
         <Container className="grid gap-x-16 gap-y-14 lg:grid-cols-12">
           <div className="lg:col-span-7 xl:col-span-8">
-            <Progress step={step} />
-
-            <form onSubmit={submit} noValidate className="mt-10">
+            <form onSubmit={submit} noValidate>
               <div className="absolute left-[-9999px]" aria-hidden="true">
                 <label htmlFor="company">Ne pas remplir</label>
                 <input
@@ -313,7 +336,7 @@ export default function Quote() {
               </div>
 
               {step === 1 && (
-                <Fieldset legend="Votre projet" legendRef={legendRef}>
+                <Fieldset legend="Votre projet">
                   <ProjectTypes value={data.projectType} onChange={set('projectType')} error={errors.projectType} />
                   <ChoiceGroup
                     label="Type de bien"
@@ -351,7 +374,7 @@ export default function Quote() {
               )}
 
               {step === 2 && (
-                <Fieldset legend="Où et quand ?" legendRef={legendRef}>
+                <Fieldset legend="Où et quand ?">
                   <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
                     <div className="sm:col-span-2">
                       <label htmlFor="province" className={LABEL}>
@@ -422,8 +445,8 @@ export default function Quote() {
               )}
 
               {step === 3 && (
-                <Fieldset legend="Un budget en tête ?" legendRef={legendRef}>
-                  <p className="t-lead -mt-4 max-w-[44ch] text-muted">
+                <Fieldset legend="Un budget en tête ?">
+                  <p className="max-w-[44ch] text-[0.9375rem] leading-relaxed text-muted">
                     Facultatif. Une fourchette nous aide seulement à proposer des solutions à sa mesure.
                   </p>
                   <ChoiceGroup
@@ -437,7 +460,7 @@ export default function Quote() {
               )}
 
               {step === 4 && (
-                <Fieldset legend="Comment vous joindre ?" legendRef={legendRef}>
+                <Fieldset legend="Comment vous joindre ?">
                   <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
                     <Field
                       id="firstName"
@@ -552,8 +575,9 @@ export default function Quote() {
             </form>
           </div>
 
+          {/* D-054 : plus de colonne collante ; elle défile avec le formulaire. */}
           <aside aria-label="Votre demande" className="lg:col-span-5 xl:col-span-4">
-            <div className="lg:sticky lg:top-28">
+            <div>
               <div className="mb-12 hidden lg:block">
                 <Summary data={data} onEdit={goTo} />
               </div>
@@ -595,44 +619,26 @@ export default function Quote() {
 
 function Progress({ step }) {
   return (
-    <div>
-      <p className="t-caps text-bronze-ink">
-        Étape {step} sur {STEPS.length}
-      </p>
-      <div
-        role="progressbar"
-        aria-valuenow={step}
-        aria-valuemin={1}
-        aria-valuemax={STEPS.length}
-        aria-valuetext={`Étape ${step} sur ${STEPS.length} : ${STEPS[step - 1]}`}
-        aria-label="Progression de la demande"
-        className="mt-4 grid grid-cols-4 gap-2"
-      >
-        {/* Les segments sont décoratifs : `aria-valuetext` dit déjà l'étape. */}
-        {STEPS.map((label, i) => {
-          const n = i + 1;
-          return (
-            <div key={label} aria-hidden="true">
-              <span className="block h-[3px] overflow-hidden rounded-full bg-ink/10">
-                <span
-                  className={cn(
-                    'block h-full origin-left rounded-full bg-[image:var(--bronze-text)] transition-transform duration-enter ease-out',
-                    n <= step ? 'scale-x-100' : 'scale-x-0'
-                  )}
-                />
-              </span>
-              <span
-                className={cn(
-                  'mt-2.5 hidden text-[max(12px,0.8125rem)] sm:block',
-                  n === step ? 'text-ink' : n < step ? 'text-ink/70' : 'text-muted'
-                )}
-              >
-                {label}
-              </span>
-            </div>
-          );
-        })}
-      </div>
+    <div
+      role="progressbar"
+      aria-valuenow={step}
+      aria-valuemin={1}
+      aria-valuemax={STEPS.length}
+      aria-valuetext={`Étape ${step} sur ${STEPS.length} : ${STEPS[step - 1]}`}
+      aria-label="Progression de la demande"
+      className="mt-4 grid grid-cols-4 gap-1.5 sm:mt-5 sm:gap-2"
+    >
+      {/* Les segments sont décoratifs : `aria-valuetext` dit déjà l'étape. */}
+      {STEPS.map((label, i) => (
+        <span key={label} aria-hidden="true" className="block h-[3px] overflow-hidden rounded-full bg-ink/10">
+          <span
+            className={cn(
+              'block h-full origin-left rounded-full bg-[image:var(--bronze-text)] transition-transform duration-enter ease-out',
+              i + 1 <= step ? 'scale-x-100' : 'scale-x-0'
+            )}
+          />
+        </span>
+      ))}
     </div>
   );
 }
@@ -642,10 +648,11 @@ function Progress({ step }) {
 function ProjectTypes({ value, onChange, error }) {
   return (
     <div role="radiogroup" aria-labelledby="projectType-label" aria-describedby={error ? 'projectType-error' : undefined}>
-      <span id="projectType-label" className={LABEL}>
+      {/* L'étape s'appelle déjà « Votre projet » : le libellé reste pour les lecteurs d'écran. */}
+      <span id="projectType-label" className="sr-only">
         Type de travaux
       </span>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
         {PROJECT_TYPES.map((t) => {
           const on = value === t.value;
           return (
@@ -1013,12 +1020,11 @@ function FileUpload({ files, onChange }) {
 
 /* ---------- Champs ---------- */
 
-function Fieldset({ legend, legendRef, children }) {
+function Fieldset({ legend, children }) {
   return (
     <fieldset className="min-w-0 border-0 p-0">
-      <legend ref={legendRef} tabIndex={-1} className="t-h2 mb-8 scroll-mt-28 outline-none">
-        {legend}
-      </legend>
+      {/* La question s'affiche en haut à droite (STEP_TITLES) ; la légende reste pour les lecteurs d'écran. */}
+      <legend className="sr-only">{legend}</legend>
       {children}
     </fieldset>
   );
@@ -1038,7 +1044,7 @@ function ChoiceGroup({ label, name, options, value, onChange, error, hint }) {
       role="radiogroup"
       aria-labelledby={`${name}-label`}
       aria-describedby={error ? `${name}-error` : undefined}
-      className="mt-10"
+      className="mt-9"
     >
       <span id={`${name}-label`} className={LABEL}>
         {label}

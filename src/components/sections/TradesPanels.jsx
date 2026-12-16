@@ -3,17 +3,17 @@ import { Link } from 'react-router-dom';
 import { SERVICES } from '@/data/services';
 import { imageAttrs } from '@/lib/image';
 import { cn } from '@/lib/utils';
-import ServiceCard from '@/components/ui/ServiceCard';
 
 /**
  * Nos métiers en panneaux photo, repris de la PR 9 (demande client du
  * 2026-12-15) : un panneau ouvert, les autres repliés en bandes étroites
  * qui portent leur nom. Survol ou focus clavier : le panneau s'ouvre ; clic :
  * la page du métier. Au toucher, le premier appui ouvre, le second entre.
- * Colonnes sur grand écran, structure inspirée de « Hover Expand »
- * (smoothui.dev, via 21st.dev), réécrite en CSS : seul `flex-grow` s'anime.
- * En dessous (D-050) : une rangée de tuiles photo qui défile, deux et demie
- * visibles, au lieu de neuf bandes empilées.
+ * Colonnes sur grand écran, bandes empilées en dessous (demande client du
+ * 2026-12-16, D-054 : la section reprend la verticale sur téléphone ; 46 px
+ * par bande repliée au moins, la cible tactile). Structure inspirée de
+ * « Hover Expand » (smoothui.dev, via 21st.dev), réécrite en CSS : seul
+ * `flex-grow` s'anime.
  */
 export default function TradesPanels({ className }) {
   const [active, setActive] = useState(0);
@@ -29,25 +29,7 @@ export default function TradesPanels({ className }) {
 
   return (
     <>
-      <ul
-        className={cn(
-          '-mx-gutter flex snap-x snap-mandatory scroll-px-gutter gap-3 overflow-x-auto px-gutter pb-1 [scrollbar-width:none] lg:hidden',
-          className,
-        )}
-      >
-        {SERVICES.map((s) => (
-          <li key={s.slug} className="w-[42%] flex-none snap-start sm:w-[30%]">
-            <ServiceCard
-              service={s}
-              small
-              ratio="aspect-[3/4]"
-              sizes="(min-width: 640px) 30vw, 42vw"
-              labelClassName="px-2.5 py-1.5 text-[0.8125rem] tracking-[0.005em] sm:text-[0.875rem]"
-            />
-          </li>
-        ))}
-      </ul>
-      <ul className={cn('hidden h-[34rem] gap-2 lg:flex', className)}>
+      <ul className={cn('flex h-[44rem] flex-col gap-1.5 sm:h-[48rem] lg:h-[34rem] lg:flex-row lg:gap-2', className)}>
         {SERVICES.map((s, i) => {
           const open = i === active;
           return (
@@ -71,7 +53,7 @@ export default function TradesPanels({ className }) {
                 className="group absolute inset-0 block text-ink"
               >
                 <img
-                  {...imageAttrs(s.image, '(min-width: 1024px) 50vw, 100vw')}
+                  {...imageAttrs(s.image, '(min-width: 1320px) 800px, (min-width: 1024px) 60vw, 100vw')}
                   alt=""
                   width={s.imageW}
                   height={s.imageH}
@@ -105,11 +87,11 @@ export default function TradesPanels({ className }) {
                 <span
                   aria-hidden={!open}
                   className={cn(
-                    'absolute bottom-6 left-6 max-w-[calc(100%-3rem)] transition-[opacity,transform] duration-500 ease-out',
+                    'absolute bottom-4 left-4 max-w-[calc(100%-2rem)] transition-[opacity,transform] duration-500 ease-out sm:bottom-6 sm:left-6 sm:max-w-[calc(100%-3rem)]',
                     open ? 'translate-y-0 opacity-100 delay-200' : 'pointer-events-none translate-y-2 opacity-0',
                   )}
                 >
-                  <span className="card-label whitespace-nowrap px-4 py-2.5 font-display text-[1.375rem] tracking-[-0.01em]">{s.title}</span>
+                  <span className="card-label whitespace-nowrap px-3.5 py-2 font-display text-[1.125rem] tracking-[-0.01em] sm:px-4 sm:py-2.5 sm:text-[1.375rem]">{s.title}</span>
                 </span>
               </Link>
             </li>

@@ -1,26 +1,46 @@
 import PageHero from '@/components/sections/PageHero';
 import CTASection from '@/components/sections/CTASection';
 import Interlocutor from '@/components/sections/Interlocutor';
-import { Container, Section, SectionHeading } from '@/components/ui';
-import PhotoStrip from '@/components/ui/PhotoStrip';
+import { Container, Section } from '@/components/ui';
+import Zig, { ZIG, ZigPhoto } from '@/components/sections/Zig';
 import { ClockIcon, QuoteIcon, ToolsIcon } from '@/components/ui/BrandIcons';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { BRAND } from '@/data/site';
+import { cn } from '@/lib/utils';
 
-/* L'histoire, en un paragraphe : uniquement des faits confirmés (année et
-   lieu de fondation, métier d'origine, chantiers complets, siège et zone,
-   un seul interlocuteur). Aucun chiffre ni jalon de plus. */
-const HISTORY =
-  'Au départ, les finitions intérieures : c’est notre métier d’origine. Puis sont venus les chantiers complets, la maison entière, de la façade au jardin. Notre siège est à Schaerbeek ; nos chantiers, eux, vont dans toute la Belgique. Du premier rendez-vous à la remise des clés, vous n’avez qu’un interlocuteur.';
-
-/* Le même récit en trois images, à leur vrai format. Seule la maison en
-   brique est un chantier Chaudrel ; les deux autres sont des ambiances,
-   jamais légendées comme un chantier (D-033). */
+/* L'histoire en trois temps (D-054), en zigzag : uniquement des faits
+   confirmés (année et lieu de fondation, métier d'origine, chantiers
+   complets, intervenants coordonnés, siège et zone, un seul interlocuteur).
+   Seule la maison en brique est un chantier Chaudrel ; les deux autres
+   images sont des ambiances, jamais légendées comme un chantier (D-033). */
 const STORY = [
-  { src: '/photos/chambre-enduit.webp', alt: '', w: 2880, h: 1620 },
-  { src: '/photos/maison-brique.webp', alt: '', w: 1000, h: 1333 },
-  { src: '/photos/toits-bruxelles.webp', alt: '', w: 1408, h: 704 },
+  {
+    id: 'story-title',
+    title: (
+      <>
+        Une entreprise de rénovation née à <span className="t-accent">Schaerbeek en {BRAND.founded}.</span>
+      </>
+    ),
+    sub: 'Au départ · Finitions intérieures',
+    text: 'Notre métier d’origine, ce sont les finitions : sols, cloisons, plafonnage, peinture. Tout ce qui fait l’allure d’une pièce.',
+    photo: { src: '/photos/chambre-enduit.webp', alt: '', w: 2880, h: 1620 },
+  },
+  {
+    id: 'story-2',
+    title: 'Puis la maison entière.',
+    sub: 'Ensuite · Chantiers complets',
+    text: 'Sont venus les chantiers complets : gros œuvre, techniques et finitions, de la façade au jardin. Nous coordonnons tous les intervenants du chantier.',
+    photo: { src: '/photos/maison-brique.webp', alt: 'Grande maison en brique, allée neuve en asphalte et garages', w: 1000, h: 1333 },
+    caption: 'Sur nos chantiers',
+  },
+  {
+    id: 'story-3',
+    title: 'Aujourd’hui, toute la Belgique.',
+    sub: 'Aujourd’hui · Depuis Schaerbeek',
+    text: 'Notre siège est à Schaerbeek ; nos chantiers vont dans toute la Belgique. Du premier rendez-vous à la remise des clés, vous n’avez qu’un interlocuteur.',
+    photo: { src: '/photos/toits-bruxelles.webp', alt: '', w: 1408, h: 704 },
+  },
 ];
 
 /* Pourquoi nous : les engagements confirmés, rien d'autre. « Un seul
@@ -32,49 +52,46 @@ const COMMITMENTS = [
 ];
 
 /**
- * Notre entreprise (D-053) : trois blocs en zigzag. L'histoire (texte à
- * gauche, photos à droite), Matteo (photo à gauche), pourquoi nous confier
- * la maison (texte à gauche, photo à droite). Sur téléphone, la photo vient
- * avant le texte : la page s'ouvre sur des images.
+ * Notre entreprise (D-054) : l'histoire en trois rangées en zigzag (texte à
+ * gauche, photo à droite, puis l'inverse, puis de nouveau), Matteo (photo à
+ * gauche), pourquoi nous confier la maison (photo à droite). Les photos
+ * forment le grand zigzag, les textes le petit. Le siège et la TVA restent
+ * au pied de page et dans la feuille Contact.
  */
 export default function About() {
-  const { address } = BRAND;
   return (
     <>
-      <PageHero
-        title="Notre entreprise"
-        aside={
-          <h2 id="story-title" className="t-sub">
-            Notre histoire
-          </h2>
-        }
-      />
+      <PageHero title="Notre entreprise" />
 
-      <section aria-labelledby="story-title" className="sec pb-section">
-        <Container className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-12">
-          <Reveal className="halo lg:order-last lg:col-span-7">
-            <PhotoStrip photos={STORY} lead="always" maxH={60} sizes="(min-width: 1024px) 50vw, 100vw" />
-          </Reveal>
-          <Reveal delay={40} className="lg:col-span-5">
-            <p className="t-h2 max-w-[18ch] text-balance">
-              Une entreprise de rénovation née à <span className="t-accent">Schaerbeek en {BRAND.founded}.</span>
-            </p>
-            <p className="mt-6 max-w-[52ch] text-[1rem] leading-relaxed text-ink/85 sm:text-[1.0625rem]">{HISTORY}</p>
-          </Reveal>
-        </Container>
-      </section>
+      {STORY.map((r, i) => {
+        const flip = i % 2 === 1;
+        return (
+          <Zig
+            key={r.id}
+            flip={flip}
+            labelledBy={r.id}
+            visual={<ZigPhoto {...r.photo} caption={r.caption} end={!flip} sizes="(min-width: 1320px) 760px, (min-width: 1024px) 58vw, 100vw" />}
+          >
+            <h2 id={r.id} className={ZIG.title}>
+              {r.title}
+            </h2>
+            <p className={cn(ZIG.sub, 'mt-3')}>{r.sub}</p>
+            <p className={cn(ZIG.text, 'mt-4')}>{r.text}</p>
+          </Zig>
+        );
+      })}
 
       <Interlocutor source="about" story={false} />
 
       <Section tone="umber" aria-labelledby="why-title">
         <Container className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-12">
-          <Reveal className="halo lg:order-last lg:col-span-5 lg:flex lg:justify-end">
+          <Reveal className="halo lg:order-last lg:col-span-7 lg:flex lg:justify-end">
             <div
-              className="photo-cap overflow-hidden rounded-card bg-linen"
-              style={{ '--r': 928 / 1152, '--cap-h': '46svh', '--cap-h-lg': 'min(62svh, 32rem)' }}
+              className="photo-cap overflow-hidden rounded-frame bg-linen"
+              style={{ '--r': 928 / 1152, '--cap-h': '50svh', '--cap-h-lg': 'min(70svh, 38rem)' }}
             >
               <img
-                {...imageAttrs('/photos/plafonnage-chantier.webp', '(min-width: 1024px) 30vw, 80vw')}
+                {...imageAttrs('/photos/plafonnage-chantier.webp', '(min-width: 1024px) 34vw, 80vw')}
                 alt=""
                 width={928}
                 height={1152}
@@ -84,11 +101,13 @@ export default function About() {
               />
             </div>
           </Reveal>
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-5">
             <Reveal>
-              <SectionHeading id="why-title" title="Pourquoi" accent="nous confier la maison." />
+              <h2 id="why-title" className={ZIG.title}>
+                Pourquoi <span className="t-accent">nous confier la maison.</span>
+              </h2>
             </Reveal>
-            <ul className="mt-block grid gap-2.5 sm:gap-3">
+            <ul className="mt-7 grid gap-2.5 sm:gap-3">
               {COMMITMENTS.map(({ icon: Icon, title, text }, i) => (
                 <Reveal
                   as="li"
@@ -107,24 +126,6 @@ export default function About() {
               ))}
             </ul>
           </div>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <Reveal as="dl" className="flex flex-wrap gap-x-12 gap-y-5 text-[0.9375rem]">
-            <div>
-              <dt className="t-caps text-muted">Siège</dt>
-              <dd className="mt-1.5">
-                {address.street}, {address.postalCode} {address.city}
-              </dd>
-            </div>
-            <div>
-              <dt className="t-caps text-muted">TVA</dt>
-              <dd className="mt-1.5 tabular-nums">{BRAND.vat}</dd>
-            </div>
-            {/* TODO_VALIDATION : assurance RC professionnelle, à afficher une fois confirmée (docs/VERIFICATION.md). */}
-          </Reveal>
         </Container>
       </Section>
 

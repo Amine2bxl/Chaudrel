@@ -16,10 +16,12 @@ export function imageAttrs(src, sizes) {
   const widths = VARIANTS[src];
   if (!widths?.length) return { src };
 
+  // La dernière largeur du manifeste est celle de la source elle-même.
   const base = src.replace(/\.webp$/, '');
+  const last = widths.length - 1;
   return {
     src,
-    srcSet: widths.map((w) => `${base}-${w}.webp ${w}w`).join(', '),
+    srcSet: widths.map((w, i) => `${i === last ? src : `${base}-${w}.webp`} ${w}w`).join(', '),
     sizes,
   };
 }

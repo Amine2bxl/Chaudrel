@@ -56,15 +56,15 @@ function Trades() {
   );
 }
 
-/* ---------- 4. Réalisations : un grand, deux moyens ---------- */
+/* ---------- 4. Réalisations : cinq vrais chantiers, chacun à son format ----------
+   D-054 (demande client du 2026-12-16) : plus de grande carte carrée ni de
+   recadrage. Les photos gardent le format de la prise de vue (portrait,
+   3:2, 16:9…) en rangées justifiées, plus petites qu'avant, cinq au lieu
+   de trois. L'ordre équilibre les rangées : 3 puis 2 sur ordinateur. */
+
+const FEATURED = ['abords-et-garages', 'toitures-et-volumes', 'portes-d-entree', 'facades-enduites', 'escalier-entree-pierre-bleue'];
 
 function FeaturedProjects() {
-  const big = getProject('abords-et-garages');
-  const right = [
-    { project: getProject('facades-enduites') },
-    { project: getProject('toitures-et-volumes') },
-  ];
-
   return (
     <Section className="seam">
       <Container>
@@ -74,31 +74,25 @@ function FeaturedProjects() {
           </SectionHeading>
         </Reveal>
 
-        <div className="mt-block grid gap-4 lg:grid-cols-2 lg:gap-6">
-          <Reveal className="flex">
-            <ProjectCard
-              project={big}
-              ratio="aspect-[4/3] lg:aspect-square"
-              sizes="(min-width: 1024px) 46vw, 100vw"
-              className="w-full"
-            />
-          </Reveal>
-          {/* Téléphone : les deux autres côte à côte, pas l'un sous l'autre. */}
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-1 lg:grid-rows-2 lg:gap-6">
-            {right.map(({ project }, i) => (
-              <Reveal key={project.slug} delay={(i + 1) * 40} className="flex">
-                <ProjectCard
-                  project={project}
-                  fill
-                  small
-                  ratio="aspect-[4/5] sm:aspect-[4/3]"
-                  sizes="(min-width: 1024px) 46vw, 50vw"
-                  className="w-full"
-                />
-              </Reveal>
-            ))}
-          </div>
-        </div>
+        <ul className="just just-home mt-block">
+          {FEATURED.map(getProject).map((p, i) => (
+            <Reveal
+              as="li"
+              key={p.slug}
+              delay={i * 40}
+              className="flex"
+              style={{ '--r': (p.cover.w / p.cover.h).toFixed(4) }}
+            >
+              <ProjectCard
+                project={p}
+                small="mobile"
+                ratio="h-full"
+                sizes="(min-width: 1024px) 40vw, 60vw"
+                className="w-full"
+              />
+            </Reveal>
+          ))}
+        </ul>
       </Container>
     </Section>
   );

@@ -2,28 +2,23 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import BeforeAfter from '@/components/sections/BeforeAfter';
 import DetailHeader from '@/components/sections/DetailHeader';
 import CTASection from '@/components/sections/CTASection';
-import { Container, Pills } from '@/components/ui';
+import { Container } from '@/components/ui';
+import Zig, { ZIG, ZigPart, ZigPhoto } from '@/components/sections/Zig';
 import ProjectCard from '@/components/ui/ProjectCard';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { LEGACY_SLUGS, getProject, landscapeOf, projectSiblings } from '@/data/projects';
 import { domainLabel, getService } from '@/data/services';
-import { cn } from '@/lib/utils';
+import { cn, sentence } from '@/lib/utils';
 
 /**
- * Galerie : une vue large, puis deux côte à côte, répété. Un reste de deux
- * vues se partage la rangée plutôt que de laisser une moitié seule.
- */
-function isWide(i, n) {
-  const paired = n % 3 === 2 ? n - 2 : n;
-  return i < paired && i % 3 === 0;
-}
-
-/**
- * Fiche chantier : la photo d'ouverture, une ligne de faits, « Le lieu » et
- * « Notre intervention », la galerie, les métiers mobilisés, le chantier
- * suivant, l'appel. Rien d'autre que ce que disent les données : ni commune
- * ni année tant qu'elles ne sont pas confirmées, ni durée, ni budget.
+ * Fiche chantier (D-054) : la même structure que les pages métier, en
+ * zigzag. L'ouverture (titre, faits, une phrase ; la couverture à droite),
+ * notre intervention (une photo à gauche ; les travaux, les matériaux),
+ * sur le chantier (le lieu ; les autres photos à droite, chacune à son
+ * format et légendée), puis les métiers mobilisés et le chantier suivant.
+ * Rien d'autre que ce que disent les données : ni commune ni année tant
+ * qu'elles ne sont pas confirmées, ni durée, ni budget.
  */
 export default function Project() {
   const { slug } = useParams();
@@ -40,6 +35,8 @@ export default function Project() {
   const facts = [project.location, project.type, domainLabel(project.domain), project.year].filter(Boolean);
   // La galerie ne répète pas la photo d'ouverture.
   const gallery = (project.images ?? []).filter((im) => im.src !== project.cover.src);
+  const [first, ...rest] = gallery;
+  const place = <ZigPart sub="Le lieu">{project.description}</ZigPart>;
 
   return (
     <>
@@ -49,19 +46,58 @@ export default function Project() {
         facts={facts.join(' · ')}
         image={project.cover}
       >
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1">
-          <Reveal delay={120}>
-            <h2 className="t-caps text-muted">Le lieu</h2>
-            <p className="t-body mt-3 max-w-[46ch] text-ink/85">{project.description}</p>
-          </Reveal>
-          {project.works?.length > 0 && (
-            <Reveal delay={160}>
-              <h2 className="t-caps text-muted">Notre intervention</h2>
-              <Pills items={project.works} className="mt-3" />
-            </Reveal>
-          )}
-        </div>
+        <Reveal delay={120}>
+          <p className={ZIG.text}>{project.summary}</p>
+        </Reveal>
       </DetailHeader>
+
+      <Zig flip labelledBy="works-title" visual={first && <ZigPhoto {...first} />} className="seam">
+        <h2 id="works-title" className={ZIG.title}>
+          Notre intervention
+        </h2>
+        <div className="mt-6 space-y-5">
+          {/* Sans autres photos, le lieu se lit ici plutôt que seul plus bas. */}
+          {rest.length === 0 && place}
+          {project.works?.length > 0 && <ZigPart sub="Les travaux">{sentence(project.works)}</ZigPart>}
+          {project.materials?.length > 0 && <ZigPart sub="Les matériaux">{sentence(project.materials)}</ZigPart>}
+        </div>
+      </Zig>
+
+      {rest.length > 0 && (
+        <Zig
+          labelledBy="site-title"
+          visual={
+            <ul className={cn('gap-3 sm:gap-4 lg:ml-auto', rest.length > 1 ? 'columns-2' : 'max-w-[44rem]')}>
+              {rest.map((im) => (
+                <li key={im.src} className="mb-4 break-inside-avoid sm:mb-5">
+                  <figure>
+                    <div
+                      className="relative overflow-hidden rounded-card bg-linen"
+                      style={{ aspectRatio: `${im.w} / ${im.h}` }}
+                    >
+                      <img
+                        {...imageAttrs(im.src, rest.length > 1 ? '(min-width: 1320px) 380px, (min-width: 1024px) 29vw, 50vw' : '(min-width: 1024px) 58vw, 100vw')}
+                        alt=""
+                        width={im.w}
+                        height={im.h}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-[max(12px,0.8125rem)] leading-snug text-muted">{im.alt}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          }
+        >
+          <h2 id="site-title" className={ZIG.title}>
+            Sur le chantier
+          </h2>
+          <div className="mt-6">{place}</div>
+        </Zig>
+      )}
 
       {/* Avant / après : seulement pour deux photos prises du même point de
           vue (aucune paire actuelle ne l'est). */}
@@ -82,74 +118,38 @@ export default function Project() {
         </section>
       )}
 
-      {gallery.length > 0 && (
-        <section aria-labelledby="gallery-title" className="sec py-section">
-          <Container>
-            <Reveal as="h2" id="gallery-title" className="t-h2">
-              Sur le chantier
-            </Reveal>
-            <div className="mt-block grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
-              {gallery.map((im, i) => {
-                const wide = isWide(i, gallery.length);
-                return (
-                  <Reveal key={im.src} delay={wide ? 0 : (i % 3) * 40} className={cn(wide && 'col-span-2')}>
-                    <div
-                      className={cn(
-                        'relative overflow-hidden bg-linen',
-                        wide ? 'aspect-[4/3] rounded-frame sm:aspect-[16/9]' : 'aspect-[4/5] rounded-card sm:aspect-[4/3]'
-                      )}
-                    >
-                      <img
-                        {...imageAttrs(im.src, wide ? '(min-width: 1360px) 1300px, 100vw' : '(min-width: 1360px) 650px, 50vw')}
-                        alt={im.alt}
-                        width={im.w}
-                        height={im.h}
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute inset-0 h-full w-full object-cover"
-                      />
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </Container>
-        </section>
-      )}
-
-      <section aria-label="Pour aller plus loin" className="sec py-section">
+      <section aria-label="Pour aller plus loin" className="sec seam py-section">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-16">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-16">
             {services.length > 0 && (
-              <div className="lg:col-span-5">
-                <h2 className="t-caps text-muted">Métiers mobilisés</h2>
-                <ul className="mt-5 flex flex-wrap gap-2">
+              <Reveal className="lg:col-span-5">
+                <h2 className={ZIG.title}>Métiers mobilisés</h2>
+                <p className={cn(ZIG.sub, 'mt-3')}>{domainLabel(project.domain)}</p>
+                <ul className="mt-6 flex flex-wrap gap-2">
                   {services.map((s) => (
                     <li key={s.slug}>
-                      <Link
-                        to={`/services/${s.slug}`}
-                        className="press inline-flex h-10 items-center rounded-full border border-ink/15 px-4 text-[0.875rem] transition-colors duration-hover ease-out hover:border-gilt/60 hover:bg-gilt/[0.08]"
-                      >
+                      <Link to={`/services/${s.slug}`} className="press chip h-11">
                         {s.title}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             )}
 
             {next && (
-              <div className="lg:col-span-6 lg:col-start-7">
-                <h2 className="t-caps text-muted">Chantier suivant</h2>
+              <Reveal delay={40} className="lg:col-span-6 lg:col-start-7">
+                <h2 className={ZIG.title}>Chantier suivant</h2>
+                <p className={cn(ZIG.sub, 'mt-3')}>{next.type}</p>
                 <ProjectCard
                   project={next}
                   image={landscapeOf(next)}
                   ratio="aspect-[16/9]"
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   headingLevel="p"
-                  className="mt-5"
+                  className="mt-6"
                 />
-              </div>
+              </Reveal>
             )}
           </div>
         </Container>
@@ -157,7 +157,7 @@ export default function Project() {
 
       <CTASection
         source="project_detail"
-        title={'Un projet similaire ? Parlons-en.'}
+        title={'Un projet similaire\u00a0? Parlons-en.'}
         to={services[0] ? `/devis?metier=${services[0].slug}` : undefined}
       />
     </>
