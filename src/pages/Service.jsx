@@ -8,10 +8,12 @@ import { Button, Container, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { EVENTS, track } from '@/lib/analytics';
 import { useContactDialog } from '@/lib/contactDialog';
-import { cn } from '@/lib/utils';
+import { cn, sentence } from '@/lib/utils';
 import { BRAND, CTA } from '@/data/site';
-import { domainLabel, getService, servicesByDomain } from '@/data/services';
+import { DOMAINS, domainLabel, getService, servicesByDomain } from '@/data/services';
 import { materialsForService } from '@/data/materials';
+import { landscapeOf, projectsForService } from '@/data/projects';
+import Zig, { ZIG, ZigPart, ZigPhoto } from '@/components/sections/Zig';
 
 /**
  * Anciens métiers de la V1 vers les métiers réels.
@@ -33,12 +35,18 @@ const LEGACY_SLUGS = {
   nettoyage: 'renovation-complete',
 };
 
+/* Image de repli de la rangée « Ce que nous prenons en charge » quand le
+   métier n'a ni inspiration ni chantier photographié : les plans de Matteo,
+   le début de tout projet (ambiance, jamais légendée comme un chantier). */
+const PLANS = { src: '/photos/plans-table.webp', alt: '', w: 2880, h: 1620 };
+
 /**
- * Page métier (D-053), la même pour les neuf métiers : l'ouverture (photo au
- * vrai format, texte, devis prérempli), ce que nous prenons en charge (les
- * postes en phrases continues, à côté des photos d'inspiration), les
- * matériaux, les autres métiers du domaine, un appel discret. Plus de
- * chantiers liés ni de questions ici : ils vivent sur /realisations et /faq.
+ * Page métier (D-054), la même pour les neuf métiers, en zigzag : chaque
+ * rangée pose un texte d'un côté et une image de l'autre, en alternance, et
+ * chaque texte suit le même trio titre · sous-titre · paragraphe (ZIG).
+ * L'ouverture (texte, photo), ce que nous prenons en charge (image à gauche,
+ * un sous-titre et une phrase par groupe de postes), les matériaux
+ * (échantillons à droite), les autres métiers du domaine, un appel discret.
  */
 export default function Service() {
   const { slug } = useParams();
@@ -52,10 +60,32 @@ export default function Service() {
 
   const quote = `/devis?metier=${service.slug}`;
   const materials = materialsForService(service.slug);
+  const domain = DOMAINS.find((d) => d.id === service.domain);
   const siblings = servicesByDomain(service.domain).filter((s) => s.slug !== service.slug);
   const gallery = service.gallery ?? [];
-  // Une ou deux photos tiennent à côté du texte ; trois passent dessous, en bande.
-  const side = gallery.length > 0 && gallery.length < 3;
+  // Sans inspiration : les vrais chantiers du métier, sinon les plans.
+  const jobs = projectsForService(service.slug, 2)
+    .map((p) => landscapeOf(p, service.image))
+    .filter((im) => im.src !== service.image);
+
+  const scopeVisual =
+    gallery.length > 1 ? (
+      <figure className="halo">
+        <PhotoStrip
+          photos={gallery}
+          maxH={gallery.length > 2 ? 16 : 24}
+          lead={gallery.length > 2 ? 'always' : false}
+          sizes="(min-width: 1320px) 520px, (min-width: 1024px) 40vw, 70vw"
+        />
+        <figcaption className="t-caps mt-3 text-muted">Inspirations</figcaption>
+      </figure>
+    ) : gallery.length === 1 ? (
+      <ZigPhoto {...gallery[0]} caption="Inspiration" />
+    ) : jobs.length ? (
+      <ZigPhoto {...jobs[0]} caption="Sur nos chantiers" />
+    ) : (
+      <ZigPhoto {...PLANS} />
+    );
 
   return (
     <>
@@ -66,8 +96,8 @@ export default function Service() {
         image={{ src: service.image, alt: service.imageAlt, w: service.imageW, h: service.imageH }}
       >
         <Reveal delay={120}>
-          <p className="t-lead max-w-[38ch] text-ink/85">{service.intro}</p>
-          <div className="mt-8">
+          <p className={ZIG.text}>{service.intro}</p>
+          <div className="mt-7">
             <Button
               to={quote}
               size="lg"
@@ -83,122 +113,81 @@ export default function Service() {
       </DetailHeader>
 
       {service.groups?.length > 0 && (
-        <section aria-labelledby="scope-title" className="sec seam py-section">
-          <Container className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
-            <div className={side ? 'lg:col-span-5' : 'lg:col-span-12'}>
-              <Reveal as="h2" id="scope-title" className="t-h2 max-w-[20ch]">
-                Ce que nous <span className="t-accent">prenons en charge</span>
-              </Reveal>
-              <div
-                className={cn(
-                  'mt-8 grid gap-x-12 gap-y-8',
-                  !side && 'sm:grid-cols-2',
-                  !side && service.groups.length > 2 && 'lg:grid-cols-3'
-                )}
-              >
-                {service.groups.map((g, i) => (
-                  <Reveal key={g.title} delay={i * 40}>
-                    <h3 className="t-sub">{g.title}</h3>
-                    <ul className="scope-flow mt-3 max-w-[30ch] font-display text-[clamp(1.375rem,1.2rem+0.6vw,1.75rem)] leading-[1.3] text-ink">
-                      {g.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-
-            {/* Inspirations : ambiances du métier, titrées comme telles pour ne
-                pas se lire comme nos chantiers (D-033, D-051). */}
-            {gallery.length > 0 && (
-              <Reveal
-                as="figure"
-                delay={80}
-                className={cn('halo', side ? 'lg:col-span-7 lg:self-center' : 'lg:col-span-12')}
-              >
-                <PhotoStrip
-                  photos={gallery}
-                  maxH={side ? 26 : 19}
-                  lead={gallery.length > 2}
-                  sizes={
-                    side
-                      ? '(min-width: 1320px) 760px, (min-width: 1024px) 56vw, 100vw'
-                      : '(min-width: 1024px) 40vw, 100vw'
-                  }
-                  className={side ? 'lg:ml-auto' : undefined}
-                />
-                <figcaption className={cn('t-caps mt-3 text-muted', side && 'lg:text-right')}>Inspirations</figcaption>
-              </Reveal>
-            )}
-          </Container>
-        </section>
+        <Zig flip labelledBy="scope-title" visual={scopeVisual} className="seam">
+          <h2 id="scope-title" className={ZIG.title}>
+            Ce que nous prenons en charge
+          </h2>
+          <div className="mt-6 space-y-5">
+            {service.groups.map((g) => (
+              <ZigPart key={g.title} sub={g.title}>
+                {sentence(g.items)}
+              </ZigPart>
+            ))}
+          </div>
+        </Zig>
       )}
 
       {materials.length > 0 && (
-        <section aria-labelledby="materials-title" className="sec py-section">
-          <Container className="grid gap-x-16 gap-y-8 lg:grid-cols-12">
-            <Reveal className="lg:col-span-4 lg:self-start">
-              <h2 id="materials-title" className="t-h2">
-                Les matériaux
-              </h2>
-              <p className="mt-3 max-w-[34ch] text-muted">Fournis par nous ou par vous.</p>
-              <TextLink to="/materiaux" className="mt-6">
-                Tous les matériaux
-              </TextLink>
-            </Reveal>
-            {/* La planche prend la largeur de ses échantillons : deux
-                matières ne flottent pas dans un plateau fait pour cinq. */}
-            <Reveal delay={40} className="halo lg:col-span-8">
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:flex sm:flex-wrap sm:gap-6">
-                {materials.map((m) => (
-                  <MaterialSwatch key={m.id} material={m} nameAs="h3" className="sm:w-44" />
-                ))}
-              </ul>
-            </Reveal>
-          </Container>
-        </section>
+        <Zig
+          labelledBy="materials-title"
+          visual={
+            <ul
+              className={cn(
+                'grid grid-cols-2 gap-x-4 gap-y-7 lg:ml-auto lg:max-w-[40rem]',
+                materials.length > 2 && 'sm:grid-cols-3',
+              )}
+            >
+              {materials.map((m) => (
+                <MaterialSwatch key={m.id} material={m} nameAs="h3" />
+              ))}
+            </ul>
+          }
+        >
+          <h2 id="materials-title" className={ZIG.title}>
+            Les matériaux
+          </h2>
+          <p className={cn(ZIG.sub, 'mt-3')}>Fournis par nous ou par vous</p>
+          <p className={cn(ZIG.text, 'mt-4')}>Le devis distingue toujours la fourniture de la pose.</p>
+          <TextLink to="/materiaux" className="mt-6">
+            Tous les matériaux
+          </TextLink>
+        </Zig>
       )}
 
       {siblings.length > 0 && (
         <section aria-labelledby="siblings-title" className="sec seam py-section">
           <Container>
-            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-              <h2 id="siblings-title" className="t-sub">
-                Dans le même domaine · {domainLabel(service.domain)}
-              </h2>
-              <TextLink to="/services">Tous les métiers</TextLink>
-            </div>
+            <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+              <div>
+                <h2 id="siblings-title" className={ZIG.title}>
+                  Dans le même domaine
+                </h2>
+                <p className={cn(ZIG.sub, 'mt-3')}>{domain?.title}</p>
+                {domain?.line && <p className={cn(ZIG.text, 'mt-4')}>{domain.line}</p>}
+              </div>
+              <TextLink to={`/services#${service.domain}`}>Tous les métiers</TextLink>
+            </Reveal>
             <ul
               className={cn(
-                'mt-6 grid grid-cols-2 gap-3 sm:gap-4',
-                siblings.length === 1 && 'max-w-xl',
-                siblings.length === 2 && 'lg:max-w-[52rem]',
+                'mt-block grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6',
+                siblings.length === 1 && 'max-w-2xl',
+                siblings.length === 2 && 'lg:max-w-[56rem]',
                 siblings.length >= 3 && 'lg:grid-cols-3'
               )}
             >
-              {siblings.map((s, i) => (
-                <Reveal
-                  as="li"
-                  key={s.slug}
-                  delay={i * 40}
-                  className={cn(
-                    siblings.length === 1 && 'col-span-2',
-                    siblings.length === 3 && i === 0 && 'max-lg:col-span-2'
-                  )}
-                >
-                  <ServiceCard
-                    service={s}
-                    small="mobile"
-                    ratio={
-                      siblings.length === 3 && i === 0
-                        ? 'aspect-[16/9] lg:aspect-[16/10]'
-                        : 'aspect-[4/3] lg:aspect-[16/10]'
-                    }
-                    sizes="(min-width: 1024px) 30vw, 46vw"
-                  />
-                </Reveal>
-              ))}
+              {siblings.map((s, i) => {
+                const wide = siblings.length === 1 || (siblings.length === 3 && i === 0);
+                return (
+                  <Reveal as="li" key={s.slug} delay={i * 40} className={cn(wide && 'col-span-2 lg:col-span-1')}>
+                    <ServiceCard
+                      service={s}
+                      small={wide ? false : 'mobile'}
+                      ratio={wide ? 'aspect-[16/9] lg:aspect-[4/3]' : 'aspect-[4/3]'}
+                      sizes={`(min-width: 1024px) ${siblings.length >= 3 ? '30vw' : '42vw'}, ${wide ? '100vw' : '50vw'}`}
+                    />
+                  </Reveal>
+                );
+              })}
             </ul>
           </Container>
         </section>

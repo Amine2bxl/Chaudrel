@@ -1,251 +1,406 @@
 {
   "/photos/abri-de-jardin.webp": [
     480,
-    800
+    800,
+    895
   ],
   "/photos/ba-allee-apres.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/ba-allee-avant.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/ba-cuisine-apres.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/ba-cuisine-avant.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/ba-terrasse-apres.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/ba-terrasse-avant.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/carport-bois.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/chambre-enduit.webp": [
     480,
     800,
     1200,
     1600,
-    2400
+    2400,
+    2880
   ],
   "/photos/chantier-echafaudage.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/charpente-bois.webp": [
     480,
     800,
     1200,
-    1600
+    1600,
+    2301
   ],
   "/photos/charpente-toiture.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/cuisine-noyer.webp": [
     480,
     800,
     1200,
     1600,
-    2400
+    2400,
+    2880
   ],
   "/photos/entree-escalier-pierre-bleue.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/escalier-pierre-bleue-marches.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/escalier-pierre-bleue-rue.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/escalier-pierre-bleue-seuil.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/facade-garages.webp": [
     480,
     800,
     1200,
-    1600
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/gouttiere-zinc.webp": [
     480,
-    800
+    800,
+    1024
   ],
   "/photos/hero.webp": [
     480,
     800,
     1200,
-    1600
+    1600,
+    1920
   ],
   "/photos/maison-brique.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    2881
   ],
   "/photos/margelle-piscine.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3069
   ],
   "/photos/mur-3d-brique.webp": [
-    480
+    480,
+    642
   ],
   "/photos/mur-3d-isolation.webp": [
-    480
+    480,
+    642
   ],
   "/photos/mur-3d-maconnerie.webp": [
-    480
+    480,
+    650
   ],
   "/photos/mur-3d-ombre.webp": [
-    480
+    480,
+    636
   ],
   "/photos/mur-3d-platre.webp": [
-    480
+    480,
+    628
   ],
   "/photos/mur-en-couches.webp": [
     480,
-    800
+    800,
+    895
   ],
   "/photos/mur-pierre-bleue-chantier.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    2880
   ],
   "/photos/mur-pierre-bleue-cour.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/pf-1.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/pf-2.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3072
   ],
   "/photos/pf-3.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3072
   ],
   "/photos/pf-4.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/piscine-crepuscule.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/piscine-jardin.webp": [
     480,
     800,
     1200,
     1600,
-    2400
+    2400,
+    2880
   ],
   "/photos/plafonnage-chantier.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3093
   ],
   "/photos/plans-table.webp": [
     480,
     800,
     1200,
     1600,
-    2400
+    2400,
+    2880
   ],
   "/photos/salle-a-manger-portes.webp": [
     480,
     800,
     1200,
     1600,
-    2400
+    2400,
+    2880
   ],
   "/photos/salle-de-bain-pierre.webp": [
     480,
     800,
     1200,
     1600,
-    2400
+    2400,
+    2880
   ],
   "/photos/salon-moulures.webp": [
     480,
     800,
     1200,
     1600,
-    2400
+    2400,
+    2880
   ],
   "/photos/svc-cuisine.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/svc-jardin.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/svc-nettoyage.webp": [
     480,
-    800
+    800,
+    1200
   ],
   "/photos/svc-piscine.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/svc-salle-de-bain.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/svc-toiture.webp": [
     480,
-    800
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/terrasse-pergola.webp": [
     480,
     800,
     1200,
     1600,
-    2400
+    2400,
+    2880
   ],
   "/photos/toit-ardoise-lucarne.webp": [
     480,
     800,
     1200,
     1600,
-    2400
+    2400,
+    2880
   ],
   "/photos/toit-terrasse.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/toits-bruxelles.webp": [
     480,
     800,
-    1200
+    1200,
+    1600,
+    2400,
+    3200,
+    3840
   ],
   "/photos/wc-zellige.webp": [
     480,
-    800
+    800,
+    895
   ]
 }

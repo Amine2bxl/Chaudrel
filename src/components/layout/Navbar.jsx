@@ -5,9 +5,29 @@ import { EVENTS, track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { Arrow, Button } from '@/components/ui';
 import { Logo } from '@/components/ui/Logo';
-import { CloseIcon } from '@/components/ui/Icons';
+import {
+  CloseIcon,
+  FacadeIcon,
+  HouseIcon,
+  KeyIcon,
+  PersonIcon,
+  QuestionIcon,
+  TapeIcon,
+  TrowelIcon,
+} from '@/components/ui/Icons';
 import { useContactDialog } from '@/lib/contactDialog';
 import { PhoneIcon, WhatsappIcon } from '@/components/ui/BrandIcons';
+
+/* Une icône par page du menu (D-054). */
+const MENU_ICONS = {
+  '/': HouseIcon,
+  '/services': TrowelIcon,
+  '/realisations': FacadeIcon,
+  '/a-propos': PersonIcon,
+  '/#methode': KeyIcon,
+  '/materiaux': TapeIcon,
+  '/faq': QuestionIcon,
+};
 
 /** Deux traits, l'un plus court : le bouton du menu. */
 function MenuGlyph() {
@@ -62,31 +82,58 @@ function MenuScreen({ open, onClose }) {
       </div>
 
       <div className="mx-auto flex min-h-[calc(100%-var(--nav-top)-var(--nav-h))] max-w-[35rem] flex-col px-gutter pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
-        <nav aria-label="Pages" className="mt-6">
-          <ul>
-            {MENU.map((item, i) => (
-              <li key={item.to} className="menu-item" style={{ '--i': i }}>
-                <NavLink
-                  to={item.to}
-                  end={item.end}
-                  onClick={onClose}
-                  className="flex min-h-[3.5rem] items-center justify-between gap-4 py-2 font-display text-[1.75rem] leading-[1.15] tracking-[-0.015em]"
-                >
-                  {({ isActive }) => (
-                    <>
-                      {item.label}
-                      {isActive && !item.to.includes('#') && (
-                        <span aria-hidden="true" className="h-1.5 w-1.5 flex-none rounded-full bg-bronze-deep" />
-                      )}
-                    </>
-                  )}
-                </NavLink>
-              </li>
-            ))}
+        {/* D-054 : chaque page sur sa propre rangée claire, icône et nom ;
+            les pages pour préparer le projet en tuiles, sous leur intertitre. */}
+        <nav aria-label="Pages" className="mt-4">
+          <ul className="grid gap-2">
+            {NAV.map((item, i) => {
+              const Icon = MENU_ICONS[item.to];
+              return (
+                <li key={item.to} className="menu-item" style={{ '--i': i }}>
+                  <NavLink
+                    to={item.to}
+                    end={item.end}
+                    onClick={onClose}
+                    className={({ isActive }) => cn('menu-row', isActive && 'is-on')}
+                  >
+                    {({ isActive }) => (
+                      <>
+                        <span className="menu-icon">
+                          <Icon size={20} />
+                        </span>
+                        <span className="flex-1">{item.label}</span>
+                        {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 flex-none rounded-full bg-gilt" />}
+                      </>
+                    )}
+                  </NavLink>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="menu-item t-caps mt-7 text-mist" style={{ '--i': NAV.length }}>
+            Pour préparer votre projet
+          </p>
+          <ul className="mt-3 grid grid-cols-3 gap-2">
+            {MENU.slice(NAV.length).map((item, i) => {
+              const Icon = MENU_ICONS[item.to];
+              return (
+                <li key={item.to} className="menu-item" style={{ '--i': NAV.length + 1 + i }}>
+                  <NavLink
+                    to={item.to}
+                    end={item.end}
+                    onClick={onClose}
+                    className={({ isActive }) => cn('menu-tile', isActive && !item.to.includes('#') && 'is-on')}
+                  >
+                    <Icon size={22} className="text-gilt" />
+                    {item.label}
+                  </NavLink>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
-        <div className="menu-item mt-auto pt-10" style={{ '--i': MENU.length }}>
+        <div className="menu-item mt-auto pt-8" style={{ '--i': MENU.length + 1 }}>
           <Button
             to={CTA.to}
             size="lg"

@@ -16,6 +16,16 @@
     scroll-padding-top: 6rem;
     accent-color: rgb(var(--c-bronze-rgb));
     color-scheme: dark;
+    /* D-054 (demande client) : comme une application. Défilement aux deux
+       axes permis (les rangées qui défilent), ni pincement ni double appui ;
+       aucun débordement latéral, ni rebond horizontal. */
+    touch-action: pan-x pan-y;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    overflow-x: clip;
   }
   /* Sur ordinateur, tout le site à 87,5 % : la lecture d'un écran de 13 à
      16 pouces à 100 % de zoom (demande client, D-042). Les tailles sont en
@@ -388,6 +398,15 @@
     aspect-ratio: var(--r);
     max-width: calc(var(--r) * var(--max-h));
     min-width: 0;
+    container-type: inline-size;
+  }
+  /* Photo étroite (portrait à côté d'un paysage) : la bulle rétrécit pour
+     que « Aménagement extérieur » tienne dans la carte. */
+  @container (max-width: 160px) {
+    .just .card-label {
+      padding: 0.375rem 0.625rem;
+      font-size: 0.75rem;
+    }
   }
   @media (min-width: 640px) {
     .just {
@@ -400,6 +419,24 @@
     .just {
       --row-h: 15rem;
       --max-h: 19rem;
+    }
+  }
+  /* Accueil (D-054) : cinq chantiers, rangées de 2 + 2 + 1 sur téléphone,
+     3 + 2 au-delà. La hauteur visée suit la largeur de l'écran pour que la
+     coupure des rangées tombe toujours au même endroit. */
+  .just-home {
+    --row-h: 33vw;
+    --max-h: 80vw;
+  }
+  @media (min-width: 640px) {
+    .just-home {
+      --row-h: 22vw;
+      --max-h: 34rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .just-home {
+      --row-h: min(22vw, 21.5rem);
     }
   }
 
@@ -599,9 +636,13 @@
   width: 100%;
   height: 100%;
   margin: 0;
-  background: rgb(var(--c-ivory-rgb));
-  background-image: var(--grain);
-  background-size: var(--grain-size);
+  /* D-054 : plus clair que la page (carte), éclairé par le halo du haut,
+     pour que chaque rangée se détache (le client le trouvait trop sombre). */
+  background-color: rgb(var(--c-card-rgb));
+  background-image: var(--grain),
+    radial-gradient(90% 46% at 50% 0%, rgb(225 198 154 / 0.14) 0%, rgb(176 141 87 / 0.09) 40%, transparent 78%);
+  background-size: var(--grain-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
   opacity: 0;
   transition: opacity 220ms var(--ease-out), overlay 220ms allow-discrete, display 220ms allow-discrete;
 }
@@ -615,6 +656,65 @@
 }
 .menu-screen::backdrop {
   background: transparent;
+}
+/* Rangées et tuiles du menu : un fond d'encre léger et un filet intérieur,
+   l'or en plus sur la page ouverte. */
+.menu-row,
+.menu-tile {
+  border-radius: var(--r-card, 14px);
+  background: rgb(var(--c-ink-rgb) / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(var(--c-ink-rgb) / 0.09);
+  transition: background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.menu-row {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0 1rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.menu-tile {
+  display: flex;
+  min-height: 5.25rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.menu-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  place-items: center;
+  border-radius: 9999px;
+  color: rgb(var(--c-gilt-rgb));
+  background: rgb(var(--c-gilt-rgb) / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(var(--c-gilt-rgb) / 0.25);
+}
+.menu-row:active,
+.menu-tile:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) {
+  .menu-row:hover,
+  .menu-tile:hover {
+    background: rgb(var(--c-ink-rgb) / 0.1);
+  }
+}
+.menu-row.is-on,
+.menu-tile.is-on {
+  background: rgb(var(--c-gilt-rgb) / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(var(--c-gilt-rgb) / 0.45);
 }
 .menu-item {
   opacity: 0;

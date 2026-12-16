@@ -20,8 +20,8 @@ const ROW = {
 
 /**
  * /services : le titre de la page, puis chaque domaine sous un intertitre en
- * capitales (D-052), sans filtre ni phrase ; le premier intertitre à droite
- * du titre (D-053). Chaque domaine garde son ancre
+ * capitales (D-052), sans filtre ni phrase, sous le titre et aligné sur lui
+ * (D-054). Chaque domaine garde son ancre
  * (#interieur, #enveloppe, #exterieur), visée par l'accueil. Sur téléphone
  * les métiers vont par deux ; un nombre impair ouvre sur une carte large.
  */
@@ -34,14 +34,7 @@ export default function Services() {
 
   return (
     <>
-      <PageHero
-        title="Nos métiers"
-        aside={
-          <h2 id={`${domains[0].id}-title`} className="t-sub">
-            {domains[0].title}
-          </h2>
-        }
-      />
+      <PageHero title="Nos métiers" />
 
       <div className="sec space-y-section pb-section">
         {domains.map((d, di) => {
@@ -50,21 +43,17 @@ export default function Services() {
           return (
             <section key={d.id} id={d.id} aria-labelledby={`${d.id}-title`} className={di > 0 ? 'seam pt-4' : undefined}>
               <Container>
-                {/* Le premier intertitre est posé à droite du titre de page (D-053). */}
-                {(di > 0 || d.jobs > 0) && (
-                  <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 sm:mb-8">
-                    {di > 0 && (
-                      <Reveal as="h2" id={`${d.id}-title`} className="t-sub">
-                        {d.title}
-                      </Reveal>
-                    )}
-                    {d.jobs > 0 && (
-                      <Reveal delay={40}>
-                        <TextLink to={`/realisations#${d.id}`}>Voir les chantiers</TextLink>
-                      </Reveal>
-                    )}
-                  </div>
-                )}
+                {/* D-054 : chaque intertitre sous le titre de page, aligné sur lui. */}
+                <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 sm:mb-8">
+                  <Reveal as="h2" id={`${d.id}-title`} className="t-sub">
+                    {d.title}
+                  </Reveal>
+                  {d.jobs > 0 && (
+                    <Reveal delay={40}>
+                      <TextLink to={`/realisations#${d.id}`}>Voir les chantiers</TextLink>
+                    </Reveal>
+                  )}
+                </div>
 
                 <ul className={cn('grid grid-cols-2 gap-3 sm:gap-8', row.cols)}>
                   {d.services.map((s, i) => {
