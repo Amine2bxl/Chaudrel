@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { Button } from '@/components/ui';
+import { BRAND, CTA } from '@/data/site';
+import { EVENTS, track } from '@/lib/analytics';
 import Reveal from '@/lib/reveal';
 import { BELGIUM_VIEWBOX, PROVINCES } from '@/data/belgium';
 import { cn } from '@/lib/utils';
@@ -33,9 +36,10 @@ export default function BelgiumCoverage({ className, titleId }) {
         <h2 id={titleId} className="t-h2 max-w-[14ch]">
           Toute la Belgique, <span className="t-accent">depuis Schaerbeek.</span>
         </h2>
+        <p className="t-lead mt-4 max-w-[44ch] text-ink/85">{BRAND.zoneSentence}</p>
         {/* D-053 : une légende en deux colonnes plutôt qu'un nuage de
             pastilles. Chaque ligne allume sa province. */}
-        <ul className="mt-7 grid grid-cols-2 gap-x-6 border-t border-ink/[0.1]" aria-label="Provinces">
+        <ul className="mt-7 hidden grid-cols-2 gap-x-6 sm:grid border-t border-ink/[0.1]" aria-label="Provinces">
           {LIST.map((p) => (
             <li key={p.id} className="border-b border-ink/[0.1]">
               <button
@@ -61,6 +65,9 @@ export default function BelgiumCoverage({ className, titleId }) {
             </li>
           ))}
         </ul>
+        <Button to={CTA.to} arrow className="mt-7" onClick={() => track(EVENTS.QUOTE_CTA, { source: 'home_zone' })}>
+          {CTA.label}
+        </Button>
       </Reveal>
 
       <Reveal

@@ -3,7 +3,7 @@
 // Permet d'installer la PWA + fonctionnement offline basique.
 
 // v4 (D-054) : photos agrandies servies aux mêmes adresses, l'ancien cache les masquerait.
-const CACHE_VERSION = 'chaudrel-v4';
+const CACHE_VERSION = 'chaudrel-v5';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

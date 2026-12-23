@@ -17,7 +17,9 @@ export default function CookieNotice() {
   useEffect(() => {
     const show = () => setOpen(true);
     const onScroll = () => {
-      if (window.scrollY < 240) return;
+      // Accueil : après le hero épinglé, dont il couvrirait la carte et l'accès direct.
+      const from = document.querySelector('.door-hero') ? window.innerHeight * 1.15 : 240;
+      if (window.scrollY < from) return;
       window.removeEventListener('scroll', onScroll);
       show();
     };

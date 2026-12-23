@@ -1,103 +1,104 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
 import { SERVICES } from '@/data/services';
 import { imageAttrs } from '@/lib/image';
 import { cn } from '@/lib/utils';
+import { EVENTS, track } from '@/lib/analytics';
+import { Button, TextLink } from '@/components/ui';
+
+/** Quatre postes au plus par métier, dans l'ordre de services.js. */
+const topWorks = (s) => s.groups.flatMap((g) => g.items).slice(0, 4);
 
 /**
- * Nos métiers en panneaux photo, repris de la PR 9 (demande client du
- * 2026-12-15) : un panneau ouvert, les autres repliés en bandes étroites
- * qui portent leur nom. Survol ou focus clavier : le panneau s'ouvre ; clic :
- * la page du métier. Au toucher, le premier appui ouvre, le second entre.
- * Colonnes sur grand écran, bandes empilées en dessous (demande client du
- * 2026-12-16, D-054 : la section reprend la verticale sur téléphone ; 46 px
- * par bande repliée au moins, la cible tactile). Structure inspirée de
- * « Hover Expand » (smoothui.dev, via 21st.dev), réécrite en CSS : seul
- * `flex-grow` s'anime.
+ * Nos métiers en menu dépliant (D-055, demande client du 2026-12-23) : un
+ * métier ouvert avec photo, titre, texte, postes et deux boutons ; les huit
+ * autres repliés en onglets pleins, sans photo, qui portent leur nom.
+ *
+ * Grand écran : des colonnes, le nom à 90° (lu de bas en haut), le pointeur
+ * ouvre après un court arrêt, pour qu'une traversée n'ouvre pas tout au
+ * passage. En dessous : des rangées, le nom à plat. Un seul bouton par
+ * métier (`aria-expanded`), les liens n'existent que dans le métier ouvert.
  */
 export default function TradesPanels({ className }) {
   const [active, setActive] = useState(0);
-  const [canHover, setCanHover] = useState(false);
+  const timer = useRef(0);
 
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const sync = () => setCanHover(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const hover = (i) => (e) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setActive(i), 110);
+  };
+  /* Téléphone : le métier ouvert plus haut se replie et la page remonte ; on
+     ramène l'onglet choisi sous la barre s'il est passé dessous. */
+  const pick = (i) => (e) => {
+    const tab = e.currentTarget;
+    clearTimeout(timer.current);
+    setActive(i);
+    timer.current = setTimeout(() => {
+      if (tab.getBoundingClientRect().top < 72) tab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 500);
+  };
+  const cancel = () => clearTimeout(timer.current);
 
   return (
-    <>
-      <ul className={cn('flex h-[44rem] flex-col gap-1.5 sm:h-[48rem] lg:h-[34rem] lg:flex-row lg:gap-2', className)}>
-        {SERVICES.map((s, i) => {
-          const open = i === active;
-          return (
-            <li
-              key={s.slug}
-              className="relative min-h-0 min-w-0 overflow-hidden rounded-card bg-linen transition-[flex-grow] duration-700 ease-out motion-reduce:transition-none"
-              style={{ flexGrow: open ? 6 : 1, flexBasis: 0 }}
-            >
-              <Link
-                to={`/services/${s.slug}`}
-                onMouseEnter={() => canHover && setActive(i)}
-                // Clavier seulement : au toucher, le focus précède le clic et
-                // ouvrirait le panneau avant que le premier appui soit lu.
-                onFocus={(e) => e.currentTarget.matches(':focus-visible') && setActive(i)}
-                onClick={(e) => {
-                  if (!canHover && !open) {
-                    e.preventDefault();
-                    setActive(i);
-                  }
-                }}
-                className="group absolute inset-0 block text-ink"
+    <ul className={cn('trades', className)} style={{ '--n': SERVICES.length }}>
+      {SERVICES.map((s, i) => {
+        const open = i === active;
+        const id = `metier-${s.slug}`;
+        return (
+          <li key={s.slug} className="trade" data-open={open || undefined}>
+            <h3 className="trade-head">
+              <button
+                type="button"
+                id={`${id}-tab`}
+                aria-expanded={open}
+                aria-controls={id}
+                onClick={pick(i)}
+                onPointerEnter={hover(i)}
+                onPointerLeave={(e) => e.pointerType === 'mouse' && cancel()}
+                className="trade-tab"
               >
-                <img
-                  {...imageAttrs(s.image, '(min-width: 1320px) 800px, (min-width: 1024px) 60vw, 100vw')}
-                  alt=""
-                  width={s.imageW}
-                  height={s.imageH}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                {/* Replié : voile plein, pour que le nom reste lisible sur une photo claire. */}
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    'absolute inset-0 bg-charcoal/55 transition-opacity duration-500',
-                    open ? 'opacity-0' : 'opacity-100',
-                  )}
-                />
+                <span className="trade-name">{s.title}</span>
+                <span aria-hidden="true" className="trade-sign" />
+              </button>
+            </h3>
 
-                {/* Replié : le nom seul (vertical en colonnes, à plat en bandes). */}
-                <span
-                  aria-hidden={open}
-                  className={cn(
-                    'absolute whitespace-nowrap text-[0.875rem] font-medium tracking-[0.005em] transition-opacity duration-300',
-                    'left-5 top-1/2 -translate-y-1/2',
-                    'lg:bottom-6 lg:left-1/2 lg:top-auto lg:-translate-x-1/2 lg:translate-y-0 lg:rotate-180 lg:[writing-mode:vertical-rl]',
-                    open ? 'opacity-0' : 'opacity-100 delay-200',
-                  )}
-                >
-                  {s.title}
-                </span>
-
-                {/* Ouvert : le nom en grand, rien d'autre. */}
-                <span
-                  aria-hidden={!open}
-                  className={cn(
-                    'absolute bottom-4 left-4 max-w-[calc(100%-2rem)] transition-[opacity,transform] duration-500 ease-out sm:bottom-6 sm:left-6 sm:max-w-[calc(100%-3rem)]',
-                    open ? 'translate-y-0 opacity-100 delay-200' : 'pointer-events-none translate-y-2 opacity-0',
-                  )}
-                >
-                  <span className="card-label whitespace-nowrap px-3.5 py-2 font-display text-[1.125rem] tracking-[-0.01em] sm:px-4 sm:py-2.5 sm:text-[1.375rem]">{s.title}</span>
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </>
+            <div id={id} role="region" aria-labelledby={`${id}-tab`} className="trade-body" inert={open ? undefined : ''}>
+              <div className="trade-inner">
+                <div className="trade-photo">
+                  <img
+                    {...imageAttrs(s.image, '(min-width: 1024px) 56vw, 100vw')}
+                    alt=""
+                    width={s.imageW}
+                    height={s.imageH}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:p-7">
+                  <div className="min-w-0">
+                    <p className="max-w-[24ch] text-balance font-display text-[1.375rem] leading-[1.15] lg:text-[1.75rem]">{s.excerpt}</p>
+                    <p className="t-small mt-2.5 text-muted">{topWorks(s).join(' · ')}</p>
+                  </div>
+                  <div className="flex flex-none flex-wrap items-center gap-x-6 gap-y-3 lg:flex-col lg:items-stretch lg:gap-y-2 lg:text-center">
+                    <Button
+                      to={`/devis?metier=${s.slug}`}
+                      onClick={() => track(EVENTS.QUOTE_CTA, { source: `trades_${s.slug}` })}
+                    >
+                      Devis gratuit
+                    </Button>
+                    <TextLink to={`/services/${s.slug}`} className="min-h-11 lg:justify-center">
+                      Voir le métier
+                    </TextLink>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

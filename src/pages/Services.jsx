@@ -13,15 +13,14 @@ import { cn } from '@/lib/utils';
  * en entier pour que Tailwind les trouve.
  */
 const ROW = {
-  2: { cols: 'lg:grid-cols-2', ratio: 'lg:aspect-[4/3]', lg: '46vw' },
-  3: { cols: 'lg:grid-cols-3', ratio: 'lg:aspect-square', lg: '31vw' },
-  4: { cols: 'lg:grid-cols-4', ratio: 'lg:aspect-[3/4]', lg: '23vw' },
+  2: { cols: 'lg:grid-cols-2', ratio: 'lg:aspect-[16/10]', lg: '46vw' },
+  3: { cols: 'lg:grid-cols-3', ratio: 'lg:aspect-[4/3]', lg: '31vw' },
+  4: { cols: 'lg:grid-cols-4', ratio: 'lg:aspect-square', lg: '23vw' },
 };
 
 /**
- * /services : le titre de la page, puis chaque domaine sous un intertitre en
- * capitales (D-052), sans filtre ni phrase, sous le titre et aligné sur lui
- * (D-054). Chaque domaine garde son ancre
+ * /services : le titre et son explication, puis chaque domaine sous son titre
+ * et une phrase (D-055), sans filtre, aligné sur le titre de page (D-054). Chaque domaine garde son ancre
  * (#interieur, #enveloppe, #exterieur), visée par l'accueil. Sur téléphone
  * les métiers vont par deux ; un nombre impair ouvre sur une carte large.
  */
@@ -34,7 +33,11 @@ export default function Services() {
 
   return (
     <>
-      <PageHero title="Nos métiers" />
+      <PageHero
+        title="Nos métiers"
+        lead="Neuf métiers, une seule entreprise à appeler. Confiez-nous une pièce ou la maison entière : vous gardez un seul interlocuteur."
+        cta="services"
+      />
 
       <div className="sec space-y-section pb-section">
         {domains.map((d, di) => {
@@ -45,8 +48,11 @@ export default function Services() {
               <Container>
                 {/* D-054 : chaque intertitre sous le titre de page, aligné sur lui. */}
                 <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 sm:mb-8">
-                  <Reveal as="h2" id={`${d.id}-title`} className="t-sub">
-                    {d.title}
+                  <Reveal>
+                    <h2 id={`${d.id}-title`} className="t-h2">
+                      {d.title}
+                    </h2>
+                    <p className="t-lead mt-2 text-ink/80">{d.line}</p>
                   </Reveal>
                   {d.jobs > 0 && (
                     <Reveal delay={40}>
@@ -55,7 +61,7 @@ export default function Services() {
                   )}
                 </div>
 
-                <ul className={cn('grid grid-cols-2 gap-3 sm:gap-8', row.cols)}>
+                <ul className={cn('grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-8 sm:gap-y-10', row.cols)}>
                   {d.services.map((s, i) => {
                     const wide = odd && i === 0;
                     return (
@@ -67,9 +73,8 @@ export default function Services() {
                       >
                         <ServiceCard
                           service={s}
-                          small={wide ? false : 'mobile'}
                           ratio={cn(
-                            wide ? 'aspect-[16/10] sm:aspect-[2/1]' : 'aspect-[3/4] sm:aspect-[4/3]',
+                            wide ? 'aspect-[16/10] sm:aspect-[2/1]' : 'aspect-square sm:aspect-[4/3]',
                             row.ratio
                           )}
                           sizes={`(min-width: 1024px) ${row.lg}, ${wide ? '100vw' : '(min-width: 640px) 46vw, 50vw'}`}

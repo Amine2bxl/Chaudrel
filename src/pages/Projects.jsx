@@ -26,7 +26,11 @@ const GROUPS = DOMAINS.map((d) => ({
 export default function Projects() {
   return (
     <>
-      <PageHero title="Réalisations" />
+      <PageHero
+        title="Réalisations"
+        lead="Des photos prises sur nos chantiers. Ouvrez-en une pour voir ce que nous avons fait."
+        cta="projects"
+      />
 
       <div className="sec space-y-section pb-section">
         {GROUPS.map((d, di) => (

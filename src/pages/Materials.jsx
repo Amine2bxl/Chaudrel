@@ -43,8 +43,12 @@ export default function Materials() {
 
   return (
     <>
-      <PageHero title="Matériaux">
-        <p className="-mt-4 mb-6 text-[0.875rem] text-muted">
+      <PageHero
+        title="Matériaux"
+        lead="Nous fournissons les matériaux, ou nous posons les vôtres. Le devis sépare toujours la fourniture de la pose."
+        cta="materials"
+      >
+        <p className="mb-4 text-[0.875rem] text-muted">
           <span className="hidden [@media(hover:hover)]:inline">Survolez un échantillon : il tourne.</span>
           <span className="[@media(hover:hover)]:hidden">Glissez le doigt sur un échantillon : il tourne.</span>
         </p>

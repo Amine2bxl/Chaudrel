@@ -278,11 +278,10 @@ export default function Navbar() {
               <Button
                 to={CTA.to}
                 size="nav"
+                className="max-sm:hidden"
                 onClick={() => track(EVENTS.QUOTE_CTA, { source: 'navbar' })}
               >
-                <span>
-                  Devis<span className="hidden sm:inline"> gratuit</span>
-                </span>
+                {CTA.short}
               </Button>
               <button
                 type="button"

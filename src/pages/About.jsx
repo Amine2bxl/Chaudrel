@@ -61,7 +61,11 @@ const COMMITMENTS = [
 export default function About() {
   return (
     <>
-      <PageHero title="Notre entreprise" />
+      <PageHero
+        title="Notre entreprise"
+        lead="Chaudrel rénove maisons et appartements dans toute la Belgique, depuis Schaerbeek. Du plan aux clés, vous parlez à une seule personne."
+        cta="about"
+      />
 
       {STORY.map((r, i) => {
         const flip = i % 2 === 1;

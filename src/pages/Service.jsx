@@ -3,13 +3,12 @@ import DetailHeader from '@/components/sections/DetailHeader';
 import ServiceCard from '@/components/ui/ServiceCard';
 import MaterialSwatch from '@/components/ui/MaterialSwatch';
 import PhotoStrip from '@/components/ui/PhotoStrip';
-import { PhoneIcon } from '@/components/ui/BrandIcons';
+import CTASection from '@/components/sections/CTASection';
 import { Button, Container, TextLink } from '@/components/ui';
 import Reveal from '@/lib/reveal';
 import { EVENTS, track } from '@/lib/analytics';
-import { useContactDialog } from '@/lib/contactDialog';
 import { cn, sentence } from '@/lib/utils';
-import { BRAND, CTA } from '@/data/site';
+import { CTA } from '@/data/site';
 import { DOMAINS, domainLabel, getService, servicesByDomain } from '@/data/services';
 import { materialsForService } from '@/data/materials';
 import { landscapeOf, projectsForService } from '@/data/projects';
@@ -46,12 +45,11 @@ const PLANS = { src: '/photos/plans-table.webp', alt: '', w: 2880, h: 1620 };
  * chaque texte suit le même trio titre · sous-titre · paragraphe (ZIG).
  * L'ouverture (texte, photo), ce que nous prenons en charge (image à gauche,
  * un sous-titre et une phrase par groupe de postes), les matériaux
- * (échantillons à droite), les autres métiers du domaine, un appel discret.
+ * (échantillons à droite), les autres métiers du domaine, l'appel final.
  */
 export default function Service() {
   const { slug } = useParams();
   const service = getService(slug);
-  const { openDialog } = useContactDialog();
 
   if (!service) {
     const moved = LEGACY_SLUGS[slug];
@@ -169,7 +167,7 @@ export default function Service() {
             </Reveal>
             <ul
               className={cn(
-                'mt-block grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6',
+                'mt-block grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 lg:gap-x-6',
                 siblings.length === 1 && 'max-w-2xl',
                 siblings.length === 2 && 'lg:max-w-[56rem]',
                 siblings.length >= 3 && 'lg:grid-cols-3'
@@ -181,7 +179,6 @@ export default function Service() {
                   <Reveal as="li" key={s.slug} delay={i * 40} className={cn(wide && 'col-span-2 lg:col-span-1')}>
                     <ServiceCard
                       service={s}
-                      small={wide ? false : 'mobile'}
                       ratio={wide ? 'aspect-[16/9] lg:aspect-[4/3]' : 'aspect-[4/3]'}
                       sizes={`(min-width: 1024px) ${siblings.length >= 3 ? '30vw' : '42vw'}, ${wide ? '100vw' : '50vw'}`}
                     />
@@ -193,31 +190,7 @@ export default function Service() {
         </section>
       )}
 
-      {/* Appel discret (D-053) : une ligne, pas une section de plus. */}
-      <section aria-label="Demander un devis" className="sec pb-section">
-        <Container>
-          <Reveal className="halo flex flex-col gap-5 rounded-card border border-ink/[0.1] bg-walnut/40 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6">
-            <p className="t-h3 text-ink">Un projet {service.projectOf}&nbsp;?</p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button
-                to={quote}
-                arrow
-                onClick={() => track(EVENTS.QUOTE_CTA, { source: `service_${service.slug}_strip` })}
-              >
-                {CTA.label}
-              </Button>
-              <button
-                type="button"
-                onClick={() => openDialog(`service_${service.slug}`)}
-                className="press group inline-flex min-h-11 items-center gap-2.5 text-[0.9375rem] font-medium"
-              >
-                <PhoneIcon width={16} height={16} aria-hidden="true" className="text-gilt" />
-                <span className="link-line pb-0.5">Appeler {BRAND.founders[0].name}</span>
-              </button>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <CTASection source={`service_${service.slug}_strip`} to={quote} />
     </>
   );
 }

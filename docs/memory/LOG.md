@@ -154,3 +154,9 @@
 - Bugs trouvés pendant l'audit : (1) le serveur de dev ne servait pas `py-zig` (config Tailwind modifiée après son démarrage) : rangées collées, redémarrage ; (2) `ZigPhoto` en `w-fit` écrasait `.photo-cap` (largeur en % d'un parent à largeur intrinsèque) : photos de Notre entreprise invisibles ; (3) `.sec + .sec` annulait le `pt-8` du formulaire de devis : marge déplacée dans l'en-tête ; (4) « ? » seul en début de ligne : espaces insécables ; (5) bulle « Aménagement extérieur » débordait de 13 px dans une carte portrait étroite : requête de conteneur.
 - Contrôles : `npm run build` 29 pages ; aperçu de production à 390 sur 13 pages : aucun débordement, aucune erreur console ; captures 440 (iPhone 16 Pro Max), 390 et 1440 (accueil, fiches, Notre entreprise, devis, réalisations, menu ouvert, pied de page) ; `impeccable detect` fichiers : 0 ; URL à 390 : seulement `gradient-text` sur `.t-accent` (bronze brossé voulu, antérieur) et des notes.
 - Non vérifié : vrais appareils (iPhone, Android, Windows), Safari et Firefox (`gesturestart`, `overflow-x: clip`), aperçu Vercel (SSO), Lighthouse (non installé ici, pas relancé).
+
+## 2026-12-23 — Retour du client : convertir (D-055)
+- Message dicté, mots déformés : « Glassnode morphisme » lu glassmorphisme ; « page FaceTime pouvoir n'augure sur les autre pages facilement sur le héros » lu « depuis le hero, pouvoir naviguer facilement vers les autres pages ».
+- Corrigés en route : bandeau de cookies par-dessus la navigation du hero (affiché après le hero sur l'accueil) ; onglet ouvert caché sous la barre sur téléphone ; repère « Sols » coupé par le bandeau à 1280×720 ; boutons d'en-tête sur deux lignes à 390.
+- Le build réécrit `public/sitemap.xml` : le restaurer avant de fusionner ou de valider.
+- Non vérifié : vrais appareils, Safari, Firefox, Lighthouse, aperçu Vercel.
