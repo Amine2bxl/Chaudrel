@@ -14,8 +14,8 @@ const GROUPS = DOMAINS.map((d) => ({
 
 /**
  * /realisations : le titre de la page, puis les vrais chantiers rangés par
- * domaine sous un intertitre (D-052) ; le premier intertitre à droite du
- * titre (D-053). Pas de filtre : chaque domaine a son ancre (#enveloppe,
+ * domaine sous un intertitre (D-052), chacun sous le titre de la page et
+ * aligné sur lui (D-054 : posé à droite du titre, il paraissait décalé). Pas de filtre : chaque domaine a son ancre (#enveloppe,
  * #exterieur), visée par /services.
  *
  * Chaque photo garde le format dans lequel elle a été prise (D-053) : rangées
@@ -28,22 +28,17 @@ export default function Projects() {
     <>
       <PageHero
         title="Réalisations"
-        aside={
-          <h2 id={`${GROUPS[0].id}-title`} className="t-sub">
-            {GROUPS[0].title}
-          </h2>
-        }
+        lead="Des photos prises sur nos chantiers."
+        cta="projects"
       />
 
       <div className="sec space-y-section pb-section">
         {GROUPS.map((d, di) => (
           <section key={d.id} id={d.id} aria-labelledby={`${d.id}-title`} className={di > 0 ? 'seam pt-4' : undefined}>
             <Container>
-              {di > 0 && (
-                <Reveal as="h2" id={`${d.id}-title`} className="t-sub mb-5 sm:mb-8">
-                  {d.title}
-                </Reveal>
-              )}
+              <Reveal as="h2" id={`${d.id}-title`} className="t-sub mb-5 sm:mb-8">
+                {d.title}
+              </Reveal>
               <ul className="just">
                 {d.projects.map((p, i) => (
                   <Reveal
@@ -55,8 +50,6 @@ export default function Projects() {
                   >
                     <ProjectCard
                       project={p}
-                      small="mobile"
-                      ratio="h-full"
                       sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 70vw"
                       headingLevel="h3"
                       className="w-full"

@@ -3,6 +3,8 @@ import { METHOD } from '@/data/method';
 import { Container, Photo, Section, TextLink } from '@/components/ui';
 import { PhoneIcon } from '@/components/ui/BrandIcons';
 import Reveal from '@/lib/reveal';
+import { ZIG } from '@/components/sections/Zig';
+import { cn } from '@/lib/utils';
 import { EVENTS, track } from '@/lib/analytics';
 
 /* Les plans sur la table : ce que Matteo fait pour vous (D-036). */
@@ -20,22 +22,28 @@ export default function Interlocutor({ source, story = true, className }) {
   return (
     <Section className={className}>
       <Container>
-        <Reveal className="grid items-center gap-6 lg:grid-cols-12 lg:gap-16">
-          <div className="halo lg:col-span-5">
+        <Reveal className="grid items-center gap-7 lg:grid-cols-12 lg:gap-x-16">
+          <div className="halo lg:col-span-6">
             <Photo
               src={PLANS.image}
               alt=""
               width={PLANS.w}
               height={PLANS.h}
               style={{ aspectRatio: `${PLANS.w} / ${PLANS.h}` }}
-              sizes="(min-width: 1024px) 40vw, 100vw"
+              sizes="(min-width: 1320px) 640px, (min-width: 1024px) 48vw, 100vw"
             />
           </div>
-          <div className="lg:col-span-7">
-            <h2 className="t-h2">
+          <div className="lg:col-span-6 lg:col-start-7">
+            <h2 className={ZIG.title}>
               {m.name}, <span className="t-accent">votre interlocuteur.</span>
             </h2>
-            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
+            {/* D-036, D-043 : il dessine plans et croquis ; seul contact. Jamais « architecte ». */}
+            <p className={cn(ZIG.sub, 'mt-3')}>Plans et croquis</p>
+            <p className={cn(ZIG.text, 'mt-4')}>
+              Il dessine les plans et les croquis de votre projet, et reste votre seul contact du premier rendez-vous à
+              la remise des clés.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a
                 href={`tel:${m.tel}`}
                 aria-label={`Appeler ${m.name} au ${m.number}`}

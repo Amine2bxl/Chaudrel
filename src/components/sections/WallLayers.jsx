@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Container, Section, TextLink } from '@/components/ui';
+import { Button, Container, Section, TextLink } from '@/components/ui';
+import { CTA } from '@/data/site';
+import { EVENTS, track } from '@/lib/analytics';
 import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { cn } from '@/lib/utils';
@@ -175,7 +177,7 @@ export default function WallLayers() {
                 data-show={(tip && current) || undefined}
                 className="wall-tip pointer-events-none absolute left-0 top-0 z-10 whitespace-nowrap"
               >
-                <div className="rounded-full border border-ink/10 bg-walnut/90 px-3.5 py-1.5 shadow-soft backdrop-blur-md">
+                <div className="rounded-full border border-ink/10 bg-walnut px-3.5 py-1.5 shadow-soft">
                   {current && (
                     <p className="flex items-baseline gap-2 text-[0.9375rem] font-medium text-ink">
                       <span className="text-[0.75rem] font-semibold tabular-nums text-gilt">{current.n}</span>
@@ -221,9 +223,12 @@ export default function WallLayers() {
               ))}
             </ul>
 
-            <TextLink to="/materiaux" className="mt-6">
-              Toute la matériauthèque
-            </TextLink>
+            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Button to={CTA.to} arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: 'home_wall' })}>
+                {CTA.label}
+              </Button>
+              <TextLink to="/materiaux">Tous les matériaux</TextLink>
+            </div>
           </div>
         </div>
       </Container>

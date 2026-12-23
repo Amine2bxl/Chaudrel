@@ -146,3 +146,22 @@
 - Contrôles : build 25 pages ; débordement à 390 sur 12 pages : aucun ; feuille Contact (flou 10 px, 390×664 défile, 1440 centrée) ; carte (survol Liège : 1 province allumée) ; menu « Méthode » → `/#methode` (section à 96 px du haut) ; `wall3d.cjs`, `menus.cjs`, `heroclick2.cjs`, `herorm.cjs` : OK ; aucune erreur console ; `impeccable detect` : 0 ; Lighthouse mobile accueil (aperçu local) 95 / 100 / 100 / 100, LCP 2,4 s, TBT 130 ms, CLS 0,002.
 - Non vérifié : vrais appareils, aperçu Vercel (SSO), Safari et Firefox (flou du `::backdrop`).
 
+
+
+## 2026-12-16 — Demande du client : zigzag, trio, 4K, PWA (D-054)
+- Cause du flou : `imageAttrs` n'incluait pas la source dans le `srcset` (plafond 800 / 1200 w) ; corrigé (dernière entrée du manifeste = largeur de la source).
+- Agrandissement : venv CPU au scratchpad (torch 2.15 cpu), modèles realesr-general-x4v3 + wdn interpolés (débruitage 0,5), tuiles 384 / marge 16, Lanczos vers 3840 px, WebP q82 m6 ; 31 photos, ~40 s à 4 min chacune ; puis `node scripts/responsive-images.mjs` (189 variantes, manifeste 52 photos). Sprites `mat3d` : bandes 4320×480 → 8640×960, vues de repos 960, alpha conservé ; `materials-3d.json` size 960. Attention : relancer `scripts/material-sprites.py` régénère en 480.
+- Bugs trouvés pendant l'audit : (1) le serveur de dev ne servait pas `py-zig` (config Tailwind modifiée après son démarrage) : rangées collées, redémarrage ; (2) `ZigPhoto` en `w-fit` écrasait `.photo-cap` (largeur en % d'un parent à largeur intrinsèque) : photos de Notre entreprise invisibles ; (3) `.sec + .sec` annulait le `pt-8` du formulaire de devis : marge déplacée dans l'en-tête ; (4) « ? » seul en début de ligne : espaces insécables ; (5) bulle « Aménagement extérieur » débordait de 13 px dans une carte portrait étroite : requête de conteneur.
+- Contrôles : `npm run build` 29 pages ; aperçu de production à 390 sur 13 pages : aucun débordement, aucune erreur console ; captures 440 (iPhone 16 Pro Max), 390 et 1440 (accueil, fiches, Notre entreprise, devis, réalisations, menu ouvert, pied de page) ; `impeccable detect` fichiers : 0 ; URL à 390 : seulement `gradient-text` sur `.t-accent` (bronze brossé voulu, antérieur) et des notes.
+- Non vérifié : vrais appareils (iPhone, Android, Windows), Safari et Firefox (`gesturestart`, `overflow-x: clip`), aperçu Vercel (SSO), Lighthouse (non installé ici, pas relancé).
+
+## 2026-12-23 — Retour du client : convertir (D-055)
+- Message dicté, mots déformés : « Glassnode morphisme » lu glassmorphisme ; « page FaceTime pouvoir n'augure sur les autre pages facilement sur le héros » lu « depuis le hero, pouvoir naviguer facilement vers les autres pages ».
+- Corrigés en route : bandeau de cookies par-dessus la navigation du hero (affiché après le hero sur l'accueil) ; onglet ouvert caché sous la barre sur téléphone ; repère « Sols » coupé par le bandeau à 1280×720 ; boutons d'en-tête sur deux lignes à 390.
+- Le build réécrit `public/sitemap.xml` : le restaurer avant de fusionner ou de valider.
+- Non vérifié : vrais appareils, Safari, Firefox, Lighthouse, aperçu Vercel.
+
+## 2026-12-23 — Second retour : ultra clair (D-056)
+- Mesures de l'accueil (mots, hauteur à 1440 / 390) : D-054 301, 5469 / 6300 ; D-055 917, 6568 / 9342 ; D-056 406, 4964 / 6170.
+- Piège de contrôle : les captures pleine page de Chromium laissent des photos 4K vides et des accents de titre plus petits ; faux défauts, écartés par capture d'écran normale, `img.decode()` et tailles calculées.
+- Contrôles : 10 routes à 1440 et 390 ou accueil de 375 à 1440 : aucun débordement, aucune image en échec, aucune erreur console.

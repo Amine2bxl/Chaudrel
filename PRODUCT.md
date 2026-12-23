@@ -13,7 +13,7 @@ Homeowners in Brussels and its periphery (and more widely Belgium) planning a wh
 Showcase site, portfolio and quote-request tool for Chaudrel Rénovation (Schaerbeek, founded 2009). Success = qualified quote requests (`/devis`), phone calls and WhatsApp messages from owners with complete renovation projects.
 
 ## Positioning
-Two founders run every job themselves: Alberto (site and technique) and Matteo (design and client relationship). One contact from the quote to handing back the keys; Chaudrel coordinates every trade.
+« Toute votre rénovation. Un seul interlocuteur. » Matteo is the only contact shown (D-043), from the first call to handing back the keys; Chaudrel coordinates every trade.
 
 ## Operating Context
 Visitors arrive from Google (local search, Google Business Profile), Instagram/TikTok/Facebook, word of mouth and printed material (business card QR to `/devis?utm_source=carte`). Leads are then qualified on WhatsApp, followed by a site visit and a detailed quote.
@@ -25,7 +25,7 @@ Visitors arrive from Google (local search, Google Business Profile), Instagram/T
 
 ## Brand Commitments
 - New logo supplied by the client (pending upload); it drives the new visual identity.
-- Client brief for the redesign: harmonious, structured, impactful, real value; quality animations from established animation libraries; ultra-clean animated glassmorphism.
+- Client brief for the redesign: harmonious, structured, impactful, real value; quality animations from established animation libraries; glassmorphism was asked for first, then withdrawn (D-055).
 - Copy may be rewritten freely for impact, but nothing invented.
 
 ## Evidence on Hand
@@ -35,8 +35,8 @@ Visitors arrive from Google (local search, Google Business Profile), Instagram/T
 - Not validated, never display: project counts, satisfaction rates, Google rating, price ranges, durations, ten-year guarantee, the six testimonials in `src/data/testimonials.js` (`TESTIMONIALS_VALIDATED = false`). Hours are provisional. See `docs/VERIFICATION.md`.
 
 ## Product Principles
-1. Proof before promise: finished work shown large comes before any claim.
-2. One contact, said and shown: the two founders are the reason to choose Chaudrel.
+1. Convert first (D-055): every section says what the client gets and offers a next step. Images explain a promise; real jobs are the proof, on /realisations.
+2. One contact, said and shown, in the same words everywhere.
 3. Zero invention: every number, review or delay on the site is validated by Chaudrel.
 4. Every page ends on an easy next step: quote, call or WhatsApp.
 

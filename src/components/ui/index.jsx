@@ -43,22 +43,25 @@ export function Caps({ children, className, as: Tag = 'span' }) {
 }
 
 /**
- * Titre de section : le titre seul, au plus huit mots. Pas de sur-titre.
- * `accent` : la fin du titre passe en bronze. `children` se pose en regard
- * (un lien), jamais un paragraphe.
+ * Titre de section, sans sur-titre. `accent` : la fin du titre passe en
+ * bronze. `lead` : une phrase qui explique (D-055). `children` se pose en
+ * regard (un lien, un bouton).
  */
-export function SectionHeading({ title, accent, as: Tag = 'h2', id, className, titleClassName, children }) {
+export function SectionHeading({ title, accent, as: Tag = 'h2', id, className, titleClassName, lead, children }) {
   return (
     <div className={cn('flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-5', className)}>
-      <Tag id={id} className={cn('t-h2 max-w-[24ch] text-balance', titleClassName)}>
-        {title}
-        {accent && (
-          <>
-            {' '}
-            <span className="t-accent">{accent}</span>
-          </>
-        )}
-      </Tag>
+      <div>
+        <Tag id={id} className={cn('t-h2 max-w-[24ch] text-balance', titleClassName)}>
+          {title}
+          {accent && (
+            <>
+              {' '}
+              <span className="t-accent">{accent}</span>
+            </>
+          )}
+        </Tag>
+        {lead && <p className="t-lead mt-3 max-w-[56ch] text-ink/80">{lead}</p>}
+      </div>
       {children && <div className="flex-none">{children}</div>}
     </div>
   );

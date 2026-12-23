@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
+import { CTA } from '@/data/site';
+import { EVENTS, track } from '@/lib/analytics';
 import { useContactDialog } from '@/lib/contactDialog';
 import { cn } from '@/lib/utils';
+import { QuoteIcon } from '@/components/ui/BrandIcons';
 import { TabContactIcon, TabHomeIcon, TabProjectsIcon, TabSkillsIcon } from '@/components/ui/Icons';
 
 const TABS = [
@@ -58,15 +61,27 @@ export default function MobileTabBar() {
       className="tabbar fixed inset-x-3 z-40 lg:hidden"
       style={{ bottom: 'calc(12px + env(safe-area-inset-bottom))' }}
     >
-      <ul className="grid h-16 grid-cols-4 rounded-bar border border-greige bg-card/[0.92] p-1 shadow-raised backdrop-blur-md">
-        {TABS.map((tab) => (
-          <li key={tab.to}>
+      <ul className="grid h-16 grid-cols-5 rounded-bar border border-greige bg-card p-1 shadow-raised">
+        {TABS.map((tab, i) => (
+          <li key={tab.to} className={i === 2 ? 'order-3' : undefined}>
             <NavLink to={tab.to} end={tab.end} className={TAB_CLASS} tabIndex={typing ? -1 : undefined}>
               {({ isActive }) => <TabFace icon={tab.icon} label={tab.label} active={isActive} />}
             </NavLink>
           </li>
         ))}
-        <li>
+        {/* Le devis au milieu, sous le pouce, sur toutes les pages (D-055). */}
+        <li className="order-2 p-0.5">
+          <Link
+            to={CTA.to}
+            onClick={() => track(EVENTS.QUOTE_CTA, { source: 'tabbar' })}
+            className="press btn-bronze flex h-full w-full flex-col items-center justify-center gap-1 rounded-[1rem]"
+            tabIndex={typing ? -1 : undefined}
+          >
+            <QuoteIcon width={20} height={20} />
+            <span className="text-[0.6875rem] font-semibold leading-none">Devis</span>
+          </Link>
+        </li>
+        <li className="order-4">
           <button
             type="button"
             onClick={() => openDialog('tabbar')}

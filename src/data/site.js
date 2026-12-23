@@ -4,6 +4,8 @@
  *    avant mise en production (voir docs/VERIFICATION.md).
  */
 
+import { SERVICES } from '@/data/services';
+
 export const SITE_URL = 'https://chaudrelrenovation.be';
 
 export const BRAND = {
@@ -117,6 +119,33 @@ export const MENU = [
   { label: 'Méthode', to: '/#methode', end: true },
   { label: 'Matériaux', to: '/materiaux' },
   { label: 'FAQ', to: '/faq' },
+];
+
+/**
+ * LE message (D-055), répété mot pour mot partout : hero, bande bronze de
+ * l'accueil, appel final de chaque page. Une seule idée, une
+ * seule formulation : c'est la répétition qui la fait retenir.
+ */
+export const MESSAGE = {
+  title: 'Toute votre rénovation.',
+  accent: 'Un seul interlocuteur.',
+  text: 'Intérieur, façade, toiture, extérieur\u00a0: Chaudrel rénove maisons et appartements dans toute la Belgique.',
+};
+
+/* Années d'activité révolues : fondation le 15 juin 2009. */
+const yearsSince = (now = new Date()) =>
+  now.getFullYear() - BRAND.founded - (now < new Date(now.getFullYear(), 5, 15) ? 1 : 0);
+
+/**
+ * Nos valeurs ajoutées (D-056) : un chiffre vérifiable, son nom, une phrase
+ * courte. Pas de nombre de chantiers, de note ni de délai de travaux tant que
+ * Chaudrel ne les valide pas (docs/VERIFICATION.md).
+ */
+export const VALUES = [
+  { value: '1', title: 'Seul interlocuteur', text: 'Matteo, du premier appel à la remise des clés.' },
+  { value: String(SERVICES.length), title: 'Métiers', text: 'Nous coordonnons tous les intervenants.' },
+  { value: '48 h', title: 'Pour vous répondre', text: 'Visite et devis gratuits, sans engagement.' },
+  { value: `${yearsSince()} ans`, title: 'D’activité', text: 'Nés des finitions, à Schaerbeek.' },
 ];
 
 /** L'appel principal, le même partout : le devis gratuit, en bronze. */

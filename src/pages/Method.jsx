@@ -9,11 +9,15 @@ import { faqsById } from '@/data/faqs';
 export default function Method() {
   return (
     <>
-      <PageHero title="Notre méthode" />
+      <PageHero
+        title="Notre méthode"
+        lead="Quatre étapes, du premier rendez-vous aux clés."
+        cta="method"
+      />
 
       <Section>
         <Container>
-          <MethodSteps headingLevel="h2" />
+          <MethodSteps headingLevel="h2" receive />
         </Container>
       </Section>
 

@@ -1,8 +1,10 @@
 # Inventaire des photos
 
-Mis à jour le 2026-12-12. Une ligne par fichier source (les variantes `-480`, `-800`, `-1200`, `-1600`, `-2400` suivent leur source).
+Mis à jour le 2026-12-16. Une ligne par fichier source (les variantes `-480`, `-800`, `-1200`, `-1600`, `-2400`, `-3200` suivent leur source ; le `srcset` sert aussi la source elle-même, D-054).
 
-Qualité (D-046) : les images IA sont agrandies en local par Real-ESRGAN x4plus (2880 px de grand côté, 1600 px pour les gros plans de matériaux). Les vraies photos de chantier ne sont jamais agrandies par un modèle : demander les originaux en pleine résolution.
+Qualité (D-046) : les images IA sont agrandies en local par Real-ESRGAN x4plus (2880 px de grand côté, 1600 px pour les gros plans de matériaux).
+
+Qualité (D-054, demande du client « toujours en 4K, jamais pixelisé ») : les 31 photos affichées de moins de 3840 px (vrais chantiers compris) ont été agrandies en local par Real-ESRGAN realesr-general-x4v3, débruitage 0,5 (moins lisse que x4plus), à 3840 px de grand côté, WebP q82. Les originaux restent dans l'historique git (commit `5ec8895`). Les sprites de la matériauthèque (`mat3d/`) passent de 480 à 960 px par vue. Non agrandies : les photos non affichées et les calques du mur 3D. Les originaux en pleine résolution du client restent préférables : à remplacer dès qu'ils arrivent.
 
 Provenance :
 - **Chantier** : photo d'un vrai chantier Chaudrel. Seules ces photos vont dans Réalisations et sur les fiches chantier.

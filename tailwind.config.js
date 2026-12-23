@@ -63,6 +63,7 @@ export default {
         section: 'var(--space-section)',
         block: 'var(--space-block)',
         group: 'var(--space-group)',
+        zig: 'var(--space-zig)',
         gutter: 'var(--gutter)',
         header: 'var(--space-header)',
         'nav-h': 'var(--nav-h)',

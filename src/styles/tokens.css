@@ -69,13 +69,6 @@
   --veil-bottom: linear-gradient(0deg, rgb(19 15 12 / 0.8) 0%, rgb(19 15 12 / 0.42) 38%, rgb(19 15 12 / 0) 70%);
   --veil-left: linear-gradient(90deg, rgb(19 15 12 / 0.78) 0%, rgb(19 15 12 / 0.4) 40%, rgb(19 15 12 / 0) 72%);
 
-  /* ---------- Verre ----------
-     Seulement là où il laisse voir quelque chose derrière lui : la barre
-     de navigation, la carte du hero sur la photo. */
-  --glass-blur: 16px;
-  --glass-bg: linear-gradient(140deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03) 60%);
-  --glass-edge: rgb(255 255 255 / 0.12);
-
   /* ---------- Rayons ----------
      Images et cartes 14 px, grand cadre 24 px, champs 12 px, barre
      d'onglets 22 px. Boutons et filtres en pastille. */
@@ -101,6 +94,8 @@
   --space-section: clamp(3rem, 2rem + 3vw, 5.5rem);
   --space-block: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
   --space-group: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  /* Entre deux rangées en zigzag (D-054) : plus serré qu'une section. */
+  --space-zig: clamp(3rem, 2.4rem + 2.2vw, 4.5rem);
 
   /* ---------- Cadre de page (phase 1, 2026-12-15) ----------
      Le cadre est en pixels, pas en rem : le rendu à 87,5 % sur bureau
@@ -111,7 +106,8 @@
   --container: 1320px;
   /* Marge de page : 20 px au téléphone, 48 px sur grand écran. */
   --gutter: clamp(20px, 3.5vw, 48px);
-  --nav-top: 10px;
+  /* + l'encoche : en application installée (barre d'état translucide, D-054). */
+  --nav-top: calc(10px + env(safe-area-inset-top, 0px));
   --nav-h: 56px;
   /* Retrait intérieur de la barre : bouton à 8 px du bord, rayon 18 - 8 = 10. */
   --nav-pad: 8px;
@@ -146,7 +142,7 @@
 /* Barre : plus haute et plus détachée du bord sur grand écran. */
 @media (min-width: 640px) {
   :root {
-    --nav-top: 12px;
+    --nav-top: calc(12px + env(safe-area-inset-top, 0px));
     --nav-inset: 16px;
   }
 }

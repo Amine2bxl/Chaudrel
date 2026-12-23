@@ -2,7 +2,8 @@
 // Stratégie : network-first pour le HTML, cache-first pour les assets statiques.
 // Permet d'installer la PWA + fonctionnement offline basique.
 
-const CACHE_VERSION = 'chaudrel-v3';
+// v4 (D-054) : photos agrandies servies aux mêmes adresses, l'ancien cache les masquerait.
+const CACHE_VERSION = 'chaudrel-v5';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
