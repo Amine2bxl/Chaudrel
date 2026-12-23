@@ -29,8 +29,7 @@ export default function CTASection({ source = 'cta', title, to = CTA.to }) {
             )}
           </h2>
           <p className="t-lead mt-4 max-w-[44ch] text-balance text-ink/85">
-            Décrivez votre projet en quatre étapes. {contact.name} vous répond sous 48 h et vient voir sur place,
-            gratuitement.
+            {contact.name} vous répond sous 48 h. Visite et devis gratuits.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
             <Button to={to} size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source })}>
@@ -45,7 +44,6 @@ export default function CTASection({ source = 'cta', title, to = CTA.to }) {
               <span className="link-line pb-0.5">Appeler {contact.name}</span>
             </button>
           </div>
-          <p className="mt-4 text-[max(12px,0.8125rem)] text-muted">Devis gratuit et sans engagement</p>
         </Reveal>
       </Container>
     </section>

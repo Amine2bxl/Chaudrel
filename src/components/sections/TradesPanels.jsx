@@ -5,12 +5,9 @@ import { cn } from '@/lib/utils';
 import { EVENTS, track } from '@/lib/analytics';
 import { Button, TextLink } from '@/components/ui';
 
-/** Quatre postes au plus par métier, dans l'ordre de services.js. */
-const topWorks = (s) => s.groups.flatMap((g) => g.items).slice(0, 4);
-
 /**
  * Nos métiers en menu dépliant (D-055, demande client du 2026-12-23) : un
- * métier ouvert avec photo, titre, texte, postes et deux boutons ; les huit
+ * métier ouvert avec sa photo, une phrase et deux boutons dessous ; les huit
  * autres repliés en onglets pleins, sans photo, qui portent leur nom.
  *
  * Grand écran : des colonnes, le nom à 90° (lu de bas en haut), le pointeur
@@ -77,19 +74,16 @@ export default function TradesPanels({ className }) {
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
-                <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:p-7">
-                  <div className="min-w-0">
-                    <p className="max-w-[24ch] text-balance font-display text-[1.375rem] leading-[1.15] lg:text-[1.75rem]">{s.excerpt}</p>
-                    <p className="t-small mt-2.5 text-muted">{topWorks(s).join(' · ')}</p>
-                  </div>
-                  <div className="flex flex-none flex-wrap items-center gap-x-6 gap-y-3 lg:flex-col lg:items-stretch lg:gap-y-2 lg:text-center">
+                <div className="flex flex-col gap-4 p-5 sm:p-6 xl:flex-row xl:items-center xl:justify-between xl:gap-8">
+                  <p className="min-w-0 max-w-[30ch] text-balance font-display text-[1.25rem] leading-[1.2] lg:text-[1.5rem]">{s.excerpt}</p>
+                  <div className="flex flex-none flex-wrap items-center gap-x-6 gap-y-3">
                     <Button
                       to={`/devis?metier=${s.slug}`}
                       onClick={() => track(EVENTS.QUOTE_CTA, { source: `trades_${s.slug}` })}
                     >
                       Devis gratuit
                     </Button>
-                    <TextLink to={`/services/${s.slug}`} className="min-h-11 lg:justify-center">
+                    <TextLink to={`/services/${s.slug}`} className="min-h-11">
                       Voir le métier
                     </TextLink>
                   </div>

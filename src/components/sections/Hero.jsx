@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Arrow, Button, Container } from '@/components/ui';
 import { BronzeGradient, DOOR_POINTS, LETTERS_PATH, MONO_VIEWBOX } from '@/components/ui/Logo';
 import { PhoneIcon } from '@/components/ui/BrandIcons';
-import { BRAND, CTA, KPIS, MESSAGE } from '@/data/site';
+import { BRAND, CTA, MESSAGE } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
 import { imageAttrs, SIZES } from '@/lib/image';
 import { cn } from '@/lib/utils';
@@ -32,10 +32,10 @@ const SPOTS = [
 /* Accès direct aux pages (D-055), posé en bas du hero du premier au dernier
    écran : on choisit sa page sans remonter à la barre ni défiler. */
 const ENTRIES = [
-  { to: '/services', label: 'Nos métiers', short: 'Métiers', text: 'Du sol au toit, jusqu’au jardin' },
-  { to: '/realisations', label: 'Réalisations', short: 'Réalisations', text: 'Nos vrais chantiers' },
-  { to: '/a-propos', label: 'Notre entreprise', short: 'Entreprise', text: 'Qui nous sommes' },
-  { to: '/#methode', label: 'Méthode', short: 'Méthode', text: 'En quatre étapes' },
+  { to: '/services', label: 'Nos métiers', },
+  { to: '/realisations', label: 'Réalisations', },
+  { to: '/a-propos', label: 'Notre entreprise', },
+  { to: '/#methode', label: 'Méthode', },
 ];
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -86,8 +86,9 @@ const framesFor = (fn) => Array.from({ length: STOPS + 1 }, (_, i) => ({ offset:
  * Premier écran : le monogramme CR sur la nuit, la porte bronze, la promesse
  * et deux issues côte à côte, comme la PR 9 : le devis, l'appel. Un seul écran de défilement
  * suffit à entrer : la porte s'efface et laisse voir la photo à travers son
- * contour, on avance vers elle jusqu'au plein cadre, puis une carte pleine dit
- * ce que l'entreprise fait, en chiffres (D-055 : ni verre, ni « bienvenue »).
+ * contour, on avance vers elle jusqu'au plein cadre. La pièce reste visible en
+ * entier (D-056) : un titre et le devis posés à même l'ombre du bas, sans
+ * carte ; les métiers sont des points, leur nom vient au survol.
  * L'accès direct aux pages reste en bas de l'écran du début à la fin.
  *
  * Performance : la nuit est un aplat percé de la porte que l'on agrandit par
@@ -159,7 +160,7 @@ export default function Hero() {
 
   return (
     <section ref={sectionRef} aria-label="Chaudrel Rénovation" className="door-hero relative bg-charcoal">
-      <div className="door-stage sticky top-0 flex h-[100svh] min-h-[35rem] flex-col items-center justify-center overflow-hidden pb-[calc(5rem+env(safe-area-inset-bottom))] pt-[calc(var(--nav-top)+var(--nav-h))] text-ink lg:pb-[6.25rem]">
+      <div className="door-stage sticky top-0 flex h-[100svh] min-h-[35rem] flex-col items-center justify-center overflow-hidden pb-[calc(5rem+env(safe-area-inset-bottom))] pt-[calc(var(--nav-top)+var(--nav-h))] text-ink lg:pb-[5.25rem]">
         {/* La maison derrière la porte. */}
         <img
           ref={bind('photo')}
@@ -172,8 +173,8 @@ export default function Hero() {
           className="door-photo absolute inset-0 h-full w-full object-cover"
         />
         {/* Voiles légers (D-051) : la pièce reste claire, juste assez d'ombre en
-            bas et à gauche pour la carte et la barre. */}
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-charcoal/30" />
+            bas et à gauche pour le titre et la barre. */}
+        <div aria-hidden="true" className="door-veil absolute inset-0" />
         <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-charcoal/50 via-charcoal/5 to-transparent sm:block" />
 
         {/* Les métiers posés dans la pièce. Même cadrage que la photo (cover, 16/9). */}
@@ -278,46 +279,26 @@ export default function Hero() {
           <p className="door-bar mt-3 text-[max(12px,0.8125rem)] text-muted">{CTA.note}</p>
         </div>
 
-        {/* Derrière la porte : ce que nous faisons, en clair et en chiffres,
-            sur une carte pleine alignée sur le bord gauche du contenu. */}
-        <Container className="pointer-events-none absolute inset-x-0 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[4] lg:bottom-[calc(5.25rem+1.75rem)]">
-          <div
-            ref={bind('final')}
-            className="door-final pointer-events-auto rounded-card border border-ink/[0.1] bg-ivory p-5 shadow-raised sm:w-[34rem] sm:p-8"
-          >
-            <h2 className="t-h2">
-              On rénove <span className="t-accent">toute la maison.</span>
+        {/* Derrière la porte : un titre et le devis, sans carte : rien ne cache la pièce. */}
+        <Container className="pointer-events-none absolute inset-x-0 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-[4] lg:bottom-[calc(4.25rem+2.5rem)]">
+          <div ref={bind('final')} className="door-final flex flex-col items-start gap-5 sm:gap-6">
+            <h2 className="t-h1">
+              On rénove <span className="t-accent block sm:inline">toute la maison.</span>
             </h2>
-            <p className="t-body mt-3 text-ink/85">
-              Gros œuvre, techniques, finitions : nous coordonnons tous les intervenants. Vous ne parlez qu’à{' '}
-              {BRAND.founders[0].name}.
-            </p>
-            <Kpis className="mt-5 sm:mt-6" />
-            <div className="mt-5 flex gap-2.5 sm:mt-6">
-              <Button
-                to={CTA.to}
-                size="lg"
-                className="flex-1 px-5 sm:px-7"
-                onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}
-              >
-                {CTA.label}
-              </Button>
-            </div>
-            {/* Téléphone : l'accès direct tient dans la carte, la barre d'onglets occupe le bas. */}
-            <ul className="mt-4 flex justify-between text-[0.875rem] font-medium lg:hidden">
-              {ENTRIES.slice(1).map((e) => (
-                <li key={e.to}>
-                  <Link to={e.to} className="tap inline-flex items-center gap-1.5 text-ink/85">
-                    <span className="link-under">{e.short}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <Button
+              to={CTA.to}
+              size="lg"
+              arrow
+              className="pointer-events-auto"
+              onClick={() => track(EVENTS.QUOTE_CTA, { source: 'hero_card' })}
+            >
+              {CTA.label}
+            </Button>
           </div>
         </Container>
 
         <nav aria-label="Accès direct" className="absolute inset-x-0 bottom-0 z-[5] hidden border-t border-ink/[0.1] bg-charcoal lg:block">
-          <Container as="ul" className="grid h-[5.25rem] grid-cols-4">
+          <Container as="ul" className="grid h-[4.25rem] grid-cols-4">
             {ENTRIES.map((e, i) => (
               <li key={e.to} className={cn('flex', i > 0 && 'border-l border-ink/[0.1]')}>
                 <Link
@@ -327,10 +308,7 @@ export default function Hero() {
                     i > 0 && 'pl-6'
                   )}
                 >
-                  <span>
-                    <span className="block text-[1.0625rem] font-semibold leading-tight">{e.label}</span>
-                    <span className="mt-1 block text-[max(12px,0.875rem)] leading-tight text-muted">{e.text}</span>
-                  </span>
+                  <span className="text-[1.0625rem] font-semibold leading-tight">{e.label}</span>
                   <Arrow size={15} className="flex-none text-gilt transition-transform duration-hover ease-out group-hover:translate-x-1" />
                 </Link>
               </li>
@@ -339,19 +317,5 @@ export default function Hero() {
         </nav>
       </div>
     </section>
-  );
-}
-
-/** Les quatre chiffres vérifiés, en grand (site.js, KPIS). */
-export function Kpis({ className }) {
-  return (
-    <dl className={cn('grid grid-cols-4 gap-x-3', className)}>
-      {KPIS.map((k) => (
-        <div key={k.label} className="flex flex-col-reverse justify-end border-t border-gilt/40 pt-2.5">
-          <dt className="mt-1 text-[0.75rem] leading-tight text-muted sm:text-[max(12px,0.875rem)]">{k.label}</dt>
-          <dd className="whitespace-nowrap font-display text-[1.25rem] leading-none text-ink sm:text-[1.75rem]">{k.value}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }

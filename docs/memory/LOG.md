@@ -160,3 +160,8 @@
 - Corrigés en route : bandeau de cookies par-dessus la navigation du hero (affiché après le hero sur l'accueil) ; onglet ouvert caché sous la barre sur téléphone ; repère « Sols » coupé par le bandeau à 1280×720 ; boutons d'en-tête sur deux lignes à 390.
 - Le build réécrit `public/sitemap.xml` : le restaurer avant de fusionner ou de valider.
 - Non vérifié : vrais appareils, Safari, Firefox, Lighthouse, aperçu Vercel.
+
+## 2026-12-23 — Second retour : ultra clair (D-056)
+- Mesures de l'accueil (mots, hauteur à 1440 / 390) : D-054 301, 5469 / 6300 ; D-055 917, 6568 / 9342 ; D-056 406, 4964 / 6170.
+- Piège de contrôle : les captures pleine page de Chromium laissent des photos 4K vides et des accents de titre plus petits ; faux défauts, écartés par capture d'écran normale, `img.decode()` et tailles calculées.
+- Contrôles : 10 routes à 1440 et 390 ou accueil de 375 à 1440 : aucun débordement, aucune image en échec, aucune erreur console.

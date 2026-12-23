@@ -1,10 +1,7 @@
-import { BRAND, CTA } from '@/data/site';
+import { CTA } from '@/data/site';
 import { Button, Container } from '@/components/ui';
-import { PhoneIcon } from '@/components/ui/BrandIcons';
 import { EVENTS, track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
-
-const m = BRAND.founders[0];
 
 /**
  * En-tête de toutes les pages intérieures (hors fiches) : le titre,
@@ -27,19 +24,9 @@ export default function PageHero({ title, lead, cta, children }) {
         <h1 className="t-h1 max-w-[18ch] text-balance">{title}</h1>
         {lead && <p className="t-lead mt-4 max-w-[54ch] text-ink/85">{lead}</p>}
         {cta && (
-          <div className="mt-6 flex flex-wrap gap-2.5">
+          <div className="mt-6">
             <Button to={CTA.to} arrow onClick={() => track(EVENTS.QUOTE_CTA, { source: `${cta}_header` })}>
-              <span className="sm:hidden">{CTA.short}</span>
-              <span className="hidden sm:inline">{CTA.label}</span>
-            </Button>
-            <Button
-              href={`tel:${m.tel}`}
-              variant="outline"
-              icon={<PhoneIcon width={16} height={16} aria-hidden="true" />}
-              aria-label={`Appeler ${m.name} au ${m.number}`}
-              onClick={() => track(EVENTS.PHONE_CLICK, { source: `${cta}_header` })}
-            >
-              Appeler
+              {CTA.label}
             </Button>
           </div>
         )}

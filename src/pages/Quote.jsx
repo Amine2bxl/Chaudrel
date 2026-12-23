@@ -686,10 +686,6 @@ function ProjectTypes({ value, onChange, error }) {
                     <PlusIcon size={26} />
                   </span>
                 )}
-                {t.image && <span aria-hidden="true" className="veil-bottom absolute inset-0" />}
-                <span className="absolute inset-x-3 bottom-2.5 text-[0.9375rem] font-medium leading-tight text-ink">
-                  {t.value}
-                </span>
                 <span
                   aria-hidden="true"
                   className={cn(
@@ -700,6 +696,7 @@ function ProjectTypes({ value, onChange, error }) {
                   <CheckIcon size={15} strokeWidth="2" />
                 </span>
               </span>
+              <span className="mt-2 block text-[0.9375rem] font-medium leading-tight text-ink">{t.value}</span>
             </label>
           );
         })}
@@ -737,11 +734,10 @@ function Summary({ data, onEdit }) {
             className="absolute inset-0 h-full w-full object-cover"
           />
         )}
-        <span aria-hidden="true" className="veil-bottom absolute inset-0" />
-        <div className="absolute inset-x-5 bottom-4">
-          <p className="t-caps text-gilt">Votre demande</p>
-          <p className="t-h3 mt-1.5">{data.projectType || 'Projet à préciser'}</p>
-        </div>
+      </div>
+      <div className="px-5 pb-2 pt-4">
+        <p className="t-caps text-gilt">Votre demande</p>
+        <p className="t-h3 mt-1.5">{data.projectType || 'Projet à préciser'}</p>
       </div>
       <dl className="divide-y divide-ink/[0.08] px-5">
         {rows.map((r) => (

@@ -28,7 +28,7 @@ export default function Projects() {
     <>
       <PageHero
         title="Réalisations"
-        lead="Des photos prises sur nos chantiers. Ouvrez-en une pour voir ce que nous avons fait."
+        lead="Des photos prises sur nos chantiers."
         cta="projects"
       />
 
@@ -50,8 +50,6 @@ export default function Projects() {
                   >
                     <ProjectCard
                       project={p}
-                      small="mobile"
-                      ratio="h-full"
                       sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 70vw"
                       headingLevel="h3"
                       className="w-full"

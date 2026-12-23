@@ -14,7 +14,7 @@ export default function Faq() {
     <>
       <PageHero
         title="Questions fréquentes"
-        lead="Le prix, les dates, qui vient chez vous : les réponses avant de nous appeler."
+        lead="Le prix, les dates, qui vient chez vous."
         cta="faq"
       />
 

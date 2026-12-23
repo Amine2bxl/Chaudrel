@@ -5,6 +5,7 @@ Site vitrine + devis de Chaudrel Rénovation, refondu (PR #13 fusionnée dans `m
 2026-12-16 : demande du client (D-054) faite sur `claude/kind-curie-lo2jsr` (PR draft vers `main`, jamais fusionnée par Claude) : fiches en zigzag, trio titre / sous-titre / paragraphe, photos 4K, Notre entreprise en trois sections, devis compact, menu et pied de page mobile, PWA sans zoom.
 
 2026-12-23 : retour du client (D-055) : le site doit convertir, moins de verre, message martelé, promesses expliquées, CTA partout. Branche `claude/confident-gates-0j06yr`, posée sur celle de D-054 (sa PR contient donc aussi la PR #15).
+2026-12-23, second retour (D-056) : rien sur les photos, pas de surcharge, ultra clair, valeurs ajoutées, retour à la DA d'avant. Même branche, même PR (17).
 
 ## État actuel
 - Pages : accueil, 9 métiers, réalisations + fiches, matériaux, méthode (aussi sur l'accueil `#methode`), notre entreprise, FAQ, devis en 4 étapes, contact (= /liens), pages légales, bandeau cookies.
@@ -12,8 +13,9 @@ Site vitrine + devis de Chaudrel Rénovation, refondu (PR #13 fusionnée dans `m
 - Polices (D-053) : Gloock (titres), Albert Sans (texte, capitales en demi-gras). `marque/`, `studio/`, `/c/` : Prata / Albert Sans.
 - Formes (D-052) : filtres, choix, étiquettes en rectangles plats 6 px ; aucune pastille arrondie.
 - Fiches (D-054) : `Zig` + trio `ZIG` (t-h2, caps bronze, t-lead) dans l'en-tête et chaque rangée ; photos au vrai format ; sur téléphone, texte puis image.
-- Accueil (D-055) : hero de porte (message, repères, bandeau d'accès aux pages), qui nous sommes, métiers en accordéon (titres à 90°, rangées sous 1024 px), bandeau du message, quatre promesses, méthode, mur 3D, carte `#zone`, 4 questions, appel final. Plus de chantiers sur l'accueil.
-- Message unique : `MESSAGE` et `KPIS` dans `src/data/site.js`. Aucun verre. En-têtes : titre, phrase, devis + appel. Onglet « Devis » bronze sur téléphone.
+- Accueil (D-056) : hero de porte (pièce nue, titre et devis, bandeau d'accès aux pages), qui nous sommes + quatre valeurs ajoutées, métiers en accordéon (titres à 90°, rangées sous 1024 px), méthode, mur 3D, bandeau du message, carte `#zone`, 3 questions, appel final. Environ 400 mots (917 avec D-055). Pas de chantiers sur l'accueil.
+- Photos : rien posé dessus, le nom et le texte dessous (métiers, chantiers, devis). Aucun verre.
+- Message unique : `MESSAGE` et `VALUES` dans `src/data/site.js`. En-têtes : titre, une phrase courte, un bouton devis. Onglet « Devis » bronze sur téléphone.
 - Notre entreprise : 3 rangées zigzag (2009 Schaerbeek / maison entière / toute la Belgique), Matteo photo à gauche, « Pourquoi nous confier la maison » photo à droite ; bloc siège / TVA retiré (dans le pied de page).
 - Images : `srcset` = variantes 480…3200 + source ; 31 photos agrandies à 3840 px (general-x4v3, dn 0,5) ; sprites `mat3d` 960 px.
 - PWA : pas de zoom ni de défilement latéral sur téléphone (choix client, contraire à WCAG 1.4.4, réversible dans `index.html`) ; cache SW v5.
@@ -35,11 +37,12 @@ Site vitrine + devis de Chaudrel Rénovation, refondu (PR #13 fusionnée dans `m
 - D-046 (amendée par D-054) : agrandissement local Real-ESRGAN ; vraies photos aussi depuis D-054.
 - D-050 : brun nuancé, 3D Blender. D-051 : le nom seul, bulles sur photos. D-052 : rectangles plats, méthode sur l'accueil, halo et grain.
 - D-053 : gabarit métier, rangées justifiées, Albert Sans (consigné après coup).
-- D-055 : convertir : message répété, promesses expliquées, accordéon, repères, plus de verre, CTA partout.
+- D-056 : photos nues, une idée par section, valeurs ajoutées, DA d'avant.
+- D-055 (amendée) : convertir : message répété, promesses expliquées, accordéon, repères, plus de verre, CTA partout.
 - D-054 : zigzag + trio, intertitres sous le titre, photos 4K, devis compact, menu, pied de page mobile, PWA sans zoom.
 
 ## Prochaines étapes
-1. Retours du client sur D-055 ; chiffres à valider pour de meilleurs repères (chantiers livrés, avis Google, garantie) ; vrais appareils (iPhone 16 Pro Max, Android, Windows).
+1. Retours du client sur D-056 ; chiffres à valider pour de meilleurs repères (chantiers livrés, avis Google, garantie) ; vrais appareils (iPhone 16 Pro Max, Android, Windows).
 2. Vraies photos en pleine résolution (remplacent les agrandissements) ; portrait de Matteo ; vraie photo pour le hero.
 3. Lot 6 : SEO (titres ≤ 60, descriptions 120–155, JSON-LD depuis services.js), a11y, code mort (`Panel`, `Media`, `Label`, variante `image` de `PageHero`), LCP de /materiaux, sort de /methode.
 4. Hors code : relier le domaine à Vercel ; fiche Google ; photos des matériaux posés.

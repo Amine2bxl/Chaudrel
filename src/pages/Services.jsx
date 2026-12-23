@@ -35,7 +35,7 @@ export default function Services() {
     <>
       <PageHero
         title="Nos métiers"
-        lead="Neuf métiers, une seule entreprise à appeler. Confiez-nous une pièce ou la maison entière : vous gardez un seul interlocuteur."
+        lead="Une pièce ou la maison entière, un seul interlocuteur."
         cta="services"
       />
 

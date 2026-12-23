@@ -76,9 +76,6 @@ const VARIANTS = {
   // Bronze patiné, libellé blanc ; au survol, le reflet glisse (btn-bronze).
   primary: 'btn-bronze',
   outline: 'border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/[0.05]',
-  // Sur la bande de bronze : crème plein, texte de la page.
-  cream: 'bg-ink text-ivory hover:bg-[#fff8ee]',
-  creamOutline: 'border border-[#fff8ee]/60 text-[#fff8ee] hover:border-[#fff8ee] hover:bg-[#fff8ee]/10',
   quiet: 'bg-card text-ink border border-greige hover:border-ink/40',
 };
 

@@ -11,13 +11,13 @@ export default function Method() {
     <>
       <PageHero
         title="Notre méthode"
-        lead="Quatre étapes, du premier rendez-vous à la remise des clés. À chacune, vous savez ce que vous recevez."
+        lead="Quatre étapes, du premier rendez-vous aux clés."
         cta="method"
       />
 
       <Section>
         <Container>
-          <MethodSteps headingLevel="h2" />
+          <MethodSteps headingLevel="h2" receive />
         </Container>
       </Section>
 

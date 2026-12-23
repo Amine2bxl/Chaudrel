@@ -348,15 +348,6 @@
     opacity: 0.6;
   }
 
-  /* Nom posé sur une photo de chantier : une étiquette pleine, sans flou
-     ni transparence (D-055, remplace la bulle de verre de D-051). */
-  .card-label {
-    @apply inline-block max-w-full text-balance rounded-tag bg-ivory px-3.5 py-2 text-[1.0625rem] font-semibold leading-tight tracking-[-0.005em] text-ink;
-  }
-  .card-label-sm {
-    @apply px-3 py-1.5 text-[0.875rem] sm:text-[0.9375rem];
-  }
-
   /* Rangées justifiées (D-053) : chaque photo garde son format, sans
      recadrage ni zoom. Les photos d'une rangée prennent la même hauteur et
      leur largeur suit leur format (flex-grow proportionnel au rapport
@@ -367,28 +358,18 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: 0.625rem;
+    gap: 1.5rem 0.625rem;
     --row-h: 7rem;
     --max-h: 15rem;
   }
   .just > * {
     flex: var(--r) 1 calc(var(--r) * var(--row-h));
-    aspect-ratio: var(--r);
     max-width: calc(var(--r) * var(--max-h));
     min-width: 0;
-    container-type: inline-size;
-  }
-  /* Photo étroite (portrait à côté d'un paysage) : la bulle rétrécit pour
-     que « Aménagement extérieur » tienne dans la carte. */
-  @container (max-width: 160px) {
-    .just .card-label {
-      padding: 0.375rem 0.625rem;
-      font-size: 0.75rem;
-    }
   }
   @media (min-width: 640px) {
     .just {
-      gap: 1rem;
+      gap: 2rem 1rem;
       --row-h: 11rem;
       --max-h: 17rem;
     }
@@ -399,25 +380,6 @@
       --max-h: 19rem;
     }
   }
-  /* Accueil (D-054) : cinq chantiers, rangées de 2 + 2 + 1 sur téléphone,
-     3 + 2 au-delà. La hauteur visée suit la largeur de l'écran pour que la
-     coupure des rangées tombe toujours au même endroit. */
-  .just-home {
-    --row-h: 33vw;
-    --max-h: 80vw;
-  }
-  @media (min-width: 640px) {
-    .just-home {
-      --row-h: 22vw;
-      --max-h: 34rem;
-    }
-  }
-  @media (min-width: 1024px) {
-    .just-home {
-      --row-h: min(22vw, 21.5rem);
-    }
-  }
-
   /* Bande de photos (D-053) : une rangée, chaque photo à son format, toutes
      à la même hauteur ; la hauteur est bornée par la largeur maximale posée
      en ligne (somme des formats × hauteur voulue). `strip-lead` : sur
@@ -745,6 +707,19 @@
   opacity: 0;
   transform: translateY(28px);
 }
+/* L'ombre du bas porte le titre, le reste de la pièce reste clair (D-056). */
+.door-veil {
+  --v: var(--c-charcoal-rgb);
+  background: linear-gradient(
+    to top,
+    rgb(var(--v) / 0.94) 0%,
+    rgb(var(--v) / 0.78) 22%,
+    rgb(var(--v) / 0.4) 38%,
+    rgb(var(--v) / 0) 58%,
+    rgb(var(--v) / 0) 80%,
+    rgb(var(--v) / 0.3) 100%
+  );
+}
 /* Repères de métiers posés dans la pièce (D-051) : boîte au cadrage de la
    photo (cover 16/9 sur un plateau de 100svh, 35rem minimum). */
 .door-spots {
@@ -778,14 +753,21 @@
   white-space: nowrap;
   color: rgb(var(--c-ink-rgb));
   background: rgb(var(--c-ivory-rgb));
-  transition: background-color 150ms var(--ease-out);
+  opacity: 0;
+  transition: opacity 150ms var(--ease-out);
+}
+/* La pièce reste nue : un point, le nom au survol seulement (D-056). */
+@media (hover: none), (pointer: coarse) {
+  .door-spots {
+    display: none;
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .door-spot:hover .door-spot-dot {
     transform: scale(1.2);
   }
   .door-spot:hover .door-spot-label {
-    background: rgb(var(--c-walnut-rgb));
+    opacity: 1;
   }
 }
 .door-letters-in {
@@ -900,8 +882,7 @@
   white-space: nowrap;
 }
 .trade[data-open] .trade-tab {
-  color: #fff8ee;
-  background: #735631;
+  color: rgb(var(--c-gilt-rgb));
 }
 /* Plus, puis moins quand le métier est ouvert. */
 .trade-sign {
@@ -1004,29 +985,14 @@
 }
 
 /* ============================================================
-   Bande du message (MessageBand, D-055) : le seul aplat clair du site.
-   Crème sur bronze : 5,1:1 au point le plus clair.
+   Bande du message (MessageBand, D-056) : le brun des bandes du site.
    ============================================================ */
-.msg-band {
-  color: #fff8ee;
-  background: linear-gradient(115deg, #6f532f 0%, #80613a 60%, #735631 100%);
-}
 .msg-text {
   font-family: var(--font-display);
   font-size: clamp(2rem, 0.9rem + 4.6vw, 5rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
   text-wrap: balance;
-}
-
-/* Promesses : le papier posé sur la photo, encre sombre sur crème. */
-.promise-doc {
-  width: min(100%, 23rem);
-  border-radius: var(--r-btn);
-  padding: 1.125rem 1.25rem;
-  color: rgb(var(--c-ivory-rgb));
-  background: rgb(var(--c-ink-rgb));
-  box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.7);
 }
 
 /* ============================================================

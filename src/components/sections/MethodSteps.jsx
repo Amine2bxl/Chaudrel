@@ -5,10 +5,10 @@ import { METHOD } from '@/data/method';
 /**
  * Les quatre étapes en cartes photo (D-050), sur l'accueil et sur /methode
  * (D-052 : la page reprise telle quelle sur l'accueil). Une rangée par étape
- * sur téléphone, quatre sur grand écran ; la photo, puis dessous le nom,
- * ce qui se passe et ce que vous recevez (D-055 : plus de bulle sur la photo).
+ * sur téléphone, quatre sur grand écran ; la photo nue, puis dessous le nom
+ * et une phrase. `receive` ajoute ce que vous recevez (/methode seulement).
  */
-export default function MethodSteps({ headingLevel = 'h3', className }) {
+export default function MethodSteps({ headingLevel = 'h3', receive = false, className }) {
   const Heading = headingLevel;
   return (
     <ol className={className ?? 'grid gap-x-4 gap-y-6 sm:gap-y-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-6'}>
@@ -33,10 +33,12 @@ export default function MethodSteps({ headingLevel = 'h3', className }) {
               {step.title}
             </Heading>
             <p className="mt-1.5 text-[0.9375rem] leading-snug text-ink/80 sm:text-[1rem]">{step.text}</p>
-            <p className="mt-2 text-[0.875rem] sm:mt-3 leading-snug text-bronze-ink">
-              <span className="block font-semibold">Vous recevez</span>
-              {step.receive}
-            </p>
+            {receive && (
+              <p className="mt-2 text-[0.875rem] leading-snug text-bronze-ink sm:mt-3">
+                <span className="block font-semibold">Vous recevez</span>
+                {step.receive}
+              </p>
+            )}
           </div>
         </Reveal>
       ))}

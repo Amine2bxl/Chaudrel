@@ -254,3 +254,10 @@
 - Décision : un seul message, « Toute votre rénovation. Un seul interlocuteur. » (`MESSAGE`), repris au hero, dans un bandeau bronze et à l'appel final. Repères tirés de faits validés seulement (`KPIS`). Bandeau d'accès aux quatre pages épinglé en bas du hero. Sections `WhoWeAre`, `MessageBand`, `Promises`. Métiers en accordéon. En-têtes intérieurs avec phrase et boutons. Onglet « Devis » au centre de la barre mobile. Classe `.glass` et jetons supprimés.
 - Alternatives écartées : inventer des chiffres (chantiers livrés, satisfaction) ; retirer la porte du hero (signature du site) ; garder les cinq chantiers sur l'accueil (contraire à la demande).
 - Conséquences : accueil plus long sur téléphone (environ 9 850 px à 390 au lieu de 6 350) ; les vrais chantiers ne sont plus que sur `/realisations` ; les feuilles « Exemple » des promesses sont des illustrations, sans prix ni durée.
+
+## D-056 — Ultra clair : photos nues, une idée par section, valeurs ajoutées
+- Date : 2026-12-23 · Statut : acceptée (retour du client : « les badges ne doivent pas cacher les images, pas de surcharge de texte et d'image, ultra clair, propre, valeurs ajoutées, reprend quand même la DA d'avant ») · Amende D-055
+- Contexte : avec D-055, l'accueil était passé de 300 à 917 mots, avec des fiches « exemple » posées sur les photos, une carte opaque sur le hero et un aplat bronze étranger à la DA.
+- Décision : plus rien sur les photos (étiquettes, cartes, fiches) ; noms et textes dessous. Hero : la pièce nue, un titre, le devis ; repères de métiers en points, nom au survol. Section « qui nous sommes » réduite à une phrase et quatre valeurs ajoutées en chiffres (`VALUES`, remplace `KPIS`). Section des promesses retirée : la méthode dit déjà la même chose avec image, titre et phrase. Bandeau du message en brun du site. Un seul bouton dans les en-têtes.
+- Alternatives écartées : revenir entièrement à D-054 (perd le message et les appels à l'action demandés) ; remettre les photos dans les onglets repliés (neuf images de plus).
+- Conséquences : environ 400 mots sur l'accueil ; page plus courte qu'avant D-055 sur ordinateur et sur téléphone.

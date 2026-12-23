@@ -114,10 +114,6 @@ export default function WallLayers() {
             <h2 id="wall-title" className="t-h2 max-w-[12ch] text-balance">
               Un mur, <span className="t-accent">couche par couche.</span>
             </h2>
-            <p className="t-lead mt-4 max-w-[42ch] text-ink/85">
-              Plafonnage, maçonnerie, isolation, parement, châssis : Chaudrel prend chaque couche en charge. Vous n’avez
-              rien à coordonner.
-            </p>
           </Reveal>
 
           <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">

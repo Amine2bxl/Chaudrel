@@ -2,7 +2,6 @@ import Hero from '@/components/sections/Hero';
 import CTASection from '@/components/sections/CTASection';
 import WhoWeAre from '@/components/sections/WhoWeAre';
 import MessageBand from '@/components/sections/MessageBand';
-import Promises from '@/components/sections/Promises';
 import TradesPanels from '@/components/sections/TradesPanels';
 import BeforeAfter from '@/components/sections/BeforeAfter';
 import WallLayers from '@/components/sections/WallLayers';
@@ -19,11 +18,11 @@ import { TESTIMONIALS_VALIDATED } from '@/data/testimonials';
 import Testimonials from '@/components/sections/Testimonials';
 
 /**
- * Ordre de la page (D-055, demande client du 2026-12-23 : convertir avant de
- * montrer) : hero (ce que nous faisons, en chiffres), qui nous sommes, les
- * métiers, le message en grand, nos promesses, la méthode, le mur, la zone,
- * les questions, l'appel final. Chaque section porte son bouton. Les vrais
- * chantiers vivent sur /realisations, relié depuis le hero et la méthode.
+ * Ordre de la page (D-056, demande client : ultra clair, pas de surcharge) :
+ * hero, qui nous sommes et nos valeurs ajoutées, les métiers, la méthode, le
+ * mur, le message en grand, la zone, trois questions, l'appel final. Une
+ * idée par section, rien de posé sur les photos. Les vrais chantiers vivent
+ * sur /realisations, relié depuis le hero et la méthode.
  */
 export default function Home() {
   return (
@@ -31,11 +30,10 @@ export default function Home() {
       <Hero />
       <WhoWeAre />
       <Trades />
-      <MessageBand source="home_band" />
-      <Promises />
       <BeforeAfterMoment />
       <MethodMoment />
       <WallLayers />
+      <MessageBand source="home_band" />
       <Coverage />
       <Questions />
       {TESTIMONIALS_VALIDATED && <Testimonials />}
@@ -54,7 +52,6 @@ function Trades() {
           <SectionHeading
             title="Du sol au toit,"
             accent="jusqu’au jardin."
-            lead="Neuf métiers, une seule entreprise à appeler. Ouvrez le vôtre et demandez votre devis."
           >
             <TextLink to="/services">Tous les métiers</TextLink>
           </SectionHeading>
@@ -105,7 +102,6 @@ function MethodMoment() {
             title="Quatre étapes,"
             accent="du plan aux clés."
             id="method-title"
-            lead="Vous savez à tout moment où en est votre projet et ce que vous recevez."
           />
         </Reveal>
         <MethodSteps className="mt-block grid gap-x-4 gap-y-6 sm:gap-y-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-6" />
@@ -147,7 +143,7 @@ function Questions() {
           </TextLink>
         </Reveal>
         <Reveal delay={40} className="lg:col-span-8">
-          <FaqAccordion items={faqsById('devis-gratuit', 'duree', 'habiter', 'materiaux')} />
+          <FaqAccordion items={faqsById('devis-gratuit', 'duree', 'habiter')} />
         </Reveal>
       </Container>
     </Section>

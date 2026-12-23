@@ -63,7 +63,7 @@ export default function About() {
     <>
       <PageHero
         title="Notre entreprise"
-        lead="Chaudrel rénove maisons et appartements dans toute la Belgique, depuis Schaerbeek. Du plan aux clés, vous parlez à une seule personne."
+        lead="Maisons et appartements, dans toute la Belgique."
         cta="about"
       />
 

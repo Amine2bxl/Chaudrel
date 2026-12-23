@@ -45,7 +45,7 @@ export default function Materials() {
     <>
       <PageHero
         title="Matériaux"
-        lead="Nous fournissons les matériaux, ou nous posons les vôtres. Le devis sépare toujours la fourniture de la pose."
+        lead="Fournis par nous ou par vous."
         cta="materials"
       >
         <p className="mb-4 text-[0.875rem] text-muted">

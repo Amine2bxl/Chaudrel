@@ -137,16 +137,15 @@ const yearsSince = (now = new Date()) =>
   now.getFullYear() - BRAND.founded - (now < new Date(now.getFullYear(), 5, 15) ? 1 : 0);
 
 /**
- * Les chiffres affichables (D-055) : tous vérifiables (année de fondation,
- * nombre de métiers de services.js, engagements confirmés). Pas de nombre de
- * chantiers, de note ni de délai de travaux tant que Chaudrel ne les valide
- * pas (docs/VERIFICATION.md).
+ * Nos valeurs ajoutées (D-056) : un chiffre vérifiable, son nom, une phrase
+ * courte. Pas de nombre de chantiers, de note ni de délai de travaux tant que
+ * Chaudrel ne les valide pas (docs/VERIFICATION.md).
  */
-export const KPIS = [
-  { value: `${yearsSince()} ans`, label: 'd’activité' },
-  { value: String(SERVICES.length), label: 'métiers' },
-  { value: '48 h', label: 'pour répondre' },
-  { value: '0 €', label: 'visite et devis' },
+export const VALUES = [
+  { value: '1', title: 'Seul interlocuteur', text: 'Matteo, du premier appel à la remise des clés.' },
+  { value: String(SERVICES.length), title: 'Métiers', text: 'Nous coordonnons tous les intervenants.' },
+  { value: '48 h', title: 'Pour vous répondre', text: 'Visite et devis gratuits, sans engagement.' },
+  { value: `${yearsSince()} ans`, title: 'D’activité', text: 'Nés des finitions, à Schaerbeek.' },
 ];
 
 /** L'appel principal, le même partout : le devis gratuit, en bronze. */
