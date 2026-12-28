@@ -68,7 +68,7 @@ vérifiez les DNS, et repassez à `site@chaudrelrenovation.be`.
 |---|---|---|
 | `RESEND_API_KEY` | `re_...` | la clé Resend de l'étape 4 |
 | `LEAD_FROM_EMAIL` | `site@chaudrelrenovation.be` (ou `onboarding@resend.dev` faute de domaine) | expéditeur |
-| `LEAD_TO_EMAIL` | `amineazouzi2009@gmail.com` | **destinataire de test** (mettre la vraie boîte en production) |
+| `LEAD_TO_EMAIL` | Adresse de réception confirmée de Chaudrel (ex. `Info@chaudrelrenovation.be` si toujours active) | Boîte qui reçoit les demandes et le PDF |
 | `LEAD_BCC_EMAIL` | *(facultatif)* | copie cachée, ex. le second gérant |
 
 > ⚠️ Ces valeurs restent **côté serveur** : elles ne sont jamais envoyées au
@@ -82,9 +82,14 @@ vérifiez les DNS, et repassez à `site@chaudrelrenovation.be`.
 
 Résultat attendu :
 - **1ᵉʳ e-mail** : notification complète vers `LEAD_TO_EMAIL` (+ `LEAD_BCC_EMAIL`),
-  avec les pièces jointes (photos/plans/vidéo incluses).
+  avec le PDF provisoire généré et les éventuelles pièces jointes.
 - **2ᵉ e-mail** : confirmation automatique vers l'adresse saisie dans le
-  formulaire (récapitulatif + suite).
+  formulaire (référence + récapitulatif + suite).
+- Le texte préparé par le client est inclus dans la notification interne.
+
+Sans les trois variables `RESEND_API_KEY`, `LEAD_FROM_EMAIL` et `LEAD_TO_EMAIL`,
+aucun envoi automatique n'est tenté. Le formulaire permet alors de télécharger
+le PDF et d'ouvrir la messagerie du client avec le destinataire et le texte préremplis.
 
 En cas de problème, regarder la sortie du log de la Vercel Function `lead`
 (`vercel logs` ou l'onglet Functions du projet) : Resend y détaille les refus
@@ -103,6 +108,6 @@ En cas de problème, regarder la sortie du log de la Vercel Function `lead`
 
 ---
 
-*Pour la production, remplacer `LEAD_TO_EMAIL` par la vraie boîte de Chaudrel
-(Info@chaudrelrenovation.be) et, à plus long terme, retirer le repli de test présent dans
-`api/lead.js`.*
+*Avant la production, vérifier que `LEAD_TO_EMAIL` pointe vers la boîte réellement
+utilisée par Chaudrel et que `LEAD_FROM_EMAIL` est vérifié chez Resend. Aucun
+repli vers une adresse personnelle n'est prévu.*
