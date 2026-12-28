@@ -4,7 +4,6 @@ import DetailHeader from '@/components/sections/DetailHeader';
 import CTASection from '@/components/sections/CTASection';
 import { Container, Pills } from '@/components/ui';
 import ProjectCard from '@/components/ui/ProjectCard';
-import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { LEGACY_SLUGS, getProject, landscapeOf, projectSiblings } from '@/data/projects';
 import { domainLabel, getService } from '@/data/services';
@@ -46,19 +45,19 @@ export default function Project() {
       <DetailHeader
         back={{ to: '/realisations', label: 'Toutes les réalisations' }}
         title={project.title}
-        facts={facts.join(' · ')}
+        facts={facts.join(', ')}
         image={project.cover}
       >
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1">
-          <Reveal delay={120}>
+          <div>
             <h2 className="t-caps text-muted">Le lieu</h2>
             <p className="t-body mt-3 max-w-[46ch] text-ink/85">{project.description}</p>
-          </Reveal>
+          </div>
           {project.works?.length > 0 && (
-            <Reveal delay={160}>
+            <div>
               <h2 className="t-caps text-muted">Notre intervention</h2>
               <Pills items={project.works} className="mt-3" />
-            </Reveal>
+            </div>
           )}
         </div>
       </DetailHeader>
@@ -85,14 +84,14 @@ export default function Project() {
       {gallery.length > 0 && (
         <section aria-labelledby="gallery-title" className="sec py-section">
           <Container>
-            <Reveal as="h2" id="gallery-title" className="t-h2">
+            <h2 id="gallery-title" className="t-h2">
               Sur le chantier
-            </Reveal>
+            </h2>
             <div className="mt-block grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
               {gallery.map((im, i) => {
                 const wide = isWide(i, gallery.length);
                 return (
-                  <Reveal key={im.src} delay={wide ? 0 : (i % 3) * 40} className={cn(wide && 'col-span-2')}>
+                  <div key={im.src} className={cn(wide && 'col-span-2')}>
                     <div
                       className={cn(
                         'relative overflow-hidden bg-linen',
@@ -109,7 +108,7 @@ export default function Project() {
                         className="absolute inset-0 h-full w-full object-cover"
                       />
                     </div>
-                  </Reveal>
+                  </div>
                 );
               })}
             </div>
@@ -128,7 +127,7 @@ export default function Project() {
                     <li key={s.slug}>
                       <Link
                         to={`/services/${s.slug}`}
-                        className="press inline-flex h-10 items-center rounded-full border border-ink/15 px-4 text-[0.875rem] transition-colors duration-hover ease-out hover:border-gilt/60 hover:bg-gilt/[0.08]"
+                        className="press inline-flex h-10 items-center rounded-tag border border-ink/15 px-4 text-[0.875rem] transition-colors duration-hover ease-out hover:border-gilt/60 hover:bg-gilt/[0.08]"
                       >
                         {s.title}
                       </Link>

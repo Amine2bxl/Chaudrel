@@ -5,7 +5,6 @@ import MaterialSwatch from '@/components/ui/MaterialSwatch';
 import { Container, Pills, Section } from '@/components/ui';
 import PageHero from '@/components/sections/PageHero';
 import { PhoneIcon } from '@/components/ui/BrandIcons';
-import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { EVENTS, track } from '@/lib/analytics';
 import { BRAND } from '@/data/site';
@@ -77,7 +76,7 @@ export default function Materials() {
                     .filter(Boolean)
                     .map((s, i) => (
                       <Fragment key={s.slug}>
-                        {i > 0 && <span aria-hidden="true" className="text-muted"> · </span>}
+                        {i > 0 && <span aria-hidden="true" className="text-muted">, </span>}
                         <Link to={`/services/${s.slug}`} className="link-under text-bronze-ink">
                           {s.title}
                         </Link>
@@ -94,7 +93,7 @@ export default function Materials() {
         <Container className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
           {/* Les plans de Matteo et les échantillons sur la table : l'image
               d'ambiance qui dit « choisir ensemble ». */}
-          <Reveal className="overflow-hidden rounded-frame lg:col-span-6">
+          <div className="overflow-hidden rounded-frame lg:col-span-6">
             <img
               {...imageAttrs('/photos/plans-table.webp', '(min-width: 1024px) 46vw, 100vw')}
               alt="Plan d’étage déroulé sur une table en chêne, échantillons de pierre, de bois et de laiton"
@@ -104,16 +103,14 @@ export default function Materials() {
               decoding="async"
               className="aspect-[16/10] h-full w-full object-cover"
             />
-          </Reveal>
+          </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <Reveal as="h2" id="choice-title" className="t-h2 max-w-[14ch]">
+            <h2 id="choice-title" className="t-h2 max-w-[14ch]">
               Choisis <span className="t-accent">avec vous.</span>
-            </Reveal>
-            <Reveal delay={80}>
-              <Pills items={CHOICE} className="mt-6" />
-            </Reveal>
+            </h2>
+            <Pills items={CHOICE} className="mt-6" />
             {matteo && (
-              <Reveal delay={120} className="mt-7">
+              <div className="mt-7">
                 <a
                   href={`tel:${matteo.tel}`}
                   aria-label={`Appeler Matteo au ${matteo.number}`}
@@ -124,7 +121,7 @@ export default function Materials() {
                   Appeler Matteo
                   <span className="tabular-nums text-muted">{matteo.number}</span>
                 </a>
-              </Reveal>
+              </div>
             )}
           </div>
         </Container>

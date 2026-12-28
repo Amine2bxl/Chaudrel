@@ -173,18 +173,10 @@ export function Pills({ items, className, size = 'md' }) {
   );
 }
 
-/** Lien texte : le trait se dessine au survol, la flèche dit qu'il mène ailleurs. */
+/** Lien texte : le trait se dessine au survol. Pas de flèche : seule l'action principale en porte une. */
 export function TextLink({ to, href, className, children, ...rest }) {
-  const classes = cn(
-    'press tap group inline-flex items-center gap-2 text-[0.9375rem] font-medium',
-    className
-  );
-  const content = (
-    <>
-      <span className="link-line pb-0.5">{children}</span>
-      <Arrow size={13} className="transition-transform duration-hover ease-out group-hover:translate-x-0.5" />
-    </>
-  );
+  const classes = cn('press tap inline-flex items-center text-[0.9375rem] font-medium', className);
+  const content = <span className="link-line pb-0.5">{children}</span>;
   if (to)
     return (
       <Link to={to} className={classes} {...rest}>

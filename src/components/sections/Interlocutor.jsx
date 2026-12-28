@@ -2,7 +2,6 @@ import { BRAND } from '@/data/site';
 import { METHOD } from '@/data/method';
 import { Container, Photo, Section, TextLink } from '@/components/ui';
 import { PhoneIcon } from '@/components/ui/BrandIcons';
-import Reveal from '@/lib/reveal';
 import { EVENTS, track } from '@/lib/analytics';
 
 /* Les plans sur la table : ce que Matteo fait pour vous (D-036). */
@@ -20,7 +19,7 @@ export default function Interlocutor({ source, story = true, className }) {
   return (
     <Section className={className}>
       <Container>
-        <Reveal className="grid items-center gap-6 lg:grid-cols-12 lg:gap-16">
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-16">
           <div className="halo lg:col-span-5">
             <Photo
               src={PLANS.image}
@@ -48,7 +47,7 @@ export default function Interlocutor({ source, story = true, className }) {
               {story && <TextLink to="/a-propos">Notre entreprise</TextLink>}
             </div>
           </div>
-        </Reveal>
+        </div>
       </Container>
     </Section>
   );

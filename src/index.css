@@ -362,8 +362,8 @@
   /* Bulle de légende posée sur une photo (cartes de métier et de chantier, D-051) :
      le nom seul, dans un cadre de verre, plus de voile sombre sur la photo. */
   .card-label {
-    @apply inline-block max-w-full text-balance rounded-2xl bg-walnut/70 px-4 py-2 text-[1.0625rem] font-semibold leading-tight tracking-[-0.005em] text-ink ring-1 ring-inset ring-ink/[0.12] backdrop-blur-md;
-    box-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.7);
+    /* Bulle de nom sur une photo : un aplat opaque, sans flou ni ombre. */
+    @apply inline-block max-w-full text-balance rounded-card bg-card px-4 py-2 text-[1.0625rem] font-semibold leading-tight tracking-[-0.005em] text-ink ring-1 ring-inset ring-ink/[0.12];
   }
   .card-label-sm {
     @apply rounded-xl px-3 py-1.5 text-[0.875rem] sm:text-[0.9375rem];

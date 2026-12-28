@@ -96,11 +96,10 @@ function SelectField({ id, label, value, onChange, options, placeholder = 'Chois
   );
 }
 
-function StepHeader({ number, title, description }) {
+function StepHeader({ title, description }) {
   return (
     <div className="mb-8">
-      <p className="t-sub text-muted">ÉTAPE {String(number).padStart(2, '0')}</p>
-      <h2 className="t-h2 mt-3">{title}</h2>
+      <h2 className="t-h2">{title}</h2>
       {description && <p className="mt-3 max-w-[52ch] text-sm leading-7 text-muted">{description}</p>}
     </div>
   );
@@ -110,7 +109,7 @@ function EmailText({ value }) {
   return (
     <div className="rounded-card border border-ink/15 bg-card p-5">
       <div className="flex items-center justify-between gap-3">
-        <p className="t-sub text-muted">MESSAGE PRÉPARÉ</p>
+        <p className="text-sm font-medium text-ink/85">Message préparé</p>
         <span className="text-xs text-muted">E-mail à Chaudrel</span>
       </div>
       <textarea
@@ -312,12 +311,12 @@ export default function QuoteStudio() {
         <section className="sec pb-section">
           <Container>
             <div className="mx-auto max-w-2xl border border-ink/15 bg-card p-8 sm:p-12">
-              <p className="t-sub text-muted">RÉFÉRENCE {reference}</p>
-              <h2 className="t-h2 mt-5">Merci pour votre confiance.</h2>
+              <h2 className="t-h2">Merci pour votre confiance.</h2>
+              <p className="mt-3 text-sm text-muted">Référence {reference}</p>
               <p className="mt-5 text-base leading-7 text-muted">
                 Votre demande a bien été transmise à Chaudrel. Un e-mail de confirmation vous sera envoyé à {data.email} si le service de messagerie le permet.
               </p>
-              <p className="mt-8 text-sm text-muted">Matteo · Design & relation client</p>
+              <p className="mt-8 text-sm text-muted">Matteo, design et relation client</p>
               <div className="mt-8">
                 <Button to="/" variant="outline">Retour à l’accueil</Button>
               </div>
@@ -334,10 +333,7 @@ export default function QuoteStudio() {
       <section className="sec pb-section">
         <Container>
           <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-5">
-            <div>
-              <p className="t-sub text-muted">VOTRE PROJET, ÉTAPE PAR ÉTAPE</p>
-              <p className="mt-2 text-sm text-muted">Un formulaire simple, sans engagement.</p>
-            </div>
+            <p className="text-sm text-muted">Votre demande, sans engagement.</p>
             <p className="text-sm text-muted">{String(step).padStart(2, '0')} / 04</p>
           </div>
 
@@ -354,7 +350,7 @@ export default function QuoteStudio() {
             <div className="lg:col-span-7">
               {step === 1 && (
                 <div>
-                  <StepHeader number={1} title="Parlez-nous du projet" description="Quelques informations suffisent pour comprendre votre besoin." />
+                  <StepHeader title="Parlez-nous du projet" description="Quelques informations suffisent pour comprendre votre besoin." />
                   <div className="grid gap-6 sm:grid-cols-2">
                     <SelectField id="projectType" label="Type de travaux" value={data.projectType} onChange={update('projectType')} error={errors.projectType} options={[...SERVICES.map((service) => service.title), 'Autre']} />
                     <SelectField id="propertyType" label="Type de bien" value={data.propertyType} onChange={update('propertyType')} error={errors.propertyType} options={['Maison', 'Appartement', 'Commerce', 'Autre']} />
@@ -370,7 +366,7 @@ export default function QuoteStudio() {
 
               {step === 2 && (
                 <div>
-                  <StepHeader number={2} title="Où se situe le chantier ?" description="L’adresse nous permet de préparer la suite de votre demande." />
+                  <StepHeader title="Où se situe le chantier ?" description="L’adresse nous permet de préparer la suite de votre demande." />
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div className="sm:col-span-2">
                       <Field id="address" label="Adresse du chantier" value={data.address} onChange={update('address')} error={errors.address} autoComplete="street-address" placeholder="Rue et numéro" />
@@ -388,7 +384,7 @@ export default function QuoteStudio() {
 
               {step === 3 && (
                 <div>
-                  <StepHeader number={3} title="Comment vous joindre ?" description="Ces coordonnées serviront uniquement à traiter votre demande." />
+                  <StepHeader title="Comment vous joindre ?" description="Ces coordonnées serviront uniquement à traiter votre demande." />
                   <div className="grid gap-6 sm:grid-cols-2">
                     <Field id="firstName" label="Prénom" value={data.firstName} onChange={update('firstName')} error={errors.firstName} autoComplete="given-name" />
                     <Field id="lastName" label="Nom" value={data.lastName} onChange={update('lastName')} error={errors.lastName} autoComplete="family-name" />
@@ -405,7 +401,7 @@ export default function QuoteStudio() {
 
               {step === 4 && (
                 <div>
-                  <StepHeader number={4} title="Vérifiez votre demande" description="Le document est généré à partir des informations que vous venez de saisir." />
+                  <StepHeader title="Vérifiez votre demande" description="Le document est généré à partir des informations que vous venez de saisir." />
                   <div className="overflow-hidden border border-ink/15 bg-[#15110e]">
                     <div className="flex items-center justify-between gap-3 border-b border-[#ae8a56]/40 px-4 py-3 text-[#eee4d7]">
                       <span className="text-xs tracking-[0.18em]">DOCUMENT PDF</span>
@@ -438,8 +434,7 @@ export default function QuoteStudio() {
                 <EmailText value={emailText} />
               ) : (
                 <div className="border border-ink/15 bg-card p-6 sm:p-7">
-                  <p className="t-sub text-muted">RÉCAPITULATIF</p>
-                  <h3 className="t-h3 mt-4">{data.projectType || 'Votre projet'}</h3>
+                  <h3 className="t-h3">{data.projectType || 'Votre projet'}</h3>
                   <dl className="mt-6 space-y-4 text-sm">
                     <SummaryRow label="Bien" value={data.propertyType} />
                     <SummaryRow label="Surface" value={data.surface} />
@@ -464,7 +459,7 @@ export default function QuoteStudio() {
                 {status === 'loading' ? 'Transmission…' : 'Envoyer ma demande à Chaudrel'}
               </Button>
             )}
-            <span className="text-xs text-muted">Gratuit · Sans engagement · Réponse sous 48 h</span>
+            <span className="text-xs text-muted">Gratuit, sans engagement. Réponse sous 48 h.</span>
           </div>
         </Container>
       </section>
@@ -476,7 +471,9 @@ function SummaryRow({ label, value }) {
   return (
     <div className="flex items-start justify-between gap-4">
       <dt className="text-muted">{label}</dt>
-      <dd className="max-w-[62%] text-right text-ink">{value || '—'}</dd>
+      <dd className={value ? 'max-w-[62%] text-right text-ink' : 'max-w-[62%] text-right text-muted'}>
+        {value || 'Non renseigné'}
+      </dd>
     </div>
   );
 }

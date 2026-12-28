@@ -124,7 +124,7 @@ export const CTA = {
   label: 'Demander un devis gratuit',
   short: 'Devis gratuit',
   to: '/devis',
-  note: 'Sans engagement · réponse sous 48 h',
+    note: 'Sans engagement, réponse sous 48 h',
 };
 
 /**

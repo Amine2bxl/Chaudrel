@@ -67,7 +67,7 @@ export default function Footer() {
 
         <div className="mt-3 flex flex-col gap-1 text-[0.8125rem] text-ink/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {BRAND.legalName} · TVA {BRAND.vat}
+            © {year} {BRAND.legalName}, TVA {BRAND.vat}
           </p>
           <div className="flex flex-wrap gap-x-5">
             <Link to="/liens" className={link}>

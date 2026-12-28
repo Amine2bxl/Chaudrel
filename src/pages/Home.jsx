@@ -43,14 +43,12 @@ function Trades() {
   return (
     <Section className="seam">
       <Container>
-        <Reveal>
-          <SectionHeading title="Du sol au toit," accent="jusqu’au jardin.">
-            <TextLink to="/services">Tous les métiers</TextLink>
-          </SectionHeading>
-        </Reveal>
-        <Reveal className="mt-block">
+        <SectionHeading title="Du sol au toit," accent="jusqu’au jardin.">
+          <TextLink to="/services">Tous les métiers</TextLink>
+        </SectionHeading>
+        <div className="mt-block">
           <TradesPanels />
-        </Reveal>
+        </div>
       </Container>
     </Section>
   );
@@ -68,25 +66,23 @@ function FeaturedProjects() {
   return (
     <Section className="seam">
       <Container>
-        <Reveal>
-          <SectionHeading title="Des chantiers," accent="pas des promesses.">
-            <TextLink to="/realisations">Toutes les réalisations</TextLink>
-          </SectionHeading>
-        </Reveal>
+        <SectionHeading title="Des chantiers," accent="pas des promesses.">
+          <TextLink to="/realisations">Toutes les réalisations</TextLink>
+        </SectionHeading>
 
         <div className="mt-block grid gap-4 lg:grid-cols-2 lg:gap-6">
-          <Reveal className="flex">
+          <div className="flex">
             <ProjectCard
               project={big}
               ratio="aspect-[4/3] lg:aspect-square"
               sizes="(min-width: 1024px) 46vw, 100vw"
               className="w-full"
             />
-          </Reveal>
+          </div>
           {/* Téléphone : les deux autres côte à côte, pas l'un sous l'autre. */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-1 lg:grid-rows-2 lg:gap-6">
-            {right.map(({ project }, i) => (
-              <Reveal key={project.slug} delay={(i + 1) * 40} className="flex">
+            {right.map(({ project }) => (
+              <div key={project.slug} className="flex">
                 <ProjectCard
                   project={project}
                   fill
@@ -95,7 +91,7 @@ function FeaturedProjects() {
                   sizes="(min-width: 1024px) 46vw, 50vw"
                   className="w-full"
                 />
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -114,11 +110,9 @@ function BeforeAfterMoment() {
   return (
     <Section>
       <Container>
-        <Reveal>
-          <SectionHeading title="Avant," accent="après.">
-            <TextLink to={`/realisations/${project.slug}`}>{project.title}</TextLink>
-          </SectionHeading>
-        </Reveal>
+        <SectionHeading title="Avant," accent="après.">
+          <TextLink to={`/realisations/${project.slug}`}>{project.title}</TextLink>
+        </SectionHeading>
         <BeforeAfter
           before={project.beforeAfter.before}
           after={project.beforeAfter.after}
@@ -137,21 +131,22 @@ function MethodMoment() {
   return (
     <Section tone="umber" id="methode" aria-labelledby="method-title">
       <Container>
-        <Reveal>
-          <SectionHeading title="Quatre étapes," accent="du plan aux clés." id="method-title" />
+        <SectionHeading title="Quatre étapes," accent="du plan aux clés." id="method-title" />
+        {/* Seul moment de l'accueil qui entre au défilement (avec le mur et la carte). */}
+        <Reveal className="mt-block">
+          <MethodSteps className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5" />
         </Reveal>
-        <MethodSteps className="mt-block grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5" />
 
         <div className="mt-section grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-4">
+          <div className="lg:col-span-4">
             <h3 className="t-h3">Trois questions</h3>
             <TextLink to="/faq" className="mt-4">
               Toutes les questions
             </TextLink>
-          </Reveal>
-          <Reveal delay={40} className="lg:col-span-8">
+          </div>
+          <div className="lg:col-span-8">
             <FaqAccordion items={faqsById('deroulement', 'duree', 'habiter')} />
-          </Reveal>
+          </div>
         </div>
       </Container>
     </Section>

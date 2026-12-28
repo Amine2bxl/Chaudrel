@@ -1,4 +1,3 @@
-import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { METHOD } from '@/data/method';
 
@@ -13,7 +12,7 @@ export default function MethodSteps({ headingLevel = 'h3', className }) {
   return (
     <ol className={className ?? 'grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5'}>
       {METHOD.map((step, i) => (
-        <Reveal as="li" key={step.n} delay={i * 40} className="flex flex-col">
+        <li key={step.n} className="flex flex-col">
           <div className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-linen">
             <img
               {...imageAttrs(step.image, '(min-width: 1024px) 24vw, 50vw')}
@@ -26,7 +25,7 @@ export default function MethodSteps({ headingLevel = 'h3', className }) {
             />
             <span
               aria-hidden="true"
-              className="absolute left-3 top-3 grid size-9 place-items-center rounded-full bg-charcoal/60 font-display text-[1rem] text-gilt backdrop-blur-sm sm:left-4 sm:top-4"
+              className="absolute left-3 top-3 grid size-9 place-items-center rounded-tag bg-charcoal/80 font-display text-[1rem] text-gilt sm:left-4 sm:top-4"
             >
               {Number(step.n)}
             </span>
@@ -39,7 +38,7 @@ export default function MethodSteps({ headingLevel = 'h3', className }) {
             <span className="sr-only">Vous recevez : </span>
             {step.receive}
           </p>
-        </Reveal>
+        </li>
       ))}
     </ol>
   );

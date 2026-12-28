@@ -175,7 +175,7 @@ export default function WallLayers() {
                 data-show={(tip && current) || undefined}
                 className="wall-tip pointer-events-none absolute left-0 top-0 z-10 whitespace-nowrap"
               >
-                <div className="rounded-full border border-ink/10 bg-walnut/90 px-3.5 py-1.5 shadow-soft backdrop-blur-md">
+                <div className="rounded-tag border border-ink/10 bg-card px-3.5 py-1.5">
                   {current && (
                     <p className="flex items-baseline gap-2 text-[0.9375rem] font-medium text-ink">
                       <span className="text-[0.75rem] font-semibold tabular-nums text-gilt">{current.n}</span>

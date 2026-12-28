@@ -26,12 +26,12 @@ export default function FaqAccordion({ items = [], className }) {
         >
           <summary className="flex min-h-[3.5rem] cursor-pointer items-center gap-4 py-3.5 text-ink">
             {f.icon && (
-              <span aria-hidden="true" className="grid h-10 w-10 flex-none place-items-center rounded-full bg-linen text-bronze-ink">
+              <span aria-hidden="true" className="grid h-10 w-10 flex-none place-items-center rounded-tag bg-linen text-bronze-ink">
                 <f.icon size={20} />
               </span>
             )}
             <span className="min-w-0 flex-1 text-[1rem] font-medium leading-snug">{f.q}</span>
-            <span aria-hidden="true" className="faq-sign grid h-8 w-8 flex-none place-items-center rounded-full text-gilt">
+            <span aria-hidden="true" className="faq-sign grid h-8 w-8 flex-none place-items-center rounded-tag text-gilt">
               <PlusIcon size={16} />
             </span>
           </summary>

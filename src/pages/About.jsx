@@ -4,7 +4,6 @@ import Interlocutor from '@/components/sections/Interlocutor';
 import { Container, Section, SectionHeading } from '@/components/ui';
 import PhotoStrip from '@/components/ui/PhotoStrip';
 import { ClockIcon, QuoteIcon, ToolsIcon } from '@/components/ui/BrandIcons';
-import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 import { BRAND } from '@/data/site';
 
@@ -52,15 +51,15 @@ export default function About() {
 
       <section aria-labelledby="story-title" className="sec pb-section">
         <Container className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-12">
-          <Reveal className="halo lg:order-last lg:col-span-7">
+          <div className="halo lg:order-last lg:col-span-7">
             <PhotoStrip photos={STORY} lead="always" maxH={60} sizes="(min-width: 1024px) 50vw, 100vw" />
-          </Reveal>
-          <Reveal delay={40} className="lg:col-span-5">
+          </div>
+          <div className="lg:col-span-5">
             <p className="t-h2 max-w-[18ch] text-balance">
               Une entreprise de rénovation née à <span className="t-accent">Schaerbeek en {BRAND.founded}.</span>
             </p>
             <p className="mt-6 max-w-[52ch] text-[1rem] leading-relaxed text-ink/85 sm:text-[1.0625rem]">{HISTORY}</p>
-          </Reveal>
+          </div>
         </Container>
       </section>
 
@@ -68,7 +67,7 @@ export default function About() {
 
       <Section tone="umber" aria-labelledby="why-title">
         <Container className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-12">
-          <Reveal className="halo lg:order-last lg:col-span-5 lg:flex lg:justify-end">
+          <div className="halo lg:order-last lg:col-span-5 lg:flex lg:justify-end">
             <div
               className="photo-cap overflow-hidden rounded-card bg-linen"
               style={{ '--r': 928 / 1152, '--cap-h': '46svh', '--cap-h-lg': 'min(62svh, 32rem)' }}
@@ -83,27 +82,23 @@ export default function About() {
                 className="h-full w-full object-cover"
               />
             </div>
-          </Reveal>
+          </div>
           <div className="lg:col-span-7">
-            <Reveal>
-              <SectionHeading id="why-title" title="Pourquoi" accent="nous confier la maison." />
-            </Reveal>
+            <SectionHeading id="why-title" title="Pourquoi" accent="nous confier la maison." />
             <ul className="mt-block grid gap-2.5 sm:gap-3">
-              {COMMITMENTS.map(({ icon: Icon, title, text }, i) => (
-                <Reveal
-                  as="li"
+              {COMMITMENTS.map(({ icon: Icon, title, text }) => (
+                <li
                   key={title}
-                  delay={i * 40}
                   className="flex items-center gap-4 rounded-card bg-walnut/70 p-4 ring-1 ring-inset ring-ink/[0.08] sm:gap-5 sm:p-5"
                 >
-                  <span className="grid size-11 flex-none place-items-center rounded-full bg-gilt/[0.1] text-gilt ring-1 ring-inset ring-gilt/25 sm:size-12">
+                  <span className="grid size-11 flex-none place-items-center rounded-tag bg-gilt/[0.1] text-gilt ring-1 ring-inset ring-gilt/25 sm:size-12">
                     <Icon className="size-5" />
                   </span>
                   <div>
                     <h3 className="t-h3 text-ink">{title}</h3>
                     <p className="mt-1 text-[0.9375rem] leading-snug text-muted">{text}</p>
                   </div>
-                </Reveal>
+                </li>
               ))}
             </ul>
           </div>
@@ -112,7 +107,7 @@ export default function About() {
 
       <Section>
         <Container>
-          <Reveal as="dl" className="flex flex-wrap gap-x-12 gap-y-5 text-[0.9375rem]">
+          <dl className="flex flex-wrap gap-x-12 gap-y-5 text-[0.9375rem]">
             <div>
               <dt className="t-caps text-muted">Siège</dt>
               <dd className="mt-1.5">
@@ -124,7 +119,7 @@ export default function About() {
               <dd className="mt-1.5 tabular-nums">{BRAND.vat}</dd>
             </div>
             {/* TODO_VALIDATION : assurance RC professionnelle, à afficher une fois confirmée (docs/VERIFICATION.md). */}
-          </Reveal>
+          </dl>
         </Container>
       </Section>
 

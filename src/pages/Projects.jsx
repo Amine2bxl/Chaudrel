@@ -2,7 +2,6 @@ import CTASection from '@/components/sections/CTASection';
 import ProjectCard from '@/components/ui/ProjectCard';
 import { Container } from '@/components/ui';
 import PageHero from '@/components/sections/PageHero';
-import Reveal from '@/lib/reveal';
 import { projectsByDomain } from '@/data/projects';
 import { DOMAINS } from '@/data/services';
 
@@ -40,16 +39,14 @@ export default function Projects() {
           <section key={d.id} id={d.id} aria-labelledby={`${d.id}-title`} className={di > 0 ? 'seam pt-4' : undefined}>
             <Container>
               {di > 0 && (
-                <Reveal as="h2" id={`${d.id}-title`} className="t-sub mb-5 sm:mb-8">
+                <h2 id={`${d.id}-title`} className="t-sub mb-5 sm:mb-8">
                   {d.title}
-                </Reveal>
+                </h2>
               )}
               <ul className="just">
-                {d.projects.map((p, i) => (
-                  <Reveal
-                    as="li"
+                {d.projects.map((p) => (
+                  <li
                     key={p.slug}
-                    delay={(i % 4) * 40}
                     className="flex"
                     style={{ '--r': (p.cover.w / p.cover.h).toFixed(4) }}
                   >
@@ -61,7 +58,7 @@ export default function Projects() {
                       headingLevel="h3"
                       className="w-full"
                     />
-                  </Reveal>
+                  </li>
                 ))}
               </ul>
             </Container>

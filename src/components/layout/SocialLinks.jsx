@@ -27,7 +27,7 @@ export default function SocialLinks({ tone = 'ink', source = 'footer', className
             rel="noopener noreferrer"
             onClick={() => track(EVENTS.SOCIAL_CLICK, { network: id, source })}
             className={cn(
-              'press grid h-11 w-11 place-items-center rounded-full border transition-colors duration-hover ease-out',
+              'press grid h-11 w-11 place-items-center rounded-btn border transition-colors duration-hover ease-out',
               light
                 ? 'border-ink/20 text-ink/75 hover:border-gilt/60 hover:text-gilt'
                 : 'border-greige text-ink/75 hover:border-gilt/60 hover:text-gilt'
