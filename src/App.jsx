@@ -18,7 +18,7 @@ import Materials from '@/pages/Materials';
 import Method from '@/pages/Method';
 import About from '@/pages/About';
 import Faq from '@/pages/Faq';
-import QuoteStudio from '@/pages/QuoteStudio';
+import Quote from '@/pages/Quote';
 import Links from '@/pages/Links';
 import Legal from '@/pages/Legal';
 import NotFound from '@/pages/NotFound';
@@ -82,7 +82,7 @@ export default function App() {
               <Route path="/methode" element={<Method />} />
               <Route path="/a-propos" element={<About />} />
               <Route path="/faq" element={<Faq />} />
-              <Route path="/devis" element={<QuoteStudio />} />
+              <Route path="/devis" element={<Quote />} />
               {/* Page de liens, destination des bios réseaux. `/link` est
                   l'adresse courte qu'on écrit dans un profil ; elle redirige vers
                   l'URL française du site, qui reste la seule canonique. */}

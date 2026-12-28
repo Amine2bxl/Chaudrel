@@ -686,7 +686,7 @@ function ProjectTypes({ value, onChange, error }) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full bg-gilt text-charcoal transition-[opacity,transform] duration-hover ease-out',
+                    'absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-tag bg-gilt text-charcoal transition-[opacity,transform] duration-hover ease-out',
                     on ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
                   )}
                 >
@@ -709,7 +709,7 @@ function Summary({ data, onEdit }) {
   const image = imageOf(data.projectType) ?? '/photos/plans-table.webp';
   const place = [data.postalCode, data.commune || data.province].filter(Boolean).join(' ');
   const rows = [
-    { label: 'Bien', value: [data.propertyType, data.surface].filter(Boolean).join(' · '), step: 1 },
+    { label: 'Bien', value: [data.propertyType, data.surface].filter(Boolean).join(', '), step: 1 },
     { label: 'Lieu', value: place, step: 2 },
     { label: 'Échéance', value: data.timeline, step: 2 },
     { label: 'Budget', value: data.budget, step: 3 },
@@ -740,8 +740,8 @@ function Summary({ data, onEdit }) {
         {rows.map((r) => (
           <div key={r.label} className="flex min-h-[3.25rem] items-center gap-4 py-2">
             <dt className="w-20 flex-none text-[max(12px,0.8125rem)] text-muted">{r.label}</dt>
-            <dd className={cn('min-w-0 flex-1 truncate text-[0.9375rem]', !r.value && 'text-ink/35')}>
-              {r.value || '—'}
+            <dd className={cn('min-w-0 flex-1 truncate text-[0.9375rem]', !r.value && 'text-muted')}>
+              {r.value || 'Non renseigné'}
             </dd>
             {r.value && (
               <button
@@ -995,7 +995,7 @@ function FileUpload({ files, onChange }) {
                 aria-label={`Retirer ${f.name}`}
                 className="press absolute right-1 top-1 grid h-11 w-11 place-items-center"
               >
-                <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-charcoal/80 text-ink">
+                <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-tag bg-charcoal/80 text-ink">
                   <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6">
                     <path d="M1 1l12 12M13 1L1 13" strokeLinecap="round" />
                   </svg>
