@@ -24,7 +24,7 @@
  * WhatsApp en repli. Aucun lead n'est perdu silencieusement.
  */
 
-const MAX_LEN = { description: 4000, name: 120, email: 200, phone: 40, city: 120, small: 40 };
+const MAX_LEN = { description: 4000, message: 5000, name: 120, email: 200, phone: 40, city: 120, small: 40 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /* Limites des pièces jointes. Le corps est chiffré en base64 (+~33 %) et
@@ -38,9 +38,6 @@ const ATTACH = {
 };
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const DOC_TYPES = ['application/pdf'];
-
-/* ⚠️ PROVISOIRE (tests) - voir en-tête. */
-const TEST_DESTINATION = 'amineazouzi2009@gmail.com';
 
 /* Limitation de débit best-effort (mémoire de l'instance). */
 const hits = new Map();
@@ -134,6 +131,8 @@ export default async function handler(req, res) {
     phone: clean(body.phone, MAX_LEN.phone),
     email: clean(body.email, MAX_LEN.email).toLowerCase(),
     consent: Boolean(body.consent),
+    reference: clean(body.reference, 60),
+    message: clean(body.message, MAX_LEN.message),
   };
 
   const errors = [];
@@ -201,7 +200,7 @@ export default async function handler(req, res) {
   }
 
   const { RESEND_API_KEY, LEAD_TO_EMAIL, LEAD_BCC_EMAIL, LEAD_FROM_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !LEAD_FROM_EMAIL) {
+  if (!RESEND_API_KEY || !LEAD_FROM_EMAIL || !LEAD_TO_EMAIL) {
     console.error('[lead] Envoi non configuré - lead reçu mais non transmis:', {
       ...lead,
       files: attachments.length,
@@ -215,9 +214,8 @@ export default async function handler(req, res) {
     });
   }
 
-  /* ⚠️ PROVISOIRE (tests) : destination de repli tant que LEAD_TO_EMAIL n'est
-     pas défini dans Vercel. */
-  const destination = LEAD_TO_EMAIL || TEST_DESTINATION;
+  // Aucun destinataire de test implicite : un lead ne part que vers la boîte Chaudrel configurée.
+  const destination = LEAD_TO_EMAIL;
   const where = [
     `Province : ${lead.province || 'non précisée'}`,
     `Code postal : ${lead.postalCode}`,
@@ -236,9 +234,10 @@ export default async function handler(req, res) {
       to: destination,
       bcc: LEAD_BCC_EMAIL,
       replyTo: lead.email,
-      subject: `Demande de devis - ${lead.projectType} - ${lead.postalCode}${lead.province ? `, ${lead.province.split(' ')[0]}` : ''}`,
+      subject: `Demande de devis${lead.reference ? ` ${lead.reference}` : ''} - ${lead.projectType} - ${lead.postalCode}${lead.province ? `, ${lead.province.split(' ')[0]}` : ''}`, 
       text: [
-        `Type de projet : ${lead.projectType}`,
+        `Référence : ${lead.reference || 'non précisée'}`,
+        `Type de projet : ${lead.projectType}`, 
         `Type de bien : ${lead.propertyType || 'non précisé'}`,
         `Surface approximative : ${lead.surface || 'non précisée'}`,
         `Échéance souhaitée : ${lead.timeline || 'non précisée'}`,
@@ -251,7 +250,10 @@ export default async function handler(req, res) {
         'Description :',
         lead.description,
         '',
-        `Pièces jointes : ${attachments.length ? `${attachments.length} fichier(s) joints` : 'aucune'}`,
+        'Message préparé par le client :',
+        lead.message || '(aucun message complémentaire)',
+        '',
+        `Pièces jointes : ${attachments.length ? `${attachments.length} fichier(s) joints` : 'aucune'}`, 
         '',
         `Nom : ${lead.name}`,
         `Téléphone : ${lead.phone}`,
@@ -306,7 +308,7 @@ export default async function handler(req, res) {
       apiKey: RESEND_API_KEY,
       from: LEAD_FROM_EMAIL,
       to: lead.email,
-      subject: 'Chaudrel - votre demande de devis est bien reçue',
+      subject: `Chaudrel - votre demande ${lead.reference || ''} est bien reçue`, 
       text: lines.join('\n'),
     });
   } catch (err) {
