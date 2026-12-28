@@ -8,10 +8,8 @@
  *   LEAD_BCC_EMAIL    optionnel - copie cachée (le second gérant, par exemple)
  *   LEAD_FROM_EMAIL   expéditeur vérifié chez Resend (ex. site@chaudrelrenovation.be)
  *
- * ⚠️ PROVISOIRE - tant que `LEAD_TO_EMAIL` n'est pas défini, la destination de
- *    test envoy@… reçoit les demandes (adresse d'Amine) pour vérifier que
- *    l'envoi et les pièces jointes fonctionnent. À retirer dès la mise en
- *    production réelle.
+ * Aucun destinataire de test n'est utilisé : les trois variables d'envoi doivent
+ *    être configurées avant qu'une demande puisse être transmise.
  *
  * À chaque demande :
  *   1. une notification complète part à l'équipe (LEAD_TO_EMAIL ± LEAD_BCC_EMAIL),
@@ -19,9 +17,9 @@
  *   2. un e-mail de confirmation part automatiquement au visiteur, avec le
  *      récapitulatif de sa demande et la suite.
  *
- * Tant que RESEND et LEAD_FROM ne sont pas configurés, l'endpoint répond 503
- * avec un message explicite : le formulaire affiche alors le téléphone et
- * WhatsApp en repli. Aucun lead n'est perdu silencieusement.
+ * Tant que RESEND_API_KEY, LEAD_FROM_EMAIL ou LEAD_TO_EMAIL manquent, l'endpoint
+ * répond 503. Le formulaire propose alors un e-mail manuel avec le PDF à joindre.
+ * Aucun envoi n'est déclaré réussi si le message n'a pas été transmis.
  */
 
 const MAX_LEN = { description: 4000, message: 5000, name: 120, email: 200, phone: 40, city: 120, small: 40 };
@@ -210,7 +208,7 @@ export default async function handler(req, res) {
       code: 'email_unconfigured',
       // L'état de notre configuration ne regarde pas le visiteur : il a
       // besoin d'un autre chemin, pas d'un diagnostic.
-      error: "L'envoi automatique est momentanément indisponible. Appelez-nous ou écrivez sur WhatsApp : votre demande sera traitée de la même façon.",
+      error: "L'envoi automatique n'est pas encore configuré. Téléchargez le PDF et envoyez-le depuis votre messagerie, ou contactez Chaudrel directement.",
     });
   }
 
