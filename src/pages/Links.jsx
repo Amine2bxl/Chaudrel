@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BRAND, CTA, EMAIL_DISPLAY, whatsappUrl } from '@/data/site';
 import { EVENTS, track } from '@/lib/analytics';
-import Reveal from '@/lib/reveal';
 import { Button } from '@/components/ui';
 import {
   FacebookIcon,
@@ -34,7 +33,7 @@ const SOCIALS = [
 function Row({ to, href, icon: Icon, label, hint, onClick }) {
   const inner = (
     <>
-      <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-full bg-ink/[0.06] text-bronze-ink">
+      <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-btn bg-ink/[0.06] text-bronze-ink">
         <Icon width={17} height={17} />
       </span>
       <span className="min-w-0 flex-1">
@@ -70,14 +69,14 @@ export default function Links() {
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem] bg-[radial-gradient(60%_100%_at_50%_0%,rgb(var(--c-bronze-rgb)/0.16),transparent_70%)]"
       />
       <div className="mx-auto w-full max-w-lg px-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-28 sm:px-6 lg:pb-24 lg:pt-36">
-        <Reveal className="text-center">
+        <div className="text-center">
           <h1>
             <img src="/logo-cream.svg" alt={BRAND.legalName} width="1056" height="660" className="mx-auto h-auto w-[11rem]" />
           </h1>
-          <p className="mt-6 text-[0.9375rem] text-muted">Entreprise de rénovation · {BRAND.zoneLong}</p>
-        </Reveal>
+          <p className="mt-6 text-[0.9375rem] text-muted">Entreprise de rénovation, {BRAND.zoneLong}</p>
+        </div>
 
-        <Reveal delay={80} className="mt-10">
+        <div className="mt-10">
           <Button to={CTA.to} size="lg" arrow className="w-full justify-between" onClick={t(EVENTS.QUOTE_CTA)}>
             {CTA.label}
           </Button>
@@ -111,7 +110,7 @@ export default function Links() {
                     rel="noopener noreferrer"
                     aria-label={label}
                     onClick={t(EVENTS.SOCIAL_CLICK, { network: key })}
-                    className="press grid h-12 w-12 place-items-center rounded-full border border-ink/15 text-ink/75 transition-colors duration-hover ease-out hover:border-ink/50 hover:text-bronze-ink"
+                    className="press grid h-12 w-12 place-items-center rounded-btn border border-ink/15 text-ink/75 transition-colors duration-hover ease-out hover:border-ink/50 hover:text-bronze-ink"
                   >
                     <Icon width="19" height="19" />
                   </a>
@@ -119,9 +118,9 @@ export default function Links() {
               ) : null
             )}
           </ul>
-        </Reveal>
+        </div>
 
-        <Reveal delay={160} className="mt-10 text-center">
+        <div className="mt-10 text-center">
           <address className="text-[0.875rem] not-italic text-muted">
             {BRAND.address.street}, {BRAND.address.postalCode} {BRAND.address.city}
             <br />
@@ -130,7 +129,7 @@ export default function Links() {
           <Link to="/" className="mt-3 inline-flex min-h-11 items-center px-2 text-[0.9375rem]">
             <span className="link-line">Voir le site</span>
           </Link>
-        </Reveal>
+        </div>
       </div>
     </div>
   );

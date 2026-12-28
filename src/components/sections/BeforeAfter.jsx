@@ -117,10 +117,10 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
           className="absolute inset-0 h-full w-full object-cover"
         />
 
-        <span className="t-caps absolute left-4 top-4 rounded-full bg-charcoal/65 px-3.5 py-2 text-ink backdrop-blur-sm">
+        <span className="t-caps absolute left-4 top-4 rounded-tag bg-charcoal/85 px-3.5 py-2 text-ink">
           Avant
         </span>
-        <span className="t-caps absolute right-4 top-4 rounded-full bg-charcoal/65 px-3.5 py-2 text-ink backdrop-blur-sm">
+        <span className="t-caps absolute right-4 top-4 rounded-tag bg-charcoal/85 px-3.5 py-2 text-ink">
           Après
         </span>
 
@@ -140,7 +140,7 @@ export default function BeforeAfter({ before, after, label, ratio = 'aspect-[16/
             aria-valuemax={100}
             aria-valuenow={start}
             onKeyDown={onKeyDown}
-            className="press pointer-events-auto absolute left-0 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-charcoal/60 shadow-raised ring-1 ring-ink/30 backdrop-blur-md"
+            className="press pointer-events-auto absolute left-0 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-btn bg-charcoal/85 shadow-raised ring-1 ring-ink/30"
           >
             <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true">
               <path d="M17 13 L23 10 L23 30 L17 28 Z" className="fill-gilt" />

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { Arrow, Container } from '@/components/ui';
-import Reveal from '@/lib/reveal';
 import { imageAttrs } from '@/lib/image';
 
 /**
@@ -28,9 +27,7 @@ export default function DetailHeader({ back, title, facts, image, sizes = '(min-
             </Link>
             <h1 className="t-h1 mt-6 max-w-[16ch] text-balance lg:mt-8">{title}</h1>
             {facts && (
-              <Reveal as="p" delay={40} className="t-caps mt-4 text-bronze-ink">
-                {facts}
-              </Reveal>
+              <p className="t-caps mt-4 text-bronze-ink">{facts}</p>
             )}
           </div>
 

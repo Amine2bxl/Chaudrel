@@ -14,7 +14,7 @@ function ContactRow({ href, to, icon: Icon, label, detail, onClick, external }) 
     <>
       <span
         aria-hidden="true"
-        className="grid h-10 w-10 flex-none place-items-center rounded-full bg-ink/[0.06] text-bronze-ink"
+        className="grid h-10 w-10 flex-none place-items-center rounded-tag bg-ink/[0.06] text-bronze-ink"
       >
         <Icon width={17} height={17} />
       </span>
@@ -94,7 +94,7 @@ export default function ContactSheet() {
             type="button"
             onClick={closeDialog}
             aria-label="Fermer"
-            className="press -mr-2 -mt-1 grid h-11 w-11 flex-none place-items-center rounded-full text-ink"
+            className="press -mr-2 -mt-1 grid h-11 w-11 flex-none place-items-center rounded-btn text-ink"
           >
             <CloseIcon size={20} />
           </button>

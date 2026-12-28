@@ -2,7 +2,6 @@ import CTASection from '@/components/sections/CTASection';
 import ServiceCard from '@/components/ui/ServiceCard';
 import { Container, TextLink } from '@/components/ui';
 import PageHero from '@/components/sections/PageHero';
-import Reveal from '@/lib/reveal';
 import { DOMAINS, servicesByDomain } from '@/data/services';
 import { projectsByDomain } from '@/data/projects';
 import { cn } from '@/lib/utils';
@@ -54,15 +53,11 @@ export default function Services() {
                 {(di > 0 || d.jobs > 0) && (
                   <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 sm:mb-8">
                     {di > 0 && (
-                      <Reveal as="h2" id={`${d.id}-title`} className="t-sub">
+                      <h2 id={`${d.id}-title`} className="t-sub">
                         {d.title}
-                      </Reveal>
+                      </h2>
                     )}
-                    {d.jobs > 0 && (
-                      <Reveal delay={40}>
-                        <TextLink to={`/realisations#${d.id}`}>Voir les chantiers</TextLink>
-                      </Reveal>
-                    )}
+                    {d.jobs > 0 && <TextLink to={`/realisations#${d.id}`}>Voir les chantiers</TextLink>}
                   </div>
                 )}
 
@@ -70,12 +65,7 @@ export default function Services() {
                   {d.services.map((s, i) => {
                     const wide = odd && i === 0;
                     return (
-                      <Reveal
-                        as="li"
-                        key={s.slug}
-                        delay={i * 40}
-                        className={cn('flex', wide && 'col-span-2 lg:col-span-1')}
-                      >
+                      <li key={s.slug} className={cn('flex', wide && 'col-span-2 lg:col-span-1')}>
                         <ServiceCard
                           service={s}
                           small={wide ? false : 'mobile'}
@@ -86,7 +76,7 @@ export default function Services() {
                           sizes={`(min-width: 1024px) ${row.lg}, ${wide ? '100vw' : '(min-width: 640px) 46vw, 50vw'}`}
                           className="w-full"
                         />
-                      </Reveal>
+                      </li>
                     );
                   })}
                 </ul>

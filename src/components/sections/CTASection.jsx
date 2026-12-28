@@ -1,6 +1,5 @@
 import { BRAND, CTA } from '@/data/site';
 import { Button, Container } from '@/components/ui';
-import Reveal from '@/lib/reveal';
 import { useContactDialog } from '@/lib/contactDialog';
 import { EVENTS, track } from '@/lib/analytics';
 import { PhoneIcon } from '@/components/ui/BrandIcons';
@@ -19,7 +18,7 @@ export default function CTASection({ source = 'cta', title = 'Parlons de votre p
   return (
     <section className="sec bg-lamp py-section">
       <Container>
-        <Reveal className="flex flex-col items-center text-center">
+        <div className="flex flex-col items-center text-center">
           <h2 className="t-h2 max-w-[18ch] text-balance">{title}</h2>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
             <Button to={to} size="lg" arrow onClick={() => track(EVENTS.QUOTE_CTA, { source })}>
@@ -35,7 +34,7 @@ export default function CTASection({ source = 'cta', title = 'Parlons de votre p
             </button>
           </div>
           <p className="mt-4 text-[max(12px,0.8125rem)] text-muted">{CTA.note}</p>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );
